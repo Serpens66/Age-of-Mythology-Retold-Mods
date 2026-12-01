@@ -1,3 +1,6 @@
+1.02:
+- Added respawns for four aztec trees and seven huntable animals using the existing 20-minute timer.
+
 1.01:
 - add support for new chinese and japanese trees
 - add support for new chinese and japanese animals

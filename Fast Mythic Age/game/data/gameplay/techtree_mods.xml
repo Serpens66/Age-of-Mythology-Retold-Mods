@@ -77,7 +77,7 @@
   <!-- Remove the FreeAgeUp_Serp effect when reaching this age -->
   <!-- <tech name="ClassicalAgeGeneral"> -->
   <!-- <tech name="HeroicAgeGeneral"> -->
-  <tech name="MysticAgeGeneral">
+  <tech name="MythicAgeGeneral">
     <effects>
       <effect mergeMode="add" type="TechStatus" status="unobtainable">FreeAgeUp_Serp</effect>
       

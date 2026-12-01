@@ -761,6 +761,87 @@
   </unit>
   
   
+  <!-- Aztec trees and their matching stumps -->
+  <unit name="TreeKapok">
+    <replacement mergeMode="remove" type="dead" />
+    <spawn mergeMode="add" type="dead" count="1" skipplacementcheck="">StumpKapok</spawn>
+    <decay delay="0.0000" duration="0.0000">
+    </decay>
+    <flag mergeMode="add">ForceNormalDeathAnim</flag>
+  </unit>
+
+  <unit name="StumpKapok">
+    <unitregen>-1</unitregen>
+    <spawn mergeMode="add" type="dead" count="1" skipplacementcheck="">TreeKapok</spawn>
+    <initialhitpoints>1200.0000</initialhitpoints>
+    <maxhitpoints>1200.0000</maxhitpoints>
+    <flag mergeMode="add">ForceNormalDeathAnim</flag>
+    <flag mergeMode="remove">StartOnNoUpdate</flag>
+    <decay delay="0.0000" duration="0.0000">
+    </decay>
+    <unittype mergeMode="add">AbstractRespawnMarkerTree_Serp</unittype>
+  </unit>
+
+  <unit name="TreePalmMexican">
+    <replacement mergeMode="remove" type="dead" />
+    <spawn mergeMode="add" type="dead" count="1" skipplacementcheck="">StumpPalmMexican</spawn>
+    <decay delay="0.0000" duration="0.0000">
+    </decay>
+    <flag mergeMode="add">ForceNormalDeathAnim</flag>
+  </unit>
+
+  <unit name="StumpPalmMexican">
+    <unitregen>-1</unitregen>
+    <spawn mergeMode="add" type="dead" count="1" skipplacementcheck="">TreePalmMexican</spawn>
+    <initialhitpoints>1200.0000</initialhitpoints>
+    <maxhitpoints>1200.0000</maxhitpoints>
+    <flag mergeMode="add">ForceNormalDeathAnim</flag>
+    <flag mergeMode="remove">StartOnNoUpdate</flag>
+    <decay delay="0.0000" duration="0.0000">
+    </decay>
+    <unittype mergeMode="add">AbstractRespawnMarkerTree_Serp</unittype>
+  </unit>
+
+  <unit name="TreePaloVerde">
+    <replacement mergeMode="remove" type="dead" />
+    <spawn mergeMode="add" type="dead" count="1" skipplacementcheck="">StumpPaloVerde</spawn>
+    <decay delay="0.0000" duration="0.0000">
+    </decay>
+    <flag mergeMode="add">ForceNormalDeathAnim</flag>
+  </unit>
+
+  <unit name="StumpPaloVerde">
+    <unitregen>-1</unitregen>
+    <spawn mergeMode="add" type="dead" count="1" skipplacementcheck="">TreePaloVerde</spawn>
+    <initialhitpoints>1200.0000</initialhitpoints>
+    <maxhitpoints>1200.0000</maxhitpoints>
+    <flag mergeMode="add">ForceNormalDeathAnim</flag>
+    <flag mergeMode="remove">StartOnNoUpdate</flag>
+    <decay delay="0.0000" duration="0.0000">
+    </decay>
+    <unittype mergeMode="add">AbstractRespawnMarkerTree_Serp</unittype>
+  </unit>
+
+  <unit name="TreeYucca">
+    <replacement mergeMode="remove" type="dead" />
+    <spawn mergeMode="add" type="dead" count="1" skipplacementcheck="">StumpYucca</spawn>
+    <decay delay="0.0000" duration="0.0000">
+    </decay>
+    <flag mergeMode="add">ForceNormalDeathAnim</flag>
+  </unit>
+
+  <unit name="StumpYucca">
+    <unitregen>-1</unitregen>
+    <spawn mergeMode="add" type="dead" count="1" skipplacementcheck="">TreeYucca</spawn>
+    <initialhitpoints>1200.0000</initialhitpoints>
+    <maxhitpoints>1200.0000</maxhitpoints>
+    <flag mergeMode="add">ForceNormalDeathAnim</flag>
+    <flag mergeMode="remove">StartOnNoUpdate</flag>
+    <decay delay="0.0000" duration="0.0000">
+    </decay>
+    <unittype mergeMode="add">AbstractRespawnMarkerTree_Serp</unittype>
+  </unit>
+
   <!-- BerryBush (using same system like animals below) -->
   <unit name="BerryBush">
     <spawn mergeMode="add" type="dead" count="1" skipplacementcheck="">BerryBushRespawn_Serp</spawn>
@@ -1967,6 +2048,266 @@
 
 
   
+  <!-- Aztec huntable animals -->
+  <unit name="Alpaca">
+    <spawn mergeMode="add" type="dead" count="1" skipplacementcheck="">AlpacaRespawn_Serp</spawn>
+  </unit>
+
+  <unit name="AlpacaRespawn_Serp">
+    <displaynameid>STR_EMB_ALPACA_NAME</displaynameid>
+    <rollovertextid>STR_EMB_ALPACA_LR</rollovertextid>
+    <shortrollovertextid>STR_EMB_FOOD_SR</shortrollovertextid>
+    <icon>resources\nature\animals\land\alpaca_icon.png</icon>
+    <animfile>aztec\nature\animals\land\alpaca\alpaca.xml</animfile>
+    <soundsetfile>nature\animals\alpaca\alpaca.xml</soundsetfile>
+    <obstructionradiusx>0.5000</obstructionradiusx>
+    <obstructionradiusz>0.5000</obstructionradiusz>
+    <movementtype>land</movementtype>
+    <unittype>NatureClass</unittype>
+    <unittype>AbstractRespawnMarkerAnimal_Serp</unittype>
+    <flag>NoHPBar</flag>
+    <flag>NonAutoFormedUnit</flag>
+    <flag>Immoveable</flag>
+    <flag>DontRotateObstruction</flag>
+    <flag>NoIdleActions</flag>
+    <flag>NonCollideable</flag>
+    <flag>NotSelectable</flag>
+    <flag>DoNotShowOnMiniMap</flag>
+    <flag>NotSearchable</flag>
+    <flag>DestroyUnderBuilding</flag>
+    <flag>NotKBTracked</flag>
+    <flag>NotDeathTracked</flag>
+    <unitregen>-1</unitregen>
+    <spawn type="dead" count="1" skipplacementcheck="">Alpaca</spawn>
+    <initialhitpoints>1200.0000</initialhitpoints>
+    <maxhitpoints>1200.0000</maxhitpoints>
+    <flag>ForceNormalDeathAnim</flag>
+    <decay delay="0.0000" duration="0.0000">
+    </decay>
+  </unit>
+
+  <unit name="Anaconda">
+    <spawn mergeMode="add" type="dead" count="1" skipplacementcheck="">AnacondaRespawn_Serp</spawn>
+  </unit>
+
+  <unit name="AnacondaRespawn_Serp">
+    <displaynameid>STR_EMB_ANACONDA_NAME</displaynameid>
+    <rollovertextid>STR_EMB_ANACONDA_LR</rollovertextid>
+    <shortrollovertextid>STR_EMB_FOOD_SR</shortrollovertextid>
+    <icon>resources\nature\animals\land\anaconda_icon.png</icon>
+    <animfile>aztec\nature\animals\land\anaconda\anaconda.xml</animfile>
+    <soundsetfile>nature\animals\anaconda\anaconda.xml</soundsetfile>
+    <obstructionradiusx>0.5000</obstructionradiusx>
+    <obstructionradiusz>0.5000</obstructionradiusz>
+    <movementtype>land</movementtype>
+    <unittype>NatureClass</unittype>
+    <unittype>AbstractRespawnMarkerAnimal_Serp</unittype>
+    <flag>NoHPBar</flag>
+    <flag>NonAutoFormedUnit</flag>
+    <flag>Immoveable</flag>
+    <flag>DontRotateObstruction</flag>
+    <flag>NoIdleActions</flag>
+    <flag>NonCollideable</flag>
+    <flag>NotSelectable</flag>
+    <flag>DoNotShowOnMiniMap</flag>
+    <flag>NotSearchable</flag>
+    <flag>DestroyUnderBuilding</flag>
+    <flag>NotKBTracked</flag>
+    <flag>NotDeathTracked</flag>
+    <unitregen>-1</unitregen>
+    <spawn type="dead" count="1" skipplacementcheck="">Anaconda</spawn>
+    <initialhitpoints>1200.0000</initialhitpoints>
+    <maxhitpoints>1200.0000</maxhitpoints>
+    <flag>ForceNormalDeathAnim</flag>
+    <decay delay="0.0000" duration="0.0000">
+    </decay>
+  </unit>
+
+  <unit name="Jaguar">
+    <spawn mergeMode="add" type="dead" count="1" skipplacementcheck="">JaguarRespawn_Serp</spawn>
+  </unit>
+
+  <unit name="JaguarRespawn_Serp">
+    <displaynameid>STR_EMB_JAGUAR_NAME</displaynameid>
+    <rollovertextid>STR_EMB_JAGUAR_LR</rollovertextid>
+    <shortrollovertextid>STR_EMB_FOOD_SR</shortrollovertextid>
+    <icon>resources\nature\animals\land\jaguar_icon.png</icon>
+    <animfile>aztec\nature\animals\land\jaguar\jaguar.xml</animfile>
+    <soundsetfile>nature\animals\jaguar\jaguar.xml</soundsetfile>
+    <obstructionradiusx>0.5000</obstructionradiusx>
+    <obstructionradiusz>0.5000</obstructionradiusz>
+    <movementtype>land</movementtype>
+    <unittype>NatureClass</unittype>
+    <unittype>AbstractRespawnMarkerAnimal_Serp</unittype>
+    <flag>NoHPBar</flag>
+    <flag>NonAutoFormedUnit</flag>
+    <flag>Immoveable</flag>
+    <flag>DontRotateObstruction</flag>
+    <flag>NoIdleActions</flag>
+    <flag>NonCollideable</flag>
+    <flag>NotSelectable</flag>
+    <flag>DoNotShowOnMiniMap</flag>
+    <flag>NotSearchable</flag>
+    <flag>DestroyUnderBuilding</flag>
+    <flag>NotKBTracked</flag>
+    <flag>NotDeathTracked</flag>
+    <unitregen>-1</unitregen>
+    <spawn type="dead" count="1" skipplacementcheck="">Jaguar</spawn>
+    <initialhitpoints>1200.0000</initialhitpoints>
+    <maxhitpoints>1200.0000</maxhitpoints>
+    <flag>ForceNormalDeathAnim</flag>
+    <decay delay="0.0000" duration="0.0000">
+    </decay>
+  </unit>
+
+  <unit name="JaguarBlack">
+    <spawn mergeMode="add" type="dead" count="1" skipplacementcheck="">JaguarBlackRespawn_Serp</spawn>
+  </unit>
+
+  <unit name="JaguarBlackRespawn_Serp">
+    <displaynameid>STR_EMB_JAGUAR_BLACK_NAME</displaynameid>
+    <rollovertextid>STR_EMB_JAGUAR_BLACK_LR</rollovertextid>
+    <shortrollovertextid>STR_EMB_FOOD_SR</shortrollovertextid>
+    <icon>resources\nature\animals\land\jaguar_black_icon.png</icon>
+    <animfile>aztec\nature\animals\land\jaguar_black\jaguar_black.xml</animfile>
+    <soundsetfile>nature\animals\jaguar\jaguar.xml</soundsetfile>
+    <obstructionradiusx>0.5000</obstructionradiusx>
+    <obstructionradiusz>0.5000</obstructionradiusz>
+    <movementtype>land</movementtype>
+    <unittype>NatureClass</unittype>
+    <unittype>AbstractRespawnMarkerAnimal_Serp</unittype>
+    <flag>NoHPBar</flag>
+    <flag>NonAutoFormedUnit</flag>
+    <flag>Immoveable</flag>
+    <flag>DontRotateObstruction</flag>
+    <flag>NoIdleActions</flag>
+    <flag>NonCollideable</flag>
+    <flag>NotSelectable</flag>
+    <flag>DoNotShowOnMiniMap</flag>
+    <flag>NotSearchable</flag>
+    <flag>DestroyUnderBuilding</flag>
+    <flag>NotKBTracked</flag>
+    <flag>NotDeathTracked</flag>
+    <unitregen>-1</unitregen>
+    <spawn type="dead" count="1" skipplacementcheck="">JaguarBlack</spawn>
+    <initialhitpoints>1200.0000</initialhitpoints>
+    <maxhitpoints>1200.0000</maxhitpoints>
+    <flag>ForceNormalDeathAnim</flag>
+    <decay delay="0.0000" duration="0.0000">
+    </decay>
+  </unit>
+
+  <unit name="Ocelot">
+    <spawn mergeMode="add" type="dead" count="1" skipplacementcheck="">OcelotRespawn_Serp</spawn>
+  </unit>
+
+  <unit name="OcelotRespawn_Serp">
+    <displaynameid>STR_EMB_OCELOT_NAME</displaynameid>
+    <rollovertextid>STR_EMB_OCELOT_LR</rollovertextid>
+    <shortrollovertextid>STR_EMB_FOOD_SR</shortrollovertextid>
+    <icon>resources\nature\animals\land\ocelot_icon.png</icon>
+    <animfile>aztec\nature\animals\land\ocelot\ocelot.xml</animfile>
+    <soundsetfile>nature\animals\ocelot\ocelot.xml</soundsetfile>
+    <obstructionradiusx>0.5000</obstructionradiusx>
+    <obstructionradiusz>0.5000</obstructionradiusz>
+    <movementtype>land</movementtype>
+    <unittype>NatureClass</unittype>
+    <unittype>AbstractRespawnMarkerAnimal_Serp</unittype>
+    <flag>NoHPBar</flag>
+    <flag>NonAutoFormedUnit</flag>
+    <flag>Immoveable</flag>
+    <flag>DontRotateObstruction</flag>
+    <flag>NoIdleActions</flag>
+    <flag>NonCollideable</flag>
+    <flag>NotSelectable</flag>
+    <flag>DoNotShowOnMiniMap</flag>
+    <flag>NotSearchable</flag>
+    <flag>DestroyUnderBuilding</flag>
+    <flag>NotKBTracked</flag>
+    <flag>NotDeathTracked</flag>
+    <unitregen>-1</unitregen>
+    <spawn type="dead" count="1" skipplacementcheck="">Ocelot</spawn>
+    <initialhitpoints>1200.0000</initialhitpoints>
+    <maxhitpoints>1200.0000</maxhitpoints>
+    <flag>ForceNormalDeathAnim</flag>
+    <decay delay="0.0000" duration="0.0000">
+    </decay>
+  </unit>
+
+  <unit name="Tapir">
+    <spawn mergeMode="add" type="dead" count="1" skipplacementcheck="">TapirRespawn_Serp</spawn>
+  </unit>
+
+  <unit name="TapirRespawn_Serp">
+    <displaynameid>STR_EMB_TAPIR_NAME</displaynameid>
+    <rollovertextid>STR_EMB_TAPIR_LR</rollovertextid>
+    <shortrollovertextid>STR_EMB_FOOD_SR</shortrollovertextid>
+    <icon>resources\nature\animals\land\tapir_icon.png</icon>
+    <animfile>aztec\nature\animals\land\tapir\tapir.xml</animfile>
+    <soundsetfile>nature\animals\tapir\tapir.xml</soundsetfile>
+    <obstructionradiusx>0.5000</obstructionradiusx>
+    <obstructionradiusz>0.5000</obstructionradiusz>
+    <movementtype>land</movementtype>
+    <unittype>NatureClass</unittype>
+    <unittype>AbstractRespawnMarkerAnimal_Serp</unittype>
+    <flag>NoHPBar</flag>
+    <flag>NonAutoFormedUnit</flag>
+    <flag>Immoveable</flag>
+    <flag>DontRotateObstruction</flag>
+    <flag>NoIdleActions</flag>
+    <flag>NonCollideable</flag>
+    <flag>NotSelectable</flag>
+    <flag>DoNotShowOnMiniMap</flag>
+    <flag>NotSearchable</flag>
+    <flag>DestroyUnderBuilding</flag>
+    <flag>NotKBTracked</flag>
+    <flag>NotDeathTracked</flag>
+    <unitregen>-1</unitregen>
+    <spawn type="dead" count="1" skipplacementcheck="">Tapir</spawn>
+    <initialhitpoints>1200.0000</initialhitpoints>
+    <maxhitpoints>1200.0000</maxhitpoints>
+    <flag>ForceNormalDeathAnim</flag>
+    <decay delay="0.0000" duration="0.0000">
+    </decay>
+  </unit>
+
+  <unit name="TapirChild">
+    <spawn mergeMode="add" type="dead" count="1" skipplacementcheck="">TapirChildRespawn_Serp</spawn>
+  </unit>
+
+  <unit name="TapirChildRespawn_Serp">
+    <displaynameid>STR_EMB_TAPIR_CHILD_NAME</displaynameid>
+    <rollovertextid>STR_EMB_TAPIR_CHILD_LR</rollovertextid>
+    <shortrollovertextid>STR_EMB_FOOD_SR</shortrollovertextid>
+    <icon>resources\nature\animals\land\tapir_child_icon.png</icon>
+    <animfile>aztec\nature\animals\land\tapir\tapir_child.xml</animfile>
+    <soundsetfile>nature\animals\tapir\tapir.xml</soundsetfile>
+    <obstructionradiusx>0.5000</obstructionradiusx>
+    <obstructionradiusz>0.5000</obstructionradiusz>
+    <movementtype>land</movementtype>
+    <unittype>NatureClass</unittype>
+    <unittype>AbstractRespawnMarkerAnimal_Serp</unittype>
+    <flag>NoHPBar</flag>
+    <flag>NonAutoFormedUnit</flag>
+    <flag>Immoveable</flag>
+    <flag>DontRotateObstruction</flag>
+    <flag>NoIdleActions</flag>
+    <flag>NonCollideable</flag>
+    <flag>NotSelectable</flag>
+    <flag>DoNotShowOnMiniMap</flag>
+    <flag>NotSearchable</flag>
+    <flag>DestroyUnderBuilding</flag>
+    <flag>NotKBTracked</flag>
+    <flag>NotDeathTracked</flag>
+    <unitregen>-1</unitregen>
+    <spawn type="dead" count="1" skipplacementcheck="">TapirChild</spawn>
+    <initialhitpoints>1200.0000</initialhitpoints>
+    <maxhitpoints>1200.0000</maxhitpoints>
+    <flag>ForceNormalDeathAnim</flag>
+    <decay delay="0.0000" duration="0.0000">
+    </decay>
+  </unit>
+
   <!-- ####################################################################################### -->
   <!-- ### regenerative goldmines and fish -->
   <!-- ####################################################################################### -->

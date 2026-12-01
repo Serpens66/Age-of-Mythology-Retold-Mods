@@ -1,0 +1,2 @@
+Retold 19.17020
+- Added support for kapok, Mexican palm, palo verde and yucca trees, allowing units to pass through them while they still block building placement.
