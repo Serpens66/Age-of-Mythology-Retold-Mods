@@ -105,6 +105,41 @@ New Major God or Culture IDs can become save and scenario dependencies. Verify
 load with the original set of mods when testing that feature.
 [Official 19.16313 modding notes](https://www.ageofempires.com/?p=136228)
 
+## Choose Any GodPower targeting on 19.17020
+
+The second statue page in each age uses the stock Demeter and Aztec powers.
+The installed data was checked on Steam build **23996698**. The target and
+effect sources below are under `game_current/game/data/gameplay/`. Grant costs
+and cooldowns come from the original age technologies in `techtree.xml` and
+the referenced power definitions. The menu routes and shared selection lock
+were checked statically. Casting and menu rendering still require a game test.
+[Mod technology definitions](<../Choose Any GodPower/game/data/gameplay/techtree_mods.xml>)
+
+| Power | Target and effect checked in the stock data |
+| --- | --- |
+| Wither | Directional ground placement. Withers eligible vegetation and farms, including regular farms and Shennong's farms through `LogicalTypeWitherable`. |
+| Arcadian Meadow | Land area. Units and buildings inside the meadow temporarily cannot attack. |
+| Communal Hearth | Land placement. The spawned hearth boosts `AbstractVillager` gather rates and can convert enemy units from `LogicalTypeValidTraitorTarget`. |
+| Underworld Invasion | A fully built own Town Center or Citadel Center. Sacrifices centers to resurrect eligible fallen soldiers. `LogicalTypeValidEidolon` covers units from all seven cultures. |
+| Blood Pact | A valid friendly unit. Boosts the target and sacrifices it when the effect ends. `LogicalTypeValidBloodPactTarget` includes villagers from all seven cultures. |
+| Obsidian Mirror | An allied or enemy unit or building owned by another player. Copies that player's first power slot under the stock replacement rules. |
+| Tailwind | Area around the cast location. Speeds up allied units. |
+| Lullaby | Area containing enemy military units. Puts eligible units to sleep with the stock divine immunity and resource exclusions. |
+| Agave Bloom | Ground placement. Creates a healing agave that villagers from all seven cultures can gather as `WildCrops`. |
+| Infestation | Ground placement. Creates an Infested Den whose tactics produce scorpions. |
+| Purge | An eligible enemy military unit. Removes nearby enemies of the same type up to the stock resource-value limit. The target types include heroes, upgraded soldiers, myth units other than Titans, and several ship classes. |
+| Earth Monster | Area around the cast location. Strikes military units and swallows eligible enemies. Flying and divinely immune units are excluded. |
+| Starfall | Land area. Bombards eligible enemy units and buildings and spawns Tzitzimitl. The placement reference to Tzitzimitl supplies the spawned unit's placement rules. |
+| Volcano | Land placement. Creates a volcano that attacks nearby targets. |
+| Pillar of Tlalocan | Land placement. Creates the attacking `MonolithOfTlaloc`, with the stock restriction on overlapping friendly objects. |
+| Corrupted Ground | Area around the cast location. Damages eligible enemies other than siege weapons, reincarnates affected casualties and spawns Tlacanexquimilli. |
+
+Source records are `god_powers/greek.godpowers` and
+`god_powers/aztec.godpowers`, with supporting entries in `proto.xml`,
+`techtree.xml` and `tactics/`. Both `ClassicalAgeMalinalxochitl` and
+`ClassicalAgeMalinalxochitlDummy` grant Infestation in the base tree. The mod
+uses the same AI-only grant path for both records.
+
 ## Local experiments to revisit
 
 - **Tech lifecycle.** Gameplay Tweaks and Passive Favor explore `Volatile`

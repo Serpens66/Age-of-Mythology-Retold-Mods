@@ -30,3 +30,8 @@
 1.07:
 - fix for Goshinboku, should now work like intended (did not respawn myth units)
 - improve check-human/computer code (previous did remove ability button from SkyPassage)
+1.08:
+- Added the 16 Aztec and Demeter god powers on second pages of the Major God Statue. Both pages share one power choice per age.
+- Kept the standard AI grants and added the Aztec statue appearance.
+- Updated seven existing god power cooldowns to match the current game.
+- Verified from the Retold 19.17020 data that the new powers use cross-culture targeting, placement and unit rules.

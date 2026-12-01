@@ -1,6 +1,8 @@
 (Additive Mod)
 - AgeUp does not grant a godpower, instead you can research one of any godpower fitting to the age, regardless of chosen god or culture.
 - You get a respawning Mod-Villager (called "Mod Manager") who can build the Major God Statue to research these godpowers. He can also pray at any temple for small amount of Favor.
+- Use the Next Page and Previous Page buttons on the statue to see the additional powers for the displayed age. Choosing a power locks both pages for that age.
+- Includes the Aztec and Demeter god powers as of Retold 19.17020.
 - AI will still get the normal godpowers
 - Son of Osiris spell can be casted on any hero. 
 - Ragnarok affects every type of villager. 
@@ -18,4 +20,4 @@ Its not a gamebreaker if you have such mods enabled, but best load this mod afte
 
 If you want to report bugs, write to User "serp66" in the official "Age of Empires" discord channel.
 
-v1.05
+v1.08

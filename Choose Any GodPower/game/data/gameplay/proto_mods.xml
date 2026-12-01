@@ -14,6 +14,7 @@
     <animfile culture="atlantean">atlantean\buildings\statue_major_god\statue_major_god_atlantean.xml</animfile>
     <animfile culture="chinese">chinese\buildings\statue_major_god\statue_major_god_chinese.xml</animfile>
     <animfile culture="japanese">japanese\buildings\statue_major_god\statue_major_god_japanese.xml</animfile>
+    <animfile culture="aztec">aztec\buildings\statue_major_god\statue_major_god_aztec.xml</animfile>
     <soundsetfile>egyptian\sfx\buildings\monument_to_villagers.xml</soundsetfile>
     <obstructionradiusx>1.0000</obstructionradiusx>
     <obstructionradiusz>1.0000</obstructionradiusz>
@@ -53,7 +54,7 @@
     <tech row="0" column="4">GrantThePeachBlossomSpring_Serp</tech>
     <tech row="1" column="4">GrantCreation_Serp</tech>
     <tech row="2" column="4">GrantProsperousSeeds_Serp</tech>
-    <!-- <tech row="3" column="4"></tech> -->
+    <tech row="3" column="4">StatueAnyPower_ArchaicMore_Serp</tech>
     <tech row="0" column="5">GrantSolarShield_Serp</tech>
     <tech row="1" column="5">GrantKusanagi_Serp</tech>
     <tech row="2" column="5">GrantNewMoon_Serp</tech>
