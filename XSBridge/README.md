@@ -30,6 +30,23 @@ If another active mod also replaces `rm_core.xs`, the higher-priority copy wins.
 </tech>
 ```
 
+For a minimal test, create `game/data/trigger/xsbridge_v1/author_mymod.xs`
+inside your mod folder and paste this rule. The filename matches the
+`author_mymod` part of the registration above.
+
+```xs
+rule authorMyModStart
+active
+highFrequency
+{
+    trSetUniqueCounterDisplay("author_mymod_loaded", "My mod was loaded.");
+    xsDisableSelf();
+}
+```
+
+Start a new match on a supported random map. The rule shows a HUD message
+once. Replace it with your own XS code after testing.
+
 The [example mod](Example) shows the file layout and an **optional XML ingame
 warning** for when the module does not load. This includes a disabled
 bridge or a map that bypasses it. Every registered ID must have its
