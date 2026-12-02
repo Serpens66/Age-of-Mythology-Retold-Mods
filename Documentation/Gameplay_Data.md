@@ -107,7 +107,9 @@ load with the original set of mods when testing that feature.
 
 ## Choose Any GodPower targeting on 19.17020
 
-The second statue page in each age uses the stock Demeter and Aztec powers.
+Each age groups the four Greek powers, including the stock Demeter path, in
+one column on the first statue page. The three stock Aztec powers fill the
+first column on the second page above Delete.
 The installed data was checked on Steam build **23996698**. The target and
 effect sources below are under `game_current/game/data/gameplay/`. Grant costs
 and cooldowns come from the original age technologies in `techtree.xml` and
@@ -139,6 +141,13 @@ Source records are `god_powers/greek.godpowers` and
 `techtree.xml` and `tactics/`. Both `ClassicalAgeMalinalxochitl` and
 `ClassicalAgeMalinalxochitlDummy` grant Infestation in the base tree. The mod
 uses the same AI-only grant path for both records.
+
+The statue's selection technologies use mod-specific
+`STR_SERP_ANYPOWER_TOOLTIP_*` rollover IDs. Each of the 27 shipped languages
+has a `stringmods.txt` that combines the localized `STR_CULTURE_*` name and
+the original localized power description from that build. The power
+definitions still reference their original tooltip IDs. The 92 mod-specific
+IDs were checked against all 27 files. In-game rendering was not tested.
 
 ## Local experiments to revisit
 

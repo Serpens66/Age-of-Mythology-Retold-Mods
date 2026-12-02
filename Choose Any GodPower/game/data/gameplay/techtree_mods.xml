@@ -517,16 +517,16 @@
       <effect type="Data" amount="1.00" subtype="CommandRemove" tech="StatueAnyPower_ArchaicMore_Serp" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantWither_Serp" row="0" column="0" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandRemove" tech="GrantWither_Serp" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantBloodPact_Serp" row="0" column="1" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantBloodPact_Serp" row="0" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantObsidianMirror_Serp" row="0" column="2" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantObsidianMirror_Serp" row="1" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantTailwind_Serp" row="0" column="3" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantTailwind_Serp" row="2" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="StatueAnyPower_ArchaicMain_Serp" row="3" column="4" relativity="Assign">
@@ -560,13 +560,13 @@
       <effect type="Data" amount="1.00" subtype="CommandRemove" tech="StatueAnyPower_ArchaicMain_Serp" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantLure_Serp" row="0" column="0" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantLure_Serp" row="0" column="3" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantSentinel_Serp" row="1" column="0" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantSentinel_Serp" row="1" column="3" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantBolt_Serp" row="2" column="0" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantBolt_Serp" row="2" column="3" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantRain_Serp" row="0" column="1" relativity="Assign">
@@ -590,13 +590,13 @@
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantGullinbursti_Serp" row="3" column="2" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantDeconstruction_Serp" row="0" column="3" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantDeconstruction_Serp" row="0" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantShockwave_Serp" row="1" column="3" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantShockwave_Serp" row="1" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantGaiaForest_Serp" row="2" column="3" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantGaiaForest_Serp" row="2" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantThePeachBlossomSpring_Serp" row="0" column="4" relativity="Assign">
@@ -615,6 +615,9 @@
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantNewMoon_Serp" row="2" column="5" relativity="Assign">
+        <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
+      </effect>
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantWither_Serp" row="3" column="3" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="StatueAnyPower_ArchaicMore_Serp" row="3" column="4" relativity="Assign">
@@ -693,16 +696,16 @@
       <effect type="Data" amount="1.00" subtype="CommandRemove" tech="StatueAnyPower_ClassicMore_Serp" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantArcadianMeadow_Serp" row="0" column="0" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandRemove" tech="GrantArcadianMeadow_Serp" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantLullaby_Serp" row="0" column="1" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantLullaby_Serp" row="0" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantAgaveBloom_Serp" row="0" column="2" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantAgaveBloom_Serp" row="1" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantInfestation_Serp" row="0" column="3" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantInfestation_Serp" row="2" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="StatueAnyPower_ClassicMain_Serp" row="3" column="4" relativity="Assign">
@@ -736,13 +739,13 @@
       <effect type="Data" amount="1.00" subtype="CommandRemove" tech="StatueAnyPower_ClassicMain_Serp" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantRestoration_Serp" row="0" column="0" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantRestoration_Serp" row="0" column="3" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantCeaseFire_Serp" row="1" column="0" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantCeaseFire_Serp" row="1" column="3" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantPestilence_Serp" row="2" column="0" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantPestilence_Serp" row="2" column="3" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantPlagueOfSerpents_Serp" row="0" column="1" relativity="Assign">
@@ -766,13 +769,13 @@
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantAsgardianBastion_Serp" row="3" column="2" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantValor_Serp" row="0" column="3" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantValor_Serp" row="0" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantCarnivora_Serp" row="1" column="3" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantCarnivora_Serp" row="1" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantSpiderLair_Serp" row="2" column="3" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantSpiderLair_Serp" row="2" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantLightningWeapons_Serp" row="0" column="4" relativity="Assign">
@@ -791,6 +794,9 @@
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantSwampland_Serp" row="2" column="5" relativity="Assign">
+        <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
+      </effect>
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantArcadianMeadow_Serp" row="3" column="3" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="StatueAnyPower_ClassicMore_Serp" row="3" column="4" relativity="Assign">
@@ -869,16 +875,16 @@
       <effect type="Data" amount="1.00" subtype="CommandRemove" tech="StatueAnyPower_HeroicMore_Serp" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantCommunalHearth_Serp" row="0" column="0" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandRemove" tech="GrantCommunalHearth_Serp" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantPurge_Serp" row="0" column="1" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantPurge_Serp" row="0" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantEarthMonster_Serp" row="0" column="2" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantEarthMonster_Serp" row="1" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantStarfall_Serp" row="0" column="3" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantStarfall_Serp" row="2" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="StatueAnyPower_HeroicMain_Serp" row="3" column="4" relativity="Assign">
@@ -912,13 +918,13 @@
       <effect type="Data" amount="1.00" subtype="CommandRemove" tech="StatueAnyPower_HeroicMain_Serp" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantBronze_Serp" row="0" column="0" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantBronze_Serp" row="0" column="3" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantUnderworldPassage_Serp" row="1" column="0" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantUnderworldPassage_Serp" row="1" column="3" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantCurse_Serp" row="2" column="0" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantCurse_Serp" row="2" column="3" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantCitadel_Serp" row="0" column="1" relativity="Assign">
@@ -942,13 +948,13 @@
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantTempest_Serp" row="3" column="2" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantChaos_Serp" row="0" column="3" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantChaos_Serp" row="0" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantHesperidesTree_Serp" row="1" column="3" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantHesperidesTree_Serp" row="1" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantTraitor_Serp" row="2" column="3" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantTraitor_Serp" row="2" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantForestProtection_Serp" row="0" column="4" relativity="Assign">
@@ -967,6 +973,9 @@
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantThunderBurst_Serp" row="2" column="5" relativity="Assign">
+        <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
+      </effect>
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantCommunalHearth_Serp" row="3" column="3" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="StatueAnyPower_HeroicMore_Serp" row="3" column="4" relativity="Assign">
@@ -1045,16 +1054,16 @@
       <effect type="Data" amount="1.00" subtype="CommandRemove" tech="StatueAnyPower_MythicMore_Serp" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantUnderworldInvasion_Serp" row="0" column="0" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandRemove" tech="GrantUnderworldInvasion_Serp" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantVolcano_Serp" row="0" column="1" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantVolcano_Serp" row="0" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantMonolithOfTlaloc_Serp" row="0" column="2" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantMonolithOfTlaloc_Serp" row="1" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantCorruptedGround_Serp" row="0" column="3" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantCorruptedGround_Serp" row="2" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="StatueAnyPower_MythicMain_Serp" row="3" column="4" relativity="Assign">
@@ -1088,13 +1097,13 @@
       <effect type="Data" amount="1.00" subtype="CommandRemove" tech="StatueAnyPower_MythicMain_Serp" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantPlentyVault_Serp" row="0" column="0" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantPlentyVault_Serp" row="0" column="3" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantLightningStorm_Serp" row="1" column="0" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantLightningStorm_Serp" row="1" column="3" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantEarthquake_Serp" row="2" column="0" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantEarthquake_Serp" row="2" column="3" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantSonOfOsiris_Serp" row="0" column="1" relativity="Assign">
@@ -1118,13 +1127,13 @@
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantInferno_Serp" row="3" column="2" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantTartarianGate_Serp" row="0" column="3" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantTartarianGate_Serp" row="0" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantVortex_Serp" row="1" column="3" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantVortex_Serp" row="1" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
-      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantImplode_Serp" row="2" column="3" relativity="Assign">
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantImplode_Serp" row="2" column="0" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantGreatFlood_Serp" row="0" column="4" relativity="Assign">
@@ -1145,6 +1154,9 @@
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantDivineSlash_Serp" row="2" column="5" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
+      <effect type="Data" amount="1.00" subtype="CommandAdd" tech="GrantUnderworldInvasion_Serp" row="3" column="3" relativity="Assign">
+        <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
+      </effect>
       <effect type="Data" amount="1.00" subtype="CommandAdd" tech="StatueAnyPower_MythicMore_Serp" row="3" column="4" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
@@ -1155,7 +1167,7 @@
   <!-- Archaic powers on the second statue page -->
   <tech name="GrantWither_Serp">
     <displaynameid>STR_POWER_WITHER</displaynameid>
-    <rollovertextid>STR_POWER_WITHER_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_WITHER</rollovertextid>
     <icon>resources\\greek_demeter\\static_color\\god_powers\\wither_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -1191,7 +1203,7 @@
 
   <tech name="GrantBloodPact_Serp">
     <displaynameid>STR_POWER_BLOOD_PACT</displaynameid>
-    <rollovertextid>STR_POWER_BLOOD_PACT_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_BLOODPACT</rollovertextid>
     <icon>resources\\aztec\\static_color\\god_powers\\blood_pact_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -1227,7 +1239,7 @@
 
   <tech name="GrantObsidianMirror_Serp">
     <displaynameid>STR_POWER_OBSIDIAN_MIRROR</displaynameid>
-    <rollovertextid>STR_POWER_OBSIDIAN_MIRROR_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_OBSIDIANMIRROR</rollovertextid>
     <icon>resources\\aztec\\static_color\\god_powers\\obsidian_mirror_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -1263,7 +1275,7 @@
 
   <tech name="GrantTailwind_Serp">
     <displaynameid>STR_POWER_TAILWIND</displaynameid>
-    <rollovertextid>STR_POWER_TAILWIND_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_TAILWIND</rollovertextid>
     <icon>resources\\aztec\\static_color\\god_powers\\tailwind_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -1300,7 +1312,7 @@
   <!-- Classic powers on the second statue page -->
   <tech name="GrantArcadianMeadow_Serp">
     <displaynameid>STR_POWER_ARCADIAN_MEADOW</displaynameid>
-    <rollovertextid>STR_POWER_ARCADIAN_MEADOW_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_ARCADIANMEADOW</rollovertextid>
     <icon>resources\\greek_demeter\\static_color\\god_powers\\arcadian_meadow_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -1336,7 +1348,7 @@
 
   <tech name="GrantLullaby_Serp">
     <displaynameid>STR_POWER_LULLABY</displaynameid>
-    <rollovertextid>STR_POWER_LULLABY_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_LULLABY</rollovertextid>
     <icon>resources\\aztec\\static_color\\god_powers\\lullaby_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -1372,7 +1384,7 @@
 
   <tech name="GrantAgaveBloom_Serp">
     <displaynameid>STR_POWER_AGAVE_BLOOM</displaynameid>
-    <rollovertextid>STR_POWER_AGAVE_BLOOM_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_AGAVEBLOOM</rollovertextid>
     <icon>resources\\aztec\\static_color\\god_powers\\agave_bloom_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -1408,7 +1420,7 @@
 
   <tech name="GrantInfestation_Serp">
     <displaynameid>STR_POWER_INFESTATION</displaynameid>
-    <rollovertextid>STR_POWER_INFESTATION_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_INFESTATION</rollovertextid>
     <icon>resources\\aztec\\static_color\\god_powers\\infestation_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -1454,7 +1466,7 @@
   <!-- Heroic powers on the second statue page -->
   <tech name="GrantCommunalHearth_Serp">
     <displaynameid>STR_POWER_COMMUNAL_HEARTH</displaynameid>
-    <rollovertextid>STR_POWER_COMMUNAL_HEARTH_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_COMMUNALHEARTH</rollovertextid>
     <icon>resources\\greek_demeter\\static_color\\god_powers\\communal_hearth_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -1490,7 +1502,7 @@
 
   <tech name="GrantPurge_Serp">
     <displaynameid>STR_POWER_PURGE</displaynameid>
-    <rollovertextid>STR_POWER_PURGE_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_PURGE</rollovertextid>
     <icon>resources\\aztec\\static_color\\god_powers\\purge_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -1526,7 +1538,7 @@
 
   <tech name="GrantEarthMonster_Serp">
     <displaynameid>STR_POWER_EARTH_MONSTER</displaynameid>
-    <rollovertextid>STR_POWER_EARTH_MONSTER_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_EARTHMONSTER</rollovertextid>
     <icon>resources\\aztec\\static_color\\god_powers\\earth_monster_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -1562,7 +1574,7 @@
 
   <tech name="GrantStarfall_Serp">
     <displaynameid>STR_POWER_STARFALL</displaynameid>
-    <rollovertextid>STR_POWER_STARFALL_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_STARFALL</rollovertextid>
     <icon>resources\\aztec\\static_color\\god_powers\\starfall_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -1599,7 +1611,7 @@
   <!-- Mythic powers on the second statue page -->
   <tech name="GrantUnderworldInvasion_Serp">
     <displaynameid>STR_POWER_UNDERWORLD_INVASION</displaynameid>
-    <rollovertextid>STR_POWER_UNDERWORLD_INVASION_ALT_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_UNDERWORLDINVASION</rollovertextid>
     <icon>resources\\greek_demeter\\static_color\\god_powers\\underworld_invasion_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -1635,7 +1647,7 @@
 
   <tech name="GrantVolcano_Serp">
     <displaynameid>STR_POWER_VOLCANO</displaynameid>
-    <rollovertextid>STR_POWER_VOLCANO_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_VOLCANO</rollovertextid>
     <icon>resources\\aztec\\static_color\\god_powers\\volcano_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -1671,7 +1683,7 @@
 
   <tech name="GrantMonolithOfTlaloc_Serp">
     <displaynameid>STR_POWER_PILLAR_OF_TLALOCAN</displaynameid>
-    <rollovertextid>STR_POWER_PILLAR_OF_TLALOCAN_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_MONOLITHOFTLALOC</rollovertextid>
     <icon>resources\\aztec\\static_color\\god_powers\\pillar_of_tlalocan_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -1707,7 +1719,7 @@
 
   <tech name="GrantCorruptedGround_Serp">
     <displaynameid>STR_POWER_CORRUPTED_GROUND</displaynameid>
-    <rollovertextid>STR_POWER_CORRUPTED_GROUND_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_CORRUPTEDGROUND</rollovertextid>
     <icon>resources\\aztec\\static_color\\god_powers\\corrupted_ground_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -1923,7 +1935,7 @@
   
   <tech name="GrantBolt_Serp">
     <displaynameid>STR_POWER_BOLT</displaynameid>
-    <rollovertextid>STR_POWER_BOLT_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_BOLT</rollovertextid>
     <icon>resources\greek\static_color\god_powers\bolt_icon.png</icon>
     <flag>NeverAutoResearch</flag>
     <status>UNOBTAINABLE</status>
@@ -1950,7 +1962,7 @@
   
   <tech name="GrantSentinel_Serp">
     <displaynameid>STR_POWER_SENTINEL</displaynameid>
-    <rollovertextid>STR_POWER_SENTINEL_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_SENTINEL</rollovertextid>
     <icon>resources\greek\static_color\god_powers\sentinel_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -1977,7 +1989,7 @@
   
   <tech name="GrantLure_Serp">
     <displaynameid>STR_POWER_LURE</displaynameid>
-    <rollovertextid>STR_POWER_LURE_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_LURE</rollovertextid>
     <icon>resources\greek\static_color\god_powers\lure_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2004,7 +2016,7 @@
   
   <tech name="GrantRain_Serp">
     <displaynameid>STR_POWER_RAIN</displaynameid>
-    <rollovertextid>STR_POWER_RAIN_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_RAIN</rollovertextid>
     <icon>resources\egyptian\static_color\god_powers\rain_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2031,7 +2043,7 @@
   
   <tech name="GrantProsperity_Serp">
     <displaynameid>STR_POWER_PROSPERITY</displaynameid>
-    <rollovertextid>STR_POWER_PROSPERITY_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_PROSPERITY</rollovertextid>
     <icon>resources\egyptian\static_color\god_powers\prosperity_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2058,7 +2070,7 @@
   
   <tech name="GrantVision_Serp">
     <displaynameid>STR_POWER_VISION</displaynameid>
-    <rollovertextid>STR_POWER_VISION_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_VISION</rollovertextid>
     <icon>resources\egyptian\static_color\god_powers\vision_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2085,7 +2097,7 @@
   
   <tech name="GrantDwarvenMine_Serp">
     <displaynameid>STR_POWER_DWARVEN_MINE</displaynameid>
-    <rollovertextid>STR_POWER_DWARVEN_MINE_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_DWARVENMINE</rollovertextid>
     <icon>resources\norse\static_color\god_powers\dwarven_mine_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2112,7 +2124,7 @@
   
   <tech name="GrantGreatHunt_Serp">
     <displaynameid>STR_POWER_GREAT_HUNT</displaynameid>
-    <rollovertextid>STR_POWER_GREAT_HUNT_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_GREATHUNT</rollovertextid>
     <icon>resources\norse\static_color\god_powers\great_hunt_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2139,7 +2151,7 @@
   
   <tech name="GrantSpy_Serp">
     <displaynameid>STR_POWER_SPY</displaynameid>
-    <rollovertextid>STR_POWER_SPY_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_SPY</rollovertextid>
     <icon>resources\norse\static_color\god_powers\spy_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2166,7 +2178,7 @@
   
   <tech name="GrantGullinbursti_Serp">
     <displaynameid>STR_POWER_GULLINBURSTI</displaynameid>
-    <rollovertextid>STR_POWER_GULLINBURSTI_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_GULLINBURSTI</rollovertextid>
     <icon>resources\norse_freyr\static_color\god_powers\gullinbursti_icon_age1.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2193,7 +2205,7 @@
   
   <tech name="GrantDeconstruction_Serp">
     <displaynameid>STR_POWER_DECONSTRUCTION</displaynameid>
-    <rollovertextid>STR_POWER_DECONSTRUCTION_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_DECONSTRUCTION</rollovertextid>
     <icon>resources\atlantean\static_color\god_powers\deconstruction_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2220,7 +2232,7 @@
   
   <tech name="GrantShockwave_Serp">
     <displaynameid>STR_POWER_SHOCKWAVE</displaynameid>
-    <rollovertextid>STR_POWER_SHOCKWAVE_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_SHOCKWAVE</rollovertextid>
     <icon>resources\atlantean\static_color\god_powers\shockwave_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2247,7 +2259,7 @@
   
   <tech name="GrantGaiaForest_Serp">
     <displaynameid>STR_POWER_GAIA_FOREST</displaynameid>
-    <rollovertextid>STR_POWER_GAIA_FOREST_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_GAIAFOREST</rollovertextid>
     <icon>resources\atlantean\static_color\god_powers\gaia_forest_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2275,7 +2287,7 @@
   <!-- chinese -->
   <tech name="GrantThePeachBlossomSpring_Serp">
     <displaynameid>STR_POWER_THE_PEACH_BLOSSOM_SPRING</displaynameid>
-    <rollovertextid>STR_POWER_THE_PEACH_BLOSSOM_SPRING_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_THEPEACHBLOSSOMSPRING</rollovertextid>
     <icon>resources\chinese\static_color\god_powers\the_peach_blossom_spring_power_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2302,7 +2314,7 @@
   
   <tech name="GrantCreation_Serp">
     <displaynameid>STR_POWER_CREATION</displaynameid>
-    <rollovertextid>STR_POWER_CREATION_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_CREATION</rollovertextid>
     <icon>resources\chinese\static_color\god_powers\creation_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2329,7 +2341,7 @@
   
   <tech name="GrantProsperousSeeds_Serp">
     <displaynameid>STR_POWER_PROSPEROUS_SEEDS</displaynameid>
-    <rollovertextid>STR_POWER_PROSPEROUS_SEEDS_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_PROSPEROUSSEEDS</rollovertextid>
     <icon>resources\chinese\static_color\god_powers\prosperous_seeds_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2358,7 +2370,7 @@
   <!-- japanes -->
   <tech name="GrantSolarShield_Serp">
     <displaynameid>STR_POWER_SOLAR_SHIELD</displaynameid>
-    <rollovertextid>STR_POWER_SOLAR_SHIELD_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_SOLARSHIELD</rollovertextid>
     <icon>resources\japanese\static_color\god_powers\solar_shield_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2385,7 +2397,7 @@
   
   <tech name="GrantKusanagi_Serp">
     <displaynameid>STR_POWER_KUSANAGI</displaynameid>
-    <rollovertextid>STR_POWER_KUSANAGI_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_KUSANAGI</rollovertextid>
     <icon>resources\japanese\static_color\god_powers\kusanagi_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2412,7 +2424,7 @@
   
   <tech name="GrantNewMoon_Serp">
     <displaynameid>STR_POWER_NEW_MOON</displaynameid>
-    <rollovertextid>STR_POWER_NEW_MOON_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_NEWMOON</rollovertextid>
     <icon>resources\japanese\static_color\god_powers\new_moon_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2679,7 +2691,7 @@
   
   <tech name="GrantRestoration_Serp">
     <displaynameid>STR_POWER_RESTORATION</displaynameid>
-    <rollovertextid>STR_POWER_RESTORATION_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_RESTORATION</rollovertextid>
     <icon>resources\greek\static_color\god_powers\restoration_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2706,7 +2718,7 @@
   
   <tech name="GrantCeaseFire_Serp">
     <displaynameid>STR_POWER_CEASE_FIRE</displaynameid>
-    <rollovertextid>STR_POWER_CEASE_FIRE_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_CEASEFIRE</rollovertextid>
     <icon>resources\greek\static_color\god_powers\ceasefire_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2733,7 +2745,7 @@
   
   <tech name="GrantPestilence_Serp">
     <displaynameid>STR_POWER_PESTILENCE</displaynameid>
-    <rollovertextid>STR_POWER_PESTILENCE_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_PESTILENCE</rollovertextid>
     <icon>resources\greek\static_color\god_powers\pestilence_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2760,7 +2772,7 @@
   
   <tech name="GrantPlagueOfSerpents_Serp">
     <displaynameid>STR_POWER_PLAGUE_OF_SERPENTS</displaynameid>
-    <rollovertextid>STR_POWER_PLAGUE_OF_SERPENTS_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_PLAGUEOFSERPENTS</rollovertextid>
     <icon>resources\egyptian\static_color\god_powers\plague_of_serpents_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2787,7 +2799,7 @@
   
   <tech name="GrantEclipse_Serp">
     <displaynameid>STR_POWER_ECLIPSE</displaynameid>
-    <rollovertextid>STR_POWER_ECLIPSE_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_ECLIPSE</rollovertextid>
     <icon>resources\egyptian\static_color\god_powers\eclipse_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2814,7 +2826,7 @@
   
   <tech name="GrantShiftingSands_Serp">
     <displaynameid>STR_POWER_SHIFTING_SANDS</displaynameid>
-    <rollovertextid>STR_POWER_SHIFTING_SANDS_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_SHIFTINGSANDS</rollovertextid>
     <icon>resources\egyptian\static_color\god_powers\shifting_sands_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2841,7 +2853,7 @@
   
   <tech name="GrantForestFire_Serp">
     <displaynameid>STR_POWER_FOREST_FIRE</displaynameid>
-    <rollovertextid>STR_POWER_FOREST_FIRE_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_FORESTFIRE</rollovertextid>
     <icon>resources\norse\static_color\god_powers\forest_fire_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2868,7 +2880,7 @@
   
   <tech name="GrantHealingSpring_Serp">
     <displaynameid>STR_POWER_HEALING_SPRING</displaynameid>
-    <rollovertextid>STR_POWER_HEALING_SPRING_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_HEALINGSPRING</rollovertextid>
     <icon>resources\norse\static_color\god_powers\healing_spring_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2895,7 +2907,7 @@
   
   <tech name="GrantUndermine_Serp">
     <displaynameid>STR_POWER_UNDERMINE</displaynameid>
-    <rollovertextid>STR_POWER_UNDERMINE_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_UNDERMINE</rollovertextid>
     <icon>resources\norse\static_color\god_powers\undermine_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2922,7 +2934,7 @@
   
   <tech name="GrantAsgardianBastion_Serp">
     <displaynameid>STR_POWER_ASGARDIAN_BASTION</displaynameid>
-    <rollovertextid>STR_POWER_ASGARDIAN_BASTION_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_ASGARDIANBASTION</rollovertextid>
     <icon>resources\norse_freyr\static_color\god_powers\asgardian_bastion_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -2949,7 +2961,7 @@
   
   <tech name="GrantValor_Serp">
     <displaynameid>STR_POWER_VALOR</displaynameid>
-    <rollovertextid>STR_POWER_VALOR_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_VALOR</rollovertextid>
     <icon>resources\atlantean\static_color\god_powers\valor_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3024,7 +3036,7 @@
   
   <tech name="GrantCarnivora_Serp">
     <displaynameid>STR_POWER_CARNIVORA</displaynameid>
-    <rollovertextid>STR_POWER_CARNIVORA_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_CARNIVORA</rollovertextid>
     <icon>resources\atlantean\static_color\god_powers\carnivora_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3051,7 +3063,7 @@
   
   <tech name="GrantSpiderLair_Serp">
     <displaynameid>STR_POWER_SPIDER_LAIR</displaynameid>
-    <rollovertextid>STR_POWER_SPIDER_LAIR_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_SPIDERLAIR</rollovertextid>
     <icon>resources\atlantean\static_color\god_powers\spider_lair_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3079,7 +3091,7 @@
   
   <tech name="GrantLightningWeapons_Serp">
     <displaynameid>STR_POWER_LIGHTNING_WEAPONS</displaynameid>
-    <rollovertextid>STR_POWER_LIGHTNING_WEAPONS_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_LIGHTNINGWEAPONS</rollovertextid>
     <icon>resources\chinese\static_color\god_powers\lightning_weapons_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3106,7 +3118,7 @@
   
   <tech name="GrantEarthWall_Serp">
     <displaynameid>STR_POWER_EARTH_WALL</displaynameid>
-    <rollovertextid>STR_POWER_EARTH_WALL_LR2</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_EARTHWALL</rollovertextid>
     <icon>resources\chinese\static_color\god_powers\earth_wall_power_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3133,7 +3145,7 @@
   
   <tech name="GrantVanish_Serp">
     <displaynameid>STR_POWER_VANISH</displaynameid>
-    <rollovertextid>STR_POWER_VANISH_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_VANISH</rollovertextid>
     <icon>resources\chinese\static_color\god_powers\vanish_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3161,7 +3173,7 @@
   <!-- japanese -->
   <tech name="GrantShrineOfTheHunt_Serp">
     <displaynameid>STR_POWER_SHRINE_OF_THE_HUNT</displaynameid>
-    <rollovertextid>STR_POWER_SHRINE_OF_THE_HUNT_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_SHRINEOFTHEHUNT</rollovertextid>
     <icon>resources\japanese\static_color\god_powers\shrine_of_the_hunt_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3189,7 +3201,7 @@
   
   <tech name="GrantGoshinboku_Serp">
     <displaynameid>STR_POWER_GOSHINBOKU</displaynameid>
-    <rollovertextid>STR_POWER_GOSHINBOKU_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_GOSHINBOKU</rollovertextid>
     <icon>resources\japanese\static_color\god_powers\goshinboku_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3219,7 +3231,7 @@
   
   <tech name="GrantSwampland_Serp">
     <displaynameid>STR_POWER_SWAMPLAND</displaynameid>
-    <rollovertextid>STR_POWER_SWAMPLAND_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_SWAMPLAND</rollovertextid>
     <icon>resources\japanese\static_color\god_powers\swampland_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3489,7 +3501,7 @@
   
   <tech name="GrantBronze_Serp">
     <displaynameid>STR_POWER_BRONZE</displaynameid>
-    <rollovertextid>STR_POWER_BRONZE_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_BRONZE</rollovertextid>
     <icon>resources\greek\static_color\god_powers\bronze_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3516,7 +3528,7 @@
   
   <tech name="GrantUnderworldPassage_Serp">
     <displaynameid>STR_POWER_UNDERWORLD_PASSAGE</displaynameid>
-    <rollovertextid>STR_POWER_UNDERWORLD_PASSAGE_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_UNDERWORLDPASSAGE</rollovertextid>
     <icon>resources\greek\static_color\god_powers\underworld_passage_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3543,7 +3555,7 @@
   
   <tech name="GrantCurse_Serp">
     <displaynameid>STR_POWER_CURSE</displaynameid>
-    <rollovertextid>STR_POWER_CURSE_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_CURSE</rollovertextid>
     <icon>resources\greek\static_color\god_powers\curse_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3570,7 +3582,7 @@
   
   <tech name="GrantCitadel_Serp">
     <displaynameid>STR_POWER_CITADEL</displaynameid>
-    <rollovertextid>STR_POWER_CITADEL_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_CITADEL</rollovertextid>
     <icon>resources\egyptian\static_color\god_powers\citadel_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3597,7 +3609,7 @@
   
   <tech name="GrantLocustSwarm_Serp">
     <displaynameid>STR_POWER_LOCUST_SWARM</displaynameid>
-    <rollovertextid>STR_POWER_LOCUST_SWARM_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_LOCUSTSWARM</rollovertextid>
     <icon>resources\egyptian\static_color\god_powers\locust_swarm_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3624,7 +3636,7 @@
   
   <tech name="GrantAncestors_Serp">
     <displaynameid>STR_POWER_ANCESTORS</displaynameid>
-    <rollovertextid>STR_POWER_ANCESTORS_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_ANCESTORS</rollovertextid>
     <icon>resources\egyptian\static_color\god_powers\ancestors_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3651,7 +3663,7 @@
   
   <tech name="GrantFlamingWeapons_Serp">
     <displaynameid>STR_POWER_FLAMING_WEAPONS</displaynameid>
-    <rollovertextid>STR_POWER_FLAMING_WEAPONS_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_FLAMINGWEAPONS</rollovertextid>
     <icon>resources\norse\static_color\god_powers\flaming_weapons_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3678,7 +3690,7 @@
   
   <tech name="GrantFrost_Serp">
     <displaynameid>STR_POWER_FROST</displaynameid>
-    <rollovertextid>STR_POWER_FROST_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_FROST</rollovertextid>
     <icon>resources\norse\static_color\god_powers\frost_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3705,7 +3717,7 @@
   
   <tech name="GrantWalkingWoods_Serp">
     <displaynameid>STR_POWER_WALKING_WOODS</displaynameid>
-    <rollovertextid>STR_POWER_WALKING_WOODS_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_WALKINGWOODS</rollovertextid>
     <icon>resources\norse\static_color\god_powers\walking_woods_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3732,7 +3744,7 @@
   
   <tech name="GrantTempest_Serp">
     <displaynameid>STR_POWER_TEMPEST</displaynameid>
-    <rollovertextid>STR_POWER_TEMPEST_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_TEMPEST</rollovertextid>
     <icon>resources\norse_freyr\static_color\god_powers\tempest_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3759,7 +3771,7 @@
   
   <tech name="GrantChaos_Serp">
     <displaynameid>STR_POWER_CHAOS</displaynameid>
-    <rollovertextid>STR_POWER_CHAOS_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_CHAOS</rollovertextid>
     <icon>resources\atlantean\static_color\god_powers\chaos_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3786,7 +3798,7 @@
   
   <tech name="GrantHesperidesTree_Serp">
     <displaynameid>STR_POWER_HESPERIDES_TREE</displaynameid>
-    <rollovertextid>STR_POWER_HESPERIDES_TREE_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_HESPERIDESTREE</rollovertextid>
     <icon>resources\atlantean\static_color\god_powers\hesperides_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3813,7 +3825,7 @@
   
   <tech name="GrantTraitor_Serp">
     <displaynameid>STR_POWER_TRAITOR</displaynameid>
-    <rollovertextid>STR_POWER_TRAITOR_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_TRAITOR</rollovertextid>
     <icon>resources\atlantean\static_color\god_powers\traitor_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3841,7 +3853,7 @@
   
   <tech name="GrantForestProtection_Serp">
     <displaynameid>STR_POWER_FOREST_PROTECTION</displaynameid>
-    <rollovertextid>STR_POWER_FOREST_PROTECTION_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_FORESTPROTECTION</rollovertextid>
     <icon>resources\chinese\static_color\god_powers\forest_protection_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3868,7 +3880,7 @@
   
   <tech name="GrantDroughtLand_Serp">
     <displaynameid>STR_POWER_DROUGHT_LAND</displaynameid>
-    <rollovertextid>STR_POWER_DROUGHT_LAND_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_DROUGHTLAND</rollovertextid>
     <icon>resources\chinese\static_color\god_powers\drought_land_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3895,7 +3907,7 @@
   
   <tech name="GrantVenomBeast_Serp">
     <displaynameid>STR_POWER_VENOM_BEAST</displaynameid>
-    <rollovertextid>STR_POWER_VENOM_BEAST_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_VENOMBEAST</rollovertextid>
     <icon>resources\chinese\static_color\god_powers\venom_beast_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3923,7 +3935,7 @@
   <!-- jap -->
   <tech name="GrantShogun_Serp">
     <displaynameid>STR_POWER_SHOGUN</displaynameid>
-    <rollovertextid>STR_POWER_SHOGUN_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_SHOGUN</rollovertextid>
     <icon>resources\japanese\static_color\god_powers\shogun_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3950,7 +3962,7 @@
   
   <tech name="GrantSmitingGust_Serp">
     <displaynameid>STR_POWER_SMITING_GUST</displaynameid>
-    <rollovertextid>STR_POWER_SMITING_GUST_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_SMITINGGUST</rollovertextid>
     <icon>resources\japanese\static_color\god_powers\smiting_gust_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -3977,7 +3989,7 @@
   
   <tech name="GrantThunderBurst_Serp">
     <displaynameid>STR_POWER_THUNDER_BURST</displaynameid>
-    <rollovertextid>STR_POWER_THUNDER_BURST_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_THUNDERBURST</rollovertextid>
     <icon>resources\japanese\static_color\god_powers\thunder_burst_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -4243,7 +4255,7 @@
   
   <tech name="GrantPlentyVault_Serp">
     <displaynameid>STR_POWER_PLENTY</displaynameid>
-    <rollovertextid>STR_POWER_PLENTY_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_PLENTYVAULT</rollovertextid>
     <icon>resources\greek\static_color\god_powers\plenty_vault_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -4270,7 +4282,7 @@
   
   <tech name="GrantLightningStorm_Serp">
     <displaynameid>STR_POWER_LIGHTNING_STORM</displaynameid>
-    <rollovertextid>STR_POWER_LIGHTNING_STORM_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_LIGHTNINGSTORM</rollovertextid>
     <icon>resources\greek\static_color\god_powers\lightning_storm_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -4297,7 +4309,7 @@
   
   <tech name="GrantEarthquake_Serp">
     <displaynameid>STR_POWER_EARTHQUAKE</displaynameid>
-    <rollovertextid>STR_POWER_EARTHQUAKE_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_EARTHQUAKE</rollovertextid>
     <icon>resources\greek\static_color\god_powers\earthquake_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -4324,7 +4336,7 @@
   
   <tech name="GrantSonOfOsiris_Serp">
     <displaynameid>STR_POWER_SON_OSIRIS</displaynameid>
-    <rollovertextid>STR_POWER_SON_OSIRIS_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_SONOFOSIRIS</rollovertextid>
     <icon>resources\egyptian\static_color\god_powers\son_of_osiris_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -4351,7 +4363,7 @@
   
   <tech name="GrantTornado_Serp">
     <displaynameid>STR_POWER_TORNADO</displaynameid>
-    <rollovertextid>STR_POWER_TORNADO_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_TORNADO</rollovertextid>
     <icon>resources\egyptian\static_color\god_powers\tornado_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -4378,7 +4390,7 @@
   
   <tech name="GrantMeteor_Serp">
     <displaynameid>STR_POWER_METEOR</displaynameid>
-    <rollovertextid>STR_POWER_METEOR_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_METEOR</rollovertextid>
     <icon>resources\egyptian\static_color\god_powers\meteor_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -4405,7 +4417,7 @@
   
   <tech name="GrantNidhogg_Serp">
     <displaynameid>STR_POWER_NIDHOGG</displaynameid>
-    <rollovertextid>STR_POWER_NIDHOGG_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_NIDHOGG</rollovertextid>
     <icon>resources\norse\static_color\god_powers\nidhogg_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -4432,7 +4444,7 @@
   
   <tech name="GrantRagnarok_Serp">
     <displaynameid>STR_POWER_RAGNAROK</displaynameid>
-    <rollovertextid>STR_POWER_RAGNAROK_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_RAGNAROK</rollovertextid>
     <icon>resources\norse\static_color\god_powers\ragnarok_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -4459,7 +4471,7 @@
   
   <tech name="GrantFimbulwinter_Serp">
     <displaynameid>STR_POWER_FIMBULWINTER</displaynameid>
-    <rollovertextid>STR_POWER_FIMBULWINTER_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_FIMBULWINTER</rollovertextid>
     <icon>resources\norse\static_color\god_powers\fimbulwinter_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -4486,7 +4498,7 @@
   
   <tech name="GrantInferno_Serp">
     <displaynameid>STR_POWER_INFERNO</displaynameid>
-    <rollovertextid>STR_POWER_INFERNO_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_INFERNO</rollovertextid>
     <icon>resources\norse_freyr\static_color\god_powers\inferno_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -4513,7 +4525,7 @@
   
   <tech name="GrantTartarianGate_Serp">
     <displaynameid>STR_POWER_TARTARIAN_GATE</displaynameid>
-    <rollovertextid>STR_POWER_TARTARIAN_GATE_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_TARTARIANGATE</rollovertextid>
     <icon>resources\atlantean\static_color\god_powers\tartarian_gate_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -4540,7 +4552,7 @@
   
   <tech name="GrantVortex_Serp">
     <displaynameid>STR_POWER_VORTEX</displaynameid>
-    <rollovertextid>STR_POWER_VORTEX_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_VORTEX</rollovertextid>
     <icon>resources\atlantean\static_color\god_powers\vortex_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -4567,7 +4579,7 @@
   
   <tech name="GrantImplode_Serp">
     <displaynameid>STR_POWER_IMPLODE</displaynameid>
-    <rollovertextid>STR_POWER_IMPLODE_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_IMPLODE</rollovertextid>
     <icon>resources\atlantean\static_color\god_powers\implode_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -4595,7 +4607,7 @@
   
   <tech name="GrantGreatFlood_Serp">
     <displaynameid>STR_POWER_GREAT_FLOOD</displaynameid>
-    <rollovertextid>STR_POWER_GREAT_FLOOD_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_GREATFLOOD</rollovertextid>
     <icon>resources\chinese\static_color\god_powers\great_flood_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -4622,7 +4634,7 @@
   
   <tech name="GrantYinglongsWrath_Serp">
     <displaynameid>STR_POWER_YINGLONGS_WRATH</displaynameid>
-    <rollovertextid>STR_POWER_YINGLONGS_WRATH_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_YINGLONGSWRATH</rollovertextid>
     <icon>resources\chinese\static_color\god_powers\yinglongs_wrath_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -4649,7 +4661,7 @@
   
   <tech name="GrantBlazingPrairie_Serp">
     <displaynameid>STR_POWER_BLAZING_PRAIRIE</displaynameid>
-    <rollovertextid>STR_POWER_BLAZING_PRAIRIE_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_BLAZINGPRAIRIE</rollovertextid>
     <icon>resources\chinese\static_color\god_powers\blazing_prairie.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -4677,7 +4689,7 @@
   <!-- jap -->
   <tech name="GrantSacredGate_Serp">
     <displaynameid>STR_POWER_SACRED_GATE</displaynameid>
-    <rollovertextid>STR_POWER_SACRED_GATE_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_SACREDGATE</rollovertextid>
     <icon>resources\japanese\static_color\god_powers\sacred_gate_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -4704,7 +4716,7 @@
   
   <tech name="GrantDragonTyphoon_Serp">
     <displaynameid>STR_POWER_DRAGON_TYPHOON</displaynameid>
-    <rollovertextid>STR_POWER_DRAGON_TYPHOON_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_DRAGONTYPHOON</rollovertextid>
     <icon>resources\japanese\static_color\god_powers\dragon_typhoon_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>
@@ -4731,7 +4743,7 @@
   
   <tech name="GrantDivineSlash_Serp">
     <displaynameid>STR_POWER_DIVINE_SLASH</displaynameid>
-    <rollovertextid>STR_POWER_DIVINE_SLASH_LR</rollovertextid>
+    <rollovertextid>STR_SERP_ANYPOWER_TOOLTIP_DIVINESLASH</rollovertextid>
     <icon>resources\japanese\static_color\god_powers\divine_slash_icon.png</icon>
     <status>UNOBTAINABLE</status>
     <flag>NeverAutoResearch</flag>

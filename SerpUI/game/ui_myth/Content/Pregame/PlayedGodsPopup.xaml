@@ -1,0 +1,441 @@
+﻿<Page
+    x:Class="athenswpf.Content.Pregame.PlayedGodsPopup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:athenswpf.Content.Pregame"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:metagame="clr-namespace:CoreUI.Metagame"
+    Title="PlayedGodsPopup"
+    core:AthensHotkeyInput.DisplayPrompts="True"
+    core:AthensHotkeyInput.VerticalScrollHotkey="{Binding ElementName=GodsScroller}"
+    d:DataContext="{d:DesignInstance local:AthensPlayedGodsPopupViewModel,
+                                     IsDesignTimeCreatable=True}"
+    d:DesignHeight="1080"
+    d:DesignWidth="1920"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <Style
+                x:Key="GodSortHeaderButton"
+                BasedOn="{StaticResource ButtonSounds}"
+                TargetType="{x:Type Button}">
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="Command" Value="{Binding SortPlayedGodsClicked}" />
+                <Setter Property="CommandParameter" Value="{Binding Content, RelativeSource={RelativeSource Mode=Self}}" />
+                <Setter Property="core:AthensHotkeyInput.PagePrompts">
+                    <Setter.Value>
+                        <controls:ButtonPromptDataList>
+                            <controls:AthensPromptDataReference 
+                                DataReference="{StaticResource SelectPrompt}"
+                                HotkeyDisplayNameOverride="{core:LocString STR_SW_SORT}" />
+                        </controls:ButtonPromptDataList>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Rectangle
+                                    x:Name="backgroundClicked"
+                                    Fill="Black"
+                                    Opacity="0" />
+                                <Rectangle
+                                    x:Name="backgroundHover"
+                                    Fill="{DynamicResource ChatListHovered}"
+                                    Opacity="0" />
+                                <TextBlock
+                                    Name="SortHeaderTextBlock"
+                                    Margin="28,0"
+                                    HorizontalAlignment="Stretch"
+                                    core:TextFormatting.Casing="UpperCase"
+                                    Style="{StaticResource SubHeaderTextBlockStyleMedium}"
+                                    Text="{core:LocString LocStringID=STR_GOD}"
+                                    TextAlignment="Center" />
+                                <Grid>
+                                    <Rectangle />
+                                    <Rectangle
+                                        x:Name="SortOrder"
+                                        Width="20"
+                                        Height="32"
+                                        Margin="6"
+                                        HorizontalAlignment="Right"
+                                        Fill="{DynamicResource Sort_None}" />
+                                </Grid>
+                            </Grid>
+
+
+                            <ControlTemplate.Resources>
+                                <Storyboard x:Key="HighlightOn">
+                                    <DoubleAnimation
+                                        EasingFunction="{StaticResource SineEaseIn}"
+                                        Storyboard.TargetName="backgroundHover"
+                                        Storyboard.TargetProperty="Opacity"
+                                        To="0.5"
+                                        Duration="0:0:0.100" />
+                                </Storyboard>
+                                <Storyboard x:Key="HighlightOff">
+                                    <DoubleAnimation
+                                        EasingFunction="{StaticResource SineEaseIn}"
+                                        Storyboard.TargetName="backgroundHover"
+                                        Storyboard.TargetProperty="Opacity"
+                                        To="0"
+                                        Duration="0:0:0.100" />
+                                </Storyboard>
+                            </ControlTemplate.Resources>
+
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard Storyboard="{StaticResource HighlightOn}" />
+                                    </Trigger.EnterActions>
+                                    <Trigger.ExitActions>
+                                        <BeginStoryboard Storyboard="{StaticResource HighlightOff}" />
+                                    </Trigger.ExitActions>
+                                </Trigger>
+                                <Trigger Property="IsFocused" Value="True">
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard Storyboard="{StaticResource HighlightOn}" />
+                                    </Trigger.EnterActions>
+                                    <Trigger.ExitActions>
+                                        <BeginStoryboard Storyboard="{StaticResource HighlightOff}" />
+                                    </Trigger.ExitActions>
+                                </Trigger>
+
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Value="True">
+                                            <Condition.Binding>
+                                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                                    <Binding
+                                                        Path="Content"
+                                                        RelativeSource="{RelativeSource Mode=Self}" />
+                                                    <Binding
+                                                        Path="DataContext.User.MatchHistory.SortCategory"
+                                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                                        AncestorType={x:Type Page}}" />
+                                                </MultiBinding>
+                                            </Condition.Binding>
+                                        </Condition>
+                                        <Condition Binding="{Binding DataContext.User.MatchHistory.SortAscending, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}" Value="True"/>
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter TargetName="SortOrder" Property="Fill" Value="{StaticResource Sort_Ascending}" />
+                                </MultiDataTrigger>
+
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Value="True">
+                                            <Condition.Binding>
+                                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                                    <Binding
+                                                        Path="Content"
+                                                        RelativeSource="{RelativeSource Mode=Self}" />
+                                                    <Binding
+                                                        Path="DataContext.User.MatchHistory.SortCategory"
+                                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                        AncestorType={x:Type Page}}" />
+                                                </MultiBinding>
+                                            </Condition.Binding>
+                                        </Condition>
+                                        <Condition Binding="{Binding DataContext.User.MatchHistory.SortAscending, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}, Converter={StaticResource BoolInversion}}" Value="True"/>
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter TargetName="SortOrder" Property="Fill" Value="{StaticResource Sort_Descending}" />
+                                </MultiDataTrigger>
+
+                                <DataTrigger
+                                    Binding="{Binding Content, RelativeSource={RelativeSource Mode=Self}}"
+                                    Value="{x:Static metagame:GodSortCategories.GodName}">
+                                    <Setter TargetName="SortHeaderTextBlock" Property="Text" Value="{core:LocString LocStringID=STR_GOD}" />
+                                </DataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding Content, RelativeSource={RelativeSource Mode=Self}}"
+                                    Value="{x:Static metagame:GodSortCategories.Total}">
+                                    <Setter TargetName="SortHeaderTextBlock" Property="Text" Value="{core:LocString LocStringID=STR_LEADERBOARD_HEADING_TOTAL_MATCHES}" />
+                                </DataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding Content, RelativeSource={RelativeSource Mode=Self}}"
+                                    Value="{x:Static metagame:GodSortCategories.Victories}">
+                                    <Setter TargetName="SortHeaderTextBlock" Property="Text" Value="{core:LocString LocStringID=STR_LEADERBOARD_HEADING_VICTORIES}" />
+                                </DataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding Content, RelativeSource={RelativeSource Mode=Self}}"
+                                    Value="{x:Static metagame:GodSortCategories.WinRate}">
+                                    <Setter TargetName="SortHeaderTextBlock" Property="Text" Value="{core:LocString LocStringID=STR_LEADERBOARD_HEADING_WINRATE}" />
+                                </DataTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <LinearGradientBrush x:Key="ListHovered" StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Offset="0" Color="#00000000" />
+                <GradientStop Offset="0.15" Color="#20202020" />
+                <GradientStop Offset="0.85" Color="#20202020" />
+                <GradientStop Offset="1" Color="#00000000" />
+            </LinearGradientBrush>
+
+            <DataTemplate
+                x:Key="GodEntry"
+                DataType="{x:Type metagame:AthensMatchResultsGod}">
+                <ContentControl
+                    x:Name="FocusableRoot"
+                    Focusable="True">
+                    <Grid
+                        x:Name="rootGrid"
+                        Height="88"
+                        VerticalAlignment="Center"
+                        core:AthensAccessibility.NarrationText="{Binding NarrationText}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="4*" />
+                            <ColumnDefinition Width="3*" />
+                            <ColumnDefinition Width="3*" />
+                            <ColumnDefinition Width="3*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Rectangle
+                            x:Name="background"
+                            Grid.ColumnSpan="6"
+                            Margin="0,-2"
+                            Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                            Opacity="0.5" />
+
+                        <Rectangle
+                            x:Name="backgroundHover"
+                            Margin="2"
+                            Grid.ColumnSpan="4"
+                            Fill="{DynamicResource ListHovered}"
+                            Opacity="0" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition
+                                    x:Name="GodIconGrid"
+                                    Width="88" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid>
+                                <ContentPresenter
+                                    x:Name="godIcon"
+                                    Width="64"
+                                    Height="64"
+                                    HorizontalAlignment="Center"
+                                    Content="{Binding God}"
+                                    ContentTemplate="{StaticResource ProfileGodIconStyle}" />
+                            </Grid>
+                            <TextBlock
+                                x:Name="GodNameText"
+                                Grid.Column="1"
+                                Foreground="White"
+                                Style="{StaticResource MainHeaderTextBlockStyleMedium}"
+                                Text="{Binding God.DisplayName}" />
+                        </Grid>
+
+                        <TextBlock
+                            x:Name="WRText"
+                            Grid.Column="1"
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource RegularTextBlockStyleXtraLarge}"
+                            Text="{Binding WinRateAsPercentageString}"
+                            TextAlignment="Center" />
+
+                        <TextBlock
+                            x:Name="VictoriesText"
+                            Grid.Column="2"
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource RegularTextBlockStyleXtraLarge}"
+                            Text="{Binding VictoryCount}"
+                            TextAlignment="Center" />
+
+                        <TextBlock
+                            x:Name="CountText"
+                            Grid.Column="3"
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource RegularTextBlockStyleXtraLarge}"
+                            Text="{Binding Count}"
+                            TextAlignment="Center" />
+                    </Grid>
+                </ContentControl>
+                <DataTemplate.Resources>
+                    <Storyboard x:Key="HighlightOn">
+                        <DoubleAnimation
+                            EasingFunction="{StaticResource SineEaseIn}"
+                            Storyboard.TargetName="backgroundHover"
+                            Storyboard.TargetProperty="Opacity"
+                            To="0.5"
+                            Duration="0:0:0.100" />
+                    </Storyboard>
+                    <Storyboard x:Key="HighlightOff">
+                        <DoubleAnimation
+                            EasingFunction="{StaticResource SineEaseIn}"
+                            Storyboard.TargetName="backgroundHover"
+                            Storyboard.TargetProperty="Opacity"
+                            To="0"
+                            Duration="0:0:0.100" />
+                    </Storyboard>
+                </DataTemplate.Resources>
+                <DataTemplate.Triggers>
+                    <DataTrigger
+                        Binding="{Binding IsFocused, ElementName=FocusableRoot}"
+                        Value="True">
+                        <DataTrigger.EnterActions>
+                            <BeginStoryboard Storyboard="{StaticResource HighlightOn}" />
+                        </DataTrigger.EnterActions>
+                        <DataTrigger.ExitActions>
+                            <BeginStoryboard Storyboard="{StaticResource HighlightOff}" />
+                        </DataTrigger.ExitActions>
+                    </DataTrigger>
+                    <DataTrigger
+                        Binding="{Binding RelativeSource={RelativeSource Mode=PreviousData}}"
+                        Value="{x:Null}">
+                        <Setter TargetName="rootGrid" Property="Height" Value="104" />
+                        <Setter TargetName="GodIconGrid" Property="Width" Value="104" />
+                        <Setter TargetName="godIcon" Property="Width" Value="80" />
+                        <Setter TargetName="godIcon" Property="Height" Value="80" />
+                    </DataTrigger>
+                    <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                        <Setter TargetName="background" Property="Opacity" Value="0" />
+                    </Trigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <core:AthensHotkeyInput.PagePrompts>
+        <controls:ButtonPromptDataList>
+            <controls:AthensPromptDataReference DataReference="{StaticResource MedianPopupCancel}" />
+        </controls:ButtonPromptDataList>
+    </core:AthensHotkeyInput.PagePrompts>
+
+    <controls:AthensPanel
+        Width="910"
+        Height="892"
+        Focusable="False"
+        ShowCloseButton="False"
+        Style="{StaticResource AthensOrnatePanel}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="70" />
+                <RowDefinition Height="50" />
+                <RowDefinition Height="50" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="70" />
+            </Grid.RowDefinitions>
+
+            <Grid>
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                <TextBlock
+                    Margin="10"
+                    Style="{StaticResource OverlayTitleLarge}"
+                    Text="{core:LocString LocStringID=STR_PLAYED_GODS}"
+                    TextAlignment="Center" />
+            </Grid>
+
+            <Grid Grid.Row="1">
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                <TextBlock
+                    Margin="20,0,270,0"
+                    HorizontalAlignment="Stretch"
+                    Style="{StaticResource RegularTextBlockStyleLarge}"
+                    Text="{core:LocString LocStringID=STR_SW_FILTER_C}"
+                    TextAlignment="Right"
+                    ToolTipService.ShowDuration="999999999"
+                    ToolTip="{core:LocString LocStringID=STR_FILTER_TOOLTIP}" />
+                <ComboBox
+                    x:Name="FilterDropdown"
+                    Width="250"
+                    HorizontalAlignment="Right"
+                    DisplayMemberPath="DisplayName"
+                    IsEnabled="true"
+                    ItemsSource="{Binding FilterOptions}"
+                    SelectedItem="{Binding FilterOption, Mode=TwoWay}"
+                    Style="{StaticResource OptionsCombobox}"
+                    TabIndex="0"
+                    ToolTipService.ShowDuration="999999999"
+                    ToolTip="{core:LocString LocStringID=STR_FILTER_TOOLTIP}" />
+            </Grid>
+
+            <Grid Grid.Row="2">
+                <ContentPresenter
+                    Grid.Column="0"
+                    ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                <Grid Margin="3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="4*" />
+                        <ColumnDefinition Width="3*" />
+                        <ColumnDefinition Width="3*" />
+                        <ColumnDefinition Width="3*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Button
+                        Grid.Column="0"
+                        Content="{x:Static metagame:GodSortCategories.GodName}"
+                        Style="{StaticResource GodSortHeaderButton}" />
+                    <Button
+                        Grid.Column="1"
+                        Content="{x:Static metagame:GodSortCategories.WinRate}"
+                        Style="{StaticResource GodSortHeaderButton}" />
+                    <Button
+                        Grid.Column="2"
+                        Content="{x:Static metagame:GodSortCategories.Victories}"
+                        Style="{StaticResource GodSortHeaderButton}" />
+                    <Button
+                        Grid.Column="3"
+                        Content="{x:Static metagame:GodSortCategories.Total}"
+                        Style="{StaticResource GodSortHeaderButton}" />
+                </Grid>
+            </Grid>
+
+            <Grid Grid.Row="3">
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                <ScrollViewer
+                    x:Name="GodsScroller"
+                    Grid.Row="2"
+                    Margin="3"
+                    core:AthensHotkeyInput.HotkeyScrollMaintainFocus="True"
+                    Focusable="False"
+                    HorizontalScrollBarVisibility="Disabled"
+                    KeyboardNavigation.DirectionalNavigation="Continue"
+                    VerticalScrollBarVisibility="Auto">
+                    <ItemsControl
+                        AlternationCount="2"
+                        Focusable="False"
+                        ItemTemplate="{StaticResource GodEntry}"
+                        ItemsSource="{Binding User.MatchHistory.GodUsage}"
+                        KeyboardNavigation.DirectionalNavigation="Local">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Vertical" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                    <core:AthensHotkeyInput.VerticalScrollPrompts>
+                        <controls:ButtonPromptDataList>
+                            <!--  Gampad  -->
+                            <controls:AthensPromptDataReference DataReference="{StaticResource MedianPopupVerticalScrollGamepad}" />
+                            <!--  Keyboard  -->
+                            <controls:AthensPromptDataReference DataReference="{StaticResource MedianPopupVerticalScrollUp}" />
+                            <controls:AthensPromptDataReference DataReference="{StaticResource MedianPopupVerticalScrollDown}" />
+                        </controls:ButtonPromptDataList>
+                    </core:AthensHotkeyInput.VerticalScrollPrompts>
+                </ScrollViewer>
+            </Grid>
+
+            <Grid Grid.Row="4">
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                <controls:GraphicButton
+                    Command="{Binding OnCloseClicked}"
+                    Content="{core:LocString LocStringID=STR_SW_CLOSE}"
+                    Style="{StaticResource MainMenuGraphicButton}"
+                    Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}" />
+                <ItemsControl
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Stretch"
+                    Style="{StaticResource ButtonPromptList}" />
+            </Grid>
+        </Grid>
+    </controls:AthensPanel>
+</Page>

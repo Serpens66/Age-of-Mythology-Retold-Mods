@@ -1,0 +1,776 @@
+﻿<Page
+    x:Class="athenswpf.Content.Pregame.MainMenu_ProfilePage_Content_Summary"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:athenswpf.Content.Pregame"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:metagame="clr-namespace:CoreUI.Metagame"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    Title="{Binding UserProfileTitle}"
+    d:DataContext="{d:DesignInstance local:AthensProfileScreenViewModel,
+                                     IsDesignTimeCreatable=True}"
+    d:DesignHeight="640"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <DataTemplate
+            x:Key="BadgeTitleProfileDisplay"
+            DataType="metagame:AthensBadgeTitlePair">
+            <Grid>
+                <Image
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Source="{Binding Badge.ImageFile}" />
+            </Grid>
+        </DataTemplate>
+
+        <ImageBrush
+            x:Key="EmptySlotMaskImage"
+            ImageSource="/resources/badge/the_tempest.png" />
+
+        <Style
+            x:Key="GridSectionVisibleWithResults"
+            TargetType="Grid">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding User.MatchHistory.State, Converter={StaticResource EnumToString}}" Value="Ready" />
+                        <Condition Binding="{Binding User.MatchHistory.HasResults}" Value="True" />
+                    </MultiDataTrigger.Conditions>
+
+                    <Setter Property="Visibility" Value="Visible" />
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style
+            x:Key="EmptySlotStyle"
+            TargetType="Rectangle">
+            <Setter Property="Fill" Value="Black" />
+            <Setter Property="Opacity" Value="0.5" />
+            <Setter Property="Margin" Value="20" />
+            <Setter Property="OpacityMask" Value="{StaticResource EmptySlotMaskImage}" />
+        </Style>
+
+        <Style
+            x:Key="RecentMatchFontSmall"
+            TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{DynamicResource Segoe UI}" />
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="TextWrapping" Value="NoWrap" />
+            <Setter Property="FlowDirection" Value="{Binding Path=(core:LanguageConfiguration.Configuration).FlowDirection}" />
+
+            <Style.Triggers>
+                <DataTrigger
+                    Binding="{Binding Path=(core:AthensAccessibility.Configuration).UseLargeFontScale}"
+                    Value="True">
+                    <Setter Property="FontSize" Value="25" />
+                </DataTrigger>
+
+                <DataTrigger
+                    Binding="{Binding Path=(core:AthensAccessibility.Configuration).UseExtraLargeFontScale}"
+                    Value="True">
+                    <Setter Property="FontSize" Value="28" />
+                </DataTrigger>
+
+                <Trigger Property="IsEnabled" Value="false">
+                    <Setter Property="Foreground" Value="{StaticResource DisabledForegroundBrush}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style
+            x:Key="RecentMatchHeadingFontSmall"
+            TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{DynamicResource Constantia}" />
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="Foreground" Value="{StaticResource SubtitleGradient}" />
+            <Setter Property="TextWrapping" Value="NoWrap" />
+            <Setter Property="FlowDirection" Value="{Binding Path=(core:LanguageConfiguration.Configuration).FlowDirection}" />
+
+            <Style.Triggers>
+                <DataTrigger
+                    Binding="{Binding Path=(core:AthensAccessibility.Configuration).UseLargeFontScale}"
+                    Value="True">
+                    <Setter Property="FontSize" Value="25" />
+                </DataTrigger>
+
+                <DataTrigger
+                    Binding="{Binding Path=(core:AthensAccessibility.Configuration).UseExtraLargeFontScale}"
+                    Value="True">
+                    <Setter Property="FontSize" Value="28" />
+                </DataTrigger>
+
+                <Trigger Property="IsEnabled" Value="false">
+                    <Setter Property="Foreground" Value="{StaticResource DisabledForegroundBrush}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style
+            x:Key="RecentMatchHeadingFontBig"
+            TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{DynamicResource Constantia}" />
+            <Setter Property="FontSize" Value="30" />
+            <Setter Property="Foreground" Value="{StaticResource SubtitleGradient}" />
+            <Setter Property="TextWrapping" Value="NoWrap" />
+            <Setter Property="FlowDirection" Value="{Binding Path=(core:LanguageConfiguration.Configuration).FlowDirection}" />
+
+            <Style.Triggers>
+                <DataTrigger
+                    Binding="{Binding Path=(core:AthensAccessibility.Configuration).UseLargeFontScale}"
+                    Value="True">
+                    <Setter Property="FontSize" Value="33" />
+                </DataTrigger>
+
+                <DataTrigger
+                    Binding="{Binding Path=(core:AthensAccessibility.Configuration).UseExtraLargeFontScale}"
+                    Value="True">
+                    <Setter Property="FontSize" Value="36" />
+                </DataTrigger>
+
+                <Trigger Property="IsEnabled" Value="false">
+                    <Setter Property="Foreground" Value="{StaticResource DisabledForegroundBrush}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <!--  Recent games  -->
+        <Grid
+            Grid.Column="0"
+            Width="340"
+            Margin="20,16,16,16">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="52" />
+                <RowDefinition />
+                <RowDefinition Height="180" />
+            </Grid.RowDefinitions>
+
+            <ContentPresenter
+                Grid.Row="0"
+                Grid.RowSpan="3"
+                ContentTemplate="{DynamicResource OrnateFrame}" />
+
+            <ContentPresenter
+                Grid.Row="0"
+                ContentTemplate="{DynamicResource OrnateFrameCell}"
+                Opacity="0.5" />
+
+            <ContentPresenter
+                Grid.Row="1"
+                ContentTemplate="{DynamicResource OrnateFrameCell}"
+                Opacity="0.5" />
+
+
+
+            <!--  Heading  -->
+            <TextBlock
+                Margin="20,0"
+                HorizontalAlignment="Center"
+                Style="{StaticResource SubHeaderTextBlockStyleLarge}"
+                Text="{core:LocString STR_PROFILE_RECENT_MATCH}"
+                TextAlignment="Center" />
+
+            <!--  Error and Loading States  -->
+            <Grid Grid.Row="1">
+                <!--  RLink Error  -->
+                <TextBlock
+                    Margin="10,40"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Style="{StaticResource SubHeaderTextBlockStyle}"
+                    Text="{core:LocString LocStringID=STR_PROFILE_MATCH_HISTORY_ERROR}"
+                    Visibility="{Binding User.MatchHistory.State, Converter={StaticResource EnumToVisibility}, ConverterParameter=Error}" />
+
+                <!--  Loading  -->
+                <ProgressBar
+                    Width="50"
+                    Height="50"
+                    Style="{StaticResource LoadingSpinner}"
+                    Visibility="{Binding User.MatchHistory.State, Converter={StaticResource EnumToVisibility}, ConverterParameter=Wait}" />
+
+                <!--  Ready but no games to display  -->
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    Text="{core:LocString LocStringID=STR_PROFILE_NO_GAMES_RECORDED_YET}">
+
+                    <TextBlock.Style>
+                        <Style
+                            BasedOn="{StaticResource SubHeaderTextBlockStyle}"
+                            TargetType="TextBlock">
+
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding User.MatchHistory.State, Converter={StaticResource EnumToString}}" Value="Ready" />
+                                        <Condition Binding="{Binding User.MatchHistory.HasResults}" Value="False" />
+                                    </MultiDataTrigger.Conditions>
+
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </MultiDataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
+
+            <!--  Game Type and Civ Image  -->
+            <Grid
+                Grid.Row="1"
+                Margin="0,10,0,10"
+                Style="{StaticResource GridSectionVisibleWithResults}">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <controls:AthensScrollViewer
+                    Margin="10,0,10,0"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Center"
+                    AutoScroll="Horizontal"
+                    HorizontalScrollBarVisibility="Hidden"
+                    VerticalScrollBarVisibility="Hidden">
+                    <TextBlock
+                        Grid.Row="0"
+                        core:TextFormatting.Casing="UpperCase"
+                        Foreground="White"
+                        Style="{StaticResource RecentMatchHeadingFontBig}"
+                        Text="{Binding User.MatchHistory.LastPlayedGame.GameMode}"
+                        TextAlignment="Center"
+                        TextWrapping="NoWrap" />
+                </controls:AthensScrollViewer>
+
+                <ContentPresenter
+                    Grid.Row="1"
+                    Width="250"
+                    Height="250"
+                    Margin="0,10,0,0"
+                    Content="{Binding User.MatchHistory.LastPlayedGame.Civ}"
+                    ContentTemplate="{StaticResource ProfileGodIconStyle}" />
+
+                <controls:AthensScrollViewer
+                    Grid.Row="2"
+                    Margin="10,0,10,0"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Center"
+                    AutoScroll="Horizontal"
+                    HorizontalScrollBarVisibility="Hidden"
+                    VerticalScrollBarVisibility="Hidden">
+                    <TextBlock
+                        x:Name="ResultTextBlock"
+                        core:TextFormatting.Casing="UpperCase"
+                        TextAlignment="Center"
+                        TextWrapping="NoWrap">
+                        <TextBlock.Style>
+                            <Style
+                                BasedOn="{StaticResource RecentMatchHeadingFontBig}"
+                                TargetType="TextBlock">
+                                <Setter Property="Text" Value="{core:LocString STR_PROFILE_INVALID}" />
+                                <Style.Triggers>
+                                    <DataTrigger
+                                        Binding="{Binding User.MatchHistory.LastPlayedGame.MatchResult, Converter={StaticResource EnumToString}}"
+                                        Value="Victory">
+                                        <Setter Property="Text" Value="{core:LocString STR_PROFILE_VICTORY}" />
+                                    </DataTrigger>
+                                    <DataTrigger
+                                        Binding="{Binding User.MatchHistory.LastPlayedGame.MatchResult, Converter={StaticResource EnumToString}}"
+                                        Value="Defeat">
+                                        <Setter Property="Text" Value="{core:LocString STR_PROFILE_DEFEAT}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </controls:AthensScrollViewer>
+            </Grid>
+
+            <!--  Map and Duration  -->
+            <Grid
+                Grid.Row="2"
+                VerticalAlignment="Stretch"
+                Style="{StaticResource GridSectionVisibleWithResults}">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <ContentPresenter
+                    Grid.Row="0"
+                    VerticalAlignment="Stretch"
+                    ContentTemplate="{DynamicResource OrnateFrameCell}"
+                    Opacity="0.5" />
+                <ContentPresenter
+                    Grid.Row="1"
+                    VerticalAlignment="Stretch"
+                    ContentTemplate="{DynamicResource OrnateFrameCell}"
+                    Opacity="0.5" />
+
+                <StackPanel
+                    Grid.Row="0"
+                    VerticalAlignment="Center">
+
+                    <controls:AthensScrollViewer
+                        Margin="10,0,10,0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Center"
+                        AutoScroll="Horizontal"
+                        HorizontalScrollBarVisibility="Hidden"
+                        VerticalScrollBarVisibility="Hidden">
+                        <TextBlock
+                            Margin="10,0"
+                            core:TextFormatting.Casing="UpperCase"
+                            Foreground="DarkGray"
+                            Style="{StaticResource RecentMatchHeadingFontSmall}"
+                            Text="{core:LocString STR_SW_MAP}"
+                            TextAlignment="Center" />
+                    </controls:AthensScrollViewer>
+
+                    <controls:AthensScrollViewer
+                        Margin="10,0,10,0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Center"
+                        AutoScroll="Horizontal"
+                        HorizontalScrollBarVisibility="Hidden"
+                        VerticalScrollBarVisibility="Hidden">
+                        <TextBlock
+                            core:TextFormatting.Casing="UpperCase"
+                            Foreground="White"
+                            Style="{StaticResource RecentMatchFontSmall}"
+                            Text="{Binding User.MatchHistory.LastPlayedGame.MapName}"
+                            TextAlignment="Center"
+                            TextWrapping="NoWrap" />
+                    </controls:AthensScrollViewer>
+                </StackPanel>
+
+                <StackPanel
+                    Grid.Row="1"
+                    Margin="0,0,0,0"
+                    VerticalAlignment="Center">
+
+                    <controls:AthensScrollViewer
+                        Margin="10,0,10,0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Center"
+                        AutoScroll="Horizontal"
+                        HorizontalScrollBarVisibility="Hidden"
+                        VerticalScrollBarVisibility="Hidden">
+                        <TextBlock
+                            Margin="10,0"
+                            core:TextFormatting.Casing="UpperCase"
+                            Foreground="DarkGray"
+                            Style="{StaticResource RecentMatchHeadingFontSmall}"
+                            Text="{core:LocString STR_DURATION}"
+                            TextAlignment="Center" />
+                    </controls:AthensScrollViewer>
+
+                    <controls:AthensScrollViewer
+                        Margin="10,0,10,0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Center"
+                        AutoScroll="Horizontal"
+                        HorizontalScrollBarVisibility="Hidden"
+                        VerticalScrollBarVisibility="Hidden">
+                        <TextBlock
+                            core:TextFormatting.Casing="UpperCase"
+                            Foreground="White"
+                            Style="{StaticResource RecentMatchFontSmall}"
+                            Text="{Binding User.MatchHistory.LastPlayedGame.Duration}"
+                            TextAlignment="Center"
+                            TextWrapping="NoWrap" />
+                    </controls:AthensScrollViewer>
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!--  Badges  -->
+        <Grid
+            Grid.Column="1"
+            Margin="16">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="52" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <ContentPresenter
+                Grid.Row="0"
+                Grid.RowSpan="2"
+                ContentTemplate="{DynamicResource OrnateFrame}" />
+
+            <ContentPresenter
+                Grid.Row="0"
+                Grid.RowSpan="2"
+                ContentTemplate="{DynamicResource OrnateFrameCell}"
+                Opacity="0.5" />
+
+            <Grid Grid.Row="1">
+                <Grid Visibility="{Binding IsLoaded, Source={x:Static metagame:AthensBadgeTitlePairCache.Current}, Converter={StaticResource BoolToVisibility}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!--  Nameplates  -->
+                    <Grid
+                        Grid.ColumnSpan="3"
+                        Margin="5,0,5,0"
+                        VerticalAlignment="Top">
+                        <Grid
+                            Margin="0,100,0,0"
+                            HorizontalAlignment="Left"
+                            Visibility="{Binding User.Showcase.LeftSlot, Converter={StaticResource NotNullToVisibility}}">
+                            <Rectangle
+                                Width="360"
+                                Height="80"
+                                HorizontalAlignment="Stretch"
+                                Fill="{DynamicResource GodsPageNamePlate}" />
+
+                            <controls:AthensScrollViewer
+                                MaxWidth="270"
+                                AutoScroll="Horizontal"
+                                Focusable="False"
+                                HorizontalScrollBarVisibility="Hidden"
+                                VerticalScrollBarVisibility="Hidden">
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    Foreground="{StaticResource WhiteForegroundBlackOutline}"
+                                    Style="{StaticResource MainHeaderTextBlockStyleMedium}"
+                                    Text="{Binding User.Showcase.LeftSlot.Title.Name}"
+                                    TextAlignment="Center"
+                                    TextTrimming="CharacterEllipsis"
+                                    TextWrapping="NoWrap" />
+                            </controls:AthensScrollViewer>
+                        </Grid>
+                        <Grid
+                            Margin="0,-50,0,0"
+                            HorizontalAlignment="Center"
+                            Visibility="{Binding User.Showcase.TitleSlot, Converter={StaticResource NotNullToVisibility}}">
+                            <Rectangle
+                                Width="450"
+                                Height="80"
+                                HorizontalAlignment="Stretch"
+                                Fill="{DynamicResource GodsPageNamePlate}" />
+
+                            <controls:AthensScrollViewer
+                                MaxWidth="300"
+                                AutoScroll="Horizontal"
+                                Focusable="False"
+                                HorizontalScrollBarVisibility="Hidden"
+                                VerticalScrollBarVisibility="Hidden">
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    Foreground="{StaticResource WhiteForegroundBlackOutline}"
+                                    Style="{StaticResource MainHeaderTextBlockStyleMedium}"
+                                    Text="{Binding User.Showcase.TitleSlot.Title.Name}"
+                                    TextAlignment="Center"
+                                    TextTrimming="CharacterEllipsis"
+                                    TextWrapping="NoWrap" />
+                            </controls:AthensScrollViewer>
+                        </Grid>
+                        <Grid
+                            Margin="0,100,0,0"
+                            HorizontalAlignment="Right"
+                            Visibility="{Binding User.Showcase.RightSlot, Converter={StaticResource NotNullToVisibility}}">
+                            <Rectangle
+                                Width="360"
+                                Height="80"
+                                HorizontalAlignment="Stretch"
+                                Fill="{DynamicResource GodsPageNamePlate}" />
+
+                            <controls:AthensScrollViewer
+                                MaxWidth="270"
+                                AutoScroll="Horizontal"
+                                Focusable="False"
+                                HorizontalScrollBarVisibility="Hidden"
+                                VerticalScrollBarVisibility="Hidden">
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    Foreground="{StaticResource WhiteForegroundBlackOutline}"
+                                    Style="{StaticResource MainHeaderTextBlockStyleMedium}"
+                                    Text="{Binding User.Showcase.RightSlot.Title.Name}"
+                                    TextAlignment="Center"
+                                    TextTrimming="CharacterEllipsis"
+                                    TextWrapping="NoWrap" />
+                            </controls:AthensScrollViewer>
+                        </Grid>
+                    </Grid>
+
+                    <!--  Left Slot  -->
+                    <Grid
+                        Grid.Column="0"
+                        Width="200"
+                        Height="200"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+
+                        <Rectangle
+                            Style="{StaticResource EmptySlotStyle}"
+                            Visibility="{Binding User.Showcase.LeftSlot, Converter={StaticResource NullToVisibility}}" />
+
+                        <ContentPresenter
+                            Content="{Binding User.Showcase.LeftSlot}"
+                            ContentTemplate="{StaticResource BadgeTitleProfileDisplay}" />
+
+                        <Button
+                            Padding="-1"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Bottom"
+                            Command="{Binding OnViewBadges}"
+                            CommandParameter="1"
+                            IsEnabled="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"
+                            KeyboardNavigation.AcceptsReturn="True"
+                            Style="{StaticResource EditButtonBottomLeft}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_BUTTON_GO_TO_YOUR_BADGES}"
+                            Visibility="{Binding User.IsLocalUser, Converter={StaticResource BoolToVisibility}}" />
+                    </Grid>
+
+                    <!--  Center Slot  -->
+                    <Grid
+                        Grid.Column="1"
+                        Width="250"
+                        Height="250"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+
+                        <Rectangle
+                            Style="{StaticResource EmptySlotStyle}"
+                            Visibility="{Binding User.Showcase.TitleSlot, Converter={StaticResource NullToVisibility}}" />
+
+                        <ContentPresenter
+                            Content="{Binding User.Showcase.TitleSlot}"
+                            ContentTemplate="{StaticResource BadgeTitleProfileDisplay}" />
+
+                        <Button
+                            Padding="-1"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Bottom"
+                            Command="{Binding OnViewBadges}"
+                            CommandParameter="0"
+                            IsEnabled="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"
+                            KeyboardNavigation.AcceptsReturn="True"
+                            Style="{StaticResource EditButtonBottomLeft}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_BUTTON_GO_TO_YOUR_BADGES}"
+                            Visibility="{Binding User.IsLocalUser, Converter={StaticResource BoolToVisibility}}" />
+                    </Grid>
+
+                    <!--  Right Slot  -->
+                    <Grid
+                        Grid.Column="2"
+                        Width="200"
+                        Height="200"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+
+                        <Rectangle
+                            Style="{StaticResource EmptySlotStyle}"
+                            Visibility="{Binding User.Showcase.RightSlot, Converter={StaticResource NullToVisibility}}" />
+
+                        <ContentPresenter
+                            Content="{Binding User.Showcase.RightSlot}"
+                            ContentTemplate="{StaticResource BadgeTitleProfileDisplay}" />
+
+                        <Button
+                            Padding="-1"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Bottom"
+                            Command="{Binding OnViewBadges}"
+                            CommandParameter="2"
+                            IsEnabled="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"
+                            KeyboardNavigation.AcceptsReturn="True"
+                            Style="{StaticResource EditButtonBottomLeft}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_BUTTON_GO_TO_YOUR_BADGES}"
+                            Visibility="{Binding User.IsLocalUser, Converter={StaticResource BoolToVisibility}}" />
+                    </Grid>
+                </Grid>
+
+                <ProgressBar
+                    Width="50"
+                    Height="50"
+                    Style="{StaticResource LoadingSpinner}"
+                    Visibility="{Binding IsLoaded, Source={x:Static metagame:AthensBadgeTitlePairCache.Current}, Converter={StaticResource FlippedBoolVisibility}}" />
+            </Grid>
+        </Grid>
+
+        <!--  Ranking  -->
+        <Grid
+            Grid.Column="2"
+            Width="340"
+            Margin="16">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50" />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <ContentPresenter
+                Grid.Row="0"
+                Grid.RowSpan="2"
+                ContentTemplate="{DynamicResource OrnateFrame}" />
+            <ContentPresenter
+                Grid.Row="0"
+                ContentTemplate="{DynamicResource OrnateFrameCell}"
+                Opacity="0.5" />
+
+            <TextBlock
+                Margin="20,0"
+                HorizontalAlignment="Center"
+                Style="{StaticResource SubHeaderTextBlockStyleLarge}"
+                Text="{core:LocString STR_MOD_SORT_CATEGORY_RATING}"
+                TextAlignment="Center" />
+
+            <Grid
+                Grid.Row="1"
+                Opacity="0.5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition />
+                    <RowDefinition />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+
+                <Grid.Resources>
+                    <!--  Loading/Error Message Template  -->
+                    <DataTemplate DataType="{x:Type sys:String}">
+                        <TextBlock
+                            Margin="15,0,0,0"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Foreground="White"
+                            Style="{StaticResource RegularTextBlockStyleLarge}"
+                            Text="{Binding}" />
+                    </DataTemplate>
+
+                    <!--  Valid Ladder Entry  -->
+                    <DataTemplate DataType="{x:Type metagame:AthensLadderEntry}">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Foreground="White"
+                            Style="{StaticResource RecentMatchFontSmall}"
+                            Text="{Binding Rating}"
+                            TextAlignment="Center" />
+                    </DataTemplate>
+                </Grid.Resources>
+
+                <ContentPresenter
+                    Grid.Row="0"
+                    ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                <ContentPresenter
+                    Grid.Row="1"
+                    ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                <ContentPresenter
+                    Grid.Row="2"
+                    ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                <ContentPresenter
+                    Grid.Row="3"
+                    ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                <ContentPresenter
+                    Grid.Row="4"
+                    ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                <ContentPresenter
+                    Grid.Row="5"
+                    ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                <ContentPresenter
+                    Grid.Row="6"
+                    ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                <ContentPresenter
+                    Grid.Row="7"
+                    ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                <Grid
+                    Grid.Row="0"
+                    MinHeight="40">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource PopupMsgTextBlockStyle}"
+                        Text="{core:LocString STR_TEAM_SIZE_1V1}"
+                        TextAlignment="Center" />
+                </Grid>
+
+                <StackPanel
+                    Grid.Row="1"
+                    VerticalAlignment="Center">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Foreground="White"
+                        Style="{StaticResource RecentMatchHeadingFontSmall}"
+                        Text="{core:LocString STR_SW_SUPREMACY}"
+                        TextAlignment="Center" />
+                    <ContentPresenter Content="{Binding User.LadderResults.LadderSupremacy1v1}" />
+                </StackPanel>
+
+                <StackPanel
+                    Grid.Row="2"
+                    VerticalAlignment="Center">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Foreground="White"
+                        Style="{StaticResource RecentMatchHeadingFontSmall}"
+                        Text="{core:LocString STR_SW_DEATHMATCH}"
+                        TextAlignment="Center" />
+                    <ContentPresenter Content="{Binding User.LadderResults.LadderDeathmatch1v1}" />
+                </StackPanel>
+
+                <Grid
+                    Grid.Row="3"
+                    MinHeight="40">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource PopupMsgTextBlockStyle}"
+                        Text="{core:LocString STR_TEAMS}"
+                        TextAlignment="Center" />
+                </Grid>
+
+                <StackPanel
+                    Grid.Row="4"
+                    VerticalAlignment="Center">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Foreground="White"
+                        Style="{StaticResource RecentMatchHeadingFontSmall}"
+                        Text="{core:LocString STR_SW_SUPREMACY}"
+                        TextAlignment="Center" />
+                    <ContentPresenter Content="{Binding User.LadderResults.LadderSupremacyTeam}" />
+                </StackPanel>
+
+                <StackPanel
+                    Grid.Row="5"
+                    VerticalAlignment="Center">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Foreground="White"
+                        Style="{StaticResource RecentMatchHeadingFontSmall}"
+                        Text="{core:LocString STR_SW_DEATHMATCH}"
+                        TextAlignment="Center" />
+                    <ContentPresenter Content="{Binding User.LadderResults.LadderDeathmatchTeam}" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</Page>

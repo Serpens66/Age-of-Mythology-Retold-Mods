@@ -1,0 +1,884 @@
+﻿<Page
+    x:Class="athenswpf.Content.PostGame.AthensPostGameTimeline"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:athenswpf.Content.PostGame"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    Title="AthensPostGameTimeline"
+    d:DesignHeight="900"
+    d:DesignWidth="1920"
+    core:AthensAccessibility.NarrationType="Menu"
+    mc:Ignorable="d">
+
+    <Page.DataContext>
+        <local:AthensPostGameTimelineViewModel />
+    </Page.DataContext>
+
+    <Page.Resources>
+
+        <DataTemplate x:Key="SharedToggleTextTemplate">
+            <TextBlock
+                MaxWidth="250"
+                Margin="5,0"
+                Foreground="White"
+                Style="{StaticResource ConstantiaTextBlockStyle}"
+                Text="{Binding}"
+                TextAlignment="Left"
+                TextTrimming="CharacterEllipsis"
+                TextWrapping="NoWrap" />
+        </DataTemplate>
+        
+        <!--  Template for basic event icons  -->
+        <DataTemplate DataType="{x:Type local:TimelineGraphEvent}">
+            <Ellipse ToolTipService.ShowDuration="999999999"
+                Width="32"
+                Height="32">
+                <Ellipse.Fill>
+                    <ImageBrush ImageSource="{Binding IconPath}" />
+                </Ellipse.Fill>
+                <Ellipse.ToolTip>
+                    <TextBlock
+                        Style="{StaticResource DetailContents}"
+                        Text="{Binding Description}" />
+                </Ellipse.ToolTip>
+            </Ellipse>
+        </DataTemplate>
+
+        <!--  Template for age event icons  -->
+        <DataTemplate DataType="{x:Type local:AgeGraphEvent}">
+            <Ellipse ToolTipService.ShowDuration="999999999"
+                Width="32"
+                Height="32">
+                <Ellipse.Fill>
+                    <ImageBrush ImageSource="{Binding Age.SmallIcon}" />
+                </Ellipse.Fill>
+                <Ellipse.ToolTip>
+                    <StackPanel>
+                        <TextBlock
+                            Margin="0,0,5,0"
+                            Style="{StaticResource DetailContents}"
+                            Text="{Binding TimeDisplay}" />
+                        <TextBlock
+                            Style="{StaticResource DetailContents}"
+                            Text="{Binding Description}" />
+                    </StackPanel>
+                </Ellipse.ToolTip>
+            </Ellipse>
+        </DataTemplate>
+
+        <!--  Template for Y Axis Values  -->
+        <DataTemplate
+            x:Key="YAxisValue"
+            DataType="{x:Type sys:Double}">
+            <TextBlock
+                Style="{StaticResource DetailContents}"
+                Text="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=Self}, Converter={StaticResource TruncateNumberConverter}}"
+                TextWrapping="NoWrap" />
+        </DataTemplate>
+
+        <!--  Template for time display  -->
+        <DataTemplate DataType="{x:Type sys:Double}">
+            <TextBlock
+                Style="{StaticResource DetailContents}"
+                Text="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=Self}, Converter={StaticResource NumberToTimeConverter}}" />
+        </DataTemplate>
+
+        <!--  Template for time display in design project  -->
+        <DataTemplate DataType="{x:Type sys:TimeSpan}">
+            <TextBlock
+                Style="{StaticResource DetailContents}"
+                Text="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=Self}, Converter={StaticResource NumberToTimeConverter}}" />
+        </DataTemplate>
+
+        <!--  Colour for background of graph, and fill-in for icons  -->
+        <SolidColorBrush
+            x:Key="GraphBackground"
+            Color="#191919" />
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  Data toggle buttons  -->
+        <Grid
+            Grid.Row="0"
+            Margin="20,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!--  Graph Selector  -->
+            <StackPanel
+                Grid.Column="0"
+                Orientation="Horizontal">
+
+                <controls:ContentComboBox
+                    Grid.Row="0"
+                    MinWidth="300"
+                    MaxWidth="1000"
+                    Height="40"
+                    Content="{core:LocString STR_GRAPH_VIEW}"
+                    ContentTemplate="{StaticResource SharedToggleTextTemplate}"
+                    HorizontalAlignment="Left"
+                    SelectedValue="{Binding SelectedGraphType, Mode=TwoWay}"
+                    core:AthensAccessibility.NarrationText="{core:LocString STR_GRAPH_VIEW}">
+                    <ComboBox.Items>
+                        <local:TimelineGraphType>TotalMilitaryResourceValue</local:TimelineGraphType>
+                        <local:TimelineGraphType>TotalPopulation</local:TimelineGraphType>
+                        <local:TimelineGraphType>IdleVillagers</local:TimelineGraphType>
+                        <local:TimelineGraphType>EconomicUnits</local:TimelineGraphType>
+                        <local:TimelineGraphType>MilitaryUnits</local:TimelineGraphType>
+                        <local:TimelineGraphType>Buildings</local:TimelineGraphType>
+                        <local:TimelineGraphType>Settlements</local:TimelineGraphType>
+                        <local:TimelineGraphType>TotalScore</local:TimelineGraphType>
+                        <local:TimelineGraphType>CurrentResources</local:TimelineGraphType>
+                        <local:TimelineGraphType>CurrentFood</local:TimelineGraphType>
+                        <local:TimelineGraphType>CurrentWood</local:TimelineGraphType>
+                        <local:TimelineGraphType>CurrentGold</local:TimelineGraphType>
+                        <local:TimelineGraphType>CurrentFavor</local:TimelineGraphType>
+                        <local:TimelineGraphType>TotalResources</local:TimelineGraphType>
+                        <local:TimelineGraphType>TotalFood</local:TimelineGraphType>
+                        <local:TimelineGraphType>TotalWood</local:TimelineGraphType>
+                        <local:TimelineGraphType>TotalGold</local:TimelineGraphType>
+                        <local:TimelineGraphType>TotalFavor</local:TimelineGraphType>
+                    </ComboBox.Items>
+
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate DataType="{x:Type local:TimelineGraphType}">
+                            <TextBlock
+                                x:Name="GraphTypeString"
+                                HorizontalAlignment="Left"
+                                Foreground="White"
+                                Margin="0,0,10,0"
+                                Style="{StaticResource ConstantiaTextBlockStyle}"
+                                TextAlignment="Left"
+                                TextTrimming="CharacterEllipsis"
+                                TextWrapping="NoWrap" />
+                            <DataTemplate.Triggers>
+                                <DataTrigger
+                                    Binding="{Binding}"
+                                    Value="{x:Static local:TimelineGraphType.TotalMilitaryResourceValue}">
+                                    <Setter TargetName="GraphTypeString" Property="Text" Value="{core:LocString STR_TMRV}" />
+                                </DataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding}"
+                                    Value="{x:Static local:TimelineGraphType.TotalPopulation}">
+                                    <Setter TargetName="GraphTypeString" Property="Text" Value="{core:LocString STR_TOTAL_POP}" />
+                                </DataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding}"
+                                    Value="{x:Static local:TimelineGraphType.IdleVillagers}">
+                                    <Setter TargetName="GraphTypeString" Property="Text" Value="{core:LocString STR_IDLE_VIL}" />
+                                </DataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding}"
+                                    Value="{x:Static local:TimelineGraphType.EconomicUnits}">
+                                    <Setter TargetName="GraphTypeString" Property="Text" Value="{core:LocString STR_CIV_UNITS}" />
+                                </DataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding}"
+                                    Value="{x:Static local:TimelineGraphType.MilitaryUnits}">
+                                    <Setter TargetName="GraphTypeString" Property="Text" Value="{core:LocString STR_MIL_UNITS}" />
+                                </DataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding}"
+                                    Value="{x:Static local:TimelineGraphType.Buildings}">
+                                    <Setter TargetName="GraphTypeString" Property="Text" Value="{core:LocString STR_SW_BUILDINGS}" />
+                                </DataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding}"
+                                    Value="{x:Static local:TimelineGraphType.Settlements}">
+                                    <Setter TargetName="GraphTypeString" Property="Text" Value="{core:LocString STR_SETTLEMENT_CAPTURE}" />
+                                </DataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding}"
+                                    Value="{x:Static local:TimelineGraphType.TotalScore}">
+                                    <Setter TargetName="GraphTypeString" Property="Text" Value="{core:LocString STR_POST_GAME_OVERVIEW_SCORE}" />
+                                </DataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding}"
+                                    Value="{x:Static local:TimelineGraphType.CurrentResources}">
+                                    <Setter TargetName="GraphTypeString" Property="Text" Value="{core:LocString STR_ALL_RESOURCES}" />
+                                </DataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding}"
+                                    Value="{x:Static local:TimelineGraphType.CurrentFood}">
+                                    <Setter TargetName="GraphTypeString" Property="Text" Value="{core:LocString STR_RESOURCE_FOOD_NAME}" />
+                                </DataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding}"
+                                    Value="{x:Static local:TimelineGraphType.CurrentWood}">
+                                    <Setter TargetName="GraphTypeString" Property="Text" Value="{core:LocString STR_RESOURCE_WOOD_NAME}" />
+                                </DataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding}"
+                                    Value="{x:Static local:TimelineGraphType.CurrentGold}">
+                                    <Setter TargetName="GraphTypeString" Property="Text" Value="{core:LocString STR_RESOURCE_GOLD_NAME}" />
+                                </DataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding}"
+                                    Value="{x:Static local:TimelineGraphType.CurrentFavor}">
+                                    <Setter TargetName="GraphTypeString" Property="Text" Value="{core:LocString STR_RESOURCE_FAVOR_NAME}" />
+                                </DataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding}"
+                                    Value="{x:Static local:TimelineGraphType.TotalResources}">
+                                    <Setter TargetName="GraphTypeString" Property="Text" Value="{core:LocString STR_ALL_RESOURCES_TOOLTIPS}" />
+                                </DataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding}"
+                                    Value="{x:Static local:TimelineGraphType.TotalFood}">
+                                    <Setter TargetName="GraphTypeString" Property="Text" Value="{core:LocString STR_FOOD_COLLECTED_TOOLTIPS}" />
+                                </DataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding}"
+                                    Value="{x:Static local:TimelineGraphType.TotalWood}">
+                                    <Setter TargetName="GraphTypeString" Property="Text" Value="{core:LocString STR_WOOD_COLLECTED_TOOLTIPS}" />
+                                </DataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding}"
+                                    Value="{x:Static local:TimelineGraphType.TotalGold}">
+                                    <Setter TargetName="GraphTypeString" Property="Text" Value="{core:LocString STR_GOLD_COLLECTED_TOOLTIPS}" />
+                                </DataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding}"
+                                    Value="{x:Static local:TimelineGraphType.TotalFavor}">
+                                    <Setter TargetName="GraphTypeString" Property="Text" Value="{core:LocString STR_FAVOR_COLLECTED_TOOLTIPS}" />
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </controls:ContentComboBox>
+            </StackPanel>
+
+            <StackPanel
+                Grid.Column="1"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+                <CheckBox
+                    Margin="10,0"
+                    IsChecked="{Binding ShowAgeEvents, Mode=TwoWay}"
+                    Style="{StaticResource Checkbox_Options}"
+                    Content="{core:LocString STR_TOGGLE_AGES}"
+                    ContentTemplate="{StaticResource SharedToggleTextTemplate}"
+                    ToolTipService.ShowDuration="999999999"
+                    ToolTip="{core:LocString STR_TOGGLE_AGES_TOOLTIPS}"
+                    core:AthensAccessibility.NarrationText="{core:LocString STR_TOGGLE_AGES}" />
+                <CheckBox
+                    Margin="10,0"
+                    IsChecked="{Binding ShowWonderEvents, Mode=TwoWay}"
+                    Style="{StaticResource Checkbox_Options}"
+                    Content="{core:LocString STR_TOGGLE_WONDER}"
+                    ContentTemplate="{StaticResource SharedToggleTextTemplate}"
+                    ToolTipService.ShowDuration="999999999"
+                    ToolTip="{core:LocString STR_TOGGLE_WONDER_TOOLTIPS}"
+                    core:AthensAccessibility.NarrationText="{core:LocString STR_TOGGLE_WONDER}" />
+                <CheckBox
+                    Margin="10,0"
+                    IsChecked="{Binding ShowTitanEvents, Mode=TwoWay}"
+                    Style="{StaticResource Checkbox_Options}"
+                    Content="{core:LocString STR_TOGGLE_TITAN}"
+                    ContentTemplate="{StaticResource SharedToggleTextTemplate}"
+                    ToolTipService.ShowDuration="999999999"
+                    ToolTip="{core:LocString STR_TOGGLE_TITAN_TOOLTIPS}"
+                    core:AthensAccessibility.NarrationText="{core:LocString STR_TOGGLE_TITAN}" />
+                <CheckBox
+                    Margin="10,0"
+                    IsChecked="{Binding ShowGodPowerEvents, Mode=TwoWay}"
+                    Style="{StaticResource Checkbox_Options}"
+                    Content="{core:LocString STR_TOGGLE_GOD_POWERS}"
+                    ContentTemplate="{StaticResource SharedToggleTextTemplate}"
+                    ToolTipService.ShowDuration="999999999"
+                    ToolTip="{core:LocString STR_TOGGLE_GOD_POWERS_TOOLTIPS}"
+                    core:AthensAccessibility.NarrationText="{core:LocString STR_TOGGLE_GOD_POWERS}" />
+                <CheckBox
+                    Margin="10,0"
+                    IsChecked="{Binding ShowBusihidoTierEvents, Mode=TwoWay}"
+                    Style="{StaticResource Checkbox_Options}"
+                    Content="{core:LocString STR_TOGGLE_BUSHIDO_TIERS}"
+                    ContentTemplate="{StaticResource SharedToggleTextTemplate}"
+                    ToolTipService.ShowDuration="999999999"
+                    ToolTip="{core:LocString STR_TOGGLE_BUSHIDO_TIERS_TOOLTIP}"
+                    core:AthensAccessibility.NarrationText="{core:LocString STR_TOGGLE_BUSHIDO_TIERS}" />
+            </StackPanel>
+        </Grid>
+
+        <!--  TMCASEY TODO: Implement property hotkey controls for the graph  -->
+        <Grid
+            Grid.Row="1"
+            Margin="20"
+            KeyboardNavigation.DirectionalNavigation="None"
+            KeyboardNavigation.TabNavigation="None"
+            KeyboardNavigation.ControlTabNavigation="None">
+
+            <Rectangle
+                Fill="{StaticResource GraphBackground}"
+                Stroke="Gray" />
+
+            <controls:Graph
+                Entries="{Binding DisplayedEntries}"
+                GraphMargin="100,20,100,50">
+
+                <controls:Graph.VerticalAxisItemTemplate>
+                    <ControlTemplate TargetType="{x:Type controls:GraphNotchItem}">
+                        <Grid Height="25">
+                            <Line
+                                Grid.Column="0"
+                                Margin="0,0,-6,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Stroke="White"
+                                StrokeThickness="2"
+                                X1="0"
+                                X2="11" />
+
+                            <ContentPresenter
+                                Margin="-10,0,20,0"
+                                HorizontalAlignment="Right"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{StaticResource YAxisValue}" />
+                        </Grid>
+                    </ControlTemplate>
+                </controls:Graph.VerticalAxisItemTemplate>
+
+                <controls:Graph.HorizontalAxisItemTemplate>
+                    <ControlTemplate TargetType="{x:Type controls:GraphNotchItem}">
+                        <Grid Width="100">
+                            <Line
+                                Grid.Column="0"
+                                Margin="0,-6,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="top"
+                                Stroke="White"
+                                StrokeThickness="2"
+                                Y1="0"
+                                Y2="11" />
+
+                            <ContentPresenter
+                                Margin="0,18,0,0"
+                                HorizontalAlignment="Center"
+                                Content="{TemplateBinding Content}" />
+                        </Grid>
+                    </ControlTemplate>
+                </controls:Graph.HorizontalAxisItemTemplate>
+
+                <controls:Graph.ScrubberTemplate>
+                    <ControlTemplate TargetType="{x:Type controls:GraphScrubber}">
+                        <Grid
+                            Width="100"
+                            IsHitTestVisible="False">
+                            <Rectangle
+                                Width="1"
+                                Fill="White" />
+
+                            <ContentPresenter
+                                Margin="0,0,0,-28"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Bottom"
+                                Content="{TemplateBinding Content}" />
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="X" Value="1">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+                </controls:Graph.ScrubberTemplate>
+
+                <controls:Graph.ScrubberContentItemTemplate>
+                    <ControlTemplate TargetType="{x:Type controls:GraphScrubberContentItem}">
+                        <Grid
+                            MinHeight="30"
+                            Margin="2,0,0,0"
+                            IsHitTestVisible="False">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Rectangle
+                                Grid.ColumnSpan="3"
+                                Margin="0,0,-50,0">
+                                <Rectangle.Fill>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Offset="0" Color="#FF000000" />
+                                        <GradientStop Offset="1" Color="#00000000" />
+                                    </LinearGradientBrush>
+                                </Rectangle.Fill>
+                            </Rectangle>
+
+                            <ContentPresenter Content="{Binding Target}">
+                                <ContentPresenter.Resources>
+                                    <DataTemplate DataType="{x:Type local:AthensPostGamePlayerViewModel}">
+                                        <Ellipse
+                                            Width="10"
+                                            Height="10"
+                                            Margin="-6,10,0,0"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Top">
+                                            <Ellipse.Fill>
+                                                <SolidColorBrush Color="{Binding PlayerColor}" />
+                                            </Ellipse.Fill>
+                                        </Ellipse>
+                                    </DataTemplate>
+                                    <DataTemplate DataType="{x:Type local:AthensPostGameTimelineTeamViewModel}">
+                                        <Ellipse
+                                            Width="10"
+                                            Height="10"
+                                            Margin="-6,10,0,0"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Top">
+                                            <Ellipse.Fill>
+                                                <SolidColorBrush Color="{Binding TeamColor}" />
+                                            </Ellipse.Fill>
+                                        </Ellipse>
+                                    </DataTemplate>
+                                </ContentPresenter.Resources>
+                            </ContentPresenter>
+
+                            <ContentPresenter
+                                Grid.Column="1"
+                                Content="{Binding Target}">
+                                <ContentPresenter.Resources>
+                                    <DataTemplate DataType="{x:Type local:AthensPostGamePlayerViewModel}">
+                                        <Grid>
+                                            <Rectangle
+                                                Width="24"
+                                                Margin="3">
+                                                <Rectangle.Fill>
+                                                    <SolidColorBrush Color="{Binding PlayerColor}" />
+                                                </Rectangle.Fill>
+                                            </Rectangle>
+                                            <Rectangle
+                                                Width="20"
+                                                Margin="5"
+                                                Fill="Black"
+                                                Opacity="0.5" />
+                                            <TextBlock
+                                                Margin="6,0"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                FontSize="15"
+                                                Style="{StaticResource RegularTextBlockStyleLarge}"
+                                                Text="{Binding PlayerNumber}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                    <DataTemplate DataType="{x:Type local:AthensPostGameTimelineTeamViewModel}">
+                                        <Grid>
+                                            <Rectangle
+                                                Width="24"
+                                                Margin="3">
+                                                <Rectangle.Fill>
+                                                    <SolidColorBrush Color="{Binding TeamColor}" />
+                                                </Rectangle.Fill>
+                                            </Rectangle>
+                                            <Rectangle
+                                                Width="20"
+                                                Margin="5"
+                                                Fill="Black"
+                                                Opacity="0.5" />
+                                            <TextBlock
+                                                Margin="6,0"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                FontSize="15"
+                                                Style="{StaticResource RegularTextBlockStyleLarge}"
+                                                Text="{Binding TeamIndex}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ContentPresenter.Resources>
+                            </ContentPresenter>
+
+                            <ContentPresenter
+                                Grid.Column="2"
+                                Margin="10,0,0,0"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{StaticResource YAxisValue}" />
+
+                        </Grid>
+                    </ControlTemplate>
+                </controls:Graph.ScrubberContentItemTemplate>
+
+
+                <controls:Graph.EventItemTemplate>
+                    <ControlTemplate TargetType="{x:Type controls:GraphEventItem}">
+                        <Grid RenderTransformOrigin="0.5,0.5">
+
+                            <Grid.RenderTransform>
+                                <ScaleTransform x:Name="IconScaleTransform" ScaleX="1" ScaleY="{Binding ScaleX, RelativeSource={RelativeSource Mode=Self}}" />
+                            </Grid.RenderTransform>
+
+
+                            <ContentPresenter Content="{Binding Target}">
+                                <ContentPresenter.Resources>
+                                    <DataTemplate DataType="{x:Type local:AthensPostGamePlayerViewModel}">
+                                        <Ellipse
+                                            Fill="{StaticResource GraphBackground}"
+                                            IsHitTestVisible="False"
+                                            StrokeThickness="2">
+                                            <Ellipse.Stroke>
+                                                <SolidColorBrush Color="{Binding PlayerColor}" />
+                                            </Ellipse.Stroke>
+                                        </Ellipse>
+                                    </DataTemplate>
+                                    <DataTemplate DataType="{x:Type local:AthensPostGameTimelineTeamViewModel}">
+                                        <Ellipse
+                                            Fill="{StaticResource GraphBackground}"
+                                            IsHitTestVisible="False"
+                                            StrokeThickness="2">
+                                            <Ellipse.Stroke>
+                                                <SolidColorBrush Color="{Binding TeamColor}" />
+                                            </Ellipse.Stroke>
+                                        </Ellipse>
+                                    </DataTemplate>
+                                </ContentPresenter.Resources>
+                            </ContentPresenter>
+
+                            <ContentPresenter
+                                Margin="1"
+                                Content="{TemplateBinding Content}" />
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation
+                                                EasingFunction="{StaticResource SineEaseOut}"
+                                                Storyboard.TargetName="IconScaleTransform"
+                                                Storyboard.TargetProperty="ScaleX"
+                                                To="1.5"
+                                                Duration="0:00:00.250" />
+
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation
+                                                EasingFunction="{StaticResource SineEaseOut}"
+                                                Storyboard.TargetName="IconScaleTransform"
+                                                Storyboard.TargetProperty="ScaleX"
+                                                To="1"
+                                                Duration="0:00:00.150" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+
+                </controls:Graph.EventItemTemplate>
+
+            </controls:Graph>
+        </Grid>
+
+        <!--  Player Filters  -->
+        <StackPanel
+            Grid.Row="2"
+            Margin="10,0"
+            Orientation="Horizontal">
+            <TextBlock
+                Margin="0,0,5,0"
+                VerticalAlignment="Center"
+                Foreground="White"
+                Style="{StaticResource ConstantiaTextBlockStyle}"
+                Text="{core:LocString STR_FILTER_PLAYERS}" />
+
+            <!--  Mimicking the look of the OptionsComboBox  -->
+            <ToggleButton
+                x:Name="PlayerFilterButton"
+                Height="Auto"
+                MinWidth="250"
+                VerticalAlignment="Center"
+                IsChecked="{Binding PlayerFilterOpen, Mode=TwoWay}"
+                core:AthensAccessibility.NarrationText="{core:LocString STR_FILTER_PLAYERS}"
+                core:AthensAccessibility.NarrateActualValue="False">
+                <core:AthensHotkeyInput.PagePrompts>
+                    <controls:ButtonPromptDataList>
+                        <controls:AthensPromptDataReference 
+                            DataReference="{StaticResource SelectPrompt}"
+                            HotkeyDisplayNameOverride="{core:LocString STR_SW_OPEN}"/>
+                    </controls:ButtonPromptDataList>
+                </core:AthensHotkeyInput.PagePrompts>
+                <ToggleButton.Style>
+                    <Style 
+                        BasedOn="{StaticResource ToggleButtonSounds}"
+                        TargetType="{x:Type ToggleButton}">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="37" />
+                                        </Grid.ColumnDefinitions>
+                                        <Rectangle
+                                            x:Name="Background"
+                                            Grid.ColumnSpan="2"
+                                            Fill="#99000000"
+                                            RadiusX="3"
+                                            RadiusY="3"
+                                            SnapsToDevicePixels="True"
+                                            Stroke="#505152" />
+
+                                        <TextBlock
+                                            Grid.Column="0"
+                                            MinWidth="250"
+                                            Margin="5,2"
+                                            Foreground="White"
+                                            Style="{StaticResource ConstantiaTextBlockStyle}"
+                                            Text="{Binding PlayerFilterText}"
+                                            TextAlignment="Left" />
+
+                                        <Rectangle
+                                            x:Name="Arrow"
+                                            Grid.Column="1"
+                                            Width="25"
+                                            Height="25"
+                                            Margin="6,0"
+                                            Fill="{DynamicResource ComboBoxArrow}" />
+                                    </Grid>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="true">
+                                            <Setter TargetName="Background" Property="Stroke" Value="White" />
+                                            <Setter TargetName="Arrow" Property="Fill" Value="{DynamicResource ComboBoxArrow_Hover}" />
+                                        </Trigger>
+                                        <Trigger Property="IsFocused" Value="true">
+                                            <Setter TargetName="Background" Property="Stroke" Value="White" />
+                                            <Setter TargetName="Arrow" Property="Fill" Value="{DynamicResource ComboBoxArrow_Hover}" />
+                                        </Trigger>
+                                        <Trigger Property="IsChecked" Value="true">
+                                            <Setter TargetName="Background" Property="Stroke" Value="White" />
+                                            <Setter TargetName="Arrow" Property="Fill" Value="{DynamicResource ComboBoxCloseArrow}" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ToggleButton.Style>
+            </ToggleButton>
+        </StackPanel>
+
+        <!--  Player Filter Popup  -->
+        <Popup
+            core:AthensNavigation.PopupFocusOnOpen="True"
+            AllowsTransparency="True"
+            IsOpen="{Binding PlayerFilterOpen, Mode=TwoWay}"
+            PlacementTarget="{Binding ElementName=PlayerFilterButton}"
+            PopupAnimation="Slide"
+            StaysOpen="False">
+            <!--  Mimicking the dropdown of the OptionsCombobox Style  -->
+            <Border
+                Margin="0,2"
+                Background="#DF000000"
+                BorderBrush="{StaticResource SolidBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="4"
+                core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_FILTER_PLAYERS}"
+                core:AthensHotkeyInput.BlockAdditionalPrompts="True">
+                <core:AthensHotkeyInput.PagePrompts>
+                    <controls:ButtonPromptDataList>
+                        <controls:AthensPromptDataReference DataReference="{StaticResource ControlClose}" />
+                    </controls:ButtonPromptDataList>
+                </core:AthensHotkeyInput.PagePrompts>
+                <ScrollViewer
+                    HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Auto">
+                    <StackPanel
+                        Margin="10"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top">
+                        <Button
+                            x:Name="AllPlayersFilter"
+                            Command="{Binding OnDisplayAllClick}"
+                            Content="{core:LocString STR_POST_GAME_TIMELINE_PLAYER_FILTER_ALL}"
+                            Style="{StaticResource ContextualButtons}" />
+                        <Button
+                            x:Name="TeamsFilter"
+                            Command="{Binding OnDisplayTeamsClick}"
+                            Content="{core:LocString STR_POST_GAME_TIMELINE_PLAYER_FILTER_TEAMS}"
+                            Style="{StaticResource ContextualButtons}"
+                            Visibility="{Binding IsTeamGame, Converter={StaticResource BoolToVisibility}}" />
+
+                        <ItemsControl
+                            Focusable="False"
+                            ItemsSource="{Binding EntriesView}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type local:AthensPostGameTimelineGraphEntryViewModel}">
+                                    <CheckBox
+                                        Command="{Binding DataContext.OnDisablePlayerClick, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}"
+                                        CommandParameter="{Binding}"
+                                        IsChecked="{Binding IsDisplayed, Mode=OneWay}"
+                                        Style="{StaticResource Checkbox_Options}"
+                                        Content="{Binding Target}">
+                                        <CheckBox.Resources>
+                                            <DataTemplate DataType="{x:Type local:AthensPostGamePlayerViewModel}">
+                                                <TextBlock
+                                                    Style="{StaticResource ConstantiaTextBlockStyle}"
+                                                    Text="{Binding PlayerName}" />
+                                            </DataTemplate>
+                                            <DataTemplate DataType="{x:Type local:AthensPostGameTimelineTeamViewModel}">
+                                                <TextBlock
+                                                    Style="{StaticResource ConstantiaTextBlockStyle}"
+                                                    Text="{Binding TeamName}" />
+                                            </DataTemplate>
+                                        </CheckBox.Resources>
+                                    </CheckBox>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Popup>
+
+        <!--  Players  -->
+        <ItemsControl
+            Grid.Row="3"
+            Margin="10"
+            AlternationCount="12"
+            Focusable="False"
+            ItemsSource="{Binding PlayersView}">
+
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                    </Grid>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <ItemsControl.ItemContainerStyle>
+                <Style>
+                    <Style.Triggers>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                            <Setter Property="Grid.Row" Value="0" />
+                            <Setter Property="Grid.Column" Value="0" />
+                        </Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                            <Setter Property="Grid.Row" Value="1" />
+                            <Setter Property="Grid.Column" Value="0" />
+                        </Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="2">
+                            <Setter Property="Grid.Row" Value="2" />
+                            <Setter Property="Grid.Column" Value="0" />
+                        </Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="3">
+                            <Setter Property="Grid.Row" Value="0" />
+                            <Setter Property="Grid.Column" Value="1" />
+                        </Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="4">
+                            <Setter Property="Grid.Row" Value="1" />
+                            <Setter Property="Grid.Column" Value="1" />
+                        </Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="5">
+                            <Setter Property="Grid.Row" Value="2" />
+                            <Setter Property="Grid.Column" Value="1" />
+                        </Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="6">
+                            <Setter Property="Grid.Row" Value="0" />
+                            <Setter Property="Grid.Column" Value="2" />
+                        </Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="7">
+                            <Setter Property="Grid.Row" Value="1" />
+                            <Setter Property="Grid.Column" Value="2" />
+                        </Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="8">
+                            <Setter Property="Grid.Row" Value="2" />
+                            <Setter Property="Grid.Column" Value="2" />
+                        </Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="9">
+                            <Setter Property="Grid.Row" Value="0" />
+                            <Setter Property="Grid.Column" Value="3" />
+                        </Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="10">
+                            <Setter Property="Grid.Row" Value="1" />
+                            <Setter Property="Grid.Column" Value="3" />
+                        </Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="11">
+                            <Setter Property="Grid.Row" Value="2" />
+                            <Setter Property="Grid.Column" Value="3" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </ItemsControl.ItemContainerStyle>
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="{x:Type local:AthensPostGameTimelineGraphEntryViewModel}">
+                    <Border
+                        x:Name="PlayerEntryBorder"
+                        Background="{StaticResource AlternatingListBlackSolid}"
+                        BorderBrush="Gray"
+                        BorderThickness="0,0,1,1">
+                        <ContentControl
+                            Focusable="False"
+                            Content="{Binding Target}"
+                            IsEnabled="{Binding IsDisplayed}"
+                            Style="{StaticResource PostGamePlayerCivWithContextMenu}"/>
+                    </Border>
+                    <DataTemplate.Triggers>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                            <Setter TargetName="PlayerEntryBorder" Property="Background" Value="{StaticResource AlternatingListWhiteSolid}" />
+                        </Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="2">
+                            <Setter TargetName="PlayerEntryBorder" Property="BorderThickness" Value="0,0,1,0" />
+                        </Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="3">
+                            <Setter TargetName="PlayerEntryBorder" Property="Background" Value="{StaticResource AlternatingListWhiteSolid}" />
+                        </Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="5">
+                            <Setter TargetName="PlayerEntryBorder" Property="Background" Value="{StaticResource AlternatingListWhiteSolid}" />
+                            <Setter TargetName="PlayerEntryBorder" Property="BorderThickness" Value="0,0,1,0" />
+                        </Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="7">
+                            <Setter TargetName="PlayerEntryBorder" Property="Background" Value="{StaticResource AlternatingListWhiteSolid}" />
+                        </Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="8">
+                            <Setter TargetName="PlayerEntryBorder" Property="BorderThickness" Value="0,0,1,0" />
+                        </Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="9">
+                            <Setter TargetName="PlayerEntryBorder" Property="Background" Value="{StaticResource AlternatingListWhiteSolid}" />
+                            <Setter TargetName="PlayerEntryBorder" Property="BorderThickness" Value="0,0,0,1" />
+                        </Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="10">
+                            <Setter TargetName="PlayerEntryBorder" Property="BorderThickness" Value="0,0,0,1" />
+                        </Trigger>
+                        <Trigger Property="ItemsControl.AlternationIndex" Value="11">
+                            <Setter TargetName="PlayerEntryBorder" Property="Background" Value="{StaticResource AlternatingListWhiteSolid}" />
+                            <Setter TargetName="PlayerEntryBorder" Property="BorderThickness" Value="0" />
+                        </Trigger>
+                    </DataTemplate.Triggers>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Grid>
+</Page>

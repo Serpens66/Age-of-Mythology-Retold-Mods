@@ -1,0 +1,170 @@
+﻿<Page
+    x:Class="athenswpf.Content.Pregame.ScenarioEndPopup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:athenswpf.Content.Pregame"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:metagame="clr-namespace:CoreUI.Metagame"
+    Title="ScenarioEndPopup"
+    d:DataContext="{d:DesignInstance local:AthensScenarioEndPopupViewModel,
+                                     IsDesignTimeCreatable=True}"
+    core:AthensHotkeyInput.DisplayPrompts="True"
+    core:AthensInput.DefaultFocus="{Binding ElementName=DifficultyDropdown}"
+    mc:Ignorable="d">
+
+    <core:AthensHotkeyInput.PagePrompts>
+        <controls:ButtonPromptDataList>
+            <controls:AthensKeyMappingData
+                InputContext="scenarioEndPopup"
+                InputCommand="uiScenarioEndContinue()"
+                HotkeyDisplayNameOverride="{core:LocString STR_SW_NEXT_SCEN}"
+                ShouldDisplayOverride="{Binding HasPlayerWon}"
+                NarrationOrderPriority="8"/>
+            <controls:AthensKeyMappingData
+                InputContext="scenarioEndPopup"
+                InputCommand="uiScenarioEndReplay()"
+                HotkeyDisplayNameOverride="{core:LocString STR_SW_REPLAY_SCEN}"
+                ShouldDisplayOverride="{Binding HasPlayerWon, Converter={StaticResource BoolInversion}}"
+                NarrationOrderPriority="14"/>
+            <controls:AthensKeyMappingData
+                InputContext="scenarioEndPopup"
+                InputCommand="uiScenarioEndLoad()"
+                HotkeyDisplayNameOverride="{core:LocString STR_SW_LOAD_SAVE}"
+                ShouldDisplayOverride="{Binding HasPlayerWon, Converter={StaticResource BoolInversion}}"
+                NarrationOrderPriority="16"/>
+            <controls:AthensPromptDataReference
+                DataReference="{StaticResource GenericPopupCancel}"
+                HotkeyDisplayNameOverride="{Binding QuitButtonText}" />
+        </controls:ButtonPromptDataList>
+    </core:AthensHotkeyInput.PagePrompts>
+    
+    <controls:AthensPanel
+        MinWidth="600"
+        FlowDirection="{Binding Path=(core:LanguageConfiguration.Configuration).FlowDirection}"
+        Style="{StaticResource AthensOrnatePanel}">
+        <StackPanel
+            x:Name="ContentContainer"
+            Width="700"
+            Margin="20"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            core:AthensAccessibility.PrependNarrationOnFocusWithin="{Binding MessageText}">
+            <Grid
+                Margin="0,-56,0,20"
+                HorizontalAlignment="Center">
+                <Rectangle
+                    Height="128"
+                    Margin="-18,-32"
+                    Fill="{DynamicResource AgeUpTitleBackground}" />
+                <TextBlock
+                    Margin="32,0"
+                    VerticalAlignment="Center"
+                    AutomationProperties.HelpText=""
+                    Style="{StaticResource MainHeaderTextBlockStyleMedium}"
+                    Text="{Binding MessageText}" />
+            </Grid>
+
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.8*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock
+                    Margin="20,0"
+                    HorizontalAlignment="Left"
+                    Style="{StaticResource PopupMsgTextBlockStyle}"
+                    Text="{core:LocString STR_SW_DIFFICULTY}" />
+                <ComboBox
+                    x:Name="DifficultyDropdown"
+                    Grid.Column="1"
+                    MinHeight="50"
+                    Margin="0,0,20,0"
+                    core:AthensAccessibility.NarrationText="{core:LocString STR_DIFFICULTY}"
+                    ItemTemplate="{StaticResource DifficultyBadgeEntry}"
+                    SelectedValue="{Binding SelectedDifficulty, Mode=TwoWay}"
+                    ToolTipService.ShowDuration="999999999"
+                    ToolTip="{core:LocString STR_DIFFICULTY_TOOLTOP}">
+                    <ComboBox.Style>
+                        <Style
+                            TargetType="{x:Type ComboBox}"
+                            BasedOn="{StaticResource OptionsCombobox}">
+                            <Setter Property="ItemsSource" Value="{Binding SelectableDifficulties, Source={x:Static metagame:AthensCampaignCache.Current}}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsCampaign}" Value="False">
+                                    <Setter Property="ItemsSource" Value="{Binding SelectableDifficultiesNoStoryMode, Source={x:Static metagame:AthensCampaignCache.Current}}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ComboBox.Style>
+                </ComboBox>
+            </Grid>
+
+            <StackPanel 
+                Orientation="Vertical"
+                Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}">
+                <controls:GraphicButton
+                    x:Name="PopupBtn_3"
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Width="Auto"
+                    MinWidth="200"
+                    Margin="0"
+                    Command="{Binding OnLoadButtonClicked}"
+                    Content="{core:LocString STR_SW_LOAD_SAVE}"
+                    Style="{StaticResource MainMenuGraphicButton}"
+                    Visibility="{Binding HasPlayerWon, Converter={StaticResource FlippedBoolVisibility}}" />
+                <Grid 
+                    Margin="0,10,0,0"
+                    HorizontalAlignment="Center"
+                    Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <controls:GraphicButton
+                        x:Name="PopupBtn_1"
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Width="Auto"
+                        MinWidth="200"
+                        Margin="10,0"
+                        Command="{Binding OnContinueButtonClicked}"
+                        Content="{core:LocString STR_SW_NEXT_SCEN}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        Visibility="{Binding HasPlayerWon, Converter={StaticResource BoolToVisibility}}" />
+                    <controls:GraphicButton
+                        x:Name="PopupBtn_2"
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Width="Auto"
+                        MinWidth="200"
+                        Margin="10,0"
+                        Command="{Binding OnReplayButtonClicked}"
+                        Content="{core:LocString STR_SW_REPLAY_SCEN}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        Visibility="{Binding HasPlayerWon, Converter={StaticResource FlippedBoolVisibility}}" />
+                    <controls:GraphicButton
+                        x:Name="PopupBtn_4"
+                        Grid.Row="1"
+                        Grid.Column="2"
+                        Width="Auto"
+                        MinWidth="200"
+                        Margin="10,0"
+                        Command="{Binding OnQuitButtonClicked}"
+                        Content="{Binding QuitButtonText}"
+                        Style="{StaticResource MainMenuGraphicButton}" />
+                </Grid>
+            </StackPanel>
+
+            <ItemsControl Style="{StaticResource ButtonPromptWrapList}" HorizontalAlignment="Left"/>
+        </StackPanel>
+    </controls:AthensPanel>
+</Page>

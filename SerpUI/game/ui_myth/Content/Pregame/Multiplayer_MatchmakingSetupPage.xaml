@@ -1,0 +1,552 @@
+﻿<local:MainMenuSubPage
+    x:Class="athenswpf.Content.Pregame.MatchmakingSetupPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:athenswpf.Content.Pregame"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:metagame="clr-namespace:CoreUI.Metagame"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    Title="{Binding Title}"
+    d:DataContext="{d:DesignInstance local:AthensMatchmakingSetupViewModel,
+                                     IsDesignTimeCreatable=True}"
+    d:DesignHeight="900"
+    mc:Ignorable="d">
+
+    <local:MainMenuSubPage.Resources>
+        <DataTemplate x:Key="GameOptionLabel">
+            <TextBlock
+                Style="{StaticResource RegularTextBlockStyleLarge2}"
+                Text="{Binding}" />
+        </DataTemplate>
+        <Style
+            BasedOn="{StaticResource ToggleRight}"
+            TargetType="{x:Type CheckBox}">
+            <Setter Property="ContentTemplate" Value="{StaticResource GameOptionLabel}" />
+            <Setter Property="core:AthensAccessibility.NarrateActualValue" Value="True" />
+        </Style>
+    </local:MainMenuSubPage.Resources>
+
+    <local:MainMenuSubPage.BackgroundContent>
+        <Grid>
+            <Rectangle Fill="{DynamicResource LobbyBackgroundFill}" />
+            <Rectangle Fill="{DynamicResource LobbyBackgroundTrim}" />
+        </Grid>
+    </local:MainMenuSubPage.BackgroundContent>
+
+    <core:AthensHotkeyInput.PagePrompts>
+        <controls:ButtonPromptDataList>
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{core:LocString STR_SW_SEARCH}"
+                InputCommand="uiFrontendMPRankedSetupBeginSearch(false)"
+                InputContext="rankedSetup"
+                IsEnabledOverride="{Binding Matchmaking.SearchButtonEnabled}"
+                NarrationOrderPriority="8"
+                ShouldDisplayOverride="{Binding Matchmaking.State, Converter={StaticResource EnumToBool}, ConverterParameter=PartyWaiting}" />
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{core:LocString STR_MOD_WARNING_VIEW}"
+                InputCommand="uiFrontendMPRankedShowWarnings()"
+                InputContext="rankedSetup"
+                NarrationOrderPriority="15" />
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{core:LocString STR_SW_BACK}"
+                InputCommand="uiFrontendNavigateBack()"
+                InputContext="pregame"
+                NarrationOrderPriority="20"
+                ShouldDisplayOverride="{Binding Matchmaking.IsSearching, Converter={StaticResource BoolInversion}}" />
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{core:LocString STR_SW_CAPS_CANCEL}"
+                InputCommand="uiFrontendNavigateBack()"
+                InputContext="pregame"
+                NarrationOrderPriority="20"
+                ShouldDisplayOverride="{Binding Matchmaking.IsSearching}" />
+        </controls:ButtonPromptDataList>
+    </core:AthensHotkeyInput.PagePrompts>
+
+    <Grid
+        Margin="20"
+        HorizontalAlignment="Center">
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="900" />
+            <ColumnDefinition Width="400" />
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  Party  -->
+        <Grid
+            Grid.Row="0"
+            Grid.Column="0"
+            Margin="16">
+
+            <ContentPresenter ContentTemplate="{DynamicResource OrnateFrame}" />
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="52" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <ContentPresenter
+                    Grid.Row="0"
+                    ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                <Grid Grid.Row="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="80" />
+                        <RowDefinition Height="80" />
+                        <RowDefinition Height="80" />
+                        <RowDefinition Height="80" />
+                        <RowDefinition Height="80" />
+                        <RowDefinition Height="80" />
+                        <RowDefinition Height="80" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <ContentPresenter
+                        Grid.Row="0"
+                        ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                    <ContentPresenter
+                        Grid.Row="1"
+                        ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                    <ContentPresenter
+                        Grid.Row="2"
+                        ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                    <ContentPresenter
+                        Grid.Row="3"
+                        ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                    <ContentPresenter
+                        Grid.Row="4"
+                        ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                    <ContentPresenter
+                        Grid.Row="5"
+                        ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                    <ContentPresenter
+                        Grid.Row="6"
+                        ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                    <ContentPresenter
+                        Grid.Row="7"
+                        ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                </Grid>
+
+                <TextBlock
+                    Grid.Row="0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource MainHeaderTextBlockStyleMedium}"
+                    Text="{core:LocString LocStringID=STR_SOCIAL_PARTY}" />
+
+                <Border
+                    Grid.Row="1"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_SOCIAL_PARTY}"
+                    KeyboardNavigation.DirectionalNavigation="Local">
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="80" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <ItemsControl
+                            Grid.Row="0"
+                            Focusable="False"
+                            ItemsSource="{Binding Players}"
+                            KeyboardNavigation.DirectionalNavigation="Local">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid
+                                        Height="80"
+                                        KeyboardNavigation.DirectionalNavigation="Local">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <ContentControl
+                                            Grid.Column="0"
+                                            Grid.ColumnSpan="2"
+                                            Focusable="True"
+                                            ToolTipService.ShowDuration="999999999"
+                                            ToolTip="{Binding Profile}">
+                                            <ContentControl.Resources>
+                                                <!--  A datatemplate filled with a content presenter is gross, but inlining a tooltip causes a cyclic referenece and a memory leak  -->
+                                                <DataTemplate DataType="{x:Type metagame:AthensProfileInfo}">
+                                                    <ContentPresenter
+                                                        Content="{Binding}"
+                                                        ContentTemplate="{StaticResource AthensProfileInfoToolTipLeaderboard}" />
+                                                </DataTemplate>
+                                            </ContentControl.Resources>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="80" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid
+                                                    Grid.Column="0"
+                                                    Width="58"
+                                                    Height="58">
+
+                                                    <Rectangle
+                                                        Margin="6"
+                                                        Fill="Black" />
+
+                                                    <Image
+                                                        x:Name="Client_ProfileIcon"
+                                                        Margin="6"
+                                                        Source="{Binding Profile.Avatar.Avatar}" />
+
+                                                    <Rectangle Fill="{DynamicResource ProfileIconFrame}" />
+                                                </Grid>
+                                                <Image
+                                                    Grid.Column="1"
+                                                    Margin="-11,0,0,0"
+                                                    MaxWidth="42"
+                                                    MaxHeight="42"
+                                                    Style="{StaticResource ProfilePlatformIcon}"
+                                                    DataContext="{Binding Profile}" />
+                                                <TextBlock
+                                                    Grid.Column="2"
+                                                    HorizontalAlignment="Left"
+                                                    VerticalAlignment="Center"
+                                                    Style="{StaticResource MainHeaderTextBlockStyle}"
+                                                    Text="{Binding Profile.AliasWithClan}"
+                                                    TextTrimming="CharacterEllipsis"
+                                                    TextWrapping="NoWrap" />
+                                            </Grid>
+                                        </ContentControl>
+
+                                        <StackPanel
+                                            Grid.Column="2"
+                                            Margin="16"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Center"
+                                            Orientation="Horizontal">
+                                            <Button
+                                                x:Name="Client_PlatformProfile"
+                                                Width="40"
+                                                Height="40"
+                                                Command="{Binding Profile.ViewPlatformProfile}"
+                                                Style="{StaticResource ViewPlatformProfileButton}" />
+
+                                            <Button
+                                                x:Name="Client_Mute"
+                                                Width="40"
+                                                Height="40"
+                                                Command="{Binding OnPlayerMute}"
+                                                ToolTipService.ShowDuration="999999999"
+                                                ToolTip="{core:LocString STR_SOCIAL_TOGGLE_MUTE_TOOLTIP}"
+                                                Visibility="{Binding IsMutable, Converter={StaticResource BoolToVisibility}}">
+                                                <Button.Style>
+                                                    <Style
+                                                        BasedOn="{StaticResource FillButton}"
+                                                        TargetType="{x:Type Button}">
+                                                        <Style.Triggers>
+                                                            <DataTrigger
+                                                                Binding="{Binding Profile.IsUserMuted}"
+                                                                Value="False">
+                                                                <Setter Property="Background" Value="{StaticResource ToggleMuteSpeakerOn}" />
+                                                                <Setter Property="Foreground" Value="{StaticResource ToggleMuteSpeakerOn_Hover}" />
+                                                                <Setter Property="core:AthensAccessibility.NarrationText" Value="{core:LocString STR_SOCIAL_MUTE}" />
+                                                            </DataTrigger>
+                                                            <DataTrigger
+                                                                Binding="{Binding Profile.IsUserMuted}"
+                                                                Value="True">
+                                                                <Setter Property="Background" Value="{StaticResource ToggleMuteSpeakerOff}" />
+                                                                <Setter Property="Foreground" Value="{StaticResource ToggleMuteSpeakerOff_Hover}" />
+                                                                <Setter Property="core:AthensAccessibility.NarrationText" Value="{core:LocString STR_SOCIAL_UNMUTE}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
+
+                                            <Button
+                                                x:Name="Client_Report"
+                                                Width="40"
+                                                Height="40"
+                                                Command="{Binding OnPlayerReport}"
+                                                Style="{StaticResource ReportButton}"
+                                                ToolTipService.ShowDuration="999999999"
+                                                ToolTip="{core:LocString LocStringID=STR_REPORT_PLAYER}"
+                                                Visibility="{Binding IsReportable, Converter={StaticResource BoolToVisibility}}" />
+
+                                            <Button
+                                                x:Name="Client_Kick"
+                                                Width="40"
+                                                Height="40"
+                                                Command="{Binding OnPlayerKick}"
+                                                Style="{StaticResource KickButton}"
+                                                ToolTipService.ShowDuration="999999999"
+                                                ToolTip="{core:LocString LocStringID=STR_KICK_TOOLTIP}"
+                                                Visibility="{Binding IsKickable, Converter={StaticResource BoolToVisibility}}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <Grid Grid.Row="1">
+                            <ContentPresenter
+                                ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                            <controls:GraphicButton
+                                Width="350"
+                                HorizontalAlignment="Center"
+                                Command="{Binding OnInvitePlayerClick}"
+                                Content="{core:LocString LocStringID=STR_INVITE_TOOLTIP}"
+                                IsEnabled="{Binding Matchmaking.IsPartyHostWaiting}"
+                                Style="{StaticResource MainMenuGraphicButton}"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{core:LocString LocStringID=STR_INVITE_TOOLTIP_2}" />
+                        </Grid>
+                        <Rectangle
+                            Grid.Row="2"
+                            Fill="#80000000" />
+
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!--  Game Config  -->
+        <Grid
+            Grid.Row="0"
+            Grid.Column="1"
+            Margin="16"
+            IsEnabled="{Binding Matchmaking.IsPartyHostWaiting}">
+
+            <ContentPresenter ContentTemplate="{DynamicResource OrnateFrame}" />
+
+            <Grid KeyboardNavigation.DirectionalNavigation="Local">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid MinHeight="52">
+                    <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource MainHeaderTextBlockStyleMedium}"
+                        Text="{core:LocString LocStringID=STR_GAME_MODE}" />
+                </Grid>
+
+                <Grid
+                    Grid.Row="1"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_GAME_MODE}">
+                    <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                    <StackPanel Margin="20,10">
+                        <CheckBox
+                            Content="{core:LocString LocStringID=STR_SW_SUPREMACY}"
+                            IsChecked="{Binding Matchmaking.GameModeSupremacy}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_SUPREMACY_TOOLTIP}" />
+                        <CheckBox
+                            Content="{core:LocString LocStringID=STR_SW_DEATHMATCH}"
+                            IsChecked="{Binding Matchmaking.GameModeDeathMatch}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_DEATHMATCH_TOOLTIP}" />
+                        <CheckBox
+                            Content="{core:LocString LocStringID=STR_SW_LIGHTNING}"
+                            IsChecked="{Binding Matchmaking.GameModeLightning}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_LIGHTNING_TOOLTIP}"
+                            Visibility="{Binding IsQuickMatch, Converter={StaticResource BoolToVisibilityHidden}}" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid
+                    Grid.Row="2"
+                    MinHeight="52">
+                    <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource MainHeaderTextBlockStyleMedium}"
+                        Text="{core:LocString LocStringID=STR_EDT_GAME_SIZE}" />
+                </Grid>
+
+                <Grid
+                    Grid.Row="3"
+                    VerticalAlignment="Stretch"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_EDT_GAME_SIZE}">
+                    <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                    <StackPanel Margin="20,10">
+                        <CheckBox
+                            Content="{core:LocString LocStringID=STR_TEAM_SIZE_1V1}"
+                            IsChecked="{Binding Matchmaking.PlayerCount1v1}"
+                            IsEnabled="{Binding Matchmaking.PlayerCount1v1Allowed}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_TEAM_SIZE_1V1_TOOLTIP}" />
+                        <CheckBox
+                            Content="{core:LocString LocStringID=STR_TEAM_SIZE_2V2}"
+                            IsChecked="{Binding Matchmaking.PlayerCount2v2}"
+                            IsEnabled="{Binding Matchmaking.PlayerCount2v2Allowed}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_TEAM_SIZE_2V2_TOOLTIP}" />
+                        <CheckBox
+                            Content="{core:LocString LocStringID=STR_TEAM_SIZE_3V3}"
+                            IsChecked="{Binding Matchmaking.PlayerCount3v3}"
+                            IsEnabled="{Binding Matchmaking.PlayerCount3v3Allowed}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_TEAM_SIZE_3V3_TOOLTIP}" />
+                        <CheckBox
+                            Content="{core:LocString LocStringID=STR_TEAM_SIZE_4V4}"
+                            IsChecked="{Binding Matchmaking.PlayerCount4v4}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_TEAM_SIZE_4V4_TOOLTIP}" />
+                    </StackPanel>
+                </Grid>
+
+                <!--  Show an empty cell in the background is game options are hidden  -->
+                <ContentPresenter
+                    Grid.Row="4"
+                    Grid.RowSpan="2"
+                    ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                <Grid
+                    Grid.Row="4"
+                    MinHeight="52"
+                    Visibility="{Binding IsQuickMatch, Converter={StaticResource FlippedBoolToVisibilityHidden}}">
+                    <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource MainHeaderTextBlockStyleMedium}"
+                        Text="{core:LocString LocStringID=STR_GAME_OPTIONS}" />
+                </Grid>
+
+                <Grid
+                    Grid.Row="5"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_GAME_OPTIONS}">
+                    <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                    <StackPanel Margin="20,10">
+                        <CheckBox
+                            Content="{core:LocString LocStringID=STR_GAME_BAN_MILITARY_AUTOQUEUE}"
+                            IsChecked="{Binding Matchmaking.BanMilitaryAutoqueue}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_GAME_BAN_MILITARY_AUTOQUEUE_TOOLTIP}"
+                            IsEnabled="{Binding Matchmaking.CrossInput}"
+                            Visibility="{Binding IsQuickMatch, Converter={StaticResource FlippedBoolVisibility}}" />
+                        <CheckBox
+                            Content="{core:LocString LocStringID=STR_CROSS_INPUT}"
+                            IsChecked="{Binding Matchmaking.CrossInput}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_CROSS_INPUT_TOOLTIP_02}" />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!--  Search  -->
+        <Grid
+            Grid.Row="1"
+            Grid.Column="0"
+            Grid.ColumnSpan="2"
+            Margin="16"
+            core:AthensAccessibility.PrependNarrationOnFocusWithin="{Binding Path=StatusMessage, Source={x:Static local:AthensMainMenuState.MPState}}">
+
+            <ContentPresenter ContentTemplate="{DynamicResource OrnateFrame}" />
+
+            <Grid Height="120">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1200" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel
+                    Grid.ColumnSpan="2"
+                    Margin="0,10,0,0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Orientation="Horizontal">
+                    <ProgressBar
+                        Width="50"
+                        Height="50"
+                        Style="{StaticResource LoadingSpinner}"
+                        Visibility="{Binding Matchmaking.IsSearching, Converter={StaticResource BoolToVisibilityHidden}}" />
+
+                    <TextBlock
+                        Margin="6"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource RegularTextBlockStyleXtraLarge}"
+                        Text="{Binding Path=StatusMessage, Source={x:Static local:AthensMainMenuState.MPState}}"
+                        Visibility="Visible" />
+                </StackPanel>
+
+                <StackPanel
+                    Grid.ColumnSpan="2"
+                    Margin="0,0,0,10"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Orientation="Horizontal"
+                    Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}">
+                    <!--  TMNOTE: This back button is hidden while searching. The top left back button may need to be disabled while searching.  -->
+                    <!--<controls:GraphicButton
+                        x:Name="ReturnButtonClick"
+                        Width="300"
+                        Margin="200,0,200,0"
+                        HorizontalAlignment="Center"
+                        Command="{Binding OnReturnToMultiplayerClick}"
+                        Content="{core:LocString LocStringID=STR_EDT_BAK}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        ToolTip="{core:LocString LocStringID=STR_RETURN_MULTIPLAYER_TOOLTIP}"
+                        Visibility="{Binding Matchmaking.State, Converter={StaticResource EnumToVisibility}, ConverterParameter=PartyWaiting}" />-->
+
+                    <controls:GraphicButton
+                        Width="300"
+                        Margin="0,0,200,0"
+                        HorizontalAlignment="Left"
+                        Command="{Binding OnSearchClick}"
+                        Content="{core:LocString LocStringID=STR_SW_SEARCH}"
+                        IsEnabled="{Binding Matchmaking.SearchButtonEnabled}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString LocStringID=STR_SW_SEARCH_TOOLTIP}"
+                        Visibility="{Binding Matchmaking.State, Converter={StaticResource EnumToVisibility}, ConverterParameter=PartyWaiting}" />
+
+                    <controls:GraphicButton
+                        Width="300"
+                        Margin="0,0,200,0"
+                        HorizontalAlignment="Left"
+                        Command="{Binding OnCancelClick}"
+                        Content="{core:LocString LocStringID=STR_SW_CAPS_CANCEL}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString LocStringID=STR_CANCEL_SEARCH_TOOLTIP}"
+                        Visibility="{Binding Matchmaking.IsSearching, Converter={StaticResource BoolToVisibility}}" />
+
+                    <controls:GraphicButton
+                        x:Name="LeaveButtonClick"
+                        Width="250"
+                        Margin="0,0,0,0"
+                        HorizontalAlignment="Right"
+                        Command="{Binding OnLeaveButtonClick}"
+                        Content="{core:LocString LocStringID=STR_SW_CAPS_LEAVE}"
+                        IsEnabled="{Binding CanUserLeavePage}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}" />
+                </StackPanel>
+                <Rectangle
+                    Grid.Column="1"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource ModWarnings}"
+                    Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}" />
+            </Grid>
+        </Grid>
+    </Grid>
+
+</local:MainMenuSubPage>

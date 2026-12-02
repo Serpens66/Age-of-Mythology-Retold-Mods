@@ -1,0 +1,262 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:AotgLobby="clr-namespace:athenswpf.Content.Pregame.AOTG.AotgLobby"
+    xmlns:Metagame="clr-namespace:CoreUI.Metagame"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:pregame="clr-namespace:athenswpf.Content.Pregame">
+
+    <DataTemplate
+        x:Key="GauntletLobbyHumanPlayerTemplate"
+        DataType="{x:Type Metagame:AotgHumanPlayerViewModel}">
+
+        <Grid Margin="0,2">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="50" />
+                <ColumnDefinition Width="230" />
+                <ColumnDefinition Width="180" />
+                <ColumnDefinition Width="120" />
+                <ColumnDefinition Width="120" />
+            </Grid.ColumnDefinitions>
+
+            <ContentPresenter
+                Grid.ColumnSpan="5"
+                Margin="0"
+                Content="{Binding PlayerSetup}"
+                ContentTemplate="{DynamicResource ReadyOverlay}"
+                Visibility="{Binding Path=DataContext.IsMultiplayer, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Page}, Converter={StaticResource BoolToVisibility}}" />
+
+            <Image
+                Grid.Column="0"
+                Width="42"
+                Height="42"
+                Source="{Binding PlayerSetup.Profile.Avatar.Avatar}" />
+
+            <StackPanel
+                Grid.Column="1"
+                Orientation="Horizontal">
+
+                <Image
+                    DataContext="{Binding PlayerSetup.Profile}"
+                    Style="{StaticResource ProfilePlatformIcon}" />
+                <controls:AthensScrollViewer
+                    MaxWidth="230"
+                    AutoScroll="Horizontal"
+                    HorizontalScrollBarVisibility="Hidden"
+                    VerticalScrollBarVisibility="Hidden">
+                    <TextBlock
+                        Style="{StaticResource RegularTextBlockStyleLargeNormal}"
+                        Text="{Binding PlayerSetup.Profile.AliasWithClan}"
+                        TextTrimming="CharacterEllipsis" />
+                </controls:AthensScrollViewer>
+            </StackPanel>
+
+            <ContentPresenter
+                Grid.Column="2"
+                HorizontalAlignment="Center"
+                Content="{Binding PlayerSetup}"
+                ContentTemplate="{StaticResource SocialsButtons}" />
+
+            <Button
+                Grid.Column="2"
+                Margin="5,0,5,0"
+                Command="{Binding DataContext.OnTechTreeButtonClick, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type pregame:MainMenuSubPage}}}"
+                Style="{StaticResource TechTreeButton}"
+                ToolTipService.ShowDuration="999999999"
+                ToolTip="{core:LocString STR_TECHTREE_TOOLTOP}"
+                Visibility="{Binding PlayerSetup.IsCurrentPlayer, Converter={StaticResource BoolToVisibilityHidden}}" />
+
+            <ContentPresenter
+                Grid.Column="3"
+                HorizontalAlignment="Center"
+                Content="{Binding PlayerSetup}"
+                Focusable="False"
+                Style="{StaticResource CivilizationArea}" />
+
+            <ContentPresenter
+                Grid.Column="4"
+                Margin="10,0"
+                Content="{Binding PlayerSetup}"
+                ContentTemplate="{StaticResource ColorSelector}"
+                Visibility="{Binding IsOpenSlot, Converter={StaticResource FlippedBoolToVisibilityHidden}}" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate
+        x:Key="GauntletLobbyAIPlayerTemplate"
+        DataType="{x:Type Metagame:AotgAIPlayerViewModel}">
+
+        <Grid
+            x:Name="AiPlayerGrid"
+            Margin="0,2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="50" />
+                <ColumnDefinition Width="230" />
+                <ColumnDefinition Width="180" />
+                <ColumnDefinition Width="120" />
+                <ColumnDefinition Width="120" />
+            </Grid.ColumnDefinitions>
+
+            <controls:AthensScrollViewer
+                Grid.Column="1"
+                HorizontalAlignment="Stretch"
+                AutoScroll="Horizontal"
+                HorizontalScrollBarVisibility="Hidden"
+                VerticalScrollBarVisibility="Hidden">
+                <TextBlock
+                    core:AthensAccessibility.ControlSkip="True"
+                    Style="{StaticResource RegularTextBlockStyleLargeNormal}"
+                    Text="{Binding Name}"
+                    TextWrapping="NoWrap" />
+            </controls:AthensScrollViewer>
+
+            <TextBlock
+                Grid.Column="2"
+                Style="{StaticResource RegularTextBlockStyleLargeNormal}"
+                Text="{Binding AIPersonality.DisplayName}"
+                TextWrapping="NoWrap"
+                ToolTipService.ShowDuration="999999999"
+                ToolTip="{Binding AIPersonality.Description}" />
+
+            <ContentPresenter
+                Grid.Column="3"
+                HorizontalAlignment="Center"
+                core:AthensAccessibility.NarrationText="{Binding Civilizations[0].DisplayName}"
+                Content="{Binding}"
+                IsEnabled="False"
+                Style="{StaticResource CivilizationArea}" />
+        </Grid>
+    </DataTemplate>
+
+
+    <DataTemplate
+        x:Key="GauntletLobbyTeamTemplate"
+        DataType="{x:Type Metagame:AotgTeamViewModel}">
+
+        <StackPanel>
+            <Grid Background="Black">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="50" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock
+                    Grid.Column="1"
+                    Margin="0,2"
+                    HorizontalAlignment="Left"
+                    Style="{StaticResource RegularTextBlockStyleLargeNormal}"
+                    Text="{core:LocString LocStringID=STR_TEAM}" />
+            </Grid>
+
+            <ItemsControl
+                Focusable="False"
+                ItemTemplate="{DynamicResource GauntletLobbyHumanPlayerTemplate}"
+                ItemsSource="{Binding HumanPlayers}" />
+
+            <ItemsControl
+                Focusable="False"
+                ItemTemplate="{DynamicResource GauntletLobbyAIPlayerTemplate}"
+                ItemsSource="{Binding AIPlayers}" />
+
+            <StackPanel
+                HorizontalAlignment="Center"
+                Orientation="Horizontal">
+
+                <controls:GraphicButton
+                    x:Name="InviteButton"
+                    Width="250"
+                    Margin="0,2"
+                    Command="{Binding Path=DataContext.OnInviteButtonClick, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Page}}"
+                    Content="{core:LocString LocStringID=STR_INVITE_TOOLTIP}"
+                    IsEnabled="{Binding Path=DataContext.CanInvite, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Page}}"
+                    Style="{StaticResource MainMenuGraphicButton}"
+                    ToolTipService.ShowDuration="999999999"
+                    ToolTip="{core:LocString LocStringID=STR_INVITE_TOOLTIP_2}"
+                    Visibility="Collapsed" />
+
+                <controls:GraphicButton
+                    x:Name="ReinviteButton"
+                    Width="250"
+                    Margin="0,2"
+                    Command="{Binding Path=DataContext.OnReinviteButtonClick, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Page}}"
+                    Content="{core:LocString LocStringID=STR_REINVITE}"
+                    IsEnabled="{Binding Path=DataContext.CanReinvite, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Page}}"
+                    Style="{StaticResource MainMenuGraphicButton}"
+                    ToolTipService.ShowDuration="999999999"
+                    ToolTip="{Binding Path=DataContext.ReinviteButtonTooltipText, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Page}}"
+                    Visibility="Collapsed" />
+            </StackPanel>
+        </StackPanel>
+
+        <DataTemplate.Triggers>
+            <!--  Show invite button only on first team  -->
+            <DataTrigger
+                Binding="{Binding RelativeSource={RelativeSource PreviousData}}"
+                Value="{x:Null}">
+                <Setter TargetName="InviteButton" Property="Visibility" Value="Visible" />
+            </DataTrigger>
+            <!--  Show reinvite button only on first team when there is someone to reinvite  -->
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding RelativeSource={RelativeSource PreviousData}}" Value="{x:Null}" />
+                    <Condition Binding="{Binding Path=DataContext.ShowReinvite, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Page}}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="ReinviteButton" Property="Visibility" Value="Visible" />
+            </MultiDataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <DataTemplate
+        x:Key="GauntletLobbyPlayersPanel"
+        DataType="{x:Type Metagame:AotgTeamViewModel}">
+
+        <Grid>
+            <ContentPresenter ContentTemplate="{DynamicResource OrnateFrame}" />
+
+            <StackPanel>
+                <Grid
+                    Height="40"
+                    core:AthensAccessibility.ControlSkip="True">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="50" />
+                        <ColumnDefinition Width="230" />
+                        <ColumnDefinition Width="180" />
+                        <ColumnDefinition Width="120" />
+                        <ColumnDefinition Width="120" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock
+                        Grid.Column="1"
+                        Margin="0,0,0,0"
+                        HorizontalAlignment="Left"
+                        Style="{StaticResource RegularTextBlockStyleHuge}"
+                        Text="{core:LocString LocStringID=STR_EDT_NAME}"
+                        TextWrapping="NoWrap" />
+
+                    <TextBlock
+                        Grid.Column="3"
+                        HorizontalAlignment="Center"
+                        Style="{StaticResource RegularTextBlockStyleHuge}"
+                        Text="{core:LocString LocStringID=STR_SW_PANTHEON}"
+                        TextWrapping="NoWrap" />
+
+                    <TextBlock
+                        Grid.Column="4"
+                        HorizontalAlignment="Center"
+                        Style="{StaticResource MainHeaderTextBlockStyle}"
+                        Text="{core:LocString STR_EDT_PLYR}"
+                        TextWrapping="NoWrap" />
+                </Grid>
+
+                <ItemsControl
+                    Focusable="False"
+                    ItemTemplate="{DynamicResource GauntletLobbyTeamTemplate}"
+                    ItemsSource="{Binding}" />
+            </StackPanel>
+        </Grid>
+    </DataTemplate>
+</ResourceDictionary>

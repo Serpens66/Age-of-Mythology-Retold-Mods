@@ -35,3 +35,6 @@
 - Kept the standard AI grants and added the Aztec statue appearance.
 - Updated seven existing god power cooldowns to match the current game.
 - Verified from the Retold 19.17020 data that the new powers use cross-culture targeting, placement and unit rules.
+1.09:
+- Grouped the Greek powers in a four-slot column on the first statue page and the Aztec powers in the first column of the second page.
+- Added culture names to all 92 statue power tooltips in all 27 languages using mod-specific string IDs.

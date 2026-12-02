@@ -1,0 +1,1016 @@
+﻿<Page
+    x:Class="athenswpf.Content.InGame.DiplomacyPopup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:collections="clr-namespace:System.Collections;assembly=mscorlib"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:athenswpf.Content.InGame"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="1080"
+    d:DesignWidth="1920"
+    mc:Ignorable="d"
+    core:AthensHotkeyInput.DisplayPrompts="True">
+
+    <Page.DataContext>
+        <local:AthensDiplomacyPopupViewModel />
+    </Page.DataContext>
+
+    <Page.Resources>
+        <Style
+            x:Key="RegularTextBlockStyleLarge"
+            BasedOn="{StaticResource RegularTextBlockStyleLarge2}"
+            TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Normal" />
+        </Style>
+
+        <ImageBrush x:Key="RadioButtonAlignment_Base" ImageSource="/resources/in_game/hud/diplomacy/ButtonAlignment_Base.png"/>
+        <ImageBrush x:Key="RadioButtonAlignment_BaseHovered" ImageSource="/resources/in_game/hud/diplomacy/ButtonAlignment_BaseHovered.png"/>
+        <ImageBrush x:Key="RadioButtonAlignment_OnUser" ImageSource="/resources/in_game/hud/diplomacy/ButtonAlignment_OnUser.png"/>
+        <ImageBrush x:Key="RadioButtonAlignment_OnOpponent" ImageSource="/resources/in_game/hud/diplomacy/ButtonAlignment_OnOpponent.png"/>
+
+
+        <DataTemplate
+            x:Key="PersonalityDisplay"
+            DataType="{x:Type core:AthensPersonalityViewModel}">
+            <Image
+                x:Name="Client_ProfileIcon"
+                Width="35"
+                Height="35"
+                Source="{Binding Image}" />
+        </DataTemplate>
+
+        <DataTemplate x:Key="GodPowerTemplate">
+            <Grid>
+                <Image
+                    Margin="1"
+                    Source="{Binding}"/>
+                <Rectangle
+                    Name="highlightover"
+                    Fill="Gainsboro"
+                    Opacity="0" />
+                <Rectangle
+                    Margin="-2.5"
+                    Fill="{StaticResource DiplomacyGodButtonFrame}"/>
+            </Grid>
+            <DataTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Trigger.EnterActions>
+                        <StopStoryboard BeginStoryboardName="FocusExit" />
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation
+                                    Storyboard.TargetName="highlightover"
+                                    Storyboard.TargetProperty="Opacity"
+                                    To="0.33"
+                                    Duration="0:0:.3" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation
+                                    Storyboard.TargetName="highlightover"
+                                    Storyboard.TargetProperty="Opacity"
+                                    To="0"
+                                    Duration="0:0:.2" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.ExitActions>
+                </Trigger>
+
+                <DataTrigger Binding="{Binding IsFocused, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Control}}}" Value="True">
+                    <DataTrigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation
+                                    Storyboard.TargetName="highlightover"
+                                    Storyboard.TargetProperty="Opacity"
+                                    To="0.33"
+                                    Duration="0:0:.3" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </DataTrigger.EnterActions>
+                    <DataTrigger.ExitActions>
+                        <BeginStoryboard x:Name="FocusExit">
+                            <Storyboard>
+                                <DoubleAnimation
+                                    Storyboard.TargetName="highlightover"
+                                    Storyboard.TargetProperty="Opacity"
+                                    To="0"
+                                    Duration="0:0:.2" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </DataTrigger.ExitActions>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <Style
+            x:Key="TributeButton"
+            TargetType="{x:Type Button}">
+            <Setter Property="FontFamily" Value="{DynamicResource Constantia}" />
+            <Setter Property="Margin" Value="2" />
+            <Setter Property="KeyboardNavigation.AcceptsReturn" Value="True" />
+            <Setter Property="RenderTransformOrigin" Value="0.5, 0.5" />
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1" ScaleY="1" />
+                </Setter.Value>
+            </Setter>
+
+            <Setter Property="Command" Value="{Binding OnIncreaseTributeClick}" />
+            <Setter Property="core:MouseCommands.RightClickCommand" Value="{Binding OnDecreaseTributeClick}" />
+
+            <Setter Property="core:KeyCommands.KeyDownCommand" Value="{Binding KeydownAdjustTribute}" />
+            <Setter Property="core:KeyCommands.ShouldHandleKeyDownCommand" Value="True" />
+
+            <Setter Property="core:AthensHotkeyInput.PagePrompts">
+                <Setter.Value>
+                    <controls:ButtonPromptDataList>
+                        <!-- Increase Tribute - Keyboard -->
+                        <controls:AthensButtonPromptData
+                            MouseKeyboardInputString="arrowup"
+                            HotkeyDisplayNameOverride="{core:LocString STR_HK_ADD_TRIBUTE}"
+                            NarrationOrderPriority="14" />
+                        <!-- Decrease Tribute - Keyboard -->
+                        <controls:AthensButtonPromptData
+                            MouseKeyboardInputString="arrowdown"
+                            HotkeyDisplayNameOverride="{core:LocString STR_HK_REDUCE_TRIBUTE}"
+                            NarrationOrderPriority="15"/>
+                        <!-- Adjust Tribute - Gamepad -->
+                        <controls:AthensButtonPromptData
+                            GamepadInputString="GamepadAxisLeftStickY"
+                            HotkeyDisplayNameOverride="{core:LocString STR_HK_ADJUST_TRIBUTE}"
+                            NarrationOrderPriority="15"/>
+                        <controls:AthensButtonPromptData
+                            GamepadInputString="GamepadLeftTrigger"
+                            HotkeyDisplayNameOverride="{core:LocString STR_HK_LT_MOD_TRIBUTE}"
+                            MouseKeyboardInputString="shift"
+                            NarrationOrderPriority="16"/>
+                    </controls:ButtonPromptDataList>
+                </Setter.Value>
+            </Setter>
+            
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ControlTemplate.Resources>
+                            <Storyboard x:Key="HighlightOn">
+                                <DoubleAnimation
+                                    Storyboard.TargetName="background"
+                                    Storyboard.TargetProperty="Opacity"
+                                    To="0"
+                                    Duration="0:0:.3" />
+                                <DoubleAnimation
+                                    Storyboard.TargetName="highlightover"
+                                    Storyboard.TargetProperty="Opacity"
+                                    To="1"
+                                    Duration="0:0:.3" />
+                            </Storyboard>
+                            <Storyboard x:Key="HighlightOff">
+                                <DoubleAnimation
+                                    Storyboard.TargetName="background"
+                                    Storyboard.TargetProperty="Opacity"
+                                    To="1"
+                                    Duration="0:0:.2" />
+                                <DoubleAnimation
+                                    Storyboard.TargetName="highlightover"
+                                    Storyboard.TargetProperty="Opacity"
+                                    To="0"
+                                    Duration="0:0:.2" />
+                            </Storyboard>
+                        </ControlTemplate.Resources>
+
+                        <Grid
+                            Name="buttoncontainer"
+                            Width="100"
+                            Height="40"
+                            RenderTransformOrigin="0.5, 0.5">
+                            <Rectangle
+                                Name="background"
+                                Margin="-2.5"
+                                Fill="{StaticResource TributeButtonBackground}" />
+                            <Rectangle
+                                Name="highlightover"
+                                Margin="-2.5"
+                                Fill="{StaticResource TributeButtonBackground_Hover}"
+                                Opacity="0" />
+                            <Image
+                                Margin="1"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                Source="{Binding ResourceIconSource}" />
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Trigger.EnterActions>
+                                    <StopStoryboard BeginStoryboardName="FocusExit" />
+                                    <BeginStoryboard Storyboard="{StaticResource HighlightOn}" />
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard Storyboard="{StaticResource HighlightOff}" />
+                                </Trigger.ExitActions>
+                            </Trigger>
+
+                            <Trigger Property="IsFocused" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard Storyboard="{StaticResource HighlightOn}" />
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard
+                                        x:Name="FocusExit"
+                                        Storyboard="{StaticResource HighlightOff}" />
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <ControlTemplate x:Key="TributePlusMinusOverlay">
+            <ControlTemplate.Resources>
+                <Storyboard x:Key="HighlightOn">
+                    <DoubleAnimation
+                        Storyboard.TargetName="plusbutton"
+                        Storyboard.TargetProperty="Opacity"
+                        To="1"
+                        Duration="0:0:.3" />
+                    <DoubleAnimation
+                        Storyboard.TargetName="minusbutton"
+                        Storyboard.TargetProperty="Opacity"
+                        To="1"
+                        Duration="0:0:.3" />
+                </Storyboard>
+                <Storyboard x:Key="HighlightOff">
+                    <DoubleAnimation
+                        Storyboard.TargetName="plusbutton"
+                        Storyboard.TargetProperty="Opacity"
+                        To="0"
+                        Duration="0:0:.2" />
+                    <DoubleAnimation
+                        Storyboard.TargetName="minusbutton"
+                        Storyboard.TargetProperty="Opacity"
+                        To="0"
+                        Duration="0:0:.2" />
+                </Storyboard>
+            </ControlTemplate.Resources>
+
+            <Grid
+                Name="buttoncontainer"
+                Width="100"
+                Height="40"
+                RenderTransformOrigin="0.5, 0.5">
+                <Button
+                    x:Name="plusbutton"
+                    Width="20"
+                    Margin="1"
+                    HorizontalAlignment="Right"
+                    Background="{StaticResource TributePlusButtonBackground}"
+                    Command="{Binding OnIncreaseTributeClick}"
+                    Focusable="False"
+                    Foreground="{StaticResource TributePlusButtonBackground_Hover}"
+                    IsEnabled="{Binding OnEnableTributeIncrease}"
+                    core:AthensAccessibility.NarrationText="{core:LocString STR_HK_ADD_TRIBUTE}"
+                    Opacity="0"
+                    Style="{StaticResource FillButton}" />
+                <Button
+                    x:Name="minusbutton"
+                    Width="20"
+                    Margin="1"
+                    HorizontalAlignment="Left"
+                    Background="{StaticResource TributeMinusButtonBackground}"
+                    Command="{Binding OnDecreaseTributeClick}"
+                    Focusable="False"
+                    Foreground="{StaticResource TributeMinusButtonBackground_Hover}"
+                    IsEnabled="{Binding OnEnableTributeDecrease}"
+                    core:AthensAccessibility.NarrationText="{core:LocString STR_HK_REDUCE_TRIBUTE}"
+                    Opacity="0"
+                    Style="{StaticResource FillButton}" />
+            </Grid>
+
+            <ControlTemplate.Triggers>
+                <DataTrigger Value="True">
+                    <DataTrigger.Binding>
+                        <MultiBinding Converter="{StaticResource BooleanOrConverter}">
+                            <Binding Path="IsMouseOver" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type Grid}}" />
+                            <Binding Path="IsKeyboardFocusWithin" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type Grid}}" />
+                        </MultiBinding>
+                    </DataTrigger.Binding>
+                    <DataTrigger.EnterActions>
+                        <BeginStoryboard Storyboard="{StaticResource HighlightOn}" />
+                    </DataTrigger.EnterActions>
+                    <DataTrigger.ExitActions>
+                        <BeginStoryboard Storyboard="{StaticResource HighlightOff}" />
+                    </DataTrigger.ExitActions>
+                </DataTrigger>
+
+                <Trigger SourceName="plusbutton" Property="IsEnabled" Value="False">
+                    <Setter TargetName="plusbutton" Property="Background" Value="{StaticResource TributePlusButtonBackground_Disabled}" />
+                </Trigger>
+
+                <Trigger SourceName="minusbutton" Property="IsEnabled" Value="False">
+                    <Setter TargetName="minusbutton" Property="Background" Value="{StaticResource TributeMinusButtonBackground_Disabled}" />
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+        <Style
+            x:Key="DiplomacyRadioButton"
+            TargetType="{x:Type RadioButton}">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="SnapsToDevicePixels" Value="true" />
+            <Setter Property="OverridesDefaultStyle" Value="true" />
+            <Setter Property="KeyboardNavigation.AcceptsReturn" Value="True" />
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type RadioButton}">
+                        <Grid>
+                            <Rectangle
+                                x:Name="Background"
+                                Width="32"
+                                Height="32"
+                                Fill="{DynamicResource RadioButtonAlignment_Base}" />
+                            <Rectangle
+                                x:Name="UserAlignment"
+                                Width="32"
+                                Height="32"
+                                Visibility="Collapsed"
+                                Fill="{StaticResource RadioButtonAlignment_OnUser}" />
+                            <Ellipse
+                                Width="32"
+                                Height="32"
+                                StrokeThickness="3"
+                                Stroke="{Binding DataContext.PlayerColor, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentPresenter}}}"
+                                Visibility="{Binding IsTheWayTheyRelateToUs, Converter={StaticResource BoolToVisibilityHidden}}" />
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsPressed" Value="True" />
+
+                            <EventTrigger RoutedEvent="Click" />
+
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="UserAlignment" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Background" Property="Fill" Value="{DynamicResource RadioButtonAlignment_BaseHovered}" />
+                            </Trigger>
+
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="Background" Property="Fill" Value="{DynamicResource RadioButtonAlignment_BaseHovered}" />
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.20" />
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <DataTemplate x:Key="InGamePlayer" DataType="{x:Type local:AthensInGamePlayer}">
+            <Grid
+                x:Name="ParentGrid"
+                Height="60"
+                core:AthensHotkeyInput.CycleFocusForward="{Binding ElementName=InternalContent}"
+                core:AthensHotkeyInput.CycleFocusBackward="{Binding ElementName=UserInfo}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Background -->
+                <Rectangle
+                    x:Name="backgroundAlternating"
+                    Grid.ColumnSpan="2"
+                    Margin="0,-2,0,-3"
+                    Fill="{StaticResource Multiplayer_Divider_Mainlist}" />
+
+                <ContentControl 
+                    x:Name="UserInfo"
+                    Focusable="True"
+                    FocusVisualStyle="{x:Null}"
+                    Grid.Column="0"
+                    core:KeyCommands.AcceptKeyDownCommand="{x:Static core:AthensHotkeyInput.CycleFocusForwardOnKey}"
+                    core:KeyCommands.KeyDownCommand="{Binding KeydownAdjustRelation}"
+                    core:KeyCommands.ShouldHandleKeyDownCommand="True">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="50" />
+                            <ColumnDefinition Width="40" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            
+                        </Grid.ColumnDefinitions>
+                        <!-- Avatar -->
+                        <Grid Grid.Column="0"
+                              ToolTipService.ShowDuration="999999999"
+                              ToolTip="{Binding AIPersonality}">
+                            <Grid.Resources>
+                                <!--  A datatemplate filled with a content presenter is gross, but inlining a tooltip causes a cyclic referenece and a memory leak  -->
+                                <DataTemplate DataType="{x:Type core:AthensPersonalityViewModel}">
+                                    <ContentPresenter
+                                        Content="{Binding}"
+                                        ContentTemplate="{StaticResource AthensAIPersonalityToolTip}" />
+                                </DataTemplate>
+                            </Grid.Resources>
+                            <Image
+                                Width="40"
+                                Height="40"
+                                Margin="0"
+                                Source="{StaticResource AvatarNoneImage}"/>
+                            <ContentControl
+                                Content="{Binding AIPersonality}"
+                                Visibility="{Binding AIPersonality, Converter={StaticResource NotNullToVisibility}}"
+                                ContentTemplate="{DynamicResource PersonalityDisplay}">
+                            </ContentControl>
+                            <Image
+                                Width="40"
+                                Height="40"
+                                Visibility="{Binding Profile, Converter={StaticResource NotNullToVisibility}}"
+                                Source="{Binding Profile.Avatar.Avatar}" />
+                            <Rectangle
+                                Grid.Column="0"
+                                Width="45"
+                                Height="45"
+                                Fill="{StaticResource DiplomacyGodButtonFrame}" />
+                        </Grid>
+
+                        <!-- Player Number -->
+                        <Grid Grid.Column="1">
+                            <Rectangle
+                                Width="40"
+                                Height="40"
+                                Fill="{Binding PlayerColor}" />
+                            <Rectangle
+                                Width="32"
+                                Height="32"
+                                Fill="Black"
+                                Opacity="0.5" />
+                            <TextBlock
+                                FontSize="25"
+                                FontWeight="Bold"
+                                Style="{StaticResource RegularTextBlockStyleLarge}"
+                                Text="{Binding PlayerNumberString}" />
+                        </Grid>
+
+                        <Image
+                            Grid.Column="2"
+                            MaxWidth="42"
+                            MaxHeight="42"
+                            Margin="2,0,-8,0"
+                            Visibility="{Binding ., Converter={StaticResource NotNullToVisibility}}"
+                            Style="{StaticResource ProfilePlatformIcon}"
+                            DataContext="{Binding Profile}" />
+						<Image
+                            Grid.Column="2"
+                            MaxWidth="42"
+                            MaxHeight="42"
+                            Margin="2,0,-8,0"
+                            Visibility="{Binding ., Converter={StaticResource NotNullToVisibility}}"
+                            Style="{StaticResource ProfilePlatformIcon}"
+                            DataContext="{Binding AIPersonality}" />
+						
+						<Image
+                            Grid.Column="2"
+                            MaxWidth="42"
+                            MaxHeight="42"
+                            Margin="2,0,-8,0"
+                            Visibility="{Binding ., Converter={StaticResource NotNullToVisibility}}"
+                            Style="{StaticResource ProfilePlatformIcon}"
+                            DataContext="{Binding AIPersonality}" />
+
+                        <controls:AthensScrollViewer
+                         Grid.Column="3"
+                         AutoScroll="Horizontal"
+                         HorizontalAlignment="Left"
+                         HorizontalScrollBarVisibility="Hidden"
+                         VerticalScrollBarVisibility="Hidden"
+                         Margin="10,0,0,0">
+                            <TextBlock
+                            Style="{StaticResource RegularTextBlockStyleLarge}"
+                            Text="{Binding PlayerName}"
+                            TextTrimming="None"
+                            TextWrapping="NoWrap" />
+                        </controls:AthensScrollViewer>
+
+                    </Grid>
+                    <core:AthensAccessibility.AppendNarrationOnFocusWithin>
+                        <core:NarrationSourceCollection>
+                            <core:NarrationSource Target="{Binding RelationNarration}" />
+                            <core:NarrationSource Target="{Binding TributeNarration}" />
+                        </core:NarrationSourceCollection>
+                    </core:AthensAccessibility.AppendNarrationOnFocusWithin>
+                    <core:AthensHotkeyInput.PagePrompts>
+                        <controls:ButtonPromptDataList>
+                            <!-- Change Alignment -->
+                            <controls:AthensButtonPromptData
+                                MouseKeyboardInputString="arrowleft"
+                                NarrationOrderPriority="14">
+                                <controls:AthensButtonPromptData.ShouldDisplayOverride>
+                                    <MultiBinding Converter="{StaticResource BooleanAndConverter}">
+                                        <Binding Path="UnlockedTeams" />
+                                        <Binding Path="IsCurrentPlayer" Converter="{StaticResource BoolInversion}" />
+                                    </MultiBinding>
+                                </controls:AthensButtonPromptData.ShouldDisplayOverride>
+                            </controls:AthensButtonPromptData>
+                            <controls:AthensButtonPromptData
+                                MouseKeyboardInputString="arrowright"
+                                GamepadInputString="GamepadAxisLeftStickX"
+                                HotkeyDisplayNameOverride="{core:LocString STR_HK_ADJUST_ALIGNMENT}"
+                                NarrationOrderPriority="15">
+                                <controls:AthensButtonPromptData.ShouldDisplayOverride>
+                                    <MultiBinding Converter="{StaticResource BooleanAndConverter}">
+                                        <Binding Path="UnlockedTeams" />
+                                        <Binding Path="IsCurrentPlayer" Converter="{StaticResource BoolInversion}" />
+                                    </MultiBinding>
+                                </controls:AthensButtonPromptData.ShouldDisplayOverride>
+                            </controls:AthensButtonPromptData>
+                            <!-- View/Adjust -->
+                            <controls:AthensPromptDataReference
+                                DataReference="{StaticResource SelectPrompt}"
+                                HotkeyDisplayNameOverride="{core:LocString STR_SW_VIEW}">
+                                <controls:AthensPromptDataReference.ShouldDisplayOverride>
+                                    <MultiBinding Converter="{StaticResource BooleanOrConverter}">
+                                        <Binding Path="ShowTribute" Converter="{StaticResource BoolInversion}" />
+                                        <Binding Path="CanTribute" Converter="{StaticResource BoolInversion}" />
+                                        <Binding Path="IsCurrentPlayer" />
+                                    </MultiBinding>
+                                </controls:AthensPromptDataReference.ShouldDisplayOverride>
+                            </controls:AthensPromptDataReference>
+                            <controls:AthensPromptDataReference
+                                DataReference="{StaticResource SelectPrompt}"
+                                HotkeyDisplayNameOverride="{core:LocString STR_HK_ADJUST_TRIBUTE}">
+                                <controls:AthensPromptDataReference.ShouldDisplayOverride>
+                                    <MultiBinding Converter="{StaticResource BooleanAndConverter}">
+                                        <Binding Path="ShowTribute" />
+                                        <Binding Path="CanTribute" />
+                                        <Binding Path="IsCurrentPlayer" Converter="{StaticResource BoolInversion}" />
+                                    </MultiBinding>
+                                </controls:AthensPromptDataReference.ShouldDisplayOverride>
+                            </controls:AthensPromptDataReference>
+                        </controls:ButtonPromptDataList>
+                    </core:AthensHotkeyInput.PagePrompts>
+                </ContentControl>
+
+                <!-- Internally Focusable Content -->
+                <!-- Block directional navigation in, and keep directional nav contained -->
+                <Grid 
+                    Grid.Column="1"
+                    KeyboardNavigation.DirectionalNavigation="None"
+                    core:KeyCommands.CancelKeyDownCommand="{x:Static core:AthensHotkeyInput.CycleFocusBackwardOnKey}"
+                    core:KeyCommands.ShouldHandleKeyDownCommand="True">
+                    <core:AthensHotkeyInput.PagePrompts>
+                        <controls:ButtonPromptDataList>
+                            <controls:AthensPromptDataReference 
+                                DataReference="{StaticResource ControlClose}"
+                                HotkeyDisplayNameOverride="{core:LocString STR_SW_BACK}" />
+                        </controls:ButtonPromptDataList>
+                    </core:AthensHotkeyInput.PagePrompts>
+                    <Grid 
+                        x:Name="InternalContent"
+                        core:AthensInput.DefaultFocus="{Binding ElementName=FoodTributeButton}"
+                        KeyboardNavigation.DirectionalNavigation="Contained">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="50"/>
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="180" />
+                            <ColumnDefinition Width="240" />
+                            <ColumnDefinition Width="380" />
+                        </Grid.ColumnDefinitions>
+                        <Button
+                            Grid.Column="0"
+                            HorizontalAlignment="Left"
+                            x:Name="PlatformProfileButton"
+                            Width="40"
+                            Height="40"
+                            Command="{Binding Profile.ViewPlatformProfile}"
+                            Style="{StaticResource ViewPlatformProfileButton}" />
+                        <Rectangle
+                            Grid.Column="1"
+                            Margin="4"
+                            Width="32"
+                            Height="32"
+                            HorizontalAlignment="Left">
+                            <Rectangle.Fill>
+                                <ImageBrush ImageSource="{Binding GodIconSource}" />
+                            </Rectangle.Fill>
+                        </Rectangle>
+                        <TextBlock
+                            Margin="50,0,0,0"
+                            Grid.Column="1"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource RegularTextBlockStyleLarge}"
+                            Text="{Binding GodName}" />
+                        <!--  God Powers  -->
+                        <StackPanel
+                            Grid.Column="2"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal"
+                            core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_GOD_POWERS}">
+                            <ContentControl
+                                Width="40"
+                                Height="40"
+                                Margin="1.5"
+                                Content="{Binding GodAbility0Source}"
+                                ContentTemplate="{StaticResource GodPowerTemplate}"
+                                Focusable="{Binding GodAbility0Source, Converter={StaticResource NotNullToBool}}"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{Binding GodAbility0Name}" />
+                            <ContentControl
+                                Width="40"
+                                Height="40"
+                                Margin="1.5"
+                                Content="{Binding GodAbility1Source}"
+                                ContentTemplate="{StaticResource GodPowerTemplate}"
+                                Focusable="{Binding GodAbility1Source, Converter={StaticResource NotNullToBool}}"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{Binding GodAbility1Name}" />
+                            <ContentControl
+                                Width="40"
+                                Height="40"
+                                Margin="1.5"
+                                Content="{Binding GodAbility2Source}"
+                                ContentTemplate="{StaticResource GodPowerTemplate}"
+                                Focusable="{Binding GodAbility2Source, Converter={StaticResource NotNullToBool}}"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{Binding GodAbility2Name}" />
+                            <ContentControl
+                                Width="40"
+                                Height="40"
+                                Margin="1.5"
+                                Content="{Binding GodAbility3Source}"
+                                ContentTemplate="{StaticResource GodPowerTemplate}"
+                                Focusable="{Binding GodAbility3Source, Converter={StaticResource NotNullToBool}}"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{Binding GodAbility3Name}" />
+                        </StackPanel>
+
+                        <!--  Diplomacy Options  -->
+                        <UniformGrid
+                            Grid.Column="3"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            Columns="3"
+                            Visibility="{Binding IsCurrentPlayer, Converter={StaticResource BoolToVisibilityHidden}}">
+                            <Image
+                                Height="40"
+                                Width="40"
+                                Source="{StaticResource DipAlignment_Ally}"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{core:LocString LocStringID=STR_ALLY}" />
+                            <Image
+                                Height="40"
+                                Width="40"
+                                Source="{StaticResource DipAlignment_Neutral}"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{core:LocString LocStringID=STR_EDT_NEUT}" />
+                            <Image
+                                Height="40"
+                                Width="40"
+                                Source="{StaticResource DipAlignment_Enemy}"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{core:LocString LocStringID=STR_ENEMY}" />
+                        </UniformGrid>
+
+                        <UniformGrid
+                            Grid.Column="3"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            Columns="3"
+                            Visibility="{Binding IsCurrentPlayer, Converter={StaticResource FlippedBoolToVisibilityHidden}}"
+                            core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_ALIGNMENT}">
+                            <RadioButton
+                                Command="{Binding DataContext.OnSelectAllyClick, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentPresenter}}}"
+                                Content="1"
+                                DataContext="{Binding AlliedRelation}"
+                                IsChecked="{Binding DataContext.IsAlly, Mode=TwoWay, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentPresenter}}}"
+                                IsEnabled="{Binding DataContext.UnlockedTeams, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentPresenter}}}"
+                                Style="{StaticResource DiplomacyRadioButton}"
+                                core:AthensAccessibility.NarrationText="{core:LocString STR_ALLY}"
+                                core:AthensAccessibility.AppendNarrationOnFocusWithin="{Binding DataContext.RelationNarration, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentPresenter}}}" />
+                            <RadioButton
+                                Command="{Binding DataContext.OnSelectNeutralClick, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentPresenter}}}"
+                                Content="2"
+                                DataContext="{Binding NeutralRelation}"
+                                IsChecked="{Binding DataContext.IsNeutral, Mode=TwoWay, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentPresenter}}}"
+                                IsEnabled="{Binding DataContext.UnlockedTeams, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentPresenter}}}"
+                                Style="{StaticResource DiplomacyRadioButton}"
+                                core:AthensAccessibility.NarrationText="{core:LocString STR_EDT_NEUT}"
+                                core:AthensAccessibility.AppendNarrationOnFocusWithin="{Binding DataContext.RelationNarration, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentPresenter}}}" />
+                            <RadioButton
+                                Command="{Binding DataContext.OnSelectEnemyClick, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentPresenter}}}"
+                                Content="3"
+                                DataContext="{Binding EnemyRelation}"
+                                IsChecked="{Binding DataContext.IsEnemy, Mode=TwoWay, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentPresenter}}}"
+                                IsEnabled="{Binding DataContext.UnlockedTeams, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentPresenter}}}"
+                                Style="{StaticResource DiplomacyRadioButton}"
+                                core:AthensAccessibility.NarrationText="{core:LocString STR_ENEMY}"
+                                core:AthensAccessibility.AppendNarrationOnFocusWithin="{Binding DataContext.RelationNarration, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentPresenter}}}" />
+                        </UniformGrid>
+
+                        <!--  Tribute Resources  -->
+                        <StackPanel
+                            Grid.Column="5"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal"
+                            Visibility="{Binding ShowTribute, Converter={StaticResource BoolToVisibility}}"
+                            core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_SEND_RES}">
+                            <Grid>
+                                <Button
+                                    x:Name="FoodTributeButton"
+                                    DataContext="{Binding FoodTribute}"
+                                    Style="{StaticResource TributeButton}"
+                                    core:AthensAccessibility.NarrationText="{Binding FoodTributeNarration}"
+                                    Visibility="{Binding DataContext.IsCurrentPlayer, Converter={StaticResource FlippedBoolToVisibilityHidden}, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentPresenter}}}" />
+                                <ContentControl
+                                    Width="120"
+                                    Height="40"
+                                    DataContext="{Binding FoodTribute}"
+                                    Template="{StaticResource TributePlusMinusOverlay}"
+                                    Focusable="False"
+                                    Visibility="{Binding DataContext.IsCurrentPlayer, Converter={StaticResource FlippedBoolToVisibilityHidden}, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentPresenter}}}" />
+                                <Image
+                                    Width="40"
+                                    Height="40"
+                                    Source="{StaticResource ResourceIconFood}"
+                                    Visibility="{Binding IsCurrentPlayer, Converter={StaticResource BoolToVisibility}}" />
+                                <Border 
+                                    IsHitTestVisible="False"
+                                    Background="#66000000"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    CornerRadius="4">
+                                    <TextBlock
+                                        Margin="5,0"
+                                        Style="{StaticResource RegularTextBlockStyleLarge}"
+                                        Text="{Binding TributeFoodAmount}" />
+                                </Border>
+                            </Grid>
+                            <Grid>
+                                <Button
+                                    DataContext="{Binding WoodTribute}"
+                                    Style="{StaticResource TributeButton}"
+                                    core:AthensAccessibility.NarrationText="{Binding WoodTributeNarration}"
+                                    Visibility="{Binding DataContext.IsCurrentPlayer, Converter={StaticResource FlippedBoolToVisibilityHidden}, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentPresenter}}}" />
+                                <ContentControl
+                                    Width="120"
+                                    Height="40"
+                                    DataContext="{Binding WoodTribute}"
+                                    Template="{StaticResource TributePlusMinusOverlay}"
+                                    Focusable="False"
+                                    Visibility="{Binding DataContext.IsCurrentPlayer, Converter={StaticResource FlippedBoolToVisibilityHidden}, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentPresenter}}}" />
+                                <Image
+                                    Width="40"
+                                    Height="40"
+                                    Source="{StaticResource ResourceIconWood}"
+                                    Visibility="{Binding IsCurrentPlayer, Converter={StaticResource BoolToVisibility}}" />
+                                <Border 
+                                    IsHitTestVisible="False"
+                                    Background="#66000000"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    CornerRadius="4">
+                                    <TextBlock
+                                        Margin="5,0"
+                                        Style="{StaticResource RegularTextBlockStyleLarge}"
+                                        Text="{Binding TributeWoodAmount}" />
+                                </Border>
+                            </Grid>
+                            <Grid>
+                                <Button
+                                    DataContext="{Binding GoldTribute}"
+                                    Style="{StaticResource TributeButton}"
+                                    core:AthensAccessibility.NarrationText="{Binding GoldTributeNarration}"
+                                    Visibility="{Binding DataContext.IsCurrentPlayer, Converter={StaticResource FlippedBoolToVisibilityHidden}, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentPresenter}}}" />
+                                <ContentControl
+                                    Width="120"
+                                    Height="40"
+                                    DataContext="{Binding GoldTribute}"
+                                    Template="{StaticResource TributePlusMinusOverlay}"
+                                    Focusable="False"
+                                    Visibility="{Binding DataContext.IsCurrentPlayer, Converter={StaticResource FlippedBoolToVisibilityHidden}, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ContentPresenter}}}" />
+                                <Image
+                                    Width="40"
+                                    Height="40"
+                                    Source="{StaticResource ResourceIconGold}"
+                                    Visibility="{Binding IsCurrentPlayer, Converter={StaticResource BoolToVisibility}}" />
+                                <Border 
+                                    IsHitTestVisible="False"
+                                    Background="#66000000"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    CornerRadius="4">
+                                    <TextBlock
+                                        Margin="5,0"
+                                        Style="{StaticResource RegularTextBlockStyleLarge}"
+                                        Text="{Binding TributeGoldAmount}" />
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+
+                        <TextBlock
+                            Grid.Column="5"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource RegularTextBlockStyleLarge2}"
+                            Text="{core:LocString STR_TRIBUTE_NEED_MARKET}"
+                            TextAlignment="Center"
+                            Visibility="{Binding CanTributeWithMarket, Converter={StaticResource BoolToVisibility}}" />
+                    </Grid>
+                </Grid>
+                
+                <!-- Shade when viewing details on another entry -->
+                <!--<Rectangle
+                    Grid.ColumnSpan="2"
+                    Margin="0,-2,0,-3"
+                    Style="{StaticResource ShadedRegion}"/>-->
+            </Grid>
+            <DataTemplate.Triggers>
+                <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                    <Setter TargetName="backgroundAlternating" Property="Opacity" Value="0" />
+                </Trigger>
+                <!-- Switch Background while focus is within the entry -->
+                <DataTrigger Binding="{Binding IsKeyboardFocusWithin, ElementName=ParentGrid}" Value="True">
+                    <Setter TargetName="backgroundAlternating" Property="Opacity" Value="1" />
+                    <Setter TargetName="backgroundAlternating" Property="Fill">
+                        <Setter.Value>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Offset="0" Color="#00000000" />
+                                <GradientStop Offset="0.15" Color="#80808080" />
+                                <GradientStop Offset="0.85" Color="#80808080" />
+                                <GradientStop Offset="1" Color="#00000000" />
+                            </LinearGradientBrush>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </Page.Resources>
+
+    <core:AthensHotkeyInput.PagePrompts>
+        <controls:ButtonPromptDataList>
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{core:LocString STR_HK_SEND_TRIBUTE}"
+                InputCommand="uiSendTribute()"
+                InputContext="diplomacyPopup"
+                NarrationOrderPriority="17" />
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{core:LocString STR_HK_CLEAR_TRIBUTE}"
+                InputCommand="uiClearTribute()"
+                InputContext="diplomacyPopup"
+                NarrationOrderPriority="18" />
+            <controls:AthensPromptDataReference
+                DataReference="{StaticResource MedianPopupCancel}"
+                HotkeyDisplayNameOverride="{core:LocString STR_EDT_CANCEL}" />
+        </controls:ButtonPromptDataList>
+    </core:AthensHotkeyInput.PagePrompts>
+
+    <controls:AthensPanel
+        Width="1700"
+        Height="Auto"
+        HorizontalAlignment="Center"
+        FlowDirection="{Binding Path=(core:LanguageConfiguration.Configuration).FlowDirection}"
+        Focusable="False"
+        ShowCloseButton="False"
+        Style="{DynamicResource AthensOrnatePanel}">
+        <Grid core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_EDT_DIPLOMACY}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="70" />
+                <RowDefinition Height="70" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="70" />
+            </Grid.RowDefinitions>
+
+            <Grid>
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                <TextBlock
+                    Margin="10"
+                    Style="{StaticResource OverlayTitleLarge}"
+                    Text="{core:LocString STR_EDT_DIPLOMACY}"
+                    TextAlignment="Center" />
+            </Grid>
+
+            <Grid Grid.Row="1">
+                <ContentPresenter
+                    Grid.ColumnSpan="6"
+                    ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                <Grid Margin="3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="220" />
+                        <ColumnDefinition Width="180" />
+                        <ColumnDefinition Width="240" />
+                        <ColumnDefinition Width="380" />
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBlock
+                        Grid.Column="0"
+                        Margin="132,0,0,0"
+                        HorizontalAlignment="Left"
+                        TextAlignment="Left"
+                        Style="{StaticResource SubHeaderTextBlockStyle}"
+                        Text="{core:LocString STR_SW_PLAYER}" />
+                    <TextBlock
+                        Grid.Column="1"
+                        Margin="10"
+                        HorizontalAlignment="Left"
+                        TextAlignment="Left"
+                        Style="{StaticResource SubHeaderTextBlockStyle}"
+                        Text="{core:LocString STR_EDT_PDA_MAGODS_C}" />
+                    <TextBlock
+                        Grid.Column="2"
+                        HorizontalAlignment="Center"
+                        TextAlignment="Center"
+                        Style="{StaticResource SubHeaderTextBlockStyle}"
+                        Text="{core:LocString STR_GOD_POWERS}" />
+                    <TextBlock
+                        Grid.Column="3"
+                        HorizontalAlignment="Center"
+                        TextAlignment="Center"
+                        Style="{StaticResource SubHeaderTextBlockStyle}"
+                        Text="{core:LocString STR_ALIGNMENT}" />
+                    <TextBlock
+                        Grid.Column="4"
+                        HorizontalAlignment="Center"
+                        TextAlignment="Center"
+                        Style="{StaticResource SubHeaderTextBlockStyle}"
+                        Text="{core:LocString STR_SEND_RES}" />
+                </Grid>
+            </Grid>
+
+            <Grid
+                Grid.Row="2"
+                Focusable="False">
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                <ItemsControl
+                    Margin="3"
+                    AlternationCount="2"
+                    Focusable="False"
+                    ItemsSource="{Binding Players}"
+                    ItemTemplate="{StaticResource InGamePlayer}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel
+                                HorizontalAlignment="Stretch"
+                                Orientation="Vertical" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </Grid>
+
+            <Grid Grid.Row="3">
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                <StackPanel
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal"
+                    Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}" >
+                    <controls:GraphicButton
+                        Width="350"
+                        Margin="4,0"
+                        Command="{Binding OnConfirmButtonClick}"
+                        Content="{core:LocString STR_EDT_APPLY}"
+                        Style="{StaticResource MainMenuGraphicButton}" />
+                    <controls:GraphicButton
+                        Width="350"
+                        Margin="4,0"
+                        Command="{Binding OnOpenChatButtonClick}"
+                        Content="{core:LocString STR_OPEN_CHAT}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        Visibility="Collapsed" />
+                    <controls:GraphicButton
+                        Width="350"
+                        Margin="4,0"
+                        Command="{Binding OnClearResourcesButtonClick}"
+                        Content="{core:LocString STR_EDT_CLEAR_RES}"
+                        Style="{StaticResource MainMenuGraphicButton}" />
+                    <controls:GraphicButton
+                        Width="350"
+                        Margin="4,0"
+                        Command="{Binding OnCloseButtonClick}"
+                        Content="{core:LocString STR_EDT_CANCEL}"
+                        Style="{StaticResource MainMenuGraphicButton}" />
+                </StackPanel>
+                <ItemsControl
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Style="{StaticResource ButtonPromptWrapList}" />
+            </Grid>
+        </Grid>
+    </controls:AthensPanel>
+</Page>

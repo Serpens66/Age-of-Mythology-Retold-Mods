@@ -1,0 +1,591 @@
+﻿<Page
+    x:Class="athenswpf.Content.InGame.GameSummaryPopup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:athenswpf.Content.InGame"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    core:AthensHotkeyInput.DisplayPrompts="True"
+    d:DataContext="{d:DesignInstance local:AthensGameSummaryPopupViewModel,
+                                     IsDesignTimeCreatable=True}"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <LinearGradientBrush x:Key="FrontDividerGradient" StartPoint="1,0.5" EndPoint="0,0.5">
+            <GradientStop Offset="0" Color="Transparent" />
+            <GradientStop Offset="0.2" Color="#3FFFFFFF" />
+            <GradientStop Offset="0.5" Color="#7FFFFFFF" />
+            <GradientStop Offset="0.8" Color="#3FFFFFFF" />
+            <GradientStop Offset="1" Color="Transparent" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="BackDividerGradient" StartPoint="1,0.5" EndPoint="0,0.5">
+            <GradientStop Offset="0" Color="Transparent" />
+            <GradientStop Offset="0.2" Color="#3F000000" />
+            <GradientStop Offset="0.5" Color="#7F000000" />
+            <GradientStop Offset="0.8" Color="#3F000000" />
+            <GradientStop Offset="1" Color="Transparent" />
+        </LinearGradientBrush>
+
+        <DataTemplate x:Key="DividerLine">
+            <Grid
+                Height="3"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Bottom">
+                <Rectangle
+                    Height="2"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Bottom"
+                    Fill="{StaticResource FrontDividerGradient}" />
+                <Rectangle
+                    Height="2"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Top"
+                    Fill="{StaticResource BackDividerGradient}" />
+            </Grid>
+        </DataTemplate>
+
+        <LinearGradientBrush x:Key="DividerGradient" StartPoint="1,0.5" EndPoint="0,0.5">
+            <GradientStop Offset="0" Color="#00D5A757" />
+            <GradientStop Offset="0.2" Color="#FDD27D" />
+            <GradientStop Offset="0.5" Color="#FDD27D" />
+            <GradientStop Offset="0.8" Color="#FDD27D" />
+            <GradientStop Offset="1" Color="#00D5A757" />
+        </LinearGradientBrush>
+
+        <Style
+            x:Key="GoldenDivider"
+            TargetType="Rectangle">
+            <Setter Property="Width" Value="450" />
+            <Setter Property="Height" Value="1" />
+            <Setter Property="Margin" Value="10" />
+            <Setter Property="Fill" Value="{StaticResource DividerGradient}" />
+        </Style>
+
+        <DataTemplate DataType="{x:Type local:AthensGauntletEventTimer}">
+            <StackPanel core:AthensAccessibility.ShouldNarrateOnVisible="False">
+                <TextBlock
+                    Margin="0,0,0,10"
+                    HorizontalAlignment="Center"
+                    Style="{StaticResource SubHeaderTextBlockStyleMedium}"
+                    Text="{Binding EventName}" />
+
+                <Border
+                    Width="50"
+                    Height="50"
+                    Margin="0,0,0,10"
+                    HorizontalAlignment="Center"
+                    Background="Black"
+                    BorderBrush="White"
+                    BorderThickness="2">
+                    <Grid Margin="2">
+                        <Image Source="{Binding IconImage}" />
+                        <Rectangle
+                            Fill="Black"
+                            Opacity="0.8"
+                            Visibility="{Binding HasUpcomingEvent, Converter={StaticResource FlippedBoolVisibility}}" />
+                    </Grid>
+                </Border>
+
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    Foreground="{StaticResource WhiteForegroundBlackOutline}"
+                    Style="{StaticResource RegularTextBlockStyleHuge}"
+                    Text="{Binding CountdownText}"
+                    Visibility="{Binding HasUpcomingEvent, Converter={StaticResource BoolToVisibility}}" />
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    Foreground="{StaticResource WhiteForegroundBlackOutline}"
+                    Style="{StaticResource RegularTextBlockStyleHuge}"
+                    Text="{core:LocString STR_BLESSING_DROPDOWN_DISABLED}"
+                    Visibility="{Binding HasUpcomingEvent, Converter={StaticResource FlippedBoolVisibility}}" />
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate
+            x:Key="GameInformationSection"
+            DataType="local:AthensGameSummaryPopupViewModel">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Grid
+                    Grid.Column="1"
+                    Margin="20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Rectangle
+                        Grid.Row="0"
+                        Grid.RowSpan="10"
+                        Fill="#60000000" />
+                    <Rectangle
+                        Grid.Row="0"
+                        Fill="{StaticResource Generic_List_Zebrastripe}" />
+                    <Rectangle
+                        Grid.Row="2"
+                        Fill="{StaticResource Generic_List_Zebrastripe}" />
+                    <Rectangle
+                        Grid.Row="4"
+                        Fill="{StaticResource Generic_List_Zebrastripe}" />
+                    <Rectangle
+                        Grid.Row="6"
+                        Fill="{StaticResource Generic_List_Zebrastripe}" />
+                    <Rectangle
+                        Grid.Row="8"
+                        Fill="{StaticResource Generic_List_Zebrastripe}" />
+                    <Rectangle
+                        Grid.Row="10"
+                        Fill="{StaticResource Generic_List_Zebrastripe}" />
+                    <TextBlock
+                        Grid.Row="0"
+                        Style="{StaticResource OverlayTitle}"
+                        Text="{Binding SelectedGameTypeString}" />
+                    <UniformGrid
+                        Grid.Row="1"
+                        Margin="0,0,0,0">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource MainHeaderTextBlockStyle}"
+                            Text="{Binding SelectedVictoryConditionStringFormatted}"
+                            TextAlignment="Center" />
+                    </UniformGrid>
+                    <UniformGrid
+                        Grid.Row="2"
+                        Margin="0,0,0,0">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource MainHeaderTextBlockStyle}"
+                            Text="{Binding GameRulePersonalityString}"
+                            TextAlignment="Center" />
+                    </UniformGrid>
+                    <UniformGrid
+                        Grid.Row="3"
+                        Margin="0,0,0,0">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource MainHeaderTextBlockStyle}"
+                            Text="{Binding GameRuleDifficultyString}"
+                            TextAlignment="Center" />
+                    </UniformGrid>
+                    <UniformGrid
+                        Grid.Row="4"
+                        Margin="0,0,0,0">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource MainHeaderTextBlockStyle}"
+                            Text="{Binding GameRuleStartingResourcesString}"
+                            TextAlignment="Center" />
+                    </UniformGrid>
+                    <UniformGrid
+                        Grid.Row="5"
+                        Margin="0,0,0,0">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource MainHeaderTextBlockStyle}"
+                            Text="{Binding GameRuleGameSpeedString}"
+                            TextAlignment="Center" />
+                    </UniformGrid>
+                    <UniformGrid
+                        Grid.Row="6"
+                        Margin="0,0,0,0">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource MainHeaderTextBlockStyle}"
+                            Text="{Binding GameRuleFFAString}"
+                            TextAlignment="Center" />
+                    </UniformGrid>
+                    <UniformGrid
+                        Grid.Row="7"
+                        Margin="0,0,0,0">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource MainHeaderTextBlockStyle}"
+                            Text="{Binding GameRuleTitansAllowedString}"
+                            TextAlignment="Center" />
+                    </UniformGrid>
+                    <UniformGrid
+                        Grid.Row="8"
+                        Margin="0,0,0,0">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource MainHeaderTextBlockStyle}"
+                            Text="{Binding GameRuleHandicappedString}"
+                            TextAlignment="Center" />
+                    </UniformGrid>
+                    <UniformGrid
+                        Grid.Row="9"
+                        Margin="0,0,0,0">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource MainHeaderTextBlockStyle}"
+                            Text="{Binding GameRuleVillagerPrioritiesAllowedString}"
+                            TextAlignment="Center" />
+                    </UniformGrid>
+                    <UniformGrid
+                        Grid.Row="10"
+                        Margin="0,0,0,0">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource MainHeaderTextBlockStyle}"
+                            Text="{Binding GameRuleMilitaryAutoTrainAllowedString}"
+                            TextAlignment="Center" />
+                    </UniformGrid>
+                </Grid>
+
+                <Grid
+                    Grid.Column="0"
+                    Margin="20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="350" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Rectangle
+                        Grid.Row="0"
+                        Grid.RowSpan="4"
+                        Fill="#60000000" />
+                    <Rectangle
+                        Grid.Row="0"
+                        Fill="{StaticResource Generic_List_Zebrastripe}" />
+                    <Rectangle
+                        Grid.Row="2"
+                        Fill="{StaticResource Generic_List_Zebrastripe}" />
+                    <TextBlock
+                        Grid.Row="0"
+                        Style="{StaticResource OverlayTitleSegoe}"
+                        Text="{Binding SelectedMapName}" />
+
+                    <Rectangle
+                        Grid.Row="1"
+                        Width="300"
+                        Height="300">
+                        <Rectangle.Fill>
+                            <ImageBrush ImageSource="{Binding SelectedMapIcon}" />
+                        </Rectangle.Fill>
+                    </Rectangle>
+
+                    <UniformGrid
+                        Grid.Row="2"
+                        Margin="0,0,0,0">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource MainHeaderTextBlockStyle}"
+                            Text="{Binding SelectedMapVisiblityStringFormatted}"
+                            TextAlignment="Center" />
+                    </UniformGrid>
+                    <UniformGrid
+                        Grid.Row="3"
+                        Margin="0,0,0,0">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Style="{StaticResource MainHeaderTextBlockStyle}"
+                            Text="{Binding SelectedMapSizeStringFormatted}"
+                            TextAlignment="Center" />
+                    </UniformGrid>
+                </Grid>
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate
+            x:Key="GauntletEventsSection"
+            DataType="local:AthensGameSummaryPopupViewModel">
+            <Grid core:AthensInput.DefaultFocus="{Binding ElementName=NextPlayerEventTime}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid
+                    Grid.Row="0"
+                    Width="780"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border
+                        x:Name="NextPlayerEventTime"
+                        Grid.Column="0"
+                        Margin="5"
+                        Focusable="True">
+                        <core:AthensAccessibility.AppendNarrationOnFocusWithin>
+                            <core:NarrationSourceCollection>
+                                <core:NarrationSource Target="{Binding NextPlayerEvent.EventName}" />
+                                <core:NarrationSource Target="{Binding NextPlayerEvent.FormattedCountdownText}" />
+                            </core:NarrationSourceCollection>
+                        </core:AthensAccessibility.AppendNarrationOnFocusWithin>
+
+                        <ContentPresenter Content="{Binding NextPlayerEvent}" />
+                    </Border>
+                    <Border
+                        Grid.Column="1"
+                        Margin="5"
+                        Focusable="True">
+                        <core:AthensAccessibility.AppendNarrationOnFocusWithin>
+                            <core:NarrationSourceCollection>
+                                <core:NarrationSource Target="{Binding NextEnemyEvent.EventName}" />
+                                <core:NarrationSource Target="{Binding NextEnemyEvent.FormattedCountdownText}" />
+                            </core:NarrationSourceCollection>
+                        </core:AthensAccessibility.AppendNarrationOnFocusWithin>
+
+                        <ContentPresenter Content="{Binding NextEnemyEvent}" />
+                    </Border>
+                    <Border
+                        Grid.Column="2"
+                        Margin="5"
+                        Focusable="True">
+                        <core:AthensAccessibility.AppendNarrationOnFocusWithin>
+                            <core:NarrationSourceCollection>
+                                <core:NarrationSource Target="{Binding NextChaosEvent.EventName}" />
+                                <core:NarrationSource Target="{Binding NextChaosEvent.FormattedCountdownText}" />
+                            </core:NarrationSourceCollection>
+                        </core:AthensAccessibility.AppendNarrationOnFocusWithin>
+                        <ContentPresenter Content="{Binding NextChaosEvent}" />
+                    </Border>
+                </Grid>
+
+                <controls:AthensPanel
+                    Grid.Row="1"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Style="{StaticResource StaticPanel}">
+
+                    <controls:AthensNavWrapper x:Name="EventsListWrapper">
+                        <ListBox
+                            x:Name="EventsList"
+                            core:AthensHotkeyInput.HotkeyScrollBehaviour="Line"
+                            core:AthensHotkeyInput.HotkeyScrollMaintainFocus="True"
+                            core:AthensInput.HandleFocusWithinList="True"
+                            ItemsSource="{Binding GauntletEvents}"
+                            ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                            Style="{StaticResource ListBoxInternalHotkeyScroll}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate DataType="local:AthensGauntletInGameEvent">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="40" />
+                                            <ColumnDefinition Width="720" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <!--  Icon  -->
+                                        <Grid Grid.Column="0">
+                                            <Image
+                                                Width="32"
+                                                Height="32"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Source="{Binding Icon}" />
+
+                                            <ContentPresenter
+                                                Margin="2"
+                                                Content="{Binding BlessingRarity}"
+                                                ContentTemplate="{DynamicResource BlessingRarityFrameExact}"
+                                                Focusable="False" />
+                                        </Grid>
+
+                                        <!--  Event Description  -->
+                                        <controls:AthensScrollViewer
+                                            Grid.Column="1"
+                                            Margin="5,0,0,0"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center"
+                                            AutoScroll="Horizontal"
+                                            HorizontalScrollBarVisibility="Hidden"
+                                            VerticalScrollBarVisibility="Hidden">
+                                            <TextBlock
+                                                Foreground="White"
+                                                Style="{StaticResource SubHeaderTextBlockStyleMedium}"
+                                                Text="{Binding Description}"
+                                                TextAlignment="Left"
+                                                TextWrapping="NoWrap" />
+                                        </controls:AthensScrollViewer>
+
+                                        <!--  Time  -->
+                                        <TextBlock
+                                            Grid.Column="2"
+                                            Margin="30,0,0,0"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Center"
+                                            Style="{StaticResource RegularTextBlockStyleHuge}"
+                                            Text="{Binding TimeHappenedFormatted}"
+                                            TextAlignment="Right"
+                                            TextWrapping="NoWrap" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+
+                            <core:AthensHotkeyInput.VerticalScrollPrompts>
+                                <controls:ButtonPromptDataList>
+                                    <!--  Gamepad  -->
+                                    <controls:AthensPromptDataReference
+                                        DataReference="{StaticResource MedianPopupVerticalScrollGamepad}"
+                                        ShouldDisplayOverride="{Binding IsKeyboardFocusWithin, ElementName=EventsList}" />
+                                    <!--  Keyboard  -->
+                                    <controls:AthensPromptDataReference
+                                        DataReference="{StaticResource MedianPopupVerticalScrollUp}"
+                                        ShouldDisplayOverride="{Binding IsKeyboardFocusWithin, ElementName=EventsList}" />
+                                    <controls:AthensPromptDataReference
+                                        DataReference="{StaticResource MedianPopupVerticalScrollDown}"
+                                        ShouldDisplayOverride="{Binding IsKeyboardFocusWithin, ElementName=EventsList}" />
+                                </controls:ButtonPromptDataList>
+                            </core:AthensHotkeyInput.VerticalScrollPrompts>
+                        </ListBox>
+                    </controls:AthensNavWrapper>
+                </controls:AthensPanel>
+            </Grid>
+        </DataTemplate>
+
+    </Page.Resources>
+
+    <core:AthensHotkeyInput.PagePrompts>
+        <controls:ButtonPromptDataList>
+            <controls:AthensPromptDataReference DataReference="{StaticResource MedianPopupCancel}" />
+        </controls:ButtonPromptDataList>
+    </core:AthensHotkeyInput.PagePrompts>
+
+    <!--  Focusable as no other element in the page can take focus  -->
+    <controls:AthensPanel
+        Width="1000"
+        Height="700"
+        HorizontalAlignment="Center"
+        Focusable="True"
+        KeyboardNavigation.DirectionalNavigation="Contained"
+        ShowCloseButton="False">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="70" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!--  REGULAR MODE - SHOW GAME SUMMARY SECTION AND TITLE  -->
+            <TextBlock
+                Grid.Row="0"
+                Width="1000"
+                Style="{StaticResource OverlayTitleLarge}"
+                Text="{core:LocString STR_EDT_GAME_SUM}"
+                TextAlignment="Center"
+                TextWrapping="Wrap"
+                Visibility="{Binding IsGauntletMode, Converter={StaticResource FlippedBoolVisibility}}" />
+
+            <Rectangle
+                Grid.Row="0"
+                Width="970"
+                Height="2"
+                VerticalAlignment="Bottom"
+                Fill="{StaticResource DividerGradient}"
+                Visibility="{Binding IsGauntletMode, Converter={StaticResource FlippedBoolVisibility}}" />
+
+            <ContentPresenter
+                Grid.Row="1"
+                Content="{Binding}"
+                ContentTemplate="{StaticResource GameInformationSection}"
+                Visibility="{Binding IsGauntletMode, Converter={StaticResource FlippedBoolToVisibilityHidden}}" />
+
+
+            <!--  GAUNTLET MODE - SHOW GAME SUMMARY AND EVENTS IN TAB CONTROL  -->
+            <controls:AthensTabControl
+                Grid.Row="0"
+                Grid.RowSpan="2"
+                Background="Transparent"
+                SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                Visibility="{Binding IsGauntletMode, Converter={StaticResource BoolToVisibility}}">
+
+                <controls:AthensTabItem>
+                    <controls:AthensTabItem.Header>
+                        <TextBlock
+                            core:AthensAccessibility.NarrationText="{core:LocString STR_EDT_GAME_SUM}"
+                            Style="{StaticResource TabItemText}"
+                            Text="{core:LocString STR_EDT_GAME_SUM}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_EDT_GAME_SUM}" />
+                    </controls:AthensTabItem.Header>
+                    <ContentPresenter
+                        Content="{Binding}"
+                        ContentTemplate="{StaticResource GameInformationSection}" />
+                </controls:AthensTabItem>
+
+                <controls:AthensTabItem>
+                    <controls:AthensTabItem.Header>
+                        <TextBlock
+                            core:AthensAccessibility.NarrationText="{core:LocString STR_GAUNTLET_EVENT_UPCOMING}"
+                            Style="{StaticResource TabItemText}"
+                            Text="{core:LocString STR_GAUNTLET_EVENT_UPCOMING}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_GAUNTLET_EVENT_UPCOMING}" />
+                    </controls:AthensTabItem.Header>
+                    <ContentPresenter
+                        Content="{Binding}"
+                        ContentTemplate="{StaticResource GauntletEventsSection}" />
+                </controls:AthensTabItem>
+            </controls:AthensTabControl>
+
+            <Grid
+                Grid.Row="0"
+                Width="1000"
+                Height="auto"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Visibility="{Binding IsGauntletMode, Converter={StaticResource BoolToVisibility}}">
+                <controls:AthensButtonPrompt
+                    Grid.Row="1"
+                    Margin="20,2"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top">
+                    <controls:AthensKeyMappingData
+                        HotkeyDisplayNameOverride="{core:LocString STR_HK_FRONTEND_PREV_TAB}"
+                        InputCommand="uiGameSummaryPopupChangeTab(false)"
+                        InputContext="gameSummary"
+                        NarrationOrderPriority="65" />
+                </controls:AthensButtonPrompt>
+
+                <controls:AthensButtonPrompt
+                    Grid.Row="1"
+                    Margin="20,2"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top">
+                    <controls:AthensKeyMappingData
+                        HotkeyDisplayNameOverride="{core:LocString STR_HK_FRONTEND_NEXT_TAB}"
+                        InputCommand="uiGameSummaryPopupChangeTab(true)"
+                        InputContext="gameSummary"
+                        NarrationOrderPriority="66" />
+                </controls:AthensButtonPrompt>
+            </Grid>
+
+            <controls:GraphicButton
+                Grid.Row="2"
+                Margin="10"
+                Command="{Binding OnCloseButtonClick}"
+                Content="{core:LocString LocStringID=STR_SW_CLOSE}"
+                Focusable="False"
+                Style="{StaticResource MainMenuGraphicButton}"
+                Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}" />
+            <ItemsControl
+                Grid.Row="2"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Style="{StaticResource ButtonPromptList}" />
+        </Grid>
+    </controls:AthensPanel>
+</Page>

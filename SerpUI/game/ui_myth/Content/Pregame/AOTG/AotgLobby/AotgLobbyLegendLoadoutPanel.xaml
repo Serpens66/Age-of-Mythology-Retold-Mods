@@ -1,0 +1,665 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:AotgLobby="clr-namespace:athenswpf.Content.Pregame.AOTG.AotgLobby"
+    xmlns:aotg="clr-namespace:athenswpf.Content.Pregame.AOTG"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:metagame="clr-namespace:CoreUI.Metagame"
+    xmlns:pregame="clr-namespace:athenswpf.Content.Pregame">
+
+    <SolidColorBrush
+        x:Key="AotgGoldBorderBrush"
+        Color="#85642F" />
+
+    <SolidColorBrush
+        x:Key="AotgPanelBackground"
+        Color="#080808" />
+
+    <DropShadowEffect
+        x:Key="AotgLegendBlessingSlotGlowEffect"
+        BlurRadius="6"
+        Opacity="1"
+        ShadowDepth="0"
+        Color="Gold" />
+
+    <DropShadowEffect
+        x:Key="AotgLegendBlessingSelectorShadow"
+        BlurRadius="20"
+        Opacity="1"
+        ShadowDepth="0"
+        Color="Black" />
+
+
+    <!--  BasedOn="{StaticResource {x:Type ContentControl}}"  -->
+    <Style
+        x:Key="ContentButton"
+        BasedOn="{StaticResource ButtonSounds}"
+        TargetType="Button">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border
+                        Padding="{TemplateBinding Control.Padding}"
+                        Background="{TemplateBinding Panel.Background}"
+                        BorderBrush="{TemplateBinding Border.BorderBrush}"
+                        BorderThickness="{TemplateBinding Border.BorderThickness}"
+                        SnapsToDevicePixels="True">
+                        <ContentPresenter
+                            Content="{TemplateBinding Content}"
+                            ContentStringFormat="{TemplateBinding ContentStringFormat}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Focusable="False" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+    </Style>
+
+    <BitmapImage x:Key="AotgLegendLoadoutBackground" UriSource="/resources/front_end/Arena_of_the_Gods/Lobby/3BlessingLoadoutBackground.png" />
+
+    <DataTemplate
+        x:Key="AotgBlessingSlotSelectorPopupTemplate"
+        DataType="aotg:ArenaBlessingSlotViewModel">
+        <!--
+            Using a focus scope here allows the slot to maintain logical focus,
+            so its keyboard focus can be restored when the popup closes.
+        -->
+        <Grid
+            core:AthensHotkeyInput.BlockAdditionalPrompts="True"
+            core:AthensInput.DefaultFocus="{Binding ElementName=AvailableBlessingsWrapper}"
+            FocusManager.IsFocusScope="True">
+            <core:AthensHotkeyInput.PagePrompts>
+                <controls:ButtonPromptDataList>
+                    <controls:AthensPromptDataReference
+                        DataReference="{StaticResource BackPrompt}"
+                        HotkeyDisplayNameOverride="{core:LocString STR_SW_CLOSE}" />
+                </controls:ButtonPromptDataList>
+            </core:AthensHotkeyInput.PagePrompts>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="180" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!--  Drop shadow effect for popup  -->
+            <Border
+                Grid.RowSpan="3"
+                Margin="-4"
+                Background="{DynamicResource AotgPanelBackground}"
+                CornerRadius="10"
+                Effect="{DynamicResource AotgLegendBlessingSelectorShadow}" />
+
+            <!--  Bottom border line with downward arrow shape, inner and outer combined  -->
+            <Path
+                Grid.Row="2"
+                Margin="1,0,-1,-13"
+                Data="M 0,0 L 0,4 243,4 256,16 269,4 512,4 512,0 M 4,0 L 4,0 244,0 256,11 268,0 508,0"
+                Fill="{DynamicResource AotgPanelBackground}"
+                Stroke="{DynamicResource AotgGoldBorderBrush}"
+                StrokeThickness="2" />
+
+            <!--  Outer border around blessing information, open at the bottom  -->
+            <Border
+                Grid.Row="0"
+                Padding="2,2,2,0"
+                BorderBrush="{DynamicResource AotgGoldBorderBrush}"
+                BorderThickness="2,2,2,0">
+                <!--  Inner border around blessing information, open at the bottom where it connects to inner border for available blessings.  -->
+                <Border
+                    BorderBrush="{DynamicResource AotgGoldBorderBrush}"
+                    BorderThickness="2,2,2,0">
+                    <Grid MaxWidth="496">
+                        <Grid
+                            Margin="13,16,13,21"
+                            core:AthensAccessibility.NarrationType="None"
+                            DataContext="{Binding DataContext.LegendLoadout.FocusedBlessing, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type pregame:MainMenuSubPage}}}">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock
+                                x:Name="BlessingNameText"
+                                VerticalAlignment="Center"
+                                FontStyle="Normal"
+                                FontWeight="Bold"
+                                Foreground="White"
+                                Style="{StaticResource FlavorTextBlockStyleRegular}"
+                                Text="{Binding Blessing.Name}" />
+
+                            <ContentPresenter
+                                Grid.Column="1"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                Content="{Binding Blessing.Rarity}"
+                                ContentTemplate="{DynamicResource BlessingRarityDisplayName}"
+                                Focusable="False" />
+
+                            <controls:AthensScrollViewer
+                                Grid.Row="1"
+                                Grid.ColumnSpan="2"
+                                Margin="0,12,0,0"
+                                VerticalAlignment="Center"
+                                AutoScroll="Vertical"
+                                VerticalScrollBarVisibility="Hidden">
+                                <TextBlock
+                                    x:Name="BlessingDescriptionText"
+                                    FontStyle="Normal"
+                                    Foreground="White"
+                                    Style="{StaticResource FlavorTextBlockStyleRegular}"
+                                    Text="{Binding Blessing.Description, FallbackValue={core:LocString STR_AOTG_BLESSINGS_CLEAR_SLOT}}"
+                                    TextWrapping="Wrap" />
+                            </controls:AthensScrollViewer>
+
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Border>
+
+            <!--  Outer border around available blessings, only left and right  -->
+            <Border
+                x:Name="AvailableBlessingsWrapper"
+                Grid.Row="1"
+                Margin="0,-1"
+                Padding="2,0"
+                BorderBrush="{DynamicResource AotgGoldBorderBrush}"
+                BorderThickness="2,0">
+                <!--  Inner border around available blessings, open at the bottom where it connects to Path shape  -->
+                <Border
+                    Padding="10"
+                    BorderBrush="{DynamicResource AotgGoldBorderBrush}"
+                    BorderThickness="2,2,2,0">
+                    <Grid MaxHeight="500">
+                        <ScrollViewer VerticalScrollBarVisibility="Visible" VerticalAlignment="Stretch">
+                            <ItemsControl
+                            MaxWidth="496"
+                            HorizontalAlignment="Center"
+                            AlternationCount="{Binding DataContext.BlessingOptions.Count, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}"
+                            Focusable="False"
+                            ItemsSource="{Binding DataContext.BlessingOptions, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Columns="6" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.Style>
+                                    <Style TargetType="ItemsControl">
+                                        <Style.Triggers>
+                                            <DataTrigger 
+                                                Binding="{Binding ComputedVerticalScrollBarVisibility,  RelativeSource={RelativeSource AncestorType=ScrollViewer}}" 
+                                                Value="{x:Static Visibility.Visible}">
+                                                <Setter Property="Margin" Value="0,0,36,0"/>
+                                            </DataTrigger>
+                                            <DataTrigger 
+                                                Binding="{Binding ComputedVerticalScrollBarVisibility,  RelativeSource={RelativeSource AncestorType=ScrollViewer}}" 
+                                                Value="{x:Static Visibility.Collapsed}">
+                                                <Setter Property="Margin" Value="0,0,0,0"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ItemsControl.Style>
+                                <ItemsControl.ItemContainerStyle>
+                                    <Style TargetType="ContentPresenter">
+                                        <Style.Triggers>
+                                            <DataTrigger
+                                            Binding="{Binding IsAvailable}"
+                                            Value="False">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ItemsControl.ItemContainerStyle>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="AotgLobby:AotgBlessingOptionViewModel">
+                                        <Button
+                                        x:Name="Button"
+                                        Width="74"
+                                        Height="74"
+                                        Margin="3"
+                                        core:AthensAccessibility.NarrateControlName="True"
+                                        core:AthensAccessibility.NarrationText="{Binding NarrationText}"
+                                        core:MouseCommands.GotFocusCommand="{Binding SetLobbyLegendLoadoutPanelFocus}"
+                                        core:MouseCommands.MouseEnterCommand="{Binding SetLobbyLegendLoadoutPanelFocus}"
+                                        Command="{Binding DataContext.LegendLoadout.SelectCurrentFocusedBlessing, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type pregame:MainMenuSubPage}}}"
+                                        CommandParameter="{Binding DataContext, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type ItemsControl}}}"
+                                        Style="{StaticResource ContentButton}">
+                                            <Grid>
+                                                <Rectangle
+                                                x:Name="Image"
+                                                Margin="10"
+                                                Opacity="0.7">
+                                                    <Rectangle.Fill>
+                                                        <ImageBrush
+                                                        ImageSource="{Binding Blessing.IconPath}"
+                                                        Stretch="Uniform" />
+                                                    </Rectangle.Fill>
+                                                </Rectangle>
+
+                                                <ContentPresenter
+                                                x:Name="Rarity"
+                                                Margin="2"
+                                                Content="{Binding Blessing.Rarity, FallbackValue={x:Static metagame:ArenaBlessingRarity.Simple}}"
+                                                ContentTemplate="{DynamicResource BlessingRarityFrameExact}"
+                                                Focusable="False" />
+
+                                                <Border
+                                                x:Name="SelectionBorder"
+                                                BorderBrush="Transparent"
+                                                BorderThickness="2" />
+
+                                                <Border
+                                                x:Name="TutorialHighlight"
+                                                Margin="-4"
+                                                Style="{DynamicResource TutorialBreathingBorder}"
+                                                Visibility="Collapsed" />
+                                            </Grid>
+                                        </Button>
+
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger
+                                            Binding="{Binding IsEquippedInCurrentSlot}"
+                                            Value="True">
+                                                <!-- Set TabIndex so the equipped blessing wins against all the other ones for initial focus selection 
+                                                since we can't use DefaultFocus for ItemControl items -->
+                                                <Setter TargetName="Button" Property="TabIndex" Value="1"/>
+                                                <Setter TargetName="Image" Property="Opacity" Value="1" />
+                                                <Setter TargetName="SelectionBorder" Property="BorderBrush" Value="White" />
+                                            </DataTrigger>
+
+                                            <DataTrigger
+                                            Binding="{Binding Blessing}"
+                                            Value="{x:Null}">
+                                                <Setter TargetName="Image" Property="Fill" Value="{StaticResource BlockButtonBackground}" />
+                                            </DataTrigger>
+
+                                            <DataTrigger
+                                            Binding="{Binding Blessing, Converter={StaticResource NotNullToBool}}"
+                                            Value="True">
+                                                <Setter TargetName="Button" Property="core:Tutorial.InteractionConfig">
+                                                    <Setter.Value>
+                                                        <core:TutorialInteractionConfig>
+                                                            <core:TutorialInteraction
+                                                            ExpectedResult="NextSequenceStep"
+                                                            InteractionKind="Click">
+                                                                <core:TutorialCondition
+                                                                SequenceName="{x:Static core:TutorialData.Aotg_LabyrinthFtue_LobbyWithBlessings_Sequence}"
+                                                                StepName="{x:Static core:TutorialData.Aotg_LabyrinthFtue_LobbyWithBlessings_Step_EquipBlessing}" />
+                                                            </core:TutorialInteraction>
+                                                        </core:TutorialInteractionConfig>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </DataTrigger>
+
+                                            <MultiDataTrigger>
+                                                <!--  if only one blessing is equipped and we click this REMOVE button then go back with tutorial  -->
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding Blessing}" Value="{x:Null}" />
+                                                    <Condition Binding="{Binding DataContext.LegendLoadout.EquippedBlessings.Count, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type pregame:MainMenuSubPage}}}" Value="1" />
+                                                </MultiDataTrigger.Conditions>
+
+                                                <Setter TargetName="Button" Property="core:Tutorial.InteractionConfig">
+                                                    <Setter.Value>
+                                                        <core:TutorialInteractionConfig>
+                                                            <core:TutorialInteraction
+                                                            ExpectedResult="SetSpecificStep"
+                                                            InteractionKind="Click"
+                                                            SpecificStepName="{x:Static core:TutorialData.Aotg_LabyrinthFtue_LobbyWithBlessings_Step_BlessingSlot}">
+                                                                <core:TutorialCondition SequenceName="{x:Static core:TutorialData.Aotg_LabyrinthFtue_LobbyWithBlessings_Sequence}" />
+                                                            </core:TutorialInteraction>
+                                                        </core:TutorialInteractionConfig>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </MultiDataTrigger>
+
+                                            <DataTrigger Value="True">
+                                                <DataTrigger.Binding>
+                                                    <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                                        <Binding />
+                                                        <Binding
+                                                        Path="DataContext.LegendLoadout.FocusedBlessing"
+                                                        RelativeSource="{RelativeSource FindAncestor,
+                                                                                        AncestorType={x:Type pregame:MainMenuSubPage}}" />
+                                                    </MultiBinding>
+                                                </DataTrigger.Binding>
+
+                                                <Setter TargetName="Rarity" Property="Effect" Value="{DynamicResource AotgLegendBlessingSlotGlowEffect}" />
+                                            </DataTrigger>
+
+                                            <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                                                <Setter TargetName="TutorialHighlight" Property="core:Tutorial.VisibilityConfig">
+                                                    <Setter.Value>
+                                                        <core:TutorialVisibilityConfig>
+                                                            <core:TutorialCondition
+                                                            SequenceName="{x:Static core:TutorialData.Aotg_LabyrinthFtue_LobbyWithBlessings_Sequence}"
+                                                            StepName="{x:Static core:TutorialData.Aotg_LabyrinthFtue_LobbyWithBlessings_Step_EquipBlessing}" />
+                                                        </core:TutorialVisibilityConfig>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Trigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+            </Border>
+        </Grid>
+
+        <DataTemplate.Triggers>
+            <!--  This condition is true when an empty blessing slot is clicked and no (more) blessings are available / all are occupied elsewhere  -->
+            <DataTrigger
+                Binding="{Binding DataContext.FocusedBlessing, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}"
+                Value="{x:Null}">
+                <Setter TargetName="AvailableBlessingsWrapper" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="BlessingNameText" Property="Text" Value="{core:LocString STR_AOTG_BLESSINGS_UNAVAILABLE}" />
+                <Setter TargetName="BlessingDescriptionText" Property="Text" Value="{core:LocString STR_AOTG_BLESSINGS_UNAVAILABLE_HELP}" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <DataTemplate
+        x:Key="AotgLobbyLegendLoadoutPanel"
+        DataType="{x:Type AotgLobby:AotgLegendLoadoutViewModel}">
+
+        <Grid Margin="40,0">
+            <!--  Rectangle with Stretch="Uniform" is inconsistent between C# and C++, using Viewbox to accomplish the same thing  -->
+            <Viewbox
+                Margin="-125,0,-75,100"
+                VerticalAlignment="Bottom"
+                Stretch="Uniform"
+                Visibility="{Binding IsLegendPortraitVisible, Converter={StaticResource BoolToVisibility}}">
+                <Image Source="/resources/front_end/Arena_of_the_Gods/Kastor_Legend_Portrait.png" />
+            </Viewbox>
+
+            <Grid
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom">
+
+                <Image
+                    Width="410.5"
+                    Height="213"
+                    Margin="-7.5,-57.5,-7.5,-7.5"
+                    Source="{DynamicResource AotgLegendLoadoutBackground}"
+                    Stretch="Uniform" />
+
+                <TextBlock
+                    x:Name="BlessingsHeader"
+                    Margin="0,-37.5,0,0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Style="{StaticResource OverlayTitle}"
+                    Text="{core:LocString STR_AOTG_BLESSINGS}" />
+
+                <ItemsControl
+                    x:Name="Loadout"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    AlternationCount="3"
+                    Focusable="False"
+                    ItemsSource="{Binding BlessingSlots}">
+
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="3" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type aotg:ArenaBlessingSlotViewModel}">
+                            <Grid
+                                x:Name="SlotGrid"
+                                Margin="7.5,0">
+                                <Button
+                                    x:Name="Button"
+                                    Width="{Binding ActualHeight, RelativeSource={RelativeSource Self}}"
+                                    Height="110"
+                                    core:AthensAccessibility.NarrateControlName="True"
+                                    core:AthensAccessibility.NarrationText="{Binding NarrationText}"
+                                    core:AthensHotkeyInput.DeferFocusCycle="True"
+                                    Command="{Binding DataContext.LegendLoadout.ToggleBlessingSelector, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type pregame:MainMenuSubPage}}}"
+                                    CommandParameter="{Binding}"
+                                    Style="{DynamicResource ContentButton}"
+                                    ToolTipService.ShowDuration="999999999"
+                                    ToolTip="{Binding Blessing}">
+                                    <core:Tutorial.InteractionConfig>
+                                        <core:TutorialInteractionConfig>
+                                            <core:TutorialInteraction
+                                                ExpectedResult="NextSequenceStep"
+                                                InteractionKind="Click">
+                                                <core:TutorialCondition
+                                                    SequenceName="{x:Static core:TutorialData.Aotg_LabyrinthFtue_LobbyWithBlessings_Sequence}"
+                                                    StepName="{x:Static core:TutorialData.Aotg_LabyrinthFtue_LobbyWithBlessings_Step_BlessingSlot}" />
+                                            </core:TutorialInteraction>
+                                        </core:TutorialInteractionConfig>
+                                    </core:Tutorial.InteractionConfig>
+
+                                    <!--  Overrides Style PagePrompts with basic SelectPrompt that says "Select"  -->
+                                    <core:AthensHotkeyInput.PagePrompts>
+                                        <controls:ButtonPromptDataList>
+                                            <controls:AthensPromptDataReference
+                                                DataReference="{StaticResource SelectPrompt}"
+                                                HotkeyDisplayNameOverride="{core:LocString STR_HK_AOTG_SELECT_BLESSING}" />
+                                        </controls:ButtonPromptDataList>
+                                    </core:AthensHotkeyInput.PagePrompts>
+
+                                    <Grid>
+                                        <Rectangle
+                                            x:Name="BackgroundGlow"
+                                            Width="276"
+                                            Height="276"
+                                            Margin="-100"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Fill="{DynamicResource VictoryDefeatPopup_RewardGlow}"
+                                            IsHitTestVisible="False"
+                                            RenderTransformOrigin="0.5, 0.5"
+                                            Visibility="{Binding IsFilled, Converter={StaticResource BoolToVisibility}}">
+                                            <Rectangle.RenderTransform>
+                                                <RotateTransform Angle="0" />
+                                            </Rectangle.RenderTransform>
+                                        </Rectangle>
+
+                                        <Rectangle Fill="{DynamicResource ArenaBlessingBackground}" />
+
+                                        <Image
+                                            Margin="16"
+                                            Source="{Binding Blessing.IconPath}" />
+
+                                        <ContentPresenter
+                                            Margin="9"
+                                            Content="{Binding Blessing.Rarity}"
+                                            ContentTemplate="{DynamicResource BlessingRarityFrameExact}" />
+
+                                        <Rectangle
+                                            x:Name="Frame"
+                                            Fill="{DynamicResource ArenaBlessingsAssignFrame}" />
+
+                                        <Border
+                                            x:Name="TutorialHighlight"
+                                            Margin="-2"
+                                            Style="{DynamicResource TutorialBreathingBorder}"
+                                            Visibility="Collapsed" />
+                                    </Grid>
+                                </Button>
+
+                                <Popup
+                                    x:Name="BlessingSelectorContainer"
+                                    core:AthensHotkeyInput.CycleFocusBackward="{Binding ElementName=Button}"
+                                    core:AthensNavigation.PopupFocusOnOpen="True"
+                                    core:KeyCommands.CancelKeyDownCommand="{x:Static core:AthensHotkeyInput.CycleFocusBackwardOnKey}"
+                                    core:KeyCommands.ShouldHandleKeyDownCommand="True"
+                                    AllowsTransparency="True"
+                                    ClipToBounds="False"
+                                    HorizontalOffset="-200"
+                                    IsOpen="{Binding IsSelectorPopupOpen}"
+                                    Placement="Bottom"
+                                    PlacementTarget="{Binding ElementName=Button}"
+                                    StaysOpen="False"
+                                    VerticalOffset="-10">
+                                    <ContentPresenter
+                                        x:Name="BlessingSelectorContent"
+                                        Canvas.Top="{Binding ActualHeight, ElementName=BlessingSelectorContent, Converter={StaticResource Multiply}, ConverterParameter=-1}"
+                                        Margin="0,0,0,12"
+                                        ClipToBounds="False"
+                                        Content="{Binding}"
+                                        ContentTemplate="{DynamicResource AotgBlessingSlotSelectorPopupTemplate}"
+                                        Focusable="False"
+                                        KeyboardNavigation.DirectionalNavigation="Contained"
+                                        KeyboardNavigation.TabNavigation="Contained"
+                                        SnapsToDevicePixels="True" />
+                                </Popup>
+                            </Grid>
+
+                            <DataTemplate.Triggers>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsChanged}" Value="True" />
+                                        <Condition Binding="{Binding IsSelectorPopupOpen}" Value="False" />
+                                        <Condition Binding="{Binding IsFilled}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
+                                    <MultiDataTrigger.EnterActions>
+                                        <core:AthensSoundAction SoundSet="AotgBlessingEquip" />
+                                    </MultiDataTrigger.EnterActions>
+                                </MultiDataTrigger>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsChanged}" Value="True" />
+                                        <Condition Binding="{Binding IsSelectorPopupOpen}" Value="False" />
+                                        <Condition Binding="{Binding IsFilled}" Value="False" />
+                                    </MultiDataTrigger.Conditions>
+                                    <MultiDataTrigger.EnterActions>
+                                        <core:AthensSoundAction SoundSet="AotgBlessingUnequip" />
+                                    </MultiDataTrigger.EnterActions>
+                                </MultiDataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding IsSelectorPopupOpen}"
+                                    Value="True">
+                                    <DataTrigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="BlessingSelectorContent"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    From="0"
+                                                    To="1"
+                                                    Duration="0:00:00.250" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.EnterActions>
+                                </DataTrigger>
+
+                                <DataTrigger Value="True">
+                                    <DataTrigger.Binding>
+                                        <MultiBinding Converter="{StaticResource BooleanOrConverter}">
+                                            <Binding Path="IsSelectorPopupOpen" />
+                                            <Binding
+                                                ElementName="Button"
+                                                Path="IsFocused" />
+                                            <Binding
+                                                ElementName="Button"
+                                                Path="IsMouseOver" />
+                                        </MultiBinding>
+                                    </DataTrigger.Binding>
+
+                                    <Setter TargetName="Frame" Property="Effect" Value="{DynamicResource AotgLegendBlessingSlotGlowEffect}" />
+                                    <Setter TargetName="TutorialHighlight" Property="BorderThickness" Value="0" />
+                                </DataTrigger>
+
+                                <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                                    <Setter TargetName="TutorialHighlight" Property="core:Tutorial.VisibilityConfig">
+                                        <Setter.Value>
+                                            <core:TutorialVisibilityConfig>
+                                                <core:TutorialCondition
+                                                    SequenceName="{x:Static core:TutorialData.Aotg_LabyrinthFtue_LobbyWithBlessings_Sequence}"
+                                                    StepName="{x:Static core:TutorialData.Aotg_LabyrinthFtue_LobbyWithBlessings_Step_BlessingSlot}" />
+                                            </core:TutorialVisibilityConfig>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Trigger>
+
+                                <EventTrigger RoutedEvent="Loaded">
+                                    <BeginStoryboard>
+                                        <Storyboard RepeatBehavior="Forever">
+                                            <DoubleAnimation
+                                                Storyboard.TargetName="BackgroundGlow"
+                                                Storyboard.TargetProperty="(RenderTransform).(RotateTransform.Angle)"
+                                                From="0"
+                                                To="360"
+                                                Duration="0:00:25.000" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </EventTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!--  a darkener that also disables clicks. Enabled in data triggers.  -->
+                <Rectangle
+                    x:Name="LoadoutDarkener"
+                    Fill="Black"
+                    IsHitTestVisible="True"
+                    Opacity="0.6"
+                    Visibility="Collapsed" />
+
+                <Canvas>
+                    <Border
+                        MaxWidth="500"
+                        Margin="38,-50,0,0">
+                        <Border.RenderTransform>
+                            <TranslateTransform X="{Binding ActualWidth, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Grid}, Converter={StaticResource Multiply}, ConverterParameter=-0.5}" Y="{Binding ActualHeight, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Grid}, Converter={StaticResource Multiply}, ConverterParameter=-0.5}" />
+                        </Border.RenderTransform>
+
+                        <core:Tutorial.VisibilityConfig>
+                            <core:TutorialVisibilityConfig>
+                                <core:TutorialCondition
+                                    SequenceName="{x:Static core:TutorialData.Aotg_LabyrinthFtue_LobbyWithBlessings_Sequence}"
+                                    StepName="{x:Static core:TutorialData.Aotg_LabyrinthFtue_LobbyWithBlessings_Step_BlessingSlot}" />
+                            </core:TutorialVisibilityConfig>
+                        </core:Tutorial.VisibilityConfig>
+
+                        <Grid Background="#1A1A1A">
+                            <ContentControl Template="{StaticResource TutorialTooltipFrame}" />
+
+                            <Rectangle
+                                Width="40"
+                                Height="30"
+                                Margin="0,0,0,-24"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Bottom"
+                                Fill="{StaticResource TutorialTooltipArrow}"
+                                RenderTransformOrigin="0.5,0.5" />
+
+                            <StackPanel Margin="32">
+                                <TextBlock
+                                    Style="{StaticResource RegularTextBlockStyleHuge}"
+                                    Text="{core:LocString STR_AOTG_TUTO_07}"
+                                    TextAlignment="Center"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Canvas>
+            </Grid>
+        </Grid>
+
+        <DataTemplate.Triggers>
+            <DataTrigger
+                Binding="{Binding AvailableBlessingOptionsCount}"
+                Value="0">
+                <Setter TargetName="BlessingsHeader" Property="Foreground" Value="#616161" />
+                <Setter TargetName="LoadoutDarkener" Property="Visibility" Value="Visible" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+</ResourceDictionary>

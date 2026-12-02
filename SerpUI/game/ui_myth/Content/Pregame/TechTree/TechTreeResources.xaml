@@ -1,0 +1,551 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:techTree="clr-namespace:athenswpf.Content.Pregame.TechTree">
+
+    <ControlTemplate
+        x:Key="AthensTechTreeNodeVisual"
+        TargetType="{x:Type techTree:TechTreeNodeVisual}">
+
+        <ControlTemplate.Resources>
+            <Storyboard x:Key="HighlightOn">
+                <DoubleAnimation
+                    EasingFunction="{StaticResource SineEaseIn}"
+                    Storyboard.TargetName="Background_Hover"
+                    Storyboard.TargetProperty="Opacity"
+                    To="0.75"
+                    Duration="0:0:0.100" />
+            </Storyboard>
+
+            <Storyboard x:Key="HighlightOff">
+                <DoubleAnimation
+                    EasingFunction="{StaticResource SineEaseOut}"
+                    Storyboard.TargetName="Background_Hover"
+                    Storyboard.TargetProperty="Opacity"
+                    To="0"
+                    Duration="0:0:0.250" />
+            </Storyboard>
+
+            <Storyboard x:Key="FocusOff">
+                <DoubleAnimation
+                    EasingFunction="{StaticResource SineEaseOut}"
+                    Storyboard.TargetName="Background_Focus"
+                    Storyboard.TargetProperty="Opacity"
+                    To="0"
+                    Duration="0:0:0.250" />
+            </Storyboard>
+
+            <Storyboard x:Key="FocusOn">
+                <DoubleAnimation
+                    EasingFunction="{StaticResource SineEaseOut}"
+                    Storyboard.TargetName="Background_Focus"
+                    Storyboard.TargetProperty="Opacity"
+                    To="1"
+                    Duration="0:0:0.150" />
+            </Storyboard>
+
+        </ControlTemplate.Resources>
+
+        <Grid x:Name="ContentArea">
+            <Rectangle
+                x:Name="Background_Focus"
+                Margin="-12"
+                Fill="{DynamicResource FocusGlow}"
+                Opacity="0" />
+
+            <Rectangle
+                x:Name="Background_Hover"
+                Margin="-12"
+                Fill="{DynamicResource FocusGlow}"
+                Opacity="0" />
+
+            <ContentPresenter />
+        </Grid>
+
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Trigger.EnterActions>
+                    <BeginStoryboard Storyboard="{StaticResource HighlightOn}" />
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <BeginStoryboard Storyboard="{StaticResource HighlightOff}" />
+                </Trigger.ExitActions>
+            </Trigger>
+
+
+            <Trigger Property="core:AthensNavigation.HasNavigationFocus" Value="True">
+                <Trigger.EnterActions>
+                    <BeginStoryboard Storyboard="{StaticResource FocusOn}" />
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <BeginStoryboard Storyboard="{StaticResource FocusOff}" />
+                </Trigger.ExitActions>
+            </Trigger>
+
+        </ControlTemplate.Triggers>
+
+    </ControlTemplate>
+
+    <Style TargetType="{x:Type techTree:TechTreeNodeVisual}">
+        <Setter Property="Template" Value="{StaticResource AthensTechTreeNodeVisual}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    </Style>
+
+    <DataTemplate DataType="{x:Type techTree:TechTreeNode}">
+        <techTree:TechTreeNodeVisual
+            ToolTip="{Binding Tooltip}"
+            ToolTipService.ShowDuration="999999999">
+            <Grid>
+                <Image
+                    Grid.Column="0"
+                    Margin="4"
+                    HorizontalAlignment="Left"
+                    core:Image.AlphaBlendColor="{Binding DataContext.PlayerColor, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type techTree:TechTreePageBase}}}"
+                    Source="{Binding Icon}"
+                    Stretch="Uniform" />
+
+                <Grid Margin="-6">
+                    <Rectangle
+                        Fill="{DynamicResource TechTreeIconBorder_Unit}"
+                        Visibility="{Binding NodeType, Converter={StaticResource EnumToVisibility}, ConverterParameter=Unit}" />
+
+                    <Rectangle
+                        Fill="{DynamicResource TechTreeIconBorder_God}"
+                        Visibility="{Binding NodeType, Converter={StaticResource EnumToVisibility}, ConverterParameter=God}" />
+
+                    <Rectangle
+                        Fill="{DynamicResource TechTreeIconBorder_Improvement}"
+                        Visibility="{Binding NodeType, Converter={StaticResource EnumToVisibility}, ConverterParameter=Improvement}" />
+
+                    <Rectangle
+                        Fill="{DynamicResource TechTreeIconBorder_GodPower}"
+                        Visibility="{Binding NodeType, Converter={StaticResource EnumToVisibility}, ConverterParameter=GodPower}" />
+
+                    <Rectangle
+                        Fill="{DynamicResource TechTreeIconBorder_Building}"
+                        Visibility="{Binding NodeType, Converter={StaticResource EnumToVisibility}, ConverterParameter=Building}" />
+
+                    <Rectangle
+                        Fill="{DynamicResource TechTreeIconBorder_MythUnit}"
+                        Visibility="{Binding NodeType, Converter={StaticResource EnumToVisibility}, ConverterParameter=MythUnit}" />
+
+                    <Rectangle
+                        Fill="{DynamicResource TechTreeIconBorder_HeroUnit}"
+                        Visibility="{Binding NodeType, Converter={StaticResource EnumToVisibility}, ConverterParameter=HeroUnit}" />
+                </Grid>
+            </Grid>
+
+        </techTree:TechTreeNodeVisual>
+    </DataTemplate>
+
+    <DataTemplate
+        x:Key="AgeRow"
+        DataType="{x:Type techTree:TechTreeAge}">
+        <Grid>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="110" />
+                <ColumnDefinition Width="650" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+
+            <!--  Age Header  -->
+            <Grid
+                x:Name="AgeHeader"
+                Grid.RowSpan="2"
+                Grid.Column="0"
+                Background="Transparent"
+                FocusVisualStyle="{x:Null}"
+                Focusable="True"
+                ToolTipService.ShowDuration="999999999"
+                ToolTip="{Binding Age}">
+
+                <Grid
+                    Width="100"
+                    Height="100">
+                    <Ellipse Margin="10">
+                        <Ellipse.Fill>
+                            <ImageBrush ImageSource="{Binding Age.Icon}" />
+                        </Ellipse.Fill>
+                    </Ellipse>
+
+                    <Rectangle Fill="{DynamicResource TechTreeAgeIconFrame}" />
+
+                    <Rectangle
+                        x:Name="HeaderHover"
+                        Margin="-14"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Fill="{DynamicResource FocusGlowRound}"
+                        Opacity="0" />
+                    <Rectangle
+                        x:Name="HeaderFocus"
+                        Margin="-14"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Fill="{DynamicResource FocusGlowRound}"
+                        Opacity="0" />
+                </Grid>
+            </Grid>
+
+            <!--  Bonuses  -->
+            <ItemsControl
+                Grid.Column="1"
+                Margin="12,6,6,6"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                AlternationCount="2"
+                Focusable="False"
+                ItemsSource="{Binding Bonuses}"
+                ScrollViewer.CanContentScroll="False">
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type techTree:TechTreeBonusTrack}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+
+                            <Grid
+                                x:Name="MinorGodPortrait"
+                                Grid.Column="0"
+                                Width="100"
+                                Height="100"
+                                FocusVisualStyle="{x:Null}"
+                                Focusable="True"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{Binding MinorGod}"
+                                Visibility="{Binding MinorGod, Converter={StaticResource NotNullToVisibility}}">
+
+                                <Image
+                                    Margin="7"
+                                    Source="{Binding MinorGod.IconSmall}"
+                                    Stretch="UniformToFill" />
+
+                                <Rectangle Fill="{DynamicResource TechTreeIconBorder_God}" />
+
+                                <Rectangle
+                                    x:Name="GodHover"
+                                    Margin="-10"
+                                    Fill="{DynamicResource FocusGlow}"
+                                    Opacity="0" />
+                                <Rectangle
+                                    x:Name="GodFocus"
+                                    Margin="-10"
+                                    Fill="{DynamicResource FocusGlow}"
+                                    Opacity="0" />
+                            </Grid>
+
+                            <ItemsControl
+                                Grid.Column="1"
+                                Margin="6"
+                                HorizontalAlignment="Left"
+                                Focusable="False"
+                                ItemsSource="{Binding Technologies}"
+                                ScrollViewer.CanContentScroll="False">
+
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+
+                                <ItemsControl.ItemContainerStyle>
+                                    <Style TargetType="ContentPresenter">
+                                        <Setter Property="Width" Value="{Binding Width}" />
+                                        <Setter Property="Height" Value="{Binding Height}" />
+                                        <Setter Property="Margin" Value="3" />
+                                    </Style>
+                                </ItemsControl.ItemContainerStyle>
+                            </ItemsControl>
+                        </Grid>
+                        <DataTemplate.Triggers>
+                            <Trigger SourceName="MinorGodPortrait" Property="IsMouseOver" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <BeginStoryboard.Storyboard>
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    EasingFunction="{StaticResource SineEaseIn}"
+                                                    Storyboard.TargetName="GodHover"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    To="0.75"
+                                                    Duration="0:0:0.100" />
+                                            </Storyboard>
+                                        </BeginStoryboard.Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <BeginStoryboard.Storyboard>
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    EasingFunction="{StaticResource SineEaseOut}"
+                                                    Storyboard.TargetName="GodHover"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    To="0"
+                                                    Duration="0:0:0.250" />
+                                            </Storyboard>
+                                        </BeginStoryboard.Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger SourceName="MinorGodPortrait" Property="core:AthensNavigation.HasNavigationFocus" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <BeginStoryboard.Storyboard>
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    EasingFunction="{StaticResource SineEaseIn}"
+                                                    Storyboard.TargetName="GodFocus"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    To="0.75"
+                                                    Duration="0:0:0.100" />
+                                            </Storyboard>
+                                        </BeginStoryboard.Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <BeginStoryboard.Storyboard>
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    EasingFunction="{StaticResource SineEaseOut}"
+                                                    Storyboard.TargetName="GodFocus"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    To="0"
+                                                    Duration="0:0:0.250" />
+                                            </Storyboard>
+                                        </BeginStoryboard.Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </DataTemplate.Triggers>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!--  Technologies  -->
+            <ItemsControl
+                Grid.Column="2"
+                Margin="6"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                Focusable="False"
+                ItemsSource="{Binding Technologies}"
+                ScrollViewer.CanContentScroll="False">
+
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <Grid />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemContainerStyle>
+                    <Style TargetType="ContentPresenter">
+                        <Setter Property="Margin" Value="{Binding Margin}" />
+                        <Setter Property="Width" Value="{Binding Width}" />
+                        <Setter Property="Height" Value="{Binding Height}" />
+                        <Setter Property="HorizontalAlignment" Value="Left" />
+                        <Setter Property="VerticalAlignment" Value="Top" />
+                    </Style>
+                </ItemsControl.ItemContainerStyle>
+            </ItemsControl>
+        </Grid>
+        <DataTemplate.Triggers>
+            <Trigger SourceName="AgeHeader" Property="IsMouseOver" Value="True">
+                <Trigger.EnterActions>
+                    <BeginStoryboard>
+                        <BeginStoryboard.Storyboard>
+                            <Storyboard>
+                                <DoubleAnimation
+                                    EasingFunction="{StaticResource SineEaseIn}"
+                                    Storyboard.TargetName="HeaderHover"
+                                    Storyboard.TargetProperty="Opacity"
+                                    To="0.75"
+                                    Duration="0:0:0.100" />
+                            </Storyboard>
+                        </BeginStoryboard.Storyboard>
+                    </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <BeginStoryboard>
+                        <BeginStoryboard.Storyboard>
+                            <Storyboard>
+                                <DoubleAnimation
+                                    EasingFunction="{StaticResource SineEaseOut}"
+                                    Storyboard.TargetName="HeaderHover"
+                                    Storyboard.TargetProperty="Opacity"
+                                    To="0"
+                                    Duration="0:0:0.250" />
+                            </Storyboard>
+                        </BeginStoryboard.Storyboard>
+                    </BeginStoryboard>
+                </Trigger.ExitActions>
+            </Trigger>
+            <Trigger SourceName="AgeHeader" Property="core:AthensNavigation.HasNavigationFocus" Value="True">
+                <Trigger.EnterActions>
+                    <BeginStoryboard>
+                        <BeginStoryboard.Storyboard>
+                            <Storyboard>
+                                <DoubleAnimation
+                                    EasingFunction="{StaticResource SineEaseIn}"
+                                    Storyboard.TargetName="HeaderFocus"
+                                    Storyboard.TargetProperty="Opacity"
+                                    To="0.75"
+                                    Duration="0:0:0.100" />
+                            </Storyboard>
+                        </BeginStoryboard.Storyboard>
+                    </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <BeginStoryboard>
+                        <BeginStoryboard.Storyboard>
+                            <Storyboard>
+                                <DoubleAnimation
+                                    EasingFunction="{StaticResource SineEaseOut}"
+                                    Storyboard.TargetName="HeaderFocus"
+                                    Storyboard.TargetProperty="Opacity"
+                                    To="0"
+                                    Duration="0:0:0.250" />
+                            </Storyboard>
+                        </BeginStoryboard.Storyboard>
+                    </BeginStoryboard>
+                </Trigger.ExitActions>
+            </Trigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <Style
+        x:Key="TechTreePageStyle"
+        TargetType="{x:Type techTree:TechTreePageBase}">
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="KeyboardNavigation.DirectionalNavigation" Value="Contained" />
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type techTree:TechTreePageBase}">
+
+                    <Grid
+                        x:Name="TechTreePageGrid"
+                        Margin="20,-6,40,0"
+                        VerticalAlignment="Stretch">
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="224" />
+                            <RowDefinition Height="224" />
+                            <RowDefinition Height="224" />
+                        </Grid.RowDefinitions>
+
+                        <Rectangle
+                            Grid.Row="0"
+                            Height="12"
+                            Margin="8,0,0,-8"
+                            VerticalAlignment="Bottom"
+                            Fill="{DynamicResource TechTreeDivider}" />
+
+                        <Rectangle
+                            Grid.Row="1"
+                            Height="12"
+                            Margin="8,0,0,-8"
+                            VerticalAlignment="Bottom"
+                            Fill="{DynamicResource TechTreeDivider}" />
+
+                        <Rectangle
+                            Grid.Row="2"
+                            Height="12"
+                            Margin="8,0,0,-8"
+                            VerticalAlignment="Bottom"
+                            Fill="{DynamicResource TechTreeDivider}" />
+
+                        <ContentPresenter
+                            Grid.RowSpan="4"
+                            Width="110"
+                            Margin="0,14"
+                            HorizontalAlignment="Left"
+                            ContentTemplate="{DynamicResource OrnateFrame}" />
+
+                        <!--  Age Rows  -->
+                        <ContentPresenter
+                            Grid.Row="0"
+                            Content="{Binding Ages[0], RelativeSource={RelativeSource AncestorType={x:Type techTree:TechTreePageBase}}}"
+                            ContentTemplate="{StaticResource AgeRow}" />
+
+                        <ContentPresenter
+                            Grid.Row="1"
+                            Content="{Binding Ages[1], RelativeSource={RelativeSource AncestorType={x:Type techTree:TechTreePageBase}}}"
+                            ContentTemplate="{StaticResource AgeRow}" />
+
+                        <ContentPresenter
+                            Grid.Row="2"
+                            Content="{Binding Ages[2], RelativeSource={RelativeSource AncestorType={x:Type techTree:TechTreePageBase}}}"
+                            ContentTemplate="{StaticResource AgeRow}" />
+
+                        <ContentPresenter
+                            Grid.Row="3"
+                            Content="{Binding Ages[3], RelativeSource={RelativeSource AncestorType={x:Type techTree:TechTreePageBase}}}"
+                            ContentTemplate="{StaticResource AgeRow}" />
+
+                        <!--  Name referenced in code. Update connections once tech tree content has loaded.  -->
+                        <ItemsControl
+                            x:Name="ConnectionsArea"
+                            Focusable="False"
+                            IsHitTestVisible="False"
+                            ItemsSource="{Binding Connections, RelativeSource={RelativeSource AncestorType={x:Type techTree:TechTreePageBase}}}"
+                            ScrollViewer.CanContentScroll="False">
+
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <Canvas />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+
+                            <ItemsControl.ItemContainerStyle>
+                                <Style TargetType="ContentPresenter">
+                                    <Setter Property="Canvas.Left" Value="{Binding From.X}" />
+                                    <Setter Property="Canvas.Top" Value="{Binding Y}" />
+                                    <Setter Property="Width" Value="{Binding Width}" />
+                                    <Setter Property="Height" Value="{Binding Height}" />
+                                    <Setter Property="MinWidth" Value="32" />
+                                </Style>
+                            </ItemsControl.ItemContainerStyle>
+
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type techTree:TechTreeConnection}">
+                                    <Grid>
+                                        <Rectangle
+                                            Margin="-2,-1,-2,-1"
+                                            Fill="{DynamicResource TechTreeConnectorCurved}"
+                                            Visibility="{Binding IsCurved, Converter={StaticResource BoolToVisibility}}" />
+
+                                        <Rectangle
+                                            Width="4"
+                                            Margin="-32,-1,0,-1"
+                                            Fill="{DynamicResource TechTreeConnectorStraight}"
+                                            Visibility="{Binding IsStraight, Converter={StaticResource BoolToVisibility}}" />
+
+                                        <Rectangle
+                                            Margin="-2,-8,-2,-17"
+                                            Fill="{DynamicResource TechTreeConnectorInverted}"
+                                            Visibility="{Binding IsInverted, Converter={StaticResource BoolToVisibility}}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                    </Grid>
+
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style
+        BasedOn="{StaticResource TechTreePageStyle}"
+        TargetType="{x:Type techTree:TechTreePageBase}" />
+
+</ResourceDictionary>

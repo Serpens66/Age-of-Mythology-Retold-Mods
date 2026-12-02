@@ -1,0 +1,172 @@
+﻿<local:MainMenuSubPage x:Class="athenswpf.Content.Pregame.MainMenu_NewsContentPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:athenswpf.Content.Pregame"
+      xmlns:core="clr-namespace:CoreUI" xmlns:controls="clr-namespace:athenswpf.Controls"
+      mc:Ignorable="d" 
+      d:DesignHeight="910" d:DesignWidth="1920"
+      Title="MainMenu_NewsContentPage">
+
+    <Grid>
+        
+        <!--News-->
+        <controls:AthensPanel Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" Width="400" Height="500" Margin="50,0,0,100">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="40" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="50" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Style="{StaticResource MainHeaderTextBlockStyle}" Foreground="White" Text="{core:LocString LocStringID=STR_SW_NEWS}"/>
+
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="30"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="NewsNextPageButtonClick" Grid.Column="2" Style="{StaticResource ArrowButton}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Button x:Name="NewsPrevPageButtonClick" Grid.Column="0" Style="{StaticResource ArrowButton}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Button.RenderTransform>
+                            <ScaleTransform ScaleX="-1" />
+                        </Button.RenderTransform>
+                    </Button>
+
+                    <Grid Grid.Column="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="40"/>
+                        </Grid.RowDefinitions>
+
+                        <!--Content-->
+                        <ScrollViewer Grid.Row="0" Margin="10" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Image Height="150" Visibility="Collapsed"/>
+                                <TextBlock Style="{StaticResource RegularTextBlockStyleMedium}" Foreground="White">
+                                    <TextBlock.Text>
+                                        Dearest Age Community — 
+                                        Shannon Loftis here, head of World’s Edge studio, writing on the eve of the launch of Age of Empires IV. I literally can’t find the words to describe my emotions on this occasion. So many paths converged to bring us here to the most important moment (so far) in Age of Empires history.  
+                                        24 years ago, a group of passionate gamers in Texas wanted to create a real-time strategy game with the depth of Civilization and the smoothness of Warcraft, wrapped in the mantle of human history. Age of Empires was the result.  With the game launched, the team knew there was so much more they could achieve with what they had created. I remember a friend of mine from that team telling me how amazing it was working on version II — the team, the creative vision, and the fuel from a well-received game energized the Ensemble team to do their best work. You could say they — boomed — and created what many consider to be the seminal original game in the series, Age of Empires II: The Age of Kings. The Ensemble team extended the Age franchise with Age of Mythology, and completed Age of Empires production with Age of Empires III.
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!--Radio Buttons-->
+                        <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <RadioButton x:Name="NewsRadioButton1" GroupName="Newspanel" IsChecked="True" />
+                            <RadioButton x:Name="NewsRadioButton2" GroupName="Newspanel"/>
+                            <RadioButton x:Name="NewsRadioButton3" GroupName="Newspanel"/>
+                            <RadioButton x:Name="NewsRadioButton4" GroupName="Newspanel"/>
+                            <RadioButton x:Name="NewsRadioButton5" GroupName="Newspanel"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+
+                <controls:GraphicButton x:Name="NewsButtonClick" Grid.Row="2" Style="{StaticResource MainMenuGraphicButton}" Content="{core:LocString LocStringID=STR_SW_VIEW}" ToolTipService.ShowDuration="999999999" ToolTip="{core:LocString LocStringID=STR_VIEW_TOOLTIP}"/>
+            </Grid>
+        </controls:AthensPanel>
+
+        <!--Event-->
+        <controls:AthensPanel HorizontalAlignment="Left" VerticalAlignment="Center" Width="400" Height="500" Margin="500,0,0,100">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="40" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="50" />
+                </Grid.RowDefinitions>
+
+                <!--Background-->
+                <TextBlock Grid.Row="0" Style="{StaticResource MainHeaderTextBlockStyle}" Foreground="White" Text="{core:LocString LocStringID=STR_SW_EVENTS}"/>
+
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="30"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="EventNextPageButtonClick" Grid.Column="2" Style="{StaticResource ArrowButton}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Button x:Name="EventPrevPageButtonClick" Grid.Column="0" Style="{StaticResource ArrowButton}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Button.RenderTransform>
+                            <ScaleTransform ScaleX="-1" />
+                        </Button.RenderTransform>
+                    </Button>
+
+                    <Grid Grid.Column="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="40"/>
+                        </Grid.RowDefinitions>
+
+                        <!--Content-->
+                        <ScrollViewer Grid.Row="0" Margin="10" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Image Height="150" Visibility="Collapsed"/>
+                                <TextBlock Style="{StaticResource RegularTextBlockStyleMedium}" Foreground="White">
+                                    <TextBlock.Text>
+                                        Dearest Age Community — 
+                                    Shannon Loftis here, head of World’s Edge studio, writing on the eve of the launch of Age of Empires IV. I literally can’t find the words to describe my emotions on this occasion. So many paths converged to bring us here to the most important moment (so far) in Age of Empires history.  
+                                    24 years ago, a group of passionate gamers in Texas wanted to create a real-time strategy game with the depth of Civilization and the smoothness of Warcraft, wrapped in the mantle of human history. Age of Empires was the result.  With the game launched, the team knew there was so much more they could achieve with what they had created. I remember a friend of mine from that team telling me how amazing it was working on version II — the team, the creative vision, and the fuel from a well-received game energized the Ensemble team to do their best work. You could say they — boomed — and created what many consider to be the seminal original game in the series, Age of Empires II: The Age of Kings. The Ensemble team extended the Age franchise with Age of Mythology, and completed Age of Empires production with Age of Empires III.
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!--Radio Button-->
+                        <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <RadioButton x:Name="EventRadioButton1" GroupName="Eventspanel" IsChecked="True" />
+                            <RadioButton x:Name="EventRadioButton2" GroupName="Eventspanel"/>
+                            <RadioButton x:Name="EventRadioButton3" GroupName="Eventspanel"/>
+                            <RadioButton x:Name="EventRadioButton4" GroupName="Eventspanel"/>
+                            <RadioButton x:Name="EventRadioButton5" GroupName="Eventspanel"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+
+                <controls:GraphicButton x:Name="EventButtonClick" Grid.Row="2" Style="{StaticResource MainMenuGraphicButton}" Content="{core:LocString LocStringID=STR_SW_VIEW}" ToolTipService.ShowDuration="999999999" ToolTip="{core:LocString LocStringID=STR_VIEW_TOOLTIP}"/>
+            </Grid>
+        </controls:AthensPanel>
+
+        <!--Platform Buttons-->
+        <controls:AthensPanel HorizontalAlignment="Left" VerticalAlignment="Bottom" Width="400" Height="100" Margin="50,0,0,50">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="40" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Style="{StaticResource SmallHeaderTextBlockStyle}" Foreground="White" Text="{core:LocString LocStringID=STR_PLATFORMPANEL}"/>
+
+                <!--Content-->
+                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Button x:Name="SocialFBButtonClick" Style="{StaticResource CircularButton}" Margin="5,0,0,0" ToolTipService.ShowDuration="999999999" ToolTip="{core:LocString LocStringID=STR_URL_FB}">
+                        <Image Source="/resources/main_menu_ui/social_fb.png"/>
+                    </Button>
+                    <Button x:Name="SocialINSTAButtonClick" Style="{StaticResource CircularButton}" Margin="5,0,0,0" ToolTipService.ShowDuration="999999999" ToolTip="{core:LocString LocStringID=STR_URL_INSTA}">
+                        <Image Source="/resources/main_menu_ui/social_insta.png"/>
+                    </Button>
+                    <Button x:Name="SocialTWITTERButtonClick" Style="{StaticResource CircularButton}" Margin="5,0,0,0" ToolTipService.ShowDuration="999999999" ToolTip="{core:LocString LocStringID=STR_URLSTR_URL_TWITTER_INSTA}">
+                        <Image Source="/resources/main_menu_ui/social_twitter.png"/>
+                    </Button>
+                    <Button x:Name="SocialYTButtonClick" Style="{StaticResource CircularButton}" Margin="5,0,0,0" ToolTipService.ShowDuration="999999999" ToolTip="{core:LocString LocStringID=STR_URL_YT}">
+                        <Image Source="/resources/main_menu_ui/social_yt.png"/>
+                    </Button>
+                    <Button x:Name="SocialDISButtonClick" Style="{StaticResource CircularButton}" Margin="5,0,0,0" ToolTipService.ShowDuration="999999999" ToolTip="{core:LocString LocStringID=STR_URL_DIS}">
+                        <Image Source="/resources/main_menu_ui/social_dis.png"/>
+                    </Button>
+                    <Button x:Name="SocialINFOButtonClick" Style="{StaticResource CircularButton}" Margin="5,0,0,0" ToolTipService.ShowDuration="999999999" ToolTip="{core:LocString LocStringID=STR_URL_INFO}">
+                        <Image Source="/resources/main_menu_ui/social_info.png"/>
+                    </Button>
+                    <Button x:Name="SocialBUGButtonClick" Style="{StaticResource CircularButton}" Margin="5,0,0,0" ToolTipService.ShowDuration="999999999" ToolTip="{core:LocString LocStringID=STR_URL_BUG}">
+                        <Image Source="/resources/main_menu_ui/social_bug.png"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </controls:AthensPanel>
+    </Grid>
+</local:MainMenuSubPage>

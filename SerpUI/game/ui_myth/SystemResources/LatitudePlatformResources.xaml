@@ -1,0 +1,37 @@
+﻿<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:core="clr-namespace:CoreUI">
+    
+    <!--  Latitude override for the 'View Platform Profile' button  -->
+    <ImageBrush x:Key="LatitudeProfileButtonBackground" ImageSource="/resources/latitude/Button_PlayStation_Off.png"/>
+    <ImageBrush x:Key="LatitudeProfileButtonBackground_Hover" ImageSource="/resources/latitude/Button_PlayStation_On.png"/>
+
+    <Style
+        x:Key="ViewPlatformProfileButton"
+        BasedOn="{StaticResource ViewPlatformProfileButton}"
+        TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="{StaticResource LatitudeProfileButtonBackground}" />
+        <Setter Property="Foreground" Value="{StaticResource LatitudeProfileButtonBackground_Hover}" />
+        <Setter Property="core:AthensAccessibility.NarrationText" Value="{core:LocString STR_VIEW_PROFILE}" />
+        <Setter Property="ToolTipService.ShowDuration" Value="999999999" />
+        <Setter Property="ToolTip" Value="{core:LocString STR_VIEW_PROFILE}" />
+    </Style>
+
+    <!-- In-Text player icons for latitude -->
+    <Style x:Key="TextPlatformIconLatitude" TargetType="Image">
+        <Setter Property="Source" Value="/resources/latitude/PlayStation.png"/>
+        <Setter Property="core:AthensAccessibility.NarrationText" Value=""/>
+    </Style>
+
+    <Style x:Key="TextPlatformIconSteam" TargetType="Image">
+        <Setter Property="Source" Value="/resources/front_end/Profiles/world.png"/>
+        <Setter Property="core:AthensAccessibility.NarrationText" Value=""/>
+    </Style>
+
+    <Style x:Key="TextPlatformIconXbox" TargetType="Image">
+        <Setter Property="Source" Value="/resources/latitude/generic_controller_platform.png"/>
+        <Setter Property="core:AthensAccessibility.NarrationText" Value=""/>
+    </Style>
+
+</ResourceDictionary>

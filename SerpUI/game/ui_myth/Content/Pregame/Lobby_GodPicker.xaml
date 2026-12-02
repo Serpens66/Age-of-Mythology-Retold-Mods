@@ -1,0 +1,455 @@
+﻿<local:MainMenuSubPage
+    x:Class="athenswpf.Content.Pregame.God_Picker"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:collections="clr-namespace:System.Collections;assembly=mscorlib"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:athenswpf.Content.Pregame"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:metagame="clr-namespace:CoreUI.Metagame"
+    Title="{core:LocString LocStringID=STR_SELECT_PANTHEON}"
+    core:AthensHotkeyInput.VerticalScrollHotkey="{Binding ElementName=GodDescriptionScroller}"
+    core:AthensInput.DefaultFocus="{Binding ElementName=GodSelection}"
+    d:DataContext="{d:DesignInstance local:AthensGodPickerViewModel,
+                                     IsDesignTimeCreatable=True}"
+    d:DesignHeight="900"
+    d:DesignWidth="1920"
+    mc:Ignorable="d">
+
+    <local:MainMenuSubPage.Resources>
+        <ResourceDictionary>
+            <ImageBrush x:Key="GodsPagePortraitMulti" ImageSource="/resources/front_end/GodsPage/Gods_Portrait_Window_Multi.png"/>
+        </ResourceDictionary>
+    </local:MainMenuSubPage.Resources>
+
+    <local:MainMenuSubPage.BackgroundContent>
+        <Grid>
+            <Rectangle Fill="{DynamicResource LobbyBackgroundFill}" />
+            <Rectangle Fill="{DynamicResource LobbyBackgroundTrim}" />
+        </Grid>
+    </local:MainMenuSubPage.BackgroundContent>
+
+    <local:MainMenuSubPage.FooterContent>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="1000" />
+            </Grid.ColumnDefinitions>
+
+            <Grid
+                Grid.Column="1"
+                Margin="0,0,0,10"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Bottom"
+                Focusable="False"
+                Visibility="{Binding LastInputType, Source={x:Static core:AthensInput.Current}, Converter={StaticResource EnumToVisibility}, ConverterParameter=Mouse}">
+
+                <controls:GraphicButton
+                    Width="400"
+                    Command="{Binding Apply}"
+                    Content="{Binding ApplyButtonLabel}"
+                    IsEnabled="{Binding CanApplyGods}"
+                    Style="{StaticResource MainMenuGreenGraphicButton}" />
+
+                <controls:GraphicButton
+                    Width="400"
+                    Command="{Binding StoreButton}"
+                    Content="{Binding StoreButtonText}"
+                    IsEnabled="{Binding StoreButtonEnabled}"
+                    Style="{StaticResource MainMenuGreenGraphicButton}"
+                    ToolTipService.ShowDuration="999999999"
+                    ToolTip="{Binding StoreButtonDesc}"
+                    Visibility="{Binding CanShowStoreButton, Converter={StaticResource BoolToVisibility}}"/>
+            </Grid>
+        </Grid>
+    </local:MainMenuSubPage.FooterContent>
+
+    <core:AthensHotkeyInput.PagePrompts>
+        <controls:ButtonPromptDataList>
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{Binding ApplyButtonLabel}"
+                InputCommand="uiFrontendGodPickerConfirmSelection()"
+                InputContext="godpicker"
+                ShouldDisplayOverride="{Binding CanApplyGods}"/>
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{Binding StoreButtonText}"
+                InputCommand="uiFrontendGodPickerConfirmSelection()"
+                InputContext="godpicker"
+                ShouldDisplayOverride="{Binding CanShowStoreButton}" />
+
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{core:LocString STR_GOD_CHANGE_MAJOR_GOD_PORTRAIT}"
+                InputCommand="uiFrontendGodPickerNextGodPortrait(true)"
+                InputContext="godpicker">
+                <controls:AthensKeyMappingData.ShouldDisplayOverride>
+                    <MultiBinding Converter="{StaticResource BooleanAndConverter}">
+                        <Binding
+                            Converter="{StaticResource IsNullToBool}"
+                            Path="SelectedMinorGod" />
+                        <Binding
+                            Converter="{StaticResource NotNullToBool}"
+                            Path="SelectedGod" />
+                        <Binding Path="SelectedGod.PortraitSelection.AllowPortraitSelection" />
+                    </MultiBinding>
+                </controls:AthensKeyMappingData.ShouldDisplayOverride>
+            </controls:AthensKeyMappingData>
+
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{core:LocString STR_GOD_CHANGE_MINOR_GOD_PORTRAIT}"
+                InputCommand="uiFrontendGodPickerNextGodPortrait(true)"
+                InputContext="godpicker">
+                <controls:AthensKeyMappingData.ShouldDisplayOverride>
+                    <MultiBinding Converter="{StaticResource BooleanAndConverter}">
+                        <Binding
+                            Converter="{StaticResource NotNullToBool}"
+                            Path="SelectedMinorGod" />
+                        <Binding Path="SelectedMinorGod.PortraitSelection.AllowPortraitSelection" />
+                    </MultiBinding>
+                </controls:AthensKeyMappingData.ShouldDisplayOverride>
+            </controls:AthensKeyMappingData>
+
+            <controls:AthensPromptDataReference DataReference="{StaticResource BackPrompt}" />
+        </controls:ButtonPromptDataList>
+    </core:AthensHotkeyInput.PagePrompts>
+
+    <Grid
+        MaxWidth="1920"
+        MaxHeight="900"
+        Margin="30,25,30,15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="480" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="680" />
+        </Grid.ColumnDefinitions>
+
+        <!--  Message if no god is selected  -->
+        <Grid
+            Grid.Column="1"
+            Grid.ColumnSpan="2"
+            Visibility="{Binding SelectedGod, Converter={StaticResource NullToVisibility}}">
+            <TextBlock
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Style="{StaticResource MainHeaderTextBlockStyle}"
+                Text="{core:LocString LocStringID=STR_SELECT_PANTHEON}" />
+        </Grid>
+
+        <!--  God artwork and description  -->
+        <Grid
+            Grid.Column="1"
+            Visibility="{Binding SelectedGod, Converter={StaticResource NotNullToVisibility}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <!--  Title  -->
+            <Grid
+                Grid.Row="0"
+                Grid.Column="1"
+                Margin="20,-16,20,0"
+                HorizontalAlignment="Stretch">
+                <Grid Width="Auto">
+                    <Rectangle
+                        Height="120"
+                        Margin="60,0"
+                        HorizontalAlignment="Stretch"
+                        Fill="{DynamicResource GodsPageNamePlate}" />
+
+                    <Grid HorizontalAlignment="Left">
+                        <RepeatButton
+                            Margin="0"
+                            Command="{Binding PreviousGod}"
+                            Focusable="False"
+                            IsEnabled="{Binding CanCycleGods}"
+                            Style="{StaticResource GodsArrowLeftButton}" />
+                        <!--  Accessed via Hotkey  -->
+                        <controls:AthensButtonPrompt
+                            Margin="0,0,10,0"
+                            IsEnabled="{Binding CanCycleGods}"
+                            ShowHotkeyName="False">
+                            <controls:AthensKeyMappingData
+                                InputCommand="uiFrontendGodPickerCycleGod(false)"
+                                InputContext="godpicker"
+                                ShouldDisplayOverride="{Binding CanCycleGods}" />
+                        </controls:AthensButtonPrompt>
+                    </Grid>
+
+                    <Grid
+                        MinWidth="300"
+                        Margin="100,0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        IsHitTestVisible="False">
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock
+                            Grid.Row="0"
+                            Margin="0,-5"
+                            HorizontalAlignment="Center"
+                            core:TextFormatting.Casing="UpperCase"
+                            Style="{StaticResource OverlayTitle}"
+                            Text="{Binding SelectedGod.DisplayName}"
+                            TextAlignment="Center" />
+
+                        <TextBlock
+                            Grid.Row="1"
+                            HorizontalAlignment="Center"
+                            core:TextFormatting.Casing="UpperCase"
+                            FontWeight="Normal"
+                            Foreground="{StaticResource OverlayTitleGradient}"
+                            Style="{StaticResource PopupMsgTextSmallBlockStyle}"
+                            Text="{Binding SelectedGod.Title}"
+                            TextAlignment="Center" />
+                    </Grid>
+
+                    <Grid HorizontalAlignment="Right">
+                        <RepeatButton
+                            Margin="0"
+                            Command="{Binding NextGod}"
+                            Focusable="False"
+                            IsEnabled="{Binding CanCycleGods}"
+                            Style="{StaticResource GodsArrowRightButton}" />
+                        <!--  Accessed via Hotkey  -->
+                        <controls:AthensButtonPrompt
+                            Margin="10,0,0,0"
+                            IsEnabled="{Binding CanCycleGods}"
+                            ShowHotkeyName="False">
+                            <controls:AthensKeyMappingData
+                                InputCommand="uiFrontendGodPickerCycleGod(true)"
+                                InputContext="godpicker"
+                                ShouldDisplayOverride="{Binding CanCycleGods}" />
+                        </controls:AthensButtonPrompt>
+                    </Grid>
+
+                </Grid>
+            </Grid>
+
+            <!--  God Cards  -->
+
+            <Rectangle
+                Grid.Row="1"
+                Grid.Column="1"
+                Width="512"
+                Height="643"
+                Margin="80,-40,80,-20"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Fill="{DynamicResource GodsPagePortraitMulti}"
+                Visibility="{Binding CanCycleGods, Converter={StaticResource BoolToVisibility}}" />
+
+
+            <Grid
+                Grid.Row="1"
+                Grid.Column="1"
+                Margin="80,-40,80,-20">
+                <Image
+                    Width="460"
+                    Height="578"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Source="{Binding SelectedGod.BreakoutPortrait}" />
+
+                <Button
+                    Width="48"
+                    Height="48"
+                    Margin="80,42,10,80"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Command="{Binding SelectedGod.PortraitSelection.ToggleNext}"
+                    Style="{StaticResource CycleGodPortraitsButton}"
+                    ToolTipService.ShowDuration="999999999"
+                    ToolTip="{core:LocString STR_GOD_CHANGE_MAJOR_GOD_PORTRAIT}"
+                    Visibility="{Binding SelectedGod.PortraitSelection.AllowPortraitSelection, Converter={StaticResource BoolToVisibility}}" />
+
+                <Grid
+                    Margin="0,0,0,30"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Focusable="False"
+                    IsHitTestVisible="False"
+                    Visibility="{Binding UnlocksLoaded, Source={x:Static metagame:AthensSocialDataCache.Current}, Converter={StaticResource FlippedBoolVisibility}}">
+                    <Rectangle
+                        Width="400"
+                        Height="40">
+                        <Rectangle.Fill>
+                            <LinearGradientBrush StartPoint="0,1" EndPoint="1,1">
+                                <GradientStop Offset="0" Color="#00000000" />
+                                <GradientStop Offset="0.30" Color="#EE000000" />
+                                <GradientStop Offset="0.70" Color="#EE000000" />
+                                <GradientStop Offset="1.0" Color="#00000000" />
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                    <ContentControl
+                        HorizontalAlignment="Center"
+                        ContentTemplate="{StaticResource LoadingPortraitSpinnerTemplate}"
+                        Visibility="Visible" />
+                </Grid>
+            </Grid>
+
+            <!--  Info  -->
+
+            <Grid
+                Grid.Row="2"
+                Grid.Column="1"
+                Height="270"
+                Margin="40,0">
+
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrame}" />
+
+                <!--  Name is referenced in code, to allow scrolling via hotkey  -->
+                <ScrollViewer
+                    x:Name="GodDescriptionScroller"
+                    Margin="8"
+                    core:AthensHotkeyInput.AcceptsHotkeyCommands="{Binding ShowingAnyPopup, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type core:AthensWindow}}, Converter={StaticResource BoolInversion}}"
+                    core:AthensHotkeyInput.HotkeyScrollBehaviour="Line"
+					VerticalScrollBarVisibility="Auto"
+                    Focusable="False">
+                    <TextBlock
+                        Margin="0,0,20,0"
+                        HorizontalAlignment="Stretch"
+                        Style="{StaticResource DetailContents}"
+                        Text="{Binding SelectedGod.Description}" />
+                    <core:AthensHotkeyInput.VerticalScrollPrompts>
+                        <controls:ButtonPromptDataList>
+                            <!--  Gampad  -->
+                            <controls:AthensPromptDataReference DataReference="{StaticResource FrontendVerticalScrollGamepad}" />
+                            <!--  Keyboard  -->
+                            <controls:AthensPromptDataReference DataReference="{StaticResource FrontendVerticalScrollUp}" />
+                            <controls:AthensPromptDataReference DataReference="{StaticResource FrontendVerticalScrollDown}" />
+                        </controls:ButtonPromptDataList>
+                    </core:AthensHotkeyInput.VerticalScrollPrompts>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+
+        <!--  Tech Tree  -->
+        <Grid
+            Grid.Column="2"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            core:AthensHotkeyInput.CanFocusCycleWithMouse="True"
+            core:AthensHotkeyInput.CycleFocusBackward="{Binding ElementName=GodSelection}"
+            Visibility="{Binding SelectedGod, Converter={StaticResource NotNullToVisibility}}">
+            <core:AthensHotkeyInput.PagePrompts>
+                <controls:ButtonPromptDataList>
+                    <!-- Focus Toggle: Gamepad -->
+                    <controls:AthensKeyMappingData
+                        HotkeyDisplayNameOverride="{core:LocString STR_HK_GODPICKER_FOCUS_GODS}"
+                        InputCommand="uiFrontendGenericCycleFocusBackward(false)"
+                        InputContext="godpicker" />
+                    <!-- Focus Toggle : Keyboard -->
+                    <controls:AthensKeyMappingData
+                        HotkeyDisplayNameOverride="{core:LocString STR_HK_GODPICKER_FOCUS_GODS}"
+                        InputCommand="uiFrontendGenericCycleFocusForward(true)"
+                        InputContext="godpicker" />
+                </controls:ButtonPromptDataList>
+            </core:AthensHotkeyInput.PagePrompts>
+            <Frame
+                x:Name="TechTreeDisplay"
+                VerticalAlignment="Stretch"
+                core:AthensHotkeyInput.AcceptsHotkeyCommands="{Binding ShowingAnyPopup, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type core:AthensWindow}}, Converter={StaticResource BoolInversion}}"
+                core:AthensInput.HandleFocusOnContentChanged="True"
+                Content="{Binding GodPickerContent}"
+                Focusable="False"
+                KeyboardNavigation.DirectionalNavigation="Contained" />
+            <Rectangle Style="{StaticResource ShadeRegionOnNotFocusWithin}" />
+        </Grid>
+
+        <!--  Selector  -->
+        <Grid
+            x:Name="GodSelection"
+            core:AthensHotkeyInput.AcceptsHotkeyCommands="{Binding ShowingAnyPopup, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type core:AthensWindow}}, Converter={StaticResource BoolInversion}}"
+            core:AthensHotkeyInput.CanFocusCycleWithMouse="True"
+            core:AthensHotkeyInput.CycleFocusForward="{Binding ElementName=TechTreeDisplay}"
+            FocusManager.IsFocusScope="True"
+            KeyboardNavigation.DirectionalNavigation="Contained">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <core:AthensHotkeyInput.PagePrompts>
+                <controls:ButtonPromptDataList>
+                    <!--  Focus Toggle: Gamepad  -->
+                    <controls:AthensKeyMappingData
+                        HotkeyDisplayNameOverride="{core:LocString STR_HK_GODPICKER_FOCUS_TECH_TREE}"
+                        InputCommand="uiFrontendGenericCycleFocusForward(false)"
+                        InputContext="godpicker" />
+                    <!--  Focus Toggle: Keyboard  -->
+                    <controls:AthensKeyMappingData
+                        HotkeyDisplayNameOverride="{core:LocString STR_HK_GODPICKER_FOCUS_TECH_TREE}"
+                        InputCommand="uiFrontendGenericCycleFocusForward(true)"
+                        InputContext="godpicker" />
+                </controls:ButtonPromptDataList>
+            </core:AthensHotkeyInput.PagePrompts>
+            
+            <ContentPresenter
+                Grid.Row="0"
+                Grid.RowSpan="2"
+                ContentTemplate="{DynamicResource OrnateFrame}" />
+
+            <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+            <ContentPresenter
+                Grid.Row="1"
+                ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+            <Grid Margin="20,20,20,3">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <CheckBox
+                    Grid.Row="0"
+                    Margin="0"
+                    core:AthensAccessibility.NarrateActualValue="True"
+                    Content="{core:LocString LocStringID=STR_GOD_SELECT_RANDOM_ALL}"
+                    IsChecked="{Binding IsRandomAll}"
+                    Style="{StaticResource ToggleLeft}" />
+                <CheckBox
+                    Grid.Row="1"
+                    Margin="0"
+                    core:AthensAccessibility.NarrateActualValue="True"
+                    Content="{core:LocString LocStringID=STR_GOD_SELECT_CUSTOM_SELECTION}"
+                    IsChecked="{Binding IsRandomCustom}"
+                    Style="{StaticResource ToggleLeft}" />
+            </Grid>
+
+                <controls:MultiSelectListBox
+                    x:Name="Selector"
+                Grid.Row="2"
+                    ItemsSource="{Binding Gods}"
+                    KeyboardNavigation.DirectionalNavigation="Local"
+                    MultiSelect="{Binding IsRandomCustom}"
+                    SelectedValues="{Binding SelectedGods}"
+                    Style="{StaticResource GodPickerList}">
+                    <core:AthensHotkeyInput.PagePrompts>
+                        <controls:ButtonPromptDataList>
+                            <controls:AthensPromptDataReference
+                                DataReference="{StaticResource SelectPrompt}"
+                                ShouldDisplayOverride="{Binding IsRandomCustom}" />
+                        </controls:ButtonPromptDataList>
+                    </core:AthensHotkeyInput.PagePrompts>
+                    <ListBox.GroupStyle>
+                        <GroupStyle
+                            ContainerStyle="{StaticResource GodPickerGroupItem}"
+                            Panel="{StaticResource GodPickerGroupPanel}" />
+                    </ListBox.GroupStyle>
+                </controls:MultiSelectListBox>
+            <Rectangle
+                Grid.RowSpan="3"
+                Style="{StaticResource ShadeRegionOnNotFocusWithin}" />
+        </Grid>
+    </Grid>
+
+</local:MainMenuSubPage>

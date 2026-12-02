@@ -38,6 +38,12 @@ Check the exact material and variant the model uses.
 
 ## UI, localization and hotkeys
 
+- See [UI layout overrides](#ui-layout-overrides) for a pregame screen and
+  in-game HUD example from Mythic UI.
+- Follow the actual resource reference for layout or icon changes.
+  [No Formation](<../No Formation/game/data/gameplay/proto_unit_command_mods.xml>)
+  demonstrates custom command icon paths and supplies the images in its own
+  `game/ui_myth/mod_icons/` tree.
 - The CryBar guide's older Hoplite icon example points to a PNG in
   `UIResources.bar`. On 19.17020, the listed member is
   `resources/greek/player_color/units/hoplite_icon.dds` in both
@@ -47,10 +53,6 @@ Check the exact material and variant the model uses.
   root. Verify the actual mod override in the relevant texture modes. The
   19.14612 notes confirm god portrait overrides after the DDS transition.
   [Official DDS override fix](https://www.ageofempires.com/?p=136064)
-- `UI.bar` contains XAML layouts and styles. Follow the actual resource
-  reference for layout or icon changes. [No Formation](<../No Formation/game/data/gameplay/proto_unit_command_mods.xml>)
-  demonstrates custom command icon paths and provides the images in its own
-  `game/ui_myth/mod_icons/` tree. This is an authored example.
 - UI text resolves through string IDs. Use the language directory and
   `stringmods.txt` for small localization changes. The 19.16313 notes
   describe English history entries under `game/data/strings/English/history/`,
@@ -60,6 +62,135 @@ Check the exact material and variant the model uses.
   actions. Test the relevant input and UI mode.
   [Official history support](https://www.ageofempires.com/?p=136228) ·
   [Grid hotkey fix](https://www.ageofempires.com/?p=136331)
+
+### UI layout overrides
+
+The installed archive is `game/ui/UI.bar`. Its logical root is
+`game/ui_myth/`. Export the target XAML from the installed build and mirror
+its logical path inside the [local mod](Mod_Workflow.md#package-and-activate).
+For example, the archive member `Content/Pregame/Mods_BrowseMods.xaml`
+belongs at `<ModName>/game/ui_myth/Content/Pregame/Mods_BrowseMods.xaml`.
+Start with the complete current file and edit the affected controls in place.
+Keep the existing `x:Class`, names referenced elsewhere, resource keys and
+bindings that the other controls use.
+
+**Example, statically compared with Steam 23996698 / Retold 19.17020.**
+The local [Mythic UI package](Sources.md#workspace-sources) ships four
+whole-file XAML overrides under `game/ui_myth/content/`. Its filenames are
+lowercase. Use the installed archive's spelling for a new override.
+
+| Shipped member in `UI.bar` | What the Mythic UI override illustrates |
+| --- | --- |
+| `Content/Pregame/Mods_BrowseMods.xaml` | Adds only height and font size to the `ModTagDropdown` and the search `PreviewTextBox` in the comparison. The tag and search bindings, `CurrentPageItems` and `DisplayLoadingGraphics` match the installed file. |
+| `Content/InGame/HUD_MouseResources.xaml` | Reorganizes the mouse HUD through resource dictionaries, grid placement, styles and templates. It defines a `CommandPanelAlternate` style and references it from the same dictionary. |
+| `Content/InGame/HUD_AlternativeMouseResources.xaml` | Rearranges the alternative mouse HUD's resource counters. An image style uses a `DataTrigger` on `UnitPanel.PlayerCivName` to select `/resources/in_game/res_favor_zeus.png`, which the package supplies under `game/ui_myth/resources/in_game/`. |
+| `Content/InGame/GameSummaryPopup.xaml` | Reworks the rules grid with label and value text blocks. For example, it binds a value to `SelectedVictoryConditionString`, which is also present in the installed UI. |
+
+Trace image URIs separately from the layouts. Mythic UI ships
+`resources/in_game/res_panel/res_food.png` under both `game/ui_myth/`
+(136 × 56) and `game/ui_myth_4k/` (272 × 112). The installed
+`ResourceFoodFrame` still uses a PNG URI, while both installed texture caches
+contain `resources/in_game/res_panel/res_food.dds`. This comparison
+establishes the paths and files. Which texture takes precedence on this build
+needs a game test in both texture modes.
+
+For the Mod Manager, the installed target is
+`Content/Pregame/Mods_ModManager.xaml`. It binds the list to `DisplayedItems`
+and the selected item to `HighlightedMod`. Mythic UI supplies the neighboring
+Browser screen only. The Manager's refresh behavior and whether an override
+loads on first opening remain open.
+
+On Steam 23996698 / Retold 19.17020 the Manager enables
+`core:AthensInput.HandleFocusWithinList` on `ModList`. SerpUI's experimental
+override binds that setting to the inverse of `AthensInput.Current.IsInMouseMode`
+using the same source and converter already used on this page. The change
+addresses a possible focus-driven scroll reset. The list still receives
+`DisplayedItems` from the game, so the effect of replacing or clearing that
+collection remains open. This override was checked statically.
+
+**Additive UI changes and priority.** The installed `UI.bar` explicitly
+includes shared dictionaries such as `Content/Pregame/ModResources.xaml`.
+A dictionary can supply resources to the XAML that references it. A mod
+still needs a reference from a loaded layout or dictionary to use a new
+dictionary. The checked archive, loose UI files and CryBar guide provide
+no evidence of automatic discovery of `*_mods.xaml` files or of merging
+controls from two overrides of the same layout. Additive `stringmods.txt`
+can change UI strings referenced by ID. [CryBar additive modding guide](https://github.com/CryShana/CryBarEditor/blob/main/Documentation/Modding.md#additive-modding-method)
+
+[SerpUI](../SerpUI/info.txt) and Mythic UI 308410 share the four paths in the
+table above on 19.17020. SerpUI's stock-based Browser override includes the
+filter sizing attributes from the inspected Mythic UI package. Mod priority
+selects the whole file at each shared path. This is a static path comparison.
+[Official mod priority guide](https://support.ageofempires.com/hc/en-us/articles/29922620916756-What-does-the-mod-Priority-represent-Myth-Retold)
+
+**Hover tooltip duration, statically checked on 19.17020.** In
+`UI.bar/Content/InGame/HUD_MouseResources.xaml`, the age button binds
+`ProgressionAndGodAbilities.AgeToolTip` without a duration (line 4631).
+The alternative mouse HUD uses the same binding (line 492). Each of the 24
+command-grid buttons in the standard mouse HUD sets
+`ToolTipService.ShowDuration="30000"` (lines 7374–7650). SerpUI uses
+`999999999` milliseconds for the supported XAML hover tooltips, following the
+shipped world-twist tooltip in `Content/Pregame/LobbyResources.xaml` (line 1033).
+In-game hover and dismissal still need verification.
+
+The world tooltip instead uses a `Popup` bound to `ShowWorldTooltip`
+(`HUD_MouseResources.xaml`, lines 8806–8812).
+`Content/Pregame/Settings.xaml` binds `OptionTooltipWorldDispTime` to the
+entry for the world tooltip's delay (lines 2412–2425).
+Whether `tooltipUIHideTime` in `game/config/game.cfg` controls the world
+popup's lifetime remains open.
+
+**Verification.** Use a fresh game session with the local override enabled.
+A temporary, visible change on the target screen can establish that the game
+loads the file before testing the intended change. Check the relevant HUD
+layout or menu controls and inspect `mythlog.txt` for loading errors. After a
+game update, compare with the new stock XAML and reapply the relevant edits.
+The Mythic UI comparison above was static. It establishes how the package
+is built, and runtime behavior still needs to be verified.
+
+#### SerpUI god power tooltips
+
+On Steam 23996698 / Retold 19.17020 the four regular god power buttons in both
+mouse HUD files bind their tooltip to the button model's `ToolTip`. SerpUI's
+overrides render that value through a `ContentPresenter` and add a block of
+base stats for the 16 powers in `god_powers/greek.godpowers`. The generated
+resource matches icon URIs and localized power titles that identify a Greek
+power in the stock data. When variants share a title ID and icon, the block
+explicitly identifies the figures as the standard power's base values. The
+stock HUD also binds `Cost`, `HasCost` and `PowerCompletion` directly to the
+button model. Bindings for live effect stats such as duration or radius were
+not confirmed.
+
+From the repository root, regenerate the UI resource and its labels against a
+refreshed [snapshot](Local_Snapshot.md):
+
+```powershell
+pwsh -NoProfile -File ./SerpUI/Update-GodPowerTooltips.ps1 -SnapshotPath ../../game_current -Build '19.17020 / 23996698'
+```
+
+Use the version and Steam build of the refreshed source. The generator reads
+the power definitions, referenced actions from `proto.xml`, age IDs and
+localization titles. Its output uses mod-specific string IDs for the labels.
+German uses translated labels and the other shipped languages use English.
+Regeneration updates the numeric values and title matches. After a UI update,
+rebase both HUD overrides separately against their new stock XAML. Other
+gameplay mods can change the live game values independently of the snapshot.
+
+The archive bindings, generated files and override wiring were checked
+statically. In-game verification needs fresh sessions with SerpUI alone in
+both mouse layouts. Check Restoration and Bolt in German and English, move a
+Greek power to a different slot, and check a non-Greek power. A temporary
+`stringmods.txt` overriding `STR_POWER_RESTORATION_LR` should change the
+description in the same tooltip. Check the game log for missing resources
+or binding errors, and confirm the hover duration and the button's cast
+behavior.
+
+In a 19.17020 skirmish test, Restoration showed the stock tooltip without the
+extra values. The user also reported the usual hover duration for that button.
+The startup and match logs listed SerpUI as enabled. The local profile's SerpUI
+junction pointed to the current workspace package, and the logged startup
+followed the last write to the generated dictionary. These observations confirm
+mod registration. Whether the mouse HUD used SerpUI's XAML is still open.
 
 ## Sound
 

@@ -1,0 +1,347 @@
+﻿<Page
+    x:Class="athenswpf.Content.InGame.FavorSpendPopup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:athenswpf.Content.InGame"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:wpfextensions="clr-namespace:WPFExtensions"
+    core:AthensAccessibility.NarrationType="InGame"
+    core:AthensHotkeyInput.DisplayPrompts="True"
+    mc:Ignorable="d">
+
+    <d:Page.DataContext>
+        <local:AthensFavorSpendPopupViewModel />
+    </d:Page.DataContext>
+
+    <core:AthensHotkeyInput.PagePrompts>
+        <controls:ButtonPromptDataList>
+            <controls:AthensPromptDataReference
+                DataReference="{StaticResource MedianPopupCancel}"
+                HotkeyDisplayNameOverride="{core:LocString STR_INGAME_PAUSE_RESUME}" />
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{core:LocString STR_FAVOR_BONUS_CLAIM_FAVOR}"
+                InputCommand="uiCashInFavorBonus(false)"
+                InputContext="favorStashPopup"
+                ShouldDisplayOverride="{Binding CanSpendFavor}" />
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{core:LocString STR_FAVOR_BONUS_BUY_FAVOR_ITEM}"
+                InputCommand="uiFavorStashBuySelectedItem()"
+                InputContext="favorStashPopup" />
+        </controls:ButtonPromptDataList>
+    </core:AthensHotkeyInput.PagePrompts>
+
+    <controls:AthensPanel
+        Grid.Row="0"
+        Width="1300"
+        Margin="0"
+        HorizontalAlignment="Center"
+        CloseButtonClick="{Binding OnResumeButtonClick}"
+        Focusable="True"
+        KeyboardNavigation.DirectionalNavigation="Contained"
+        ShowCloseButton="False">
+
+        <Grid Focusable="False">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock
+                Grid.Row="0"
+                Margin="0"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Style="{StaticResource OverlayTitleLarge}"
+                Text="{core:LocString LocStringID=STR_FAVOR_BONUS_UI_TITLE}" />
+
+            <StackPanel
+                Grid.Row="1"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+                <ContentPresenter
+                    Margin="0,5"
+                    ContentTemplate="{StaticResource DividerLine}" />
+
+                <TextBlock
+                    Margin="15"
+                    HorizontalAlignment="Center"
+                    Style="{StaticResource RegularTextBlockStyleLarge}"
+                    Text="{core:LocString LocStringID=STR_FAVOR_BONUS_UI_DESCRIPTION}"
+                    TextAlignment="Center"
+                    TextWrapping="Wrap" />
+
+                <ContentPresenter
+                    Margin="20,5"
+                    ContentTemplate="{StaticResource DividerLine}" />
+
+                <StackPanel Margin="15">
+                    <TextBlock
+                        HorizontalAlignment="Left"
+                        Style="{StaticResource RegularTextBlockStyleLarge4}"
+                        Text="{Binding FavorAvailableStateString}"
+                        TextAlignment="Left" />
+                    <TextBlock
+                        HorizontalAlignment="Left"
+                        Foreground="{StaticResource OverlayTitleGradient}"
+                        Style="{StaticResource RegularTextBlockStyleLarge4}"
+                        Text="{Binding FavorSpendStateString}"
+                        TextAlignment="Left" />
+                </StackPanel>
+
+                <!--  Item Selection  -->
+                <Grid HorizontalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="50" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="50" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid
+                        Grid.Column="0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center">
+                        <RepeatButton
+                            Command="{Binding PreviousStashItem}"
+                            Focusable="False"
+                            IsEnabled="{Binding FavorStashItems.Count, Converter={StaticResource NumberThreshold}, ConverterParameter=2}"
+                            Style="{StaticResource ValueLeftButton}">
+                            <RepeatButton.Visibility>
+                                <MultiBinding Converter="{StaticResource MultiBoolAndToVisibilityConverter}">
+                                    <Binding
+                                        Path="IsInMouseMode"
+                                        Source="{x:Static core:AthensInput.Current}" />
+                                    <Binding
+                                        Path="IsEnabled"
+                                        RelativeSource="{RelativeSource Mode=Self}" />
+                                </MultiBinding>
+                            </RepeatButton.Visibility>
+                        </RepeatButton>
+
+                        <controls:AthensButtonPrompt
+                            Margin="-10,0,0,0"
+                            IsEnabled="{Binding FavorStashItems.Count, Converter={StaticResource NumberThreshold}, ConverterParameter=2}"
+                            ShowHotkeyName="False">
+                            <controls:AthensKeyMappingData
+                                InputCommand="uiFavorStashPreviousItem()"
+                                InputContext="favorStashPopup"
+                                ShouldDisplayOverride="{Binding FavorStashItems.Count, Converter={StaticResource NumberThreshold}, ConverterParameter=2}" />
+                        </controls:AthensButtonPrompt>
+                    </Grid>
+
+                    <Grid
+                        Grid.Column="2"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center">
+                        <RepeatButton
+                            Command="{Binding NextStashItem}"
+                            Focusable="False"
+                            IsEnabled="{Binding FavorStashItems.Count, Converter={StaticResource NumberThreshold}, ConverterParameter=2}"
+                            Style="{StaticResource ValueRightButton}">
+                            <RepeatButton.Visibility>
+                                <MultiBinding Converter="{StaticResource MultiBoolAndToVisibilityConverter}">
+                                    <Binding
+                                        Path="IsInMouseMode"
+                                        Source="{x:Static core:AthensInput.Current}" />
+                                    <Binding
+                                        Path="IsEnabled"
+                                        RelativeSource="{RelativeSource Mode=Self}" />
+                                </MultiBinding>
+                            </RepeatButton.Visibility>
+                        </RepeatButton>
+
+                        <controls:AthensButtonPrompt
+                            Margin="0,0,-15,0"
+                            IsEnabled="{Binding FavorStashItems.Count, Converter={StaticResource NumberThreshold}, ConverterParameter=2}"
+                            ShowHotkeyName="False">
+                            <controls:AthensKeyMappingData
+                                InputCommand="uiFavorStashNextItem()"
+                                InputContext="favorStashPopup"
+                                ShouldDisplayOverride="{Binding FavorStashItems.Count, Converter={StaticResource NumberThreshold}, ConverterParameter=2}" />
+                        </controls:AthensButtonPrompt>
+                    </Grid>
+
+                    <controls:AthensPanel
+                        Grid.Column="1"
+                        Width="700"
+                        Height="300"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource StaticPanel}">
+                        <Grid>
+                            <!--  Name and description text  -->
+                            <StackPanel
+                                Margin="30,20,30,30"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Top">
+                                <!--  Contents  -->
+                                <TextBlock
+                                    Margin="0,0,0,10"
+                                    HorizontalAlignment="Left"
+                                    Style="{StaticResource SubHeaderTextBlockStyleLarge}"
+                                    Text="{Binding SelectedFavorStashItem.ItemNameString}"
+                                    TextAlignment="Left" />
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    TextAlignment="Left">
+                                    <TextBlock.Style>
+                                        <Style
+                                            BasedOn="{StaticResource RegularTextBlockStyleLarge4}"
+                                            TargetType="TextBlock">
+                                            <Setter Property="Text" Value="{Binding SelectedFavorStashItem.ItemDescriptionString}" />
+
+                                            <Style.Triggers>
+                                                <DataTrigger
+                                                    Binding="{Binding SelectedFavorStashItem.LevelHighEnoughToUse}"
+                                                    Value="False">
+                                                    <Setter Property="Text" Value="???" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
+
+                            <!--  Level Requirement  -->
+                            <StackPanel
+                                Margin="10,0,0,5"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Bottom"
+                                Orientation="Horizontal"
+                                Visibility="{Binding SelectedFavorStashItem.LevelHighEnoughToUse, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock
+                                    Style="{StaticResource RegularTextBlockStyleLarge3}"
+                                    Text="{Binding SelectedFavorStashItem.LevelRequirementFormatted}"
+                                    TextAlignment="Right" />
+                            </StackPanel>
+
+                            <!--  Cost  -->
+                            <StackPanel
+                                Margin="0,0,10,5"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Bottom"
+                                Orientation="Vertical"
+                                Visibility="{Binding SelectedFavorStashItem.LevelHighEnoughToUse, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock
+                                    Margin="0,0,0,5"
+                                    HorizontalAlignment="Right"
+                                    Style="{StaticResource RegularTextBlockStyleLarge3}"
+                                    Text="{Binding SelectedFavorStashItem.ItemStatusString}"
+                                    Visibility="{Binding SelectedFavorStashItem.ItemStatusString, Converter={StaticResource StringNotEmptyToVisibility}}"/>
+                                <StackPanel
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Bottom"
+                                    Orientation="Horizontal">
+                                    <Image
+                                        Width="30"
+                                        Height="30"
+                                        Margin="0,-10,5,0"
+                                        Source="/resources/in_game/res_favor_stash.png" />
+                                    <TextBlock
+                                        Text="{Binding SelectedFavorStashItem.ItemCost}"
+                                        TextAlignment="Right">
+                                        <TextBlock.Style>
+                                            <Style
+                                                BasedOn="{StaticResource RegularTextBlockStyleLarge3}"
+                                                TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="White " />
+                                                <Style.Triggers>
+                                                    <DataTrigger
+                                                        Binding="{Binding SelectedFavorStashItem.CanPurchaseItem}"
+                                                        Value="False">
+                                                        <Setter Property="Foreground">
+                                                            <Setter.Value>
+                                                                <SolidColorBrush
+                                                                    wpfextensions:TextOutline.OutlineColor="Black"
+                                                                    Color="#FFFF5555" />
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <Grid Visibility="{Binding SelectedFavorStashItem.LevelHighEnoughToUse, Converter={StaticResource FlippedBoolVisibility}}">
+                                <Rectangle
+                                    Fill="Black"
+                                    Opacity="0.75" />
+
+                                <StackPanel VerticalAlignment="Center">
+                                    <Rectangle
+                                        Width="50"
+                                        Height="50"
+                                        Fill="{StaticResource IconDLCLockedLarge}" />
+                                    <TextBlock
+                                        Foreground="{StaticResource WhiteForegroundBlackOutline}"
+                                        Style="{StaticResource RegularTextBlockStyleLarge4}"
+                                        Text="{Binding SelectedFavorStashItem.LevelRequirementFormatted}"
+                                        TextAlignment="Center" />
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                    </controls:AthensPanel>
+                </Grid>
+
+                <TextBlock
+                    Margin="15"
+                    HorizontalAlignment="Left"
+                    Style="{StaticResource RegularTextBlockStyleMedium}"
+                    Text="{Binding FavorSpendLimitStateString}"
+                    Visibility="{Binding FavorSpendLimitStateString, Converter={StaticResource StringNotEmptyToVisibility}}" />
+            </StackPanel>
+
+            <Grid Grid.Row="2">
+                <StackPanel
+                    Margin="10"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Focusable="False"
+                    Orientation="Horizontal"
+                    Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}">
+
+                    <controls:GraphicButton
+                        x:Name="OnSpendButtonClick"
+                        Width="400"
+                        Command="{Binding OnSpendButtonClick}"
+                        Content="{core:LocString LocStringID=STR_FAVOR_BONUS_CLAIM_FAVOR}"
+                        IsEnabled="{Binding CanSpendFavor}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString LocStringID=STR_FAVOR_BONUS_CLAIM_FAVOR_TOOLTIP}" />
+
+                    <controls:GraphicButton
+                        x:Name="OnBuyButtonClick"
+                        Width="400"
+                        Margin="15,0"
+                        Command="{Binding OnBuyButtonClick}"
+                        Content="{core:LocString LocStringID=STR_FAVOR_BONUS_BUY_FAVOR_ITEM}"
+                        IsEnabled="{Binding SelectedFavorStashItem.CanPurchaseItem}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString LocStringID=STR_FAVOR_BONUS_BUY_FAVOR_ITEM_TOOLTIP}" />
+
+                    <controls:GraphicButton
+                        x:Name="OnResumeButtonClick"
+                        Width="400"
+                        Margin="5,0"
+                        Command="{Binding OnResumeButtonClick}"
+                        Content="{core:LocString LocStringID=STR_INGAME_PAUSE_RESUME}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString LocStringID=STR_INGAME_PAUSE_RESUME_TOOLTIP}" />
+                </StackPanel>
+
+                <ItemsControl
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource ButtonPromptList}" />
+            </Grid>
+        </Grid>
+    </controls:AthensPanel>
+</Page>

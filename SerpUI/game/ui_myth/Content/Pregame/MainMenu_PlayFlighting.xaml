@@ -1,0 +1,140 @@
+﻿<local:MainMenuSubPage x:Class="athenswpf.Content.Pregame.MainMenu_PlayFlighting"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:athenswpf.Content.Pregame"
+      xmlns:metagame="clr-namespace:CoreUI.Metagame"
+      xmlns:core="clr-namespace:CoreUI"
+      xmlns:controls="clr-namespace:athenswpf.Controls"
+      mc:Ignorable="d" 
+      d:DesignHeight="907" d:DesignWidth="1920"
+      Title="MainMenu_PlayFlighting">
+
+    <Grid
+        Margin="14"
+        HorizontalAlignment="Left"
+        VerticalAlignment="Top"
+        IsEnabled="{Binding IsMultiplayerGameActive, Converter={StaticResource BoolInversion}}">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel
+            Grid.Column="0"
+            Grid.Row="0"
+            Orientation="Horizontal"
+            HorizontalAlignment="Left">
+
+            <StackPanel.Style>
+                <Style TargetType="{x:Type StackPanel}">
+                    <Setter Property="ToolTipService.ShowOnDisabled" Value="true" />
+                    <Setter Property="ToolTip" Value="{x:Null}" />
+                    <Style.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="ToolTipService.ShowDuration" Value="999999999" />
+                            <Setter Property="ToolTip" Value="{core:LocString STR_MULTIPLAYER_DISABLED_TOOLTIP}" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </StackPanel.Style>
+
+            <controls:PanelButton
+                x:Name="OnAOTGButtonClick"
+                Command="{Binding OnAOTGButtonClick}"
+                MotifNormal="{DynamicResource PanelButtonMotifAOTG}"
+                MotifDisabled="{DynamicResource PanelButtonMotifAOTG_Disabled}"
+                Title="{core:LocString STR_AOTG}"
+                Subtitle="{core:LocString STR_AOTG_TOOLTIP}"
+                IsEnabled="False">
+            </controls:PanelButton>
+
+            <controls:PanelButton
+                x:Name="OnSkirmishButtonClick"
+                Command="{Binding OnSkirmishButtonClick}" 
+                MotifNormal="{DynamicResource PanelButtonMotifSkirmish}"
+                MotifDisabled="{DynamicResource PanelButtonMotifSkirmish_Disabled}"
+                Title="{core:LocString STR_SW_CAPS_SKIRMISH}"
+                Subtitle="{core:LocString STR_SKIRMISH_TOOLTIP}"
+                IsEnabled="True"/>
+        </StackPanel>
+
+        <StackPanel
+            Grid.Column="0"
+            Grid.Row="1"
+            Orientation="Horizontal"
+            HorizontalAlignment="Left">
+
+            <controls:PanelButton
+                x:Name="OnCampaignButtonClick"
+                Command="{Binding OnCampaignButtonClick}"
+                Style="{StaticResource ButtonPanelMedium}"
+                MotifNormal="{DynamicResource PanelButtonMotifCampaign}"
+                MotifDisabled="{DynamicResource PanelButtonMotifCampaign_Disabled}"
+                Title="{core:LocString STR_SW_CAPS_CAMPAIGN}"
+                Subtitle="{core:LocString STR_CAMPAIGN_TOOLTIP}"
+                IsEnabled="True"/>
+
+            <controls:PanelButton
+                x:Name="OnMultiplayerButtonClick"
+                Command="{Binding OnMultiplayerButtonClick}"
+                MotifNormal="{DynamicResource PanelButtonMotifMultiplayer}"
+                MotifDisabled="{DynamicResource PanelButtonMotifMultiplayer_Disabled}"
+                Title="{core:LocString STR_SW_CAPS_MULTIPLAYER}"
+                Subtitle="{core:LocString STR_MULTIPLAYER_TOOLTIP}"
+                IsEnabled="{Binding IsMultiplayerAvailable}"
+                ToolTipService.ShowOnDisabled="True">
+
+                <controls:PanelButton.Style>
+                    <Style
+                        TargetType="{x:Type controls:PanelButton}"
+                        BasedOn="{StaticResource ButtonPanelMedium}">
+                        <Style.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="ToolTipService.ShowDuration" Value="999999999" />
+                                <Setter Property="ToolTip" Value="{core:LocString STR_MULTIPLAYER_DISABLED_TOOLTIP}" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </controls:PanelButton.Style>
+            </controls:PanelButton>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Left">
+            <StackPanel>
+                <controls:PanelButton
+                x:Name="OnLoadButtonClick"
+                Command="{Binding OnLoadButtonClick}"
+                Style="{StaticResource ButtonPanelSmall}"
+                ToolTipService.ShowDuration="999999999"
+                ToolTip="{core:LocString STR_LOAD_TOOLTIP}"
+                Title="{core:LocString STR_SW_CAPS_LOAD}"
+                IsEnabled="False"/>
+
+                <controls:PanelButton
+                x:Name="OnContinueButtonClick"
+                Command="{Binding OnContinueButtonClick}"
+                Style="{StaticResource ButtonPanelSmall}"
+                ToolTipService.ShowDuration="999999999"
+                ToolTip="{Binding ContinueTooltipString}"
+                Title="{core:LocString STR_SW_CAPS_CONTINUE}"
+                IsEnabled="False"/>
+
+                <controls:PanelButton
+                x:Name="OnRecordGamesButtonClick"
+                Command="{Binding OnReplayButtonClick}"
+                Style="{StaticResource ButtonPanelSmall}"
+                ToolTipService.ShowDuration="999999999"
+                ToolTip="{core:LocString STR_REPLAY_TOOLTIP}"
+                Title="{core:LocString STR_REPLAY}"
+                IsEnabled="False"/>
+            </StackPanel>
+        </StackPanel>
+
+    </Grid>
+</local:MainMenuSubPage>

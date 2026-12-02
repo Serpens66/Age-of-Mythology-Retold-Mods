@@ -1,0 +1,1272 @@
+﻿<local:MainMenuSubPage
+    x:Class="athenswpf.Content.Pregame.Multiplayer_BrowseGames"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:athenswpf.Content.Pregame"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:metagame="clr-namespace:CoreUI.Metagame"
+    Title="{core:LocString STR_BROWSE_GAME}"
+    Width="1920"
+    core:AthensInput.DefaultFocus="{Binding ElementName=SearchMode}"
+    d:DataContext="{d:DesignInstance local:AthensMultiplayerBrowseGamesViewModel,
+                                     IsDesignTimeCreatable=True}"
+    d:DesignHeight="1080"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+
+        <DataTemplate x:Key="DividerLine">
+            <Grid
+                Height="3"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Bottom">
+                <Rectangle
+                    Height="2"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Bottom"
+                    Fill="{StaticResource FrontDividerGradient}" />
+                <Rectangle
+                    Height="2"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Top"
+                    Fill="{StaticResource BackDividerGradient}" />
+            </Grid>
+        </DataTemplate>
+
+        <LinearGradientBrush x:Key="DividerGradient" StartPoint="0,0.5" EndPoint="1,0.5">
+            <GradientStop Offset="0" Color="#00000000" />
+            <GradientStop Offset="0.2" Color="#FDD27D" />
+            <GradientStop Offset="0.8" Color="#FDD27D" />
+            <GradientStop Offset="1" Color="#00000000" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="GameListItemSelected" StartPoint="0,0.5" EndPoint="1,0.5">
+            <GradientStop Offset="0" Color="#00000000" />
+            <GradientStop Offset="0.2" Color="#FDD27D" />
+            <GradientStop Offset="0.8" Color="#FDD27D" />
+            <GradientStop Offset="1" Color="#00000000" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="GameListItemHovered" StartPoint="0,0.5" EndPoint="1,0.5">
+            <GradientStop Offset="0" Color="#00000000" />
+            <GradientStop Offset="0.1" Color="#FFFFFFFF" />
+            <GradientStop Offset="0.9" Color="#FFFFFFFF" />
+            <GradientStop Offset="1" Color="#00000000" />
+        </LinearGradientBrush>
+
+        <Style
+            x:Key="GoldenDivider"
+            TargetType="Rectangle">
+            <Setter Property="Width" Value="450" />
+            <Setter Property="Height" Value="1" />
+            <Setter Property="Margin" Value="10" />
+            <Setter Property="Fill" Value="{StaticResource DividerGradient}" />
+        </Style>
+
+        <Style
+            x:Key="LobbySortHeaderButton"
+            BasedOn="{StaticResource ButtonSounds}"
+            TargetType="{x:Type Button}">
+            <Setter Property="Command" Value="{Binding DataContext.UpdateSortGamesCategoryClick, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}" />
+            <Setter Property="CommandParameter" Value="{Binding Content, RelativeSource={RelativeSource Mode=Self}}" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="core:AthensHotkeyInput.PagePrompts">
+                <Setter.Value>
+                    <controls:ButtonPromptDataList>
+                        <controls:AthensPromptDataReference
+                            DataReference="{StaticResource SelectPrompt}"
+                            HotkeyDisplayNameOverride="{core:LocString STR_SW_SORT}"
+                            ShouldDisplayOverride="{Binding DataContext.ShowMessageOverlay, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}, Converter={StaticResource BoolInversion}}" />
+                    </controls:ButtonPromptDataList>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="20" />
+                            </Grid.ColumnDefinitions>
+
+                            <Rectangle
+                                x:Name="SortHeaderBackground"
+                                Grid.ColumnSpan="2"
+                                Fill="Transparent" />
+
+                            <TextBlock
+                                x:Name="SortHeaderTextBlock"
+                                Grid.Column="0"
+                                Margin="10,0,10,0"
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Style="{StaticResource MainHeaderTextBlockStyle}"
+                                TextTrimming="CharacterEllipsis"
+                                TextWrapping="NoWrap" />
+                            <Rectangle
+                                x:Name="PasswordLockImage"
+                                Grid.Column="0"
+                                Width="30"
+                                Height="30"
+                                Fill="{StaticResource Multiplayer_Icon_Lock}"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{core:LocString STR_SW_PASSWORD}"
+                                Visibility="Hidden" />
+                            <Rectangle
+                                x:Name="SpectatorsImage"
+                                Grid.Column="0"
+                                Width="30"
+                                Height="30"
+                                Fill="{StaticResource Multiplayer_Icon_Spectate}"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{core:LocString STR_SPECTATORS}"
+                                Visibility="Hidden" />
+                            <Rectangle
+                                x:Name="CrossInputImage"
+                                Grid.Column="0"
+                                Width="30"
+                                Height="30"
+                                Fill="{StaticResource Multiplayer_Icon_CrossInput}"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{core:LocString STR_CROSS_INPUT}"
+                                Visibility="Hidden" />
+                            <Image
+                                x:Name="SortHeaderImage"
+                                Grid.Column="1"
+                                Margin="0,0,5,0"
+                                Source="/resources/buttons/arrow_updown.png" />
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <!--  Background  -->
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="SortHeaderBackground" Property="Fill" Value="#50FFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="SortHeaderBackground" Property="Fill" Value="#50FFFFFF" />
+                            </Trigger>
+
+                            <!--  Text Value Triggers  -->
+                            <DataTrigger
+                                Binding="{Binding Content, RelativeSource={RelativeSource Mode=Self}}"
+                                Value="{x:Static local:MultiplayerBrowseGameSortCategories.Name}">
+                                <Setter TargetName="SortHeaderTextBlock" Property="Text" Value="{core:LocString STR_EDT_NAME}" />
+                            </DataTrigger>
+                            <DataTrigger
+                                Binding="{Binding Content, RelativeSource={RelativeSource Mode=Self}}"
+                                Value="{x:Static local:MultiplayerBrowseGameSortCategories.Password}">
+                                <Setter TargetName="SortHeaderTextBlock" Property="Visibility" Value="Hidden" />
+                                <Setter TargetName="PasswordLockImage" Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                            <DataTrigger
+                                Binding="{Binding Content, RelativeSource={RelativeSource Mode=Self}}"
+                                Value="{x:Static local:MultiplayerBrowseGameSortCategories.ObserverNum}">
+                                <Setter TargetName="SortHeaderTextBlock" Property="Visibility" Value="Hidden" />
+                                <Setter TargetName="SpectatorsImage" Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                            <DataTrigger
+                                Binding="{Binding Content, RelativeSource={RelativeSource Mode=Self}}"
+                                Value="{x:Static local:MultiplayerBrowseGameSortCategories.CrossInput}">
+                                <Setter TargetName="SortHeaderTextBlock" Property="Visibility" Value="Hidden" />
+                                <Setter TargetName="CrossInputImage" Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                            <DataTrigger
+                                Binding="{Binding Content, RelativeSource={RelativeSource Mode=Self}}"
+                                Value="{x:Static local:MultiplayerBrowseGameSortCategories.Player}">
+                                <Setter TargetName="SortHeaderTextBlock" Property="Text" Value="{core:LocString STR_SW_PLAYER}" />
+                            </DataTrigger>
+                            <DataTrigger
+                                Binding="{Binding Content, RelativeSource={RelativeSource Mode=Self}}"
+                                Value="{x:Static local:MultiplayerBrowseGameSortCategories.GameTime}">
+                                <Setter TargetName="SortHeaderTextBlock" Property="Text" Value="{core:LocString STR_GAME_TIME}" />
+                            </DataTrigger>
+                            <DataTrigger
+                                Binding="{Binding Content, RelativeSource={RelativeSource Mode=Self}}"
+                                Value="{x:Static local:MultiplayerBrowseGameSortCategories.Mode}">
+                                <Setter TargetName="SortHeaderTextBlock" Property="Text" Value="{core:LocString STR_GAME_MODE}" />
+                            </DataTrigger>
+                            <DataTrigger
+                                Binding="{Binding Content, RelativeSource={RelativeSource Mode=Self}}"
+                                Value="{x:Static local:MultiplayerBrowseGameSortCategories.Map}">
+                                <Setter TargetName="SortHeaderTextBlock" Property="Text" Value="{core:LocString STR_SW_MAP}" />
+                            </DataTrigger>
+                            <DataTrigger
+                                Binding="{Binding Content, RelativeSource={RelativeSource Mode=Self}}"
+                                Value="{x:Static local:MultiplayerBrowseGameSortCategories.Region}">
+                                <Setter TargetName="SortHeaderTextBlock" Property="Text" Value="{core:LocString STR_REGION}" />
+                            </DataTrigger>
+
+                            <!--  Image Triggers  -->
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Value="True">
+                                        <Condition.Binding>
+                                            <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                                <Binding
+                                                    Path="Content"
+                                                    RelativeSource="{RelativeSource Mode=Self}" />
+                                                <Binding
+                                                    Path="DataContext.SelectedSortCategory"
+                                                    RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                                    AncestorType={x:Type Page}}" />
+                                            </MultiBinding>
+                                        </Condition.Binding>
+                                    </Condition>
+                                    <Condition Binding="{Binding DataContext.SortDescending, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}" Value="False" />
+                                    <Condition Binding="{Binding DataContext.ShowMessageOverlay, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}, Converter={StaticResource BoolInversion}}" Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter TargetName="SortHeaderImage" Property="Source">
+                                    <Setter.Value>
+                                        <ImageSource>/resources/buttons/arrow_updown_down_white.png</ImageSource>
+                                    </Setter.Value>
+                                </Setter>
+                            </MultiDataTrigger>
+
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Value="True">
+                                        <Condition.Binding>
+                                            <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                                <Binding
+                                                    Path="Content"
+                                                    RelativeSource="{RelativeSource Mode=Self}" />
+                                                <Binding
+                                                    Path="DataContext.SelectedSortCategory"
+                                                    RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                                    AncestorType={x:Type Page}}" />
+                                            </MultiBinding>
+                                        </Condition.Binding>
+                                    </Condition>
+                                    <Condition Binding="{Binding DataContext.SortDescending, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}" Value="True" />
+                                    <Condition Binding="{Binding DataContext.ShowMessageOverlay, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}, Converter={StaticResource BoolInversion}}" Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter TargetName="SortHeaderImage" Property="Source">
+                                    <Setter.Value>
+                                        <ImageSource>/resources/buttons/arrow_updown_up_white.png</ImageSource>
+                                    </Setter.Value>
+                                </Setter>
+                            </MultiDataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style
+            x:Key="DetailsTextStyle"
+            BasedOn="{StaticResource RegularTextBlockStyleLargeEllipsis}"
+            TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White" />
+            <Style.Triggers>
+                <DataTrigger
+                    Binding="{Binding IsSpectateMode}"
+                    Value="True">
+                    <Setter Property="Foreground" Value="LightYellow" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!--  Browse Game List Items Style  -->
+        <Style
+            x:Key="BrowseGameListViewItemStyle"
+            TargetType="ListViewItem">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="Foreground" Value="#e7e7e7" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="FontFamily" Value="{DynamicResource Constantia}" />
+            <Setter Property="Height" Value="58" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Focusable" Value="True" />
+            <Setter Property="core:KeyCommands.AcceptKeyDownCommand" Value="{Binding OnDoubleClick}" />
+            <Setter Property="core:KeyCommands.ShouldHandleKeyDownCommand" Value="True" />
+            <Setter Property="core:AthensInput.SelectListItemOnFocus" Value="True" />
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ListViewItem}">
+                        <Grid core:MouseCommands.DoubleClickCommand="{Binding OnDoubleClick}">
+                            <Grid.Resources>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="HorizontalAlignment" Value="Left" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                </Style>
+                            </Grid.Resources>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="40" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="60" />
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="60" />
+                                <ColumnDefinition Width="60" />
+                                <ColumnDefinition Width="120" />
+                                <ColumnDefinition Width="220" />
+                                <ColumnDefinition Width="220" />
+                                <ColumnDefinition Width="220" />
+                            </Grid.ColumnDefinitions>
+
+                            <Rectangle
+                                Name="GameListSelectedBackground"
+                                Grid.Column="0"
+                                Grid.ColumnSpan="10"
+                                Margin="0,2"
+                                Fill="{DynamicResource GameListItemSelected}"
+                                Opacity="0" />
+
+                            <Rectangle
+                                Name="GameListBackground"
+                                Grid.Column="0"
+                                Grid.ColumnSpan="10"
+                                Margin="0,2"
+                                Fill="{DynamicResource GameListItemHovered}"
+                                Opacity="0" />
+
+                            <!--  This handles hit detection  -->
+                            <Rectangle
+                                Grid.Column="0"
+                                Grid.ColumnSpan="10"
+                                Fill="Transparent" />
+
+                            <!--
+                                Narration reads out elements in the order they are specified in XAML
+                                So while the order here appears odd, it is a more convenient order for the narration readout.
+                            -->
+                            <TextBlock
+                                Grid.Column="1"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource DetailsTextStyle}"
+                                Text="{Binding Name}" />
+                            <TextBlock
+                                Grid.Column="3"
+                                HorizontalAlignment="Center"
+                                core:AthensAccessibility.NarrationText="{Binding PlayerCountNarration}"
+                                Style="{StaticResource DetailsTextStyle}"
+                                Text="{Binding PlayerCount}"
+                                TextAlignment="Center" />
+                            <TextBlock
+                                Grid.Column="4"
+                                HorizontalAlignment="Center"
+                                core:AthensAccessibility.NarrationText="{Binding ObserverNumNarration}"
+                                Style="{StaticResource DetailsTextStyle}"
+                                Text="{Binding ObserverNum}"
+                                TextAlignment="Center" />
+                            <Rectangle
+                                Grid.Column="5"
+                                Width="20"
+                                Height="20"
+                                HorizontalAlignment="Center"
+                                core:AthensAccessibility.NarrationText="{Binding ControllerOnlyNarration}"
+                                Fill="{StaticResource LobbyGamepadIcon}"
+                                Focusable="False"
+                                Visibility="{Binding ControllerOnly, Converter={StaticResource BoolToVisibility}}" />
+                            <TextBlock
+                                Grid.Column="7"
+                                HorizontalAlignment="Center"
+                                core:AthensAccessibility.NarrationText="{Binding GameModeNarration}"
+                                Style="{StaticResource DetailsTextStyle}"
+                                Text="{Binding GameMode}"
+                                TextAlignment="Center" />
+                            <TextBlock
+                                Grid.Column="8"
+                                HorizontalAlignment="Center"
+                                core:AthensAccessibility.NarrationText="{Binding MapNameNarration}"
+                                Style="{StaticResource DetailsTextStyle}"
+                                Text="{Binding MapName}"
+                                TextAlignment="Center" />
+                            <ContentPresenter
+                                Grid.Column="0"
+                                Width="20"
+                                Height="20"
+                                HorizontalAlignment="Center"
+                                core:AthensAccessibility.NarrationText="{Binding IsSpectateModeNarration}"
+                                Focusable="False">
+                                <Grid>
+                                    <Rectangle
+                                        Fill="{StaticResource Multiplayer_Icon_Joinable}"
+                                        Visibility="{Binding IsSpectateMode, Converter={StaticResource FlippedBoolVisibility}}" />
+                                    <Rectangle
+                                        Fill="{StaticResource Multiplayer_Icon_Spectate}"
+                                        Visibility="{Binding IsSpectateMode, Converter={StaticResource BoolToVisibility}}" />
+                                </Grid>
+                            </ContentPresenter>
+                            <ContentPresenter
+                                Grid.Column="2"
+                                Width="20"
+                                Height="20"
+                                core:AthensAccessibility.NarrationText="{Binding IsPasswordProtectedNarration}"
+                                Focusable="False">
+                                <Rectangle
+                                    Fill="{StaticResource Multiplayer_Icon_Lock_List}"
+                                    Visibility="{Binding IsPasswordProtected, Converter={StaticResource BoolToVisibility}}" />
+                            </ContentPresenter>
+                            <TextBlock
+                                Grid.Column="6"
+                                HorizontalAlignment="Center"
+                                core:AthensAccessibility.NarrationText="{Binding TimeNarration}"
+                                Style="{StaticResource DetailsTextStyle}"
+                                Text="{Binding Time}"
+                                TextAlignment="Center" />
+                            <TextBlock
+                                Grid.Column="9"
+                                HorizontalAlignment="Center"
+                                core:AthensAccessibility.NarrationText="{Binding RegionNarration}"
+                                Style="{StaticResource DetailsTextStyle}"
+                                Text="{Binding Region}"
+                                TextAlignment="Center" />
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="GameListBackground" Property="Opacity" Value="0.15" />
+                            </Trigger>
+
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="GameListBackground" Property="Opacity" Value="0.05" />
+                            </Trigger>
+
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="GameListSelectedBackground" Property="Opacity" Value="0.3" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+            <Style.Triggers>
+                <!--  Disable focusability while the browse screen is refreshing  -->
+                <DataTrigger
+                    Binding="{Binding DataContext.ShowRefreshing, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}"
+                    Value="True">
+                    <Setter Property="Focusable" Value="False" />
+                </DataTrigger>
+
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FF424242" />
+                    <Setter Property="Foreground" Value="#f6f6f6" />
+                </Trigger>
+
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="Background" Value="#FF646464" />
+                    <Setter Property="Foreground" Value="#f6f6f6" />
+                </Trigger>
+
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#FF646464" />
+                    <Setter Property="Foreground" Value="#ffffff" />
+                </Trigger>
+
+                <DataTrigger
+                    Binding="{Binding Path=(core:AthensAccessibility.Configuration).UseLargeFontScale}"
+                    Value="True">
+                    <Setter Property="FontSize" Value="21" />
+                </DataTrigger>
+
+                <DataTrigger
+                    Binding="{Binding Path=(core:AthensAccessibility.Configuration).UseExtraLargeFontScale}"
+                    Value="True">
+                    <Setter Property="FontSize" Value="25" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!--  Player Info Style  -->
+        <Style
+            x:Key="BrowseGamePlayerListViewItem"
+            TargetType="ListViewItem">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="Foreground" Value="#e7e7e7" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="FontFamily" Value="{DynamicResource Constantia}" />
+            <Setter Property="Height" Value="51" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0,1,0,1" />
+            <Setter Property="HorizontalContentAlignment" Value="Right" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Focusable" Value="True" />
+            <Setter Property="ToolTipService.ShowDuration" Value="999999999" />
+            <Setter Property="ToolTip" Value="{Binding Profile}" />
+            <!--  Temp, overriding null, so this receives the gold border prior to proper highlight pass  -->
+            <Setter Property="FocusVisualStyle">
+                <Setter.Value>
+                    <Style />
+                </Setter.Value>
+            </Setter>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ListViewItem}">
+                        <Grid
+                            Margin="5"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <!--  For mouse hit detection  -->
+                            <Rectangle
+                                Grid.ColumnSpan="3"
+                                Fill="Transparent" />
+                            <Grid
+                                Width="44"
+                                Height="44">
+                                <Image
+                                    Margin="5"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Source="{DynamicResource AvatarNoneImage}"  />
+                                <Image
+                                    Margin="5"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Source="{Binding Profile.Avatar.Avatar}" />
+                                <Rectangle
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Fill="{StaticResource ProfileIconFrame}" />
+                            </Grid>
+                            <Image
+                                Grid.Column="1"
+                                Style="{StaticResource ProfilePlatformIcon}"
+                                DataContext="{Binding Profile}" />
+                            <TextBlock
+                                x:Name="NameText"
+                                Grid.Column="2"
+                                Margin="10,0"
+                                Style="{StaticResource RegularTextBlockStyleLarge}"
+                                Text="{Binding Profile.Alias}"
+                                TextTrimming="CharacterEllipsis"
+                                TextWrapping="NoWrap" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <!--  If the profile is null, then use the name from the slot  -->
+                            <DataTrigger
+                                Binding="{Binding Profile, Converter={StaticResource IsNullToBool}}"
+                                Value="True">
+                                <Setter TargetName="NameText" Property="Text" Value="{Binding Name}" />
+                            </DataTrigger>
+
+                            <!--  If the profile alias is empty, then use the name from the slot  -->
+                            <DataTrigger
+                                Binding="{Binding Profile.Alias, Converter={StaticResource StringEmpty}}"
+                                Value="True">
+                                <Setter TargetName="NameText" Property="Text" Value="{Binding Name}" />
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+            <Setter Property="core:AthensNavigation.OpenContextMenuAccept" Value="True" />
+            <Setter Property="ContextMenu">
+                <Setter.Value>
+                    <ContextMenu
+                        Style="{StaticResource ProfileContextMenu}"
+                        ItemsSource="{Binding Profile.Actions}"/>
+                </Setter.Value>
+            </Setter>
+
+            <Setter Property="core:AthensHotkeyInput.PagePrompts">
+                <Setter.Value>
+                    <controls:ButtonPromptDataList>
+                        <controls:AthensPromptDataReference
+                            DataReference="{StaticResource SelectPrompt}"
+                            HotkeyDisplayNameOverride="{core:LocString STR_SW_VIEW}"
+                            ShouldDisplayOverride="{Binding Profile.Actions, Converter={StaticResource NotNullToBool}}" />
+                    </controls:ButtonPromptDataList>
+                </Setter.Value>
+            </Setter>
+
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FF424242" />
+                    <Setter Property="Foreground" Value="#f6f6f6" />
+                </Trigger>
+
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="Background" Value="#FF646464" />
+                    <Setter Property="Foreground" Value="#f6f6f6" />
+                </Trigger>
+
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#FF646464" />
+                    <Setter Property="Foreground" Value="#ffffff" />
+                </Trigger>
+
+                <DataTrigger
+                    Binding="{Binding Path=(core:AthensAccessibility.Configuration).UseLargeFontScale}"
+                    Value="True">
+                    <Setter Property="FontSize" Value="21" />
+                </DataTrigger>
+
+                <DataTrigger
+                    Binding="{Binding Path=(core:AthensAccessibility.Configuration).UseExtraLargeFontScale}"
+                    Value="True">
+                    <Setter Property="FontSize" Value="25" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style
+            BasedOn="{StaticResource MainHeaderTextBlockStyle}"
+            TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="Width" Value="600" />
+            <Setter Property="FontWeight" Value="Normal" />
+        </Style>
+
+        <Style
+            BasedOn="{StaticResource Checkbox_Options}"
+            TargetType="CheckBox">
+            <Setter Property="HorizontalAlignment" Value="Right" />
+        </Style>
+    </Page.Resources>
+
+    <local:MainMenuSubPage.BackgroundContent>
+        <Rectangle Fill="{DynamicResource PanelBackground}" />
+    </local:MainMenuSubPage.BackgroundContent>
+
+    <core:AthensHotkeyInput.PagePrompts>
+        <controls:ButtonPromptDataList>
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{Binding FiltersButtonText}"
+                InputCommand="uiFrontendMPBrowseOpenFilters()"
+                InputContext="mpBrowseCasual"
+                IsEnabledOverride="{Binding ShowRefreshing, Converter={StaticResource BoolInversion}}"
+                NarrationOrderPriority="6" />
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{core:LocString STR_SW_REFRESH}"
+                InputCommand="uiFrontendMPBrowseRefreshGames()"
+                InputContext="mpBrowseCasual"
+                IsEnabledOverride="{Binding RefreshButtonEnabled}"
+                NarrationOrderPriority="7" />
+            <controls:AthensPromptDataReference DataReference="{StaticResource BackPrompt}" />
+        </controls:ButtonPromptDataList>
+    </core:AthensHotkeyInput.PagePrompts>
+
+    <Grid
+        Width="1920"
+        Height="920"
+        VerticalAlignment="Center"
+        KeyboardNavigation.DirectionalNavigation="Contained">
+
+        <Grid
+            Grid.Row="0"
+            Margin="30,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="420" />
+            </Grid.ColumnDefinitions>
+
+            <!--  Search and buttons  -->
+            <Grid
+                Grid.Row="0"
+                Grid.ColumnSpan="2"
+                Height="52"
+                Margin="0,0,0,30"
+                KeyboardNavigation.DirectionalNavigation="Local">
+
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrame}" />
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                <Grid
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Margin="20,0"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <controls:GraphicButton
+                        x:Name="FiltersButtonClick"
+                        Grid.Column="0"
+                        Width="200"
+                        Command="{Binding OnFiltersButtonClick}"
+                        Content="{Binding FiltersButtonText}"
+                        IsEnabled="{Binding ShowRefreshing, Converter={StaticResource BoolInversion}}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        TabIndex="1"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_FILTER_TOOLTIP}"
+                        Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}" />
+
+                    <ComboBox
+                        x:Name="SearchMode"
+                        Grid.Column="1"
+                        Width="300"
+                        Margin="10,0"
+                        core:AthensAccessibility.NarrationText="{core:LocString STR_MP_BROWSE_SEARCH_MODE}"
+                        IsEnabled="{Binding ShowRefreshing, Converter={StaticResource BoolInversion}}"
+                        SelectedValue="{Binding SearchMode}"
+                        Style="{StaticResource OptionsCombobox}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_MP_BROWSE_SEARCH_MODE_TOOLTIP}">
+                        <ComboBox.Items>
+                            <local:MultiplayerBrowseGameTextSearchMode>GameName</local:MultiplayerBrowseGameTextSearchMode>
+                            <local:MultiplayerBrowseGameTextSearchMode>GameID</local:MultiplayerBrowseGameTextSearchMode>
+                            <local:MultiplayerBrowseGameTextSearchMode>Alias</local:MultiplayerBrowseGameTextSearchMode>
+                        </ComboBox.Items>
+
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate DataType="{x:Type local:MultiplayerBrowseGameTextSearchMode}">
+                                <TextBlock
+                                    x:Name="SearchModeString"
+                                    HorizontalAlignment="Left"
+                                    Foreground="White"
+                                    Style="{StaticResource ConstantiaTextBlockStyle}"
+                                    TextAlignment="Left" />
+                                <DataTemplate.Triggers>
+                                    <DataTrigger
+                                        Binding="{Binding}"
+                                        Value="{x:Static local:MultiplayerBrowseGameTextSearchMode.GameName}">
+                                        <Setter TargetName="SearchModeString" Property="Text" Value="{core:LocString STR_MP_BROWSE_SEARCH_MODE_NAME}" />
+                                    </DataTrigger>
+                                    <DataTrigger
+                                        Binding="{Binding}"
+                                        Value="{x:Static local:MultiplayerBrowseGameTextSearchMode.GameID}">
+                                        <Setter TargetName="SearchModeString" Property="Text" Value="{core:LocString STR_MP_BROWSE_SEARCH_MODE_GAMEID}" />
+                                    </DataTrigger>
+                                    <DataTrigger
+                                        Binding="{Binding}"
+                                        Value="{x:Static local:MultiplayerBrowseGameTextSearchMode.Alias}">
+                                        <Setter TargetName="SearchModeString" Property="Text" Value="{core:LocString STR_MP_BROWSE_SEARCH_MODE_USERNAME}" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <controls:AthensNavWrapper
+                        x:Name="SearchTextBox"
+                        Grid.Column="2"
+                        Margin="10,0,5,0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Center"
+                        TabIndex="3"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_SEARCH_GAME_TOOLTIP_02}">
+                        <controls:PreviewTextBox
+                            IsEnabled="{Binding ShowRefreshing, Converter={StaticResource BoolInversion}}"
+                            PreviewText="{core:LocString STR_SEARCH_GAME}"
+                            Text="{Binding SearchGameText, Mode=TwoWay}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_SEARCH_GAME_TOOLTIP_02}"
+                            AcceptsReturn="False"
+                            core:KeyCommands.KeyDownCommand="{Binding SearchOnEnter}"/>
+                    </controls:AthensNavWrapper>
+                    <controls:GraphicButton
+                        x:Name="SearchButtonClick"
+                        Grid.Column="3"
+                        Width="200"
+                        Margin="10,0,20,0"
+                        Command="{Binding OnSearchCommandClick}"
+                        Content="{core:LocString STR_SW_SEARCH}"
+                        IsEnabled="{Binding ShowRefreshing, Converter={StaticResource BoolInversion}}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        TabIndex="4"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_SEARCH_GAME_TOOLTIP_01}" />
+                    <Grid
+                        Grid.Column="4"
+                        MinWidth="50"
+                        MaxWidth="250">
+                        <ProgressBar
+                            Width="30"
+                            Height="30"
+                            Style="{StaticResource LoadingSpinner}"
+                            Visibility="{Binding ShowRefreshButton, Converter={StaticResource FlippedBoolVisibility}}" />
+
+                        <!--  Use hidden visibility for this outer grid, so the top bar options stay consistently positioned  -->
+                        <Grid Visibility="{Binding ShowRefreshButton, Converter={StaticResource BoolToVisibilityHidden}}">
+                            <controls:GraphicButton
+                                x:Name="RefreshButtonClick"
+                                Command="{Binding OnRefreshButtonClick}"
+                                Content="{core:LocString STR_SW_REFRESH}"
+                                IsEnabled="{Binding RefreshButtonEnabled}"
+                                Style="{StaticResource MainMenuGraphicButton}"
+                                TabIndex="5"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{core:LocString STR_REFRESH_TOOLTIP}"
+                                Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}" />
+                        </Grid>
+                    </Grid>
+                    <controls:GraphicButton
+                        x:Name="OnHostButtonClick"
+                        Grid.Column="5"
+                        Width="200"
+                        Margin="20,0,0,0"
+                        Command="{Binding OnHostButtonClick}"
+                        Content="{core:LocString STR_SW_HOST}"
+                        IsEnabled="{Binding IsMultiplayerGameActive, Converter={StaticResource BoolInversion}}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        TabIndex="6"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_HOST_DESC}" />
+                </Grid>
+            </Grid>
+            <!--  Browse List  -->
+            <Grid
+                Grid.Row="1"
+                Grid.Column="0"
+                Margin="0,0,30,0"
+                core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_MATCH_LIST}"
+                Focusable="False">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="50" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <ContentPresenter
+                        Grid.RowSpan="2"
+                        ContentTemplate="{DynamicResource OrnateFrame}" />
+
+                    <ContentPresenter
+                        Grid.Row="0"
+                        ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                    <Grid Margin="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="40" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="60" />
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="60" />
+                            <ColumnDefinition Width="60" />
+                            <ColumnDefinition Width="120" />
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="220" />
+                        </Grid.ColumnDefinitions>
+
+                        <Button
+                            x:Name="NameSortButton"
+                            Grid.Column="1"
+                            Content="{x:Static local:MultiplayerBrowseGameSortCategories.Name}"
+                            Style="{StaticResource LobbySortHeaderButton}" />
+                        <Button
+                            Grid.Column="2"
+                            Content="{x:Static local:MultiplayerBrowseGameSortCategories.Password}"
+                            Style="{StaticResource LobbySortHeaderButton}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_SW_PASSWORD}" />
+                        <Button
+                            Grid.Column="3"
+                            HorizontalAlignment="Center"
+                            Content="{x:Static local:MultiplayerBrowseGameSortCategories.Player}"
+                            Style="{StaticResource LobbySortHeaderButton}" />
+                        <Button
+                            Grid.Column="4"
+                            HorizontalAlignment="Center"
+                            Content="{x:Static local:MultiplayerBrowseGameSortCategories.ObserverNum}"
+                            Style="{StaticResource LobbySortHeaderButton}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_SPECTATORS}" />
+                        <Button
+                            Grid.Column="5"
+                            HorizontalAlignment="Center"
+                            Content="{x:Static local:MultiplayerBrowseGameSortCategories.CrossInput}"
+                            Style="{StaticResource LobbySortHeaderButton}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_CROSS_INPUT}" />
+                        <Button
+                            Grid.Column="6"
+                            HorizontalAlignment="Center"
+                            Content="{x:Static local:MultiplayerBrowseGameSortCategories.GameTime}"
+                            Style="{StaticResource LobbySortHeaderButton}" />
+                        <Button
+                            Grid.Column="7"
+                            HorizontalAlignment="Center"
+                            Content="{x:Static local:MultiplayerBrowseGameSortCategories.Mode}"
+                            Style="{StaticResource LobbySortHeaderButton}" />
+                        <Button
+                            Grid.Column="8"
+                            HorizontalAlignment="Center"
+                            Content="{x:Static local:MultiplayerBrowseGameSortCategories.Map}"
+                            Style="{StaticResource LobbySortHeaderButton}" />
+                        <Button
+                            Grid.Column="9"
+                            HorizontalAlignment="Center"
+                            Content="{x:Static local:MultiplayerBrowseGameSortCategories.Region}"
+                            Style="{StaticResource LobbySortHeaderButton}" />
+                    </Grid>
+
+                    <ContentPresenter
+                        Grid.Row="1"
+                        ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                    <Grid
+                        Grid.Row="1"
+                        Margin="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Rectangle
+                            Grid.Row="0"
+                            Margin="0,-2"
+                            Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                            Opacity="0.5" />
+                        <Rectangle
+                            Grid.Row="2"
+                            Margin="0,-2"
+                            Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                            Opacity="0.5" />
+                        <Rectangle
+                            Grid.Row="4"
+                            Margin="0,-2"
+                            Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                            Opacity="0.5" />
+                        <Rectangle
+                            Grid.Row="6"
+                            Margin="0,-2"
+                            Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                            Opacity="0.5" />
+                        <Rectangle
+                            Grid.Row="8"
+                            Margin="0,-2"
+                            Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                            Opacity="0.5" />
+                        <Rectangle
+                            Grid.Row="10"
+                            Margin="0,-2"
+                            Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                            Opacity="0.5" />
+                        <Rectangle
+                            Grid.Row="12"
+                            Margin="0,-2"
+                            Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                            Opacity="0.5" />
+                    </Grid>
+                    <ListView
+                        x:Name="BrowseGameList"
+                        Grid.Row="1"
+                        Margin="0,2"
+                        core:AthensHotkeyInput.CycleFocusForward="{Binding ElementName=DetailsPanel}"
+                        core:AthensHotkeyInput.HotkeyScrollAllowContinue="False"
+                        core:AthensHotkeyInput.HotkeyScrollBehaviour="Line"
+                        core:AthensHotkeyInput.HotkeyScrollMaintainFocus="True"
+                        core:AthensInput.HandleFocusWithinList="True"
+                        FocusVisualStyle="{x:Null}"
+                        ItemContainerStyle="{StaticResource BrowseGameListViewItemStyle}"
+                        ItemsSource="{Binding ItemView}"
+                        KeyboardNavigation.DirectionalNavigation="Local"
+                        ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                        SelectedItem="{Binding SelectedGame, Mode=TwoWay}"
+                        SelectionMode="Single"
+                        TabIndex="5">
+                        <ListView.Resources>
+                            <Style TargetType="GridViewColumnHeader">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </Style>
+                        </ListView.Resources>
+                        <ListView.Style>
+                            <Style
+                                BasedOn="{StaticResource ListViewInternalHotkeyScroll}"
+                                TargetType="{x:Type ListView}">
+                                <Setter Property="Focusable" Value="True" />
+                                <Setter Property="IsHitTestVisible" Value="True" />
+                                <Style.Triggers>
+                                    <!--  Disable all interaction when there are no games, or while mid-refresh  -->
+                                    <DataTrigger
+                                        Binding="{Binding ShowMessageOverlay}"
+                                        Value="True">
+                                        <Setter Property="Focusable" Value="False" />
+                                        <Setter Property="IsHitTestVisible" Value="False" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ListView.Style>
+                        <core:AthensHotkeyInput.PagePrompts>
+                            <controls:ButtonPromptDataList>
+                                <controls:AthensPromptDataReference
+                                    DataReference="{StaticResource SelectPrompt}"
+                                    HotkeyDisplayNameOverride="{Binding JoinButtonText}"
+                                    IsEnabledOverride="{Binding JoinButtonEnabled}"
+                                    NarrationOrderPriority="4" />
+                                <!--  Gamepad Focus Toggle  -->
+                                <controls:AthensKeyMappingData
+                                    HotkeyDisplayNameOverride="{core:LocString STR_HK_MP_BROWSE_FOCUS_DETAILS}"
+                                    InputCommand="uiFrontendGenericCycleFocusForward(false)"
+                                    InputContext="mpBrowseCasual"
+                                    NarrationOrderPriority="8" />
+                                <!--  Keyboard Focus Toggle  -->
+                                <controls:AthensKeyMappingData
+                                    HotkeyDisplayNameOverride="{core:LocString STR_HK_MP_BROWSE_FOCUS_DETAILS}"
+                                    InputCommand="uiFrontendGenericCycleFocusForward(true)"
+                                    InputContext="mpBrowseCasual"
+                                    NarrationOrderPriority="8" />
+                            </controls:ButtonPromptDataList>
+                        </core:AthensHotkeyInput.PagePrompts>
+                        <core:AthensHotkeyInput.VerticalScrollPrompts>
+                            <controls:ButtonPromptDataList>
+                                <!--  Gampad  -->
+                                <controls:AthensPromptDataReference
+                                    DataReference="{StaticResource FrontendVerticalScrollGamepad}"
+                                    ShouldDisplayOverride="{Binding IsKeyboardFocusWithin, ElementName=BrowseGameList}" />
+                                <!--  Keyboard  -->
+                                <controls:AthensPromptDataReference
+                                    DataReference="{StaticResource FrontendVerticalScrollUp}"
+                                    ShouldDisplayOverride="{Binding IsKeyboardFocusWithin, ElementName=BrowseGameList}" />
+                                <controls:AthensPromptDataReference
+                                    DataReference="{StaticResource FrontendVerticalScrollDown}"
+                                    ShouldDisplayOverride="{Binding IsKeyboardFocusWithin, ElementName=BrowseGameList}" />
+                            </controls:ButtonPromptDataList>
+                        </core:AthensHotkeyInput.VerticalScrollPrompts>
+                    </ListView>
+
+                    <Rectangle
+                        Grid.RowSpan="2"
+                        Style="{StaticResource ShadeRegionOnNotFocusWithin}" />
+
+                    <Grid
+                        Grid.Row="1"
+                        Visibility="{Binding ShowMessageOverlay, Converter={StaticResource BoolToVisibilityHidden}}">
+                        <Rectangle Style="{StaticResource ShadedRegion}" />
+                        <TextBlock
+                            core:AthensAccessibility.NarrateOnVisible="True"
+                            Style="{StaticResource RegularTextBlockStyleXtraLarge}"
+                            Text="{core:LocString STR_NO_GAMES_FOUND}"
+                            TextAlignment="Center"
+                            Visibility="{Binding ShowNoGames, Converter={StaticResource BoolToVisibilityHidden}}" />
+                        <StackPanel
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal"
+                            Visibility="{Binding ShowRefreshing, Converter={StaticResource BoolToVisibilityHidden}}">
+                            <TextBlock
+                                core:AthensAccessibility.NarrateOnVisible="True"
+                                Style="{StaticResource RegularTextBlockStyleXtraLarge}"
+                                Text="{core:LocString STR_REFRESHING_GAME_LIST}"
+                                TextAlignment="Center" />
+                            <ProgressBar
+                                Width="50"
+                                Height="50"
+                                Margin="20,0,0,0"
+                                Style="{StaticResource LoadingSpinner}" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Grid>
+
+            <Grid
+                Grid.Row="1"
+                Grid.Column="1"
+                core:AthensHotkeyInput.CycleFocusBackward="{Binding ElementName=BrowseGameList}">
+
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrame}" />
+
+                <Grid
+                    x:Name="DetailsPanel"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_MATCH_DETAILS}"
+                    core:AthensInput.DefaultFocus="{Binding ElementName=GameInfo}">
+                    <core:AthensHotkeyInput.PagePrompts>
+                        <controls:ButtonPromptDataList>
+                            <!--  Gamepad Focus Toggle  -->
+                            <controls:AthensKeyMappingData
+                                HotkeyDisplayNameOverride="{core:LocString STR_HK_MP_BROWSE_FOCUS_GAMES}"
+                                InputCommand="uiFrontendGenericCycleFocusBackward(false)"
+                                InputContext="mpBrowseCasual"
+                                NarrationOrderPriority="8" />
+                            <!--  Keyboard Focus Toggle  -->
+                            <controls:AthensKeyMappingData
+                                HotkeyDisplayNameOverride="{core:LocString STR_HK_MP_BROWSE_FOCUS_GAMES}"
+                                InputCommand="uiFrontendGenericCycleFocusForward(true)"
+                                InputContext="mpBrowseCasual"
+                                NarrationOrderPriority="8" />
+                        </controls:ButtonPromptDataList>
+                    </core:AthensHotkeyInput.PagePrompts>
+                    <Grid Visibility="{Binding SelectedGame, Converter={StaticResource NotNullToVisibility}}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="60" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!--  Game Name  -->
+                        <Grid>
+                            <ContentPresenter
+                                Grid.Row="0"
+                                ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                            <StackPanel
+                                Grid.Row="0"
+                                Margin="5"
+                                core:AthensAccessibility.PrependNarrationOnFocusWithin="{Binding SelectedGame.Name}"
+                                Orientation="Vertical">
+                                <TextBlock
+                                    Height="40"
+                                    Style="{StaticResource OverlayTitle}"
+                                    Text="{Binding SelectedGame.Name}"
+                                    TextAlignment="Center"
+                                    TextTrimming="CharacterEllipsis"
+                                    TextWrapping="NoWrap" />
+
+                                <ContentControl
+                                    x:Name="GameInfo"
+                                    Focusable="True"
+                                    ToolTipService.ShowDuration="999999999"
+                                    ToolTip="{Binding SelectedGame}">
+                                    <StackPanel
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Orientation="Horizontal">
+                                        <TextBlock
+                                            MaxWidth="300"
+                                            Margin="5,0,0,0"
+                                            Style="{StaticResource SubHeaderTextBlockStyle}"
+                                            Text="{core:LocString STR_ADD_GAME_INFO}"
+                                            TextTrimming="CharacterEllipsis"
+                                            TextWrapping="NoWrap" />
+                                        <Rectangle
+                                            Width="30"
+                                            Height="30"
+                                            Margin="10,5"
+                                            Fill="{StaticResource Multiplayer_Icon_Info}" />
+                                    </StackPanel>
+                                </ContentControl>
+                            </StackPanel>
+                        </Grid>
+                        <Grid Grid.Row="1">
+                            <ContentPresenter
+                                Grid.Row="0"
+                                ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                            <Grid Margin="3">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <Rectangle
+                                    Grid.Row="0"
+                                    Margin="0,-2"
+                                    Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                                    Opacity="0.5" />
+                                <Rectangle
+                                    Grid.Row="2"
+                                    Margin="0,-2"
+                                    Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                                    Opacity="0.5" />
+                                <Rectangle
+                                    Grid.Row="4"
+                                    Margin="0,-2"
+                                    Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                                    Opacity="0.5" />
+                                <Rectangle
+                                    Grid.Row="6"
+                                    Margin="0,-2"
+                                    Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                                    Opacity="0.5" />
+                                <Rectangle
+                                    Grid.Row="8"
+                                    Margin="0,-2"
+                                    Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                                    Opacity="0.5" />
+                                <Rectangle
+                                    Grid.Row="10"
+                                    Margin="0,-2"
+                                    Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                                    Opacity="0.5" />
+                            </Grid>
+                        </Grid>
+                        <!--  Player List  -->
+                        <ListView
+                            Grid.Row="1"
+                            Margin="2"
+                            ItemContainerStyle="{StaticResource BrowseGamePlayerListViewItem}"
+                            ItemsSource="{Binding SelectedGame.Players}"
+                            KeyboardNavigation.DirectionalNavigation="Local"
+                            ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto">
+                            <ListView.Resources>
+                                <Style TargetType="GridViewColumnHeader">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </Style>
+                            </ListView.Resources>
+                        </ListView>
+
+                        <Grid Grid.Row="2">
+                            <ContentPresenter
+                                Grid.Row="0"
+                                ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                            <StackPanel
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal">
+                                <controls:GraphicButton
+                                    x:Name="ReportButtonClick"
+                                    Width="190"
+                                    Margin="5"
+                                    Command="{Binding ReportButtonClick}"
+                                    Content="{core:LocString STR_SW_MOD_REPORT}"
+                                    IsEnabled="{Binding JoinButtonEnabled}"
+                                    Style="{StaticResource MainMenuGraphicButton}"
+                                    TabIndex="6"
+                                    ToolTipService.ShowDuration="999999999"
+                                    ToolTip="{core:LocString STR_REPORT_LOBBY_TITLE}" />
+                                <!--  Join Game Button  -->
+                                <controls:GraphicButton
+                                    x:Name="JoinButtonClick"
+                                    Width="190"
+                                    Margin="5"
+                                    Command="{Binding JoinButtonClick}"
+                                    Content="{Binding JoinButtonText}"
+                                    IsEnabled="{Binding JoinButtonEnabled}"
+                                    Style="{StaticResource MainMenuGraphicButton}"
+                                    TabIndex="6"
+                                    ToolTipService.ShowDuration="999999999"
+                                    ToolTip="{Binding JoinButtonTooltipText}"
+                                    Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}" />
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                    <Rectangle Style="{StaticResource ShadeRegionOnNotFocusWithin}" />
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</local:MainMenuSubPage>

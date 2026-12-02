@@ -1,0 +1,421 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:godPicker="clr-namespace:athenswpf.Content.Pregame.GodPicker"
+    xmlns:techTree="clr-namespace:athenswpf.Content.Pregame.TechTree">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="../GodsResources.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <Style
+        x:Key="TechnologyList"
+        TargetType="{x:Type ItemsControl}">
+        <Setter Property="ScrollViewer.CanContentScroll" Value="False" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="ItemContainerStyle">
+            <Setter.Value>
+                <Style TargetType="ContentPresenter">
+                    <Setter Property="Margin" Value="3" />
+                    <Setter Property="VerticalAlignment" Value="Top" />
+                    <Setter Property="Height" Value="58" />
+                    <Setter Property="Width" Value="58" />
+
+                    <Style.Triggers>
+                        <DataTrigger
+                            Binding="{Binding NodeType}"
+                            Value="1">
+                            <Setter Property="Height" Value="70" />
+                            <Setter Property="Width" Value="70" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style
+        x:Key="CycleGodPortraitsButton"
+        BasedOn="{StaticResource ButtonSounds}"
+        TargetType="{x:Type Button}">
+
+        <Setter Property="ToolTipService.ShowDuration" Value="999999999" />
+        <Setter Property="ToolTip" Value="{core:LocString STR_GOD_CHANGE_PORTRAIT}" />
+        <Setter Property="KeyboardNavigation.AcceptsReturn" Value="False" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Width" Value="48" />
+        <Setter Property="Height" Value="48" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <ControlTemplate.Resources>
+                        <Storyboard x:Key="HighlightOn">
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource BackEaseOut}"
+                                Storyboard.TargetName="buttoncontainer"
+                                Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                To="1.06"
+                                Duration="0:0:0.250" />
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource BackEaseOut}"
+                                Storyboard.TargetName="buttoncontainer"
+                                Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                To="1.06"
+                                Duration="0:0:0.250" />
+                        </Storyboard>
+                        <Storyboard x:Key="HighlightOff">
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource SineEaseOut}"
+                                Storyboard.TargetName="buttoncontainer"
+                                Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                To="1"
+                                Duration="0:0:0.300" />
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource SineEaseOut}"
+                                Storyboard.TargetName="buttoncontainer"
+                                Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                To="1"
+                                Duration="0:0:0.300" />
+                        </Storyboard>
+                    </ControlTemplate.Resources>
+
+                    <Grid
+                        x:Name="buttoncontainer"
+                        RenderTransformOrigin="0.5, 0.5">
+                        <Grid.RenderTransform>
+                            <ScaleTransform ScaleX="1" ScaleY="1" />
+                        </Grid.RenderTransform>
+                        <Rectangle
+                            x:Name="normal"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Fill="{StaticResource RefreshButtonBG}" />
+
+                        <Rectangle
+                            x:Name="hover"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Fill="{StaticResource RefreshButtonBG_Hover}"
+                            Opacity="0" />
+                    </Grid>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard Storyboard="{StaticResource HighlightOn}" />
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard Storyboard="{StaticResource HighlightOff}" />
+                            </Trigger.ExitActions>
+                        </Trigger>
+
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="hover" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <Setter Property="Opacity" Value="1" />
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="False">
+                <Setter Property="Opacity" Value="0.5" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <DataTemplate
+        x:Key="AgeBonusTrack"
+        DataType="{x:Type techTree:TechTreeBonusTrack}">
+
+        <Grid VerticalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Grid
+                Width="116"
+                Height="116"
+                VerticalAlignment="Center"
+                Focusable="True"
+                ToolTipService.ShowDuration="999999999"
+                ToolTip="{Binding MinorGod}">
+
+                <Image
+                    Margin="7"
+                    Source="{Binding MinorGod.IconSmall}"
+                    Stretch="UniformToFill" />
+
+                <Rectangle
+                    Fill="{DynamicResource TechTreeIconBorder_God}"
+                    IsHitTestVisible="False" />
+            </Grid>
+
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <StackPanel
+                    Grid.Row="0"
+                    Margin="6,0"
+                    HorizontalAlignment="Left"
+                    Orientation="Horizontal">
+                    <TextBlock
+                        FontWeight="Normal"
+                        Style="{StaticResource OverlayTitle}"
+                        Text="{Binding MinorGod.DisplayName}" />
+                    <Button
+                        Width="38"
+                        Height="38"
+                        Margin="5"
+                        Command="{Binding MinorGod.PortraitSelection.ToggleNext}"
+                        Style="{StaticResource CycleGodPortraitsButton}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_GOD_CHANGE_MINOR_GOD_PORTRAIT}"
+                        Visibility="{Binding MinorGod.PortraitSelection.AllowPortraitSelection, Converter={StaticResource BoolToVisibility}}" />
+                </StackPanel>
+
+                <ItemsControl
+                    Grid.Row="1"
+                    Margin="6,0"
+                    HorizontalAlignment="Left"
+                    ItemsSource="{Binding Technologies}"
+                    Style="{StaticResource TechnologyList}" />
+            </Grid>
+
+        </Grid>
+    </DataTemplate>
+
+    <Style
+        x:Key="GodPickerPageStyle"
+        TargetType="{x:Type godPicker:GodPickerPageBase}">
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Focusable" Value="False" />
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type godPicker:GodPickerPageBase}">
+
+                    <Grid
+                        x:Name="GodPickerPageGrid"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch">
+
+                        <ContentPresenter ContentTemplate="{DynamicResource OrnateFrame}" />
+
+                        <Grid
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="130" />
+                                <RowDefinition Height="130" />
+                                <RowDefinition Height="130" />
+                                <RowDefinition Height="130" />
+                                <RowDefinition Height="130" />
+                                <RowDefinition Height="130" />
+                            </Grid.RowDefinitions>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="92" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <!--  Archaic Age  -->
+                            <ContentPresenter
+                                Grid.Row="0"
+                                Grid.ColumnSpan="2"
+                                ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                            <Rectangle
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                Width="86"
+                                Height="72"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Fill="{DynamicResource GodsPageAge1Branch}"
+                                Focusable="True"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{Binding Ages[0].Age, RelativeSource={RelativeSource AncestorType={x:Type godPicker:GodPickerPageBase}}}" />
+
+                            <ItemsControl
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                Margin="2"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                ItemsSource="{Binding Ages[0].Technologies, RelativeSource={RelativeSource AncestorType={x:Type godPicker:GodPickerPageBase}}}"
+                                Style="{StaticResource TechnologyList}" />
+
+                            <!--  Classical Age  -->
+                            <ContentPresenter
+                                Grid.Row="1"
+                                Grid.RowSpan="2"
+                                Grid.ColumnSpan="2"
+                                ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                            <Rectangle
+                                Grid.Row="1"
+                                Grid.RowSpan="2"
+                                Grid.Column="0"
+                                Width="86"
+                                Height="234"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Fill="{DynamicResource GodsPageAge2Branch}"
+                                Focusable="True"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{Binding Ages[1].Age, RelativeSource={RelativeSource AncestorType={x:Type godPicker:GodPickerPageBase}}}" />
+
+                            <ContentPresenter
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Margin="2"
+                                VerticalAlignment="Bottom"
+                                Content="{Binding Ages[1].Bonuses[0], RelativeSource={RelativeSource AncestorType={x:Type godPicker:GodPickerPageBase}}}"
+                                ContentTemplate="{StaticResource AgeBonusTrack}" />
+
+                            <ContentPresenter
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Margin="2"
+                                VerticalAlignment="Top"
+                                Content="{Binding Ages[1].Bonuses[1], RelativeSource={RelativeSource AncestorType={x:Type godPicker:GodPickerPageBase}}}"
+                                ContentTemplate="{StaticResource AgeBonusTrack}" />
+
+                            <!--  Heroic Age  -->
+                            <ContentPresenter
+                                Grid.Row="3"
+                                Grid.RowSpan="2"
+                                Grid.ColumnSpan="2"
+                                ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                            <Rectangle
+                                Grid.Row="3"
+                                Grid.RowSpan="2"
+                                Grid.Column="0"
+                                Width="86"
+                                Height="234"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Fill="{DynamicResource GodsPageAge3Branch}"
+                                Focusable="True"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{Binding Ages[2].Age, RelativeSource={RelativeSource AncestorType={x:Type godPicker:GodPickerPageBase}}}" />
+
+                            <ContentPresenter
+                                Grid.Row="3"
+                                Grid.Column="1"
+                                Margin="2"
+                                VerticalAlignment="Bottom"
+                                Content="{Binding Ages[2].Bonuses[0], RelativeSource={RelativeSource AncestorType={x:Type godPicker:GodPickerPageBase}}}"
+                                ContentTemplate="{StaticResource AgeBonusTrack}" />
+
+                            <ContentPresenter
+                                Grid.Row="4"
+                                Grid.Column="1"
+                                Margin="2"
+                                VerticalAlignment="Top"
+                                Content="{Binding Ages[2].Bonuses[1], RelativeSource={RelativeSource AncestorType={x:Type godPicker:GodPickerPageBase}}}"
+                                ContentTemplate="{StaticResource AgeBonusTrack}" />
+
+                            <!--  Mythic Age  -->
+                            <ContentPresenter
+                                Grid.Row="5"
+                                Grid.RowSpan="2"
+                                Grid.ColumnSpan="2"
+                                ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                            <Rectangle
+                                Grid.Row="5"
+                                Grid.RowSpan="2"
+                                Grid.Column="0"
+                                Width="86"
+                                Height="234"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Fill="{DynamicResource GodsPageAge4Branch}"
+                                Focusable="True"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{Binding Ages[3].Age, RelativeSource={RelativeSource AncestorType={x:Type godPicker:GodPickerPageBase}}}" />
+
+                            <ContentPresenter
+                                Grid.Row="5"
+                                Grid.Column="1"
+                                Margin="2"
+                                VerticalAlignment="Bottom"
+                                Content="{Binding Ages[3].Bonuses[0], RelativeSource={RelativeSource AncestorType={x:Type godPicker:GodPickerPageBase}}}"
+                                ContentTemplate="{StaticResource AgeBonusTrack}" />
+
+                            <ContentPresenter
+                                Grid.Row="6"
+                                Grid.Column="1"
+                                Margin="2"
+                                VerticalAlignment="Top"
+                                Content="{Binding Ages[3].Bonuses[1], RelativeSource={RelativeSource AncestorType={x:Type godPicker:GodPickerPageBase}}}"
+                                ContentTemplate="{StaticResource AgeBonusTrack}" />
+
+                        </Grid>
+
+
+
+                        <Grid
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Bottom">
+
+
+                            <!--  God Powers  -->
+                            <ItemsControl
+                                x:Name="GodPowersItemsControl"
+                                Margin="12"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                Focusable="False"
+                                ItemsSource="{Binding Powers, RelativeSource={RelativeSource AncestorType={x:Type godPicker:GodPickerPageBase}}}"
+                                ScrollViewer.CanContentScroll="False">
+
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+
+                                <ItemsControl.ItemContainerStyle>
+                                    <Style TargetType="ContentPresenter">
+                                        <Setter Property="Width" Value="{Binding Width}" />
+                                        <Setter Property="Height" Value="{Binding Height}" />
+                                        <Setter Property="Margin" Value="3" />
+                                    </Style>
+                                </ItemsControl.ItemContainerStyle>
+                            </ItemsControl>
+                        </Grid>
+
+                    </Grid>
+
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style
+        BasedOn="{StaticResource GodPickerPageStyle}"
+        TargetType="{x:Type godPicker:GodPickerPageBase}" />
+</ResourceDictionary>

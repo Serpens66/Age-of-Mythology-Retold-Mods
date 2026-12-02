@@ -1,0 +1,619 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:athenswpf.Content.InGame"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Style
+        x:Key="PhotoModeBindingLabel"
+        BasedOn="{StaticResource RegularTextBlockStyleSmall}"
+        TargetType="{x:Type TextBlock}">
+        <Setter Property="Margin" Value="5" />
+    </Style>
+
+    <Style
+        x:Key="PhotoModeBindingLabelLarge"
+        BasedOn="{StaticResource RegularTextBlockStyleMedium}"
+        TargetType="{x:Type TextBlock}">
+        <Setter Property="Margin" Value="5" />
+    </Style>
+
+    <Style
+        x:Key="PhotoModeOptionLabel"
+        BasedOn="{StaticResource MainHeaderTextBlockStyle}"
+        TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+
+    <Style
+        x:Key="PhotoModeSliderBase"
+        BasedOn="{StaticResource SliderRight}"
+        TargetType="{x:Type controls:ContentSlider}">
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="30,0,40,0" />
+        <Setter Property="Height" Value="60" />
+        <Setter Property="IsSnapToTickEnabled" Value="True" />
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <TextBlock
+                        Text="{Binding}"
+                        TextTrimming="CharacterEllipsis">
+                        <TextBlock.Style>
+                            <Style
+                                BasedOn="{StaticResource MainHeaderTextBlockStyle}"
+                                TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="White" />
+                                <Setter Property="HorizontalAlignment" Value="Left" />
+                                <Setter Property="FontWeight" Value="Normal" />
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  Slider that ranges from 0 to 1 with a granularity of 0.05 (5%)  -->
+    <Style
+        x:Key="PhotoModeFivePercentSlider"
+        BasedOn="{StaticResource PhotoModeSliderBase}"
+        TargetType="{x:Type controls:ContentSlider}">
+        <Setter Property="Maximum" Value="1.0" />
+        <Setter Property="Minimum" Value="0.0" />
+        <Setter Property="LargeChange" Value="0.2" />
+        <Setter Property="SmallChange" Value="0.05" />
+        <Setter Property="TickFrequency" Value="0.05" />
+    </Style>
+
+    <DataTemplate x:Key="PhotoModeOptionContentTemplate">
+        <TextBlock
+            Style="{StaticResource PhotoModeOptionLabel}"
+            Text="{Binding}"
+            TextTrimming="CharacterEllipsis" />
+    </DataTemplate>
+
+    <!--  Simplified Button Prompt Style. Will allow keyboard glyphs to display while in mouse mode  -->
+    <Style
+        x:Key="PhotoModeHotkeyDisplay"
+        TargetType="{x:Type controls:AthensButtonPrompt}">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="Visibility" Value="Collapsed" />
+        <Setter Property="ShowHotkeyName" Value="True" />
+        <Setter Property="UseLargeIcons" Value="True" />
+        <Setter Property="Margin" Value="5,0" />
+        <!--  Hide by default. Only show if we have glyphs to display  -->
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type controls:AthensButtonPrompt}">
+                    <Grid>
+                        <StackPanel Orientation="Horizontal">
+                            <!--  Optional Displayname  -->
+                            <TextBlock
+                                x:Name="HotkeyDisplayName"
+                                Margin="0,0,5,5"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource PhotoModeBindingLabel}"
+                                Text="{Binding PromptData.HotkeyDisplayName, RelativeSource={RelativeSource Mode=TemplatedParent}}"
+                                Visibility="Collapsed" />
+
+                            <!--  Mouse + Keyboard Controls  -->
+                            <ItemsControl
+                                x:Name="KeyboardGlyphs"
+                                VerticalAlignment="Center"
+                                ItemTemplate="{StaticResource KeyboardControlDisplay}"
+                                ItemsSource="{Binding PromptData.KeyboardControls, RelativeSource={RelativeSource Mode=TemplatedParent}}"
+                                Style="{StaticResource HotkeyInternalPromptList}" />
+                            <TextBlock
+                                x:Name="MouseKBPlus"
+                                Margin="2"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource RegularTextBlockStyleLarge}"
+                                Text="+"
+                                Visibility="Collapsed" />
+                            <ItemsControl
+                                x:Name="MouseGlyphs"
+                                VerticalAlignment="Center"
+                                ItemTemplate="{StaticResource GlyphDisplay}"
+                                ItemsSource="{Binding PromptData.MouseControls, RelativeSource={RelativeSource Mode=TemplatedParent}}"
+                                Style="{StaticResource HotkeyInternalPromptList}" />
+
+                            <!--  Gamepad Controls  -->
+                            <ItemsControl
+                                x:Name="GamepadGlyphs"
+                                VerticalAlignment="Center"
+                                ItemTemplate="{StaticResource GlyphDisplay}"
+                                ItemsSource="{Binding PromptData.GamepadControls, RelativeSource={RelativeSource Mode=TemplatedParent}}"
+                                Style="{StaticResource HotkeyInternalPromptList}"
+                                Visibility="Collapsed" />
+                            
+                            <!-- Spinner -->
+                            <ProgressBar
+                                x:Name="Spinner"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource LoadingSpinner}"
+                                Visibility="Collapsed" />
+                        </StackPanel>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        
+                        <Trigger Property="UseLargeIcons" Value="True">
+                            <!--  Change which font styles are being used  -->
+                            <Setter TargetName="MouseKBPlus" Property="Style" Value="{StaticResource PhotoModeBindingLabelLarge}" />
+                            <Setter TargetName="HotkeyDisplayName" Property="Style" Value="{StaticResource PhotoModeBindingLabelLarge}" />
+
+                            <!--  Change which templates are being applied for glyphs  -->
+                            <Setter TargetName="GamepadGlyphs" Property="ItemTemplate" Value="{StaticResource GlyphDisplayLarge}" />
+                            <Setter TargetName="MouseGlyphs" Property="ItemTemplate" Value="{StaticResource GlyphDisplayLarge}" />
+                            <Setter TargetName="KeyboardGlyphs" Property="ItemTemplate" Value="{StaticResource KeyboardControlDisplayLarge}" />
+                        </Trigger>
+
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding ShowHotkeyName, RelativeSource={RelativeSource Mode=Self}}" Value="True" />
+                                <Condition Binding="{Binding PromptData.HotkeyDisplayName, RelativeSource={RelativeSource Mode=Self}, Converter={StaticResource StringNotEmpty}}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="HotkeyDisplayName" Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+
+                        <!--  Sort out visibility of gamepad vs m/KB bindings depending on input scheme  -->
+                        <DataTrigger
+                            Binding="{Binding IsInGamepadMode, Source={x:Static core:AthensInput.Current}}"
+                            Value="True">
+                            <Setter TargetName="MouseGlyphs" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="KeyboardGlyphs" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="GamepadGlyphs" Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+
+                        <!--  Show the internal '+', if we have a combination of mouse/keyboard glyphs  -->
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsInGamepadMode, Source={x:Static core:AthensInput.Current}}" Value="False" />
+                                <Condition Binding="{Binding PromptData.MouseControls.Count, RelativeSource={RelativeSource Mode=Self}, Converter={StaticResource NumberInequality}, ConverterParameter=0}" Value="True" />
+                                <Condition Binding="{Binding PromptData.KeyboardControls.Count, RelativeSource={RelativeSource Mode=Self}, Converter={StaticResource NumberInequality}, ConverterParameter=0}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="MouseKBPlus" Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+
+                        <!--  It we're in keyboard mode, or mouse mode, then show glyphs if there are any to display  -->
+                        <!--  If we're in keyboard mode, show if we have glyphs to display  -->
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding PromptData.ShouldDisplayOverride, RelativeSource={RelativeSource Mode=Self}}" Value="True" />
+                                <Condition Binding="{Binding IsInGamepadMode, Source={x:Static core:AthensInput.Current}}" Value="False" />
+                                <Condition Value="True">
+                                    <Condition.Binding>
+                                        <MultiBinding Converter="{StaticResource BooleanOrConverter}">
+                                            <Binding
+                                                Converter="{StaticResource NumberInequality}"
+                                                ConverterParameter="0"
+                                                Path="PromptData.KeyboardControls.Count"
+                                                RelativeSource="{RelativeSource Mode=Self}" />
+                                            <Binding
+                                                Converter="{StaticResource NumberInequality}"
+                                                ConverterParameter="0"
+                                                Path="PromptData.MouseControls.Count"
+                                                RelativeSource="{RelativeSource Mode=Self}" />
+                                        </MultiBinding>
+                                    </Condition.Binding>
+                                </Condition>
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+
+                        <!--  If we're in gamepad mode, show if we have glyphs to display  -->
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding PromptData.ShouldDisplayOverride, RelativeSource={RelativeSource Mode=Self}}" Value="True" />
+                                <Condition Binding="{Binding IsInGamepadMode, Source={x:Static core:AthensInput.Current}}" Value="True" />
+                                <Condition Binding="{Binding PromptData.GamepadControls.Count, RelativeSource={RelativeSource Mode=Self}, Converter={StaticResource NumberInequality}, ConverterParameter=0}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+
+                        <!--  Set everything as disabled based on override  -->
+                        <DataTrigger
+                            Binding="{Binding PromptData.IsEnabledOverride, RelativeSource={RelativeSource Mode=Self}}"
+                            Value="False">
+                            <Setter Property="IsEnabled" Value="False" />
+                        </DataTrigger>
+
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="HotkeyDisplayName" Property="Foreground" Value="#FFADADAD" />
+                            <Setter TargetName="Spinner" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="MouseGlyphs" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="KeyboardGlyphs" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="GamepadGlyphs" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+
+                        <DataTrigger
+                            Binding="{Binding PromptData.IsEnabledOverride, RelativeSource={RelativeSource Mode=Self}}"
+                            Value="True">
+                            <Setter Property="IsEnabled" Value="True" />
+                        </DataTrigger>
+                        <Trigger Property="IsEnabled" Value="True">
+                            <Setter TargetName="Spinner" Property="Visibility" Value="Collapsed"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style
+        x:Key="PhotoModeHotkeyList"
+        TargetType="{x:Type ItemsControl}">
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <WrapPanel
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Resources>
+            <Style
+                BasedOn="{StaticResource PhotoModeHotkeyDisplay}"
+                TargetType="{x:Type controls:AthensButtonPrompt}" />
+        </Style.Resources>
+    </Style>
+
+    <ControlTemplate x:Key="PhotoModeLayout">
+        <Grid Visibility="{Binding UIEnabled, Converter={StaticResource BoolToVisibility}}">
+            <!--  For gamepad, prevent all internal navigation, so directional navigation controls the camera  -->
+            <Grid
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Focusable="False"
+                KeyboardNavigation.ControlTabNavigation="None"
+                KeyboardNavigation.DirectionalNavigation="None"
+                KeyboardNavigation.TabNavigation="None">
+                <!--  Photo Mode Panel  -->
+                <core:InputContextHandler
+                    ApplyContext="{Binding IsKeyboardFocusWithin, ElementName=SettingsPanel}"
+                    InputContext="PhotoUI"
+                    ParentContext="Photo" />
+                <controls:AthensPanel
+                    x:Name="SettingsPanel"
+                    Grid.Row="0"
+                    MinWidth="500"
+                    MinHeight="200"
+                    Margin="20"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_HK_PHOTO_MODE}"
+                    core:AthensHotkeyInput.DisplayPrompts="True"
+                    core:MouseCommands.GotFocusCommand="{Binding OnGotFocus, Source={x:Static local:AthensPhotoModeState.Instance}}"
+                    core:MouseCommands.LostFocusCommand="{Binding OnLostFocus, Source={x:Static local:AthensPhotoModeState.Instance}}"
+                    Focusable="False"
+                    KeyboardNavigation.ControlTabNavigation="Contained"
+                    KeyboardNavigation.DirectionalNavigation="Contained"
+                    KeyboardNavigation.TabNavigation="Contained">
+                    <core:AthensHotkeyInput.PagePrompts>
+                        <controls:ButtonPromptDataList>
+                            <!--  TMCASEY TODO: The mapping for this particular prompt won't load, likely due to this being frozen before a lookup can occur  -->
+                            <!--  This should be fixed by moving the lookup to the prompt control itself, but will remain broken for the moment  -->
+                            <!--<controls:AthensKeyMappingData
+                                HotkeyDisplayNameOverride="{core:LocString STR_EDT_BAK}"
+                                InputCommand="uiGenericResetFocus()"
+                                InputContext="PhotoUI"
+                                NarrationOrderPriority="20"/>-->
+                            <controls:AthensButtonPromptData
+                                GamepadInputString="GamepadFaceRight"
+                                HotkeyDisplayNameOverride="{core:LocString STR_EDT_BAK}"
+                                NarrationOrderPriority="20" />
+                        </controls:ButtonPromptDataList>
+                    </core:AthensHotkeyInput.PagePrompts>
+                    <StackPanel
+                        Margin="10"
+                        Orientation="Vertical">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            FontWeight="Bold"
+                            Foreground="{DynamicResource GraphicButtonText_Normal}"
+                            Style="{StaticResource PhotoModeOptionLabel}"
+                            Text="{core:LocString STR_HK_PHOTO_MODE}"
+                            TextAlignment="Center" />
+                        <Separator Margin="0,5" />
+                        <TextBlock
+                            Margin="10,0"
+                            Style="{StaticResource PhotoModeOptionLabel}"
+                            Text="{core:LocString STR_LIGHTING_PRESET}" />
+                        <ComboBox
+                            core:AthensAccessibility.NarrationText="{core:LocString STR_LIGHTING_PRESET}"
+                            Focusable="{Binding IsInGamepadMode, Source={x:Static core:AthensInput.Current}}"
+                            ItemsSource="{Binding AvailableLightsets}"
+                            SelectedIndex="{Binding SelectedLightsetIndex, Mode=TwoWay}"
+                            Style="{StaticResource OptionsCombobox}" />
+                        <TextBlock
+                            Margin="10,0"
+                            Style="{StaticResource PhotoModeOptionLabel}"
+                            Text="{core:LocString STR_SKYBOX_SELECT}" />
+                        <ComboBox
+                            core:AthensAccessibility.NarrationText="{core:LocString STR_SKYBOX_SELECT}"
+                            Focusable="{Binding IsInGamepadMode, Source={x:Static core:AthensInput.Current}}"
+                            ItemsSource="{Binding AvailableSkyboxes}"
+                            SelectedIndex="{Binding SelectedSkyboxIndex, Mode=TwoWay}"
+                            Style="{StaticResource OptionsCombobox}" />
+                        <CheckBox
+                            core:AthensAccessibility.NarrationText="{core:LocString STR_TOGGLE_FOW}"
+                            Content="{core:LocString STR_TOGGLE_FOW}"
+                            ContentTemplate="{StaticResource PhotoModeOptionContentTemplate}"
+                            Focusable="{Binding IsInGamepadMode, Source={x:Static core:AthensInput.Current}}"
+                            IsChecked="{Binding FogOfWarEnabled, Mode=TwoWay}"
+                            IsEnabled="{Binding CanEnableFogOfWar}"
+                            Style="{StaticResource ToggleRight}" />
+                        <CheckBox
+                            core:AthensAccessibility.NarrationText="{core:LocString STR_TOGGLE_BM}"
+                            Content="{core:LocString STR_TOGGLE_BM}"
+                            ContentTemplate="{StaticResource PhotoModeOptionContentTemplate}"
+                            Focusable="{Binding IsInGamepadMode, Source={x:Static core:AthensInput.Current}}"
+                            IsChecked="{Binding BlackMapEnabled, Mode=TwoWay}"
+                            IsEnabled="{Binding CanEnableBlackMap}"
+                            Style="{StaticResource ToggleRight}" />
+                        <CheckBox
+                            core:AthensAccessibility.NarrationText="{core:LocString STR_INC_HUD_SCRNSHOT}"
+                            Content="{core:LocString STR_INC_HUD_SCRNSHOT}"
+                            ContentTemplate="{StaticResource PhotoModeOptionContentTemplate}"
+                            Focusable="{Binding IsInGamepadMode, Source={x:Static core:AthensInput.Current}}"
+                            IsChecked="{Binding InGameHUDEnabled, Mode=TwoWay}"
+                            Style="{StaticResource ToggleRight}" />
+                        <Separator />
+                        <controls:ContentSlider
+                            x:Name="PhotoModeGamepadPanSpeedSlider"
+                            Content="{core:LocString STR_PHOTO_MODE_CONTROLLER_PAN_SPEED}"
+                            MaximumText="{core:LocString STR_EDT_QUAL_HI}"
+                            MinimumText="{core:LocString STR_SW_NONE}"
+                            Style="{StaticResource PhotoModeFivePercentSlider}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_PHOTO_MODE_CONTROLLER_PAN_SPEED_TOOLTIP}"
+                            ValueText="{Binding PhotoModeGamepadPanSpeedMapped, Converter={StaticResource NumberToPercentageConverter}}"
+                            Visibility="{Binding ShowInGamepadMode, Source={x:Static core:AthensInput.Current}}"
+                            Value="{Binding PhotoModeGamepadPanSpeedMapped}" />
+                        <controls:ContentSlider
+                            x:Name="PhotoModeGamepadPanInertiaSlider"
+                            Content="{core:LocString STR_PHOTO_MODE_CONTROLLER_INERTIA}"
+                            MaximumText="{core:LocString STR_EDT_QUAL_HI}"
+                            MinimumText="{core:LocString STR_SW_NONE}"
+                            Style="{StaticResource PhotoModeFivePercentSlider}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_PHOTO_MODE_CONTROLLER_INERTIA_TOOLTIP}"
+                            ValueText="{Binding PhotoModeGamepadPanInertiaMapped, Converter={StaticResource NumberToPercentageConverter}}"
+                            Visibility="{Binding ShowInGamepadMode, Source={x:Static core:AthensInput.Current}}"
+                            Value="{Binding PhotoModeGamepadPanInertiaMapped}" />
+                        <controls:ContentSlider
+                            x:Name="PhotoModeKeyboardPanSpeedSlider"
+                            Content="{core:LocString STR_PHOTO_MODE_MKB_PAN_SPEED}"
+                            MaximumText="{core:LocString STR_EDT_QUAL_HI}"
+                            MinimumText="{core:LocString STR_SW_NONE}"
+                            Style="{StaticResource PhotoModeFivePercentSlider}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_PHOTO_MODE_MKB_PAN_SPEED_TOOLTIP}"
+                            ValueText="{Binding PhotoModeKeyboardPanSpeedMapped, Converter={StaticResource NumberToPercentageConverter}}"
+                            Focusable="False"
+                            Visibility="{Binding HideInGamepadMode, Source={x:Static core:AthensInput.Current}}"
+                            Value="{Binding PhotoModeKeyboardPanSpeedMapped}" />
+                        <controls:ContentSlider
+                            x:Name="PhotoModeKeyboardPanInertiaSlider"
+                            Content="{core:LocString STR_PHOTO_MODE_MKB_INERTIA}"
+                            MaximumText="{core:LocString STR_EDT_QUAL_HI}"
+                            MinimumText="{core:LocString STR_SW_NONE}"
+                            Style="{StaticResource PhotoModeFivePercentSlider}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_PHOTO_MODE_MKB_INERTIA_TOOLTIP}"
+                            ValueText="{Binding PhotoModeKeyboardPanInertiaMapped, Converter={StaticResource NumberToPercentageConverter}}"
+                            Focusable="False"
+                            Visibility="{Binding HideInGamepadMode, Source={x:Static core:AthensInput.Current}}"
+                            Value="{Binding PhotoModeKeyboardPanInertiaMapped}" />
+                        <Separator />
+
+                        <!--  Directory Button (Desktop Only)  -->
+                        <controls:GraphicButton
+                            Width="Auto"
+                            HorizontalAlignment="Stretch"
+                            Command="{Binding OpenDirectoryClick}"
+                            Content="{core:LocString STR_FOLDER_DIRECTORY}"
+                            Focusable="{Binding IsInGamepadMode, Source={x:Static core:AthensInput.Current}}"
+                            Style="{StaticResource MainMenuGraphicButton}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_FOLDER_DIRECTORY_TOOLTIP}"
+                            Visibility="{Binding IsDesktop, Source={x:Static core:AthensInput.Current}, Converter={StaticResource BoolToVisibility}}" />
+                    </StackPanel>
+                </controls:AthensPanel>
+            </Grid>
+
+            <!--  Input Keys  -->
+            <Grid
+                MinHeight="64"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Bottom">
+                <Rectangle Style="{StaticResource ShadedRegion}" />
+                <ItemsControl
+                    ItemsSource="{Binding Path=(core:AthensHotkeyInput.PromptsToDisplay), ElementName=SettingsPanel}"
+                    Style="{StaticResource PhotoModeHotkeyList}"
+                    Visibility="{Binding IsKeyboardFocusWithin, ElementName=SettingsPanel, Converter={StaticResource BoolToVisibility}}" />
+                <ItemsControl
+                    Style="{StaticResource PhotoModeHotkeyList}"
+                    Visibility="{Binding IsKeyboardFocusWithin, ElementName=SettingsPanel, Converter={StaticResource FlippedBoolVisibility}}">
+                    <ItemsControl.Items>
+                        <!--  Pan: Keyboard  -->
+                        <controls:AthensPromptDataSet
+                            HotkeyDisplayNameOverride="{core:LocString STR_LEGEND_PAN}"
+                            NarrationOrderPriority="28">
+                            <controls:AthensPromptDataSet.DataSet>
+                                <controls:ButtonPromptDataList>
+                                    <controls:AthensHotkeyData
+                                        HotkeyGroup="Photo Mode Hotkeys"
+                                        HotkeyName="Move Camera Forward" />
+                                    <controls:AthensHotkeyData
+                                        HotkeyGroup="Photo Mode Hotkeys"
+                                        HotkeyName="Move Camera Backward" />
+                                    <controls:AthensHotkeyData
+                                        HotkeyGroup="Photo Mode Hotkeys"
+                                        HotkeyName="Move Camera Left" />
+                                    <controls:AthensHotkeyData
+                                        HotkeyGroup="Photo Mode Hotkeys"
+                                        HotkeyName="Move Camera Right" />
+                                </controls:ButtonPromptDataList>
+                            </controls:AthensPromptDataSet.DataSet>
+                        </controls:AthensPromptDataSet>
+
+                        <!--  Rotation: Keyboard  -->
+                        <controls:AthensPromptDataSet
+                            HotkeyDisplayNameOverride="{core:LocString STR_LEGEND_ROTATION}"
+                            NarrationOrderPriority="30">
+                            <controls:AthensPromptDataSet.DataSet>
+                                <controls:ButtonPromptDataList>
+                                    <controls:AthensHotkeyData
+                                        HotkeyGroup="Photo Mode Hotkeys"
+                                        HotkeyName="Camera Rotate Down" />
+                                    <controls:AthensHotkeyData
+                                        HotkeyGroup="Photo Mode Hotkeys"
+                                        HotkeyName="Camera Rotate Up" />
+                                    <controls:AthensHotkeyData
+                                        HotkeyGroup="Photo Mode Hotkeys"
+                                        HotkeyName="Camera Rotate Left" />
+                                    <controls:AthensHotkeyData
+                                        HotkeyGroup="Photo Mode Hotkeys"
+                                        HotkeyName="Camera Rotate Right" />
+                                </controls:ButtonPromptDataList>
+                            </controls:AthensPromptDataSet.DataSet>
+                        </controls:AthensPromptDataSet>
+
+                        <!--  Elevation: Keyboard  -->
+                        <controls:AthensPromptDataSet
+                            HotkeyDisplayNameOverride="{core:LocString STR_LEGEND_ELEVATION}"
+                            NarrationOrderPriority="32">
+                            <controls:AthensPromptDataSet.DataSet>
+                                <controls:ButtonPromptDataList>
+                                    <controls:AthensHotkeyData
+                                        HotkeyGroup="Photo Mode Hotkeys"
+                                        HotkeyName="Move Camera Up" />
+                                    <controls:AthensHotkeyData
+                                        HotkeyGroup="Photo Mode Hotkeys"
+                                        HotkeyName="Move Camera Down" />
+                                </controls:ButtonPromptDataList>
+                            </controls:AthensPromptDataSet.DataSet>
+                        </controls:AthensPromptDataSet>
+
+                        <!--  Zoom: Keyboard  -->
+                        <controls:AthensHotkeyData
+                            HotkeyDisplayNameOverride="{core:LocString STR_LEGEND_ZOOM}"
+                            HotkeyGroup="Photo Mode Hotkeys"
+                            HotkeyName="Camera Zoom"
+                            NarrationOrderPriority="39" />
+
+
+                        <!--  Pan: Gamepad  -->
+                        <controls:AthensKeyMappingData
+                            HotkeyDisplayNameOverride="{core:LocString STR_LEGEND_PAN}"
+                            InputCommand="cameraXAxis"
+                            InputContext="Photo"
+                            NarrationOrderPriority="40"
+                            UseGenericAxisIcon="True" />
+
+                        <!--  Rotation: Gamepad  -->
+                        <controls:AthensKeyMappingData
+                            HotkeyDisplayNameOverride="{core:LocString STR_LEGEND_ROTATION}"
+                            InputCommand="gamepadPhotoModeCameraYaw"
+                            InputContext="Photo"
+                            NarrationOrderPriority="41" />
+
+                        <!--  Pitch: Gamepad  -->
+                        <controls:AthensKeyMappingData
+                            HotkeyDisplayNameOverride="{core:LocString STR_LEGEND_PITCH}"
+                            InputCommand="gamepadPhotoModeCameraPitch"
+                            InputContext="Photo"
+                            NarrationOrderPriority="42" />
+
+                        <!--  Elevation: Gamepad  -->
+                        <controls:AthensPromptDataSet
+                            HotkeyDisplayNameOverride="{core:LocString STR_LEGEND_ELEVATION}"
+                            NarrationOrderPriority="43">
+                            <controls:AthensPromptDataSet.DataSet>
+                                <controls:ButtonPromptDataList>
+                                    <controls:AthensKeyMappingData
+                                        InputCommand="gamepadPhotoModeCameraUp(1)"
+                                        InputContext="Photo" />
+                                    <controls:AthensKeyMappingData
+                                        InputCommand="gamepadPhotoModeCameraDown(1)"
+                                        InputContext="Photo" />
+                                </controls:ButtonPromptDataList>
+                            </controls:AthensPromptDataSet.DataSet>
+                        </controls:AthensPromptDataSet>
+
+                        <!--  Zoom: Gamepad  -->
+                        <controls:AthensPromptDataSet
+                            HotkeyDisplayNameOverride="{core:LocString STR_LEGEND_ZOOM}"
+                            NarrationOrderPriority="44">
+                            <controls:AthensPromptDataSet.DataSet>
+                                <controls:ButtonPromptDataList>
+                                    <controls:AthensKeyMappingData
+                                        InputCommand="gamepadPhotoModeCameraZoomBackward(1)"
+                                        InputContext="Photo" />
+                                    <controls:AthensKeyMappingData
+                                        InputCommand="gamepadPhotoModeCameraZoomForward(1)"
+                                        InputContext="Photo" />
+                                </controls:ButtonPromptDataList>
+                            </controls:AthensPromptDataSet.DataSet>
+                        </controls:AthensPromptDataSet>
+
+                        <!--  Screenshot  -->
+                        <controls:AthensHotkeyData
+                            HotkeyDisplayNameOverride="{core:LocString STR_LEGEND_SCREENSHOT}"
+                            HotkeyGroup="Photo Mode Hotkeys"
+                            HotkeyName="Screenshot"
+                            NarrationOrderPriority="47"
+                            IsEnabledOverride="{Binding CanTakeScreenshot, Source={x:Static local:AthensPhotoModeViewModel.Instance}}"
+                            />
+
+                        <!--  Reset Camera  -->
+                        <controls:AthensHotkeyData
+                            HotkeyDisplayNameOverride="{core:LocString STR_LEGEND_RESET_CAMERA}"
+                            HotkeyGroup="Photo Mode Hotkeys"
+                            HotkeyName="Reset Camera Start Location"
+                            NarrationOrderPriority="48" />
+
+                        <!--  Toggle UI  -->
+                        <controls:AthensHotkeyData
+                            HotkeyDisplayNameOverride="{core:LocString STR_LEGEND_TOGGLE_UI}"
+                            HotkeyGroup="Photo Mode Hotkeys"
+                            HotkeyName="Toggle UI On/Off"
+                            NarrationOrderPriority="49" />
+
+                        <!--  Gampad Only: Focus Settings  -->
+                        <controls:AthensKeyMappingData
+                            HotkeyDisplayNameOverride="{core:LocString STR_SW_SETTINGS}"
+                            InputCommand="uiPhotoModeDialogFocusEnter"
+                            InputContext="Photo"
+                            NarrationOrderPriority="50" />
+
+                        <!--  Quit  -->
+                        <controls:AthensKeyMappingData
+                            HotkeyDisplayNameOverride="{core:LocString STR_LEGEND_QUIT}"
+                            InputCommand="uiPhotoModeQuit()"
+                            InputContext="Photo"
+                            NarrationOrderPriority="51" />
+                    </ItemsControl.Items>
+                </ItemsControl>
+            </Grid>
+        </Grid>
+    </ControlTemplate>
+
+</ResourceDictionary>

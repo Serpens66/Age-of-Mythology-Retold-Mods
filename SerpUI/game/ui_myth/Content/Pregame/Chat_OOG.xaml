@@ -1,0 +1,1186 @@
+﻿<Page
+    x:Class="athenswpf.Content.Pregame.Chat_OOG"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+    xmlns:ingame="clr-namespace:athenswpf.Content.InGame"
+    xmlns:local="clr-namespace:athenswpf.Content.Pregame"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:metagame="clr-namespace:CoreUI.Metagame"
+    Title="Chat_OOG"
+    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_NAV_BAR_CHAT_BROWSER}"
+    core:AthensHotkeyInput.BlockAdditionalPrompts="True"
+    core:AthensInput.DefaultFocus="{Binding ElementName=ChatBox}"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <Style TargetType="{x:Type ListViewItem}">
+            <Setter Property="Height" Value="auto" />
+            <Setter Property="Width" Value="auto" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="FontFamily" Value="{DynamicResource Segoe UI}" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="KeyboardNavigation.AcceptsReturn" Value="True" />
+            <Setter Property="core:AthensNavigation.OpenContextMenuAccept" Value="True" />
+            <Setter Property="core:AthensNavigation.Left">
+                <Setter.Value>
+                    <core:ExplicitNavigationTarget Target="ChatBox" />
+                </Setter.Value>
+            </Setter>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListViewItem">
+                        <Grid>
+                            <Rectangle Fill="{TemplateBinding Background}" />
+                            <controls:AthensCallToAction
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                IsEnabled="{Binding HasUnreadMessages}">
+
+                                <ContentPresenter Margin="0,4">
+                                    <ContentPresenter.Resources>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                        </Style>
+                                    </ContentPresenter.Resources>
+                                </ContentPresenter>
+
+                            </controls:AthensCallToAction>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+            <Style.Triggers>
+                <!--  If this is a whisper room, then add a context menu  -->
+                <DataTrigger
+                    Binding="{Binding IsWhisper}"
+                    Value="True">
+                    <Setter Property="ContextMenu">
+                        <Setter.Value>
+                            <ContextMenu>
+                                <MenuItem
+                                    Command="{Binding Recipient.ViewPlatformProfile}"
+                                    Header="{Binding Recipient.ViewPlatformProfile.Description}"
+                                    Style="{StaticResource ProfileContextMenuItem}" />
+                                <MenuItem
+                                    Command="{Binding Leave}"
+                                    Header="{core:LocString LocStringID=STR_LEAVE_CHAT}"
+                                    Style="{StaticResource ProfileContextMenuItem}"
+                                    Visibility="{Binding CanLeave, Converter={StaticResource BoolToVisibility}}" />
+                                <MenuItem
+                                    Command="{Binding Recipient.ReportUser}"
+                                    Header="{core:LocString LocStringID=STR_REPORT_PLAYER_TITLE}"
+                                    IsEnabled="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"
+                                    Style="{StaticResource ProfileContextMenuItem}"
+                                    Visibility="{Binding IsWhisper, Converter={StaticResource BoolToVisibility}}" />
+                            </ContextMenu>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+
+                <DataTrigger
+                    Binding="{Binding Path=(core:AthensAccessibility.Configuration).UseLargeFontScale}"
+                    Value="True">
+                    <Setter Property="FontSize" Value="23" />
+                </DataTrigger>
+
+                <DataTrigger
+                    Binding="{Binding Path=(core:AthensAccessibility.Configuration).UseExtraLargeFontScale}"
+                    Value="True">
+                    <Setter Property="FontSize" Value="28" />
+                </DataTrigger>
+
+                <Trigger Property="IsMouseOver" Value="true">
+                    <Trigger.EnterActions>
+                        <RemoveStoryboard BeginStoryboardName="listisselectedexit" />
+                        <BeginStoryboard x:Name="listmouseover">
+                            <Storyboard>
+                                <DoubleAnimation
+                                    Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleX)"
+                                    To="1.015"
+                                    Duration="0:0:.2" />
+                                <DoubleAnimation
+                                    Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleY)"
+                                    To="1.015"
+                                    Duration="0:0:.2" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <RemoveStoryboard BeginStoryboardName="listisselectedexit" />
+                        <BeginStoryboard x:Name="listmouseoverexit">
+                            <Storyboard>
+                                <DoubleAnimation
+                                    Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleX)"
+                                    To="1"
+                                    Duration="0:0:.2" />
+                                <DoubleAnimation
+                                    Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleY)"
+                                    To="1"
+                                    Duration="0:0:.2" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.ExitActions>
+                    <Setter Property="Background" Value="{DynamicResource ChatListHovered}" />
+                    <Setter Property="Foreground" Value="White" />
+                </Trigger>
+
+                <Trigger Property="IsFocused" Value="true">
+                    <Trigger.EnterActions>
+                        <RemoveStoryboard BeginStoryboardName="listisselectedexit" />
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation
+                                    Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleX)"
+                                    To="1.015"
+                                    Duration="0:0:.2" />
+                                <DoubleAnimation
+                                    Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleY)"
+                                    To="1.015"
+                                    Duration="0:0:.2" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <RemoveStoryboard BeginStoryboardName="listisselectedexit" />
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation
+                                    Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleX)"
+                                    From="0"
+                                    To="1"
+                                    Duration="0:0:2" />
+                                <DoubleAnimation
+                                    Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleY)"
+                                    From="0"
+                                    To="1"
+                                    Duration="0:0:2" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.ExitActions>
+                    <Setter Property="Background" Value="{DynamicResource ChatListFocused}" />
+                    <Setter Property="Foreground" Value="White" />
+                </Trigger>
+
+                <Trigger Property="IsSelected" Value="true">
+                    <Trigger.EnterActions>
+                        <RemoveStoryboard BeginStoryboardName="listmouseover" />
+                        <RemoveStoryboard BeginStoryboardName="listmouseoverexit" />
+                        <BeginStoryboard x:Name="listisselected">
+                            <Storyboard>
+                                <DoubleAnimation
+                                    Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleX)"
+                                    To="1.03"
+                                    Duration="0:0:.2" />
+                                <DoubleAnimation
+                                    Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleY)"
+                                    To="1.03"
+                                    Duration="0:0:.2" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <RemoveStoryboard BeginStoryboardName="listmouseover" />
+                        <RemoveStoryboard BeginStoryboardName="listmouseoverexit" />
+                        <BeginStoryboard x:Name="listisselectedexit">
+                            <Storyboard>
+                                <DoubleAnimation
+                                    Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleX)"
+                                    From="0"
+                                    To="1"
+                                    Duration="0:0:2" />
+                                <DoubleAnimation
+                                    Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleY)"
+                                    From="0"
+                                    To="1"
+                                    Duration="0:0:2" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.ExitActions>
+                    <Setter Property="Background" Value="{DynamicResource ChatListSelected}" />
+                    <Setter Property="Foreground" Value="White" />
+                </Trigger>
+
+                <Trigger Property="IsEnabled" Value="false">
+                    <Setter Property="Foreground" Value="Transparent" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <ControlTemplate
+            x:Key="ChatPreviewMessageElement"
+            TargetType="ContentControl">
+            <StackPanel
+                x:Name="MainPreviewTextElement"
+                Opacity="0.0"
+                Orientation="Horizontal">
+                <TextBlock
+                    Margin="0,0,6,0"
+                    HorizontalAlignment="Left"
+                    Foreground="Red"
+                    Style="{StaticResource RegularTextBlockStyleLarge}"
+                    Text="{Binding ChatPreviewMessage.ChatRoomName}" />
+                <TextBlock
+                    Margin="0,0,6,0"
+                    HorizontalAlignment="Left"
+                    Foreground="#FADC71"
+                    Style="{StaticResource RegularTextBlockStyleLarge}"
+                    Text="{Binding ChatPreviewMessage.Message.From.Alias}" />
+                <Border
+                    Margin="2"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center">
+                    <WrapPanel
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Foreground="White"
+                            Style="{StaticResource RegularTextBlockStyleLarge}"
+                            Text="{Binding ChatPreviewMessage.Message.Text}" />
+                    </WrapPanel>
+                </Border>
+            </StackPanel>
+
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsEnabled" Value="True">
+                    <Trigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation
+                                    BeginTime="0:0:0"
+                                    Storyboard.TargetName="MainPreviewTextElement"
+                                    Storyboard.TargetProperty="Opacity"
+                                    To="1.0"
+                                    Duration="0:0:0.5" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation
+                                    BeginTime="0:0:0"
+                                    Storyboard.TargetName="MainPreviewTextElement"
+                                    Storyboard.TargetProperty="Opacity"
+                                    To="0.0"
+                                    Duration="0:0:0.5" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.ExitActions>
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+        <LinearGradientBrush x:Key="SelectedGradient" StartPoint="0,0.5" EndPoint="1,0.5">
+            <GradientStop Offset="0" Color="#FFABABAB" />
+            <GradientStop Offset="1" Color="Transparent" />
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="HighlightGradient" StartPoint="0,0.5" EndPoint="1,0.5">
+            <GradientStop Offset="0" Color="White" />
+            <GradientStop Offset="1" Color="Transparent" />
+        </LinearGradientBrush>
+
+        <Style
+            x:Key="ContextualButtons"
+            BasedOn="{StaticResource ButtonSounds}"
+            TargetType="{x:Type Button}">
+            <Setter Property="Width" Value="auto" />
+            <Setter Property="Height" Value="auto" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Margin" Value="2" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontFamily" Value="{DynamicResource Constantia}" />
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="core:TextFormatting.Casing" Value="UpperCase" />
+            <Setter Property="core:AthensHotkeyInput.PagePrompts">
+                <Setter.Value>
+                    <controls:ButtonPromptDataList>
+                        <controls:AthensPromptDataReference DataReference="{StaticResource SelectPrompt}" />
+                    </controls:ButtonPromptDataList>
+                </Setter.Value>
+            </Setter>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid Background="Transparent">
+                            <Border
+                                x:Name="rectangle"
+                                IsHitTestVisible="False">
+                                <Grid>
+                                    <Rectangle
+                                        x:Name="HighlightGlow"
+                                        Fill="{StaticResource HighlightGradient}"
+                                        Opacity="0" />
+                                    <Rectangle
+                                        x:Name="SelectedGlow"
+                                        Fill="{StaticResource SelectedGradient}"
+                                        Opacity="0" />
+
+                                    <ContentPresenter
+                                        x:Name="Content"
+                                        Margin="10,5"
+                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                                        <ContentPresenter.Resources>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Margin" Value="2" />
+                                                <Setter Property="TextWrapping" Value="Wrap" />
+                                                <Setter Property="core:TextFormatting.Casing" Value="UpperCase" />
+                                            </Style>
+                                        </ContentPresenter.Resources>
+                                    </ContentPresenter>
+
+                                    <Rectangle
+                                        Name="HighlightBar"
+                                        Width="2"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Stretch"
+                                        Fill="White"
+                                        Opacity="0"
+                                        RenderTransformOrigin="0.5, 0.5">
+                                        <Rectangle.RenderTransform>
+                                            <ScaleTransform ScaleX="1" />
+                                        </Rectangle.RenderTransform>
+                                        <Rectangle.Effect>
+                                            <DropShadowEffect
+                                                ShadowDepth="0"
+                                                Color="White" />
+                                        </Rectangle.Effect>
+                                    </Rectangle>
+                                </Grid>
+                            </Border>
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation
+                                                Storyboard.TargetName="HighlightGlow"
+                                                Storyboard.TargetProperty="Opacity"
+                                                To="0.1"
+                                                Duration="0:0:0.350" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation
+                                                Storyboard.TargetName="HighlightGlow"
+                                                Storyboard.TargetProperty="Opacity"
+                                                To="0"
+                                                Duration="0:0:0.2" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+
+                            <Trigger Property="core:AthensNavigation.HasNavigationFocus" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation
+                                                Storyboard.TargetName="HighlightGlow"
+                                                Storyboard.TargetProperty="Opacity"
+                                                To="0.1"
+                                                Duration="0:0:0.350" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation
+                                                Storyboard.TargetName="HighlightGlow"
+                                                Storyboard.TargetProperty="Opacity"
+                                                To="0"
+                                                Duration="0:0:0.2" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation
+                                                Storyboard.TargetName="SelectedGlow"
+                                                Storyboard.TargetProperty="Opacity"
+                                                To="0.5"
+                                                Duration="0:0:0.350" />
+                                            <DoubleAnimation
+                                                Storyboard.TargetName="HighlightBar"
+                                                Storyboard.TargetProperty="Opacity"
+                                                To="1"
+                                                Duration="0:0:0.350" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation
+                                                Storyboard.TargetName="SelectedGlow"
+                                                Storyboard.TargetProperty="Opacity"
+                                                To="0"
+                                                Duration="0:0:0.2" />
+                                            <DoubleAnimation
+                                                Storyboard.TargetName="HighlightBar"
+                                                Storyboard.TargetProperty="Opacity"
+                                                To="0"
+                                                Duration="0:0:0.2" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                                <Setter Property="Foreground" Value="{StaticResource ButtonTextGradient}" />
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground" Value="Gray" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+            <Style.Triggers>
+                <DataTrigger
+                    Binding="{Binding Path=(core:AthensAccessibility.Configuration).UseLargeFontScale}"
+                    Value="True">
+                    <Setter Property="FontSize" Value="27" />
+                </DataTrigger>
+
+                <DataTrigger
+                    Binding="{Binding Path=(core:AthensAccessibility.Configuration).UseExtraLargeFontScale}"
+                    Value="True">
+                    <Setter Property="FontSize" Value="30" />
+                </DataTrigger>
+
+                <Trigger Property="IsEnabled" Value="false">
+                    <Setter Property="Foreground" Value="{StaticResource DisabledForegroundBrush}" />
+                </Trigger>
+
+                <!--  Button.IsFocused  -->
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="core:AthensSounds.PlayDefaultSounds" Value="True" />
+                        <Condition Property="Button.IsFocused" Value="True" />
+                    </MultiTrigger.Conditions>
+
+                    <MultiTrigger.EnterActions>
+                        <core:AthensSoundAction SoundSet="UI_Hover" />
+                    </MultiTrigger.EnterActions>
+                </MultiTrigger>
+
+                <!--  IsMouseOver  -->
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="core:AthensSounds.PlayDefaultSounds" Value="True" />
+                        <Condition Property="IsMouseOver" Value="True" />
+                    </MultiTrigger.Conditions>
+
+                    <MultiTrigger.EnterActions>
+                        <core:AthensSoundAction SoundSet="UI_Hover" />
+                    </MultiTrigger.EnterActions>
+                </MultiTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style
+            x:Key="SetInputContextHandlerParentBasedOnFrontendCheck"
+            TargetType="{x:Type core:InputContextHandler}">
+            <Setter Property="ParentContext" Value="pregame" />
+            <Style.Triggers>
+                <DataTrigger
+                    Binding="{Binding IsFrontEnd, Source={x:Static core:AthensInput.Current}}"
+                    Value="False">
+                    <Setter Property="ParentContext" Value="postgame" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+    </Page.Resources>
+
+    <Page.DataContext>
+        <metagame:AthensChatViewModel />
+    </Page.DataContext>
+
+    <core:AthensHotkeyInput.PagePrompts>
+        <controls:ButtonPromptDataList>
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{core:LocString STR_SOCIAL_VIEW_CHAT_FRIENDS_LIST}"
+                InputCommand="uiFrontendChatSwapBetweenFriendsAndBrowser()"
+                InputContext="frontendChatBrowser" />
+            <controls:AthensPromptDataReference
+                DataReference="{StaticResource BackPrompt}"
+                HotkeyDisplayNameOverride="{core:LocString STR_SW_CLOSE}" />
+        </controls:ButtonPromptDataList>
+    </core:AthensHotkeyInput.PagePrompts>
+
+    <StackPanel Orientation="Vertical">
+        <ItemsControl
+            Height="auto"
+            Margin="1"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Bottom"
+            Focusable="False"
+            IsHitTestVisible="False"
+            ItemsSource="{Binding SpeakingPlayers, Source={x:Static ingame:AthensUIStateViewModel.Current}}"
+            Style="{StaticResource VoiceChatSpeakerList}" />
+        <!--  Need to explicitly set this to not focusable, so it doesn't steal focus when we close the browser  -->
+        <Grid
+            x:Name="ChatBrowserRoot"
+            MaxWidth="810"
+            MaxHeight="460"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Bottom"
+            core:AthensHotkeyInput.VerticalScrollHotkey="{Binding Path=(core:AthensHotkeyInput.VerticalScrollHotkey), ElementName=ChatBox}"
+            FocusManager.IsFocusScope="True"
+            Focusable="False">
+
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Setter Property="Height" Value="50" />
+                    <Setter Property="Width" Value="500" />
+                    <Style.Triggers>
+                        <DataTrigger
+                            Binding="{Binding Path=(local:AthensMainMenuState.ChatBrowserState).ChatBrowserExpanded}"
+                            Value="True">
+                            <Setter Property="Height" Value="460" />
+                            <Setter Property="Width" Value="800" />
+                        </DataTrigger>
+                        <DataTrigger
+                            Binding="{Binding Path=(local:AthensMainMenuState.ChatBrowserState).FriendListExpanded}"
+                            Value="True">
+                            <Setter Property="Height" Value="600" />
+                            <Setter Property="Width" Value="500" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+
+            <!--  Input Context Handlers  -->
+            <!--  These are shared between frontend + postgame, so switch the parent context as needed  -->
+            <core:InputContextHandler
+                ApplyContext="{Binding Path=(local:AthensMainMenuState.ChatBrowserState).ChatBrowserExpanded}"
+                InputContext="frontendChatBrowser"
+                Style="{StaticResource SetInputContextHandlerParentBasedOnFrontendCheck}" />
+            <core:InputContextHandler
+                ApplyContext="{Binding IsKeyboardFocusWithin, ElementName=CurrentTabContainer}"
+                InputContext="frontendChatRoom"
+                Style="{StaticResource SetInputContextHandlerParentBasedOnFrontendCheck}" />
+            <core:InputContextHandler
+                ApplyContext="{Binding Path=(local:AthensMainMenuState.ChatBrowserState).FriendListExpanded}"
+                InputContext="frontendChatFriendsList"
+                Style="{StaticResource SetInputContextHandlerParentBasedOnFrontendCheck}" />
+
+            <!--  Contracted state - When the chat is closed  -->
+            <StackPanel
+                Margin="4"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Bottom"
+                KeyboardNavigation.ControlTabNavigation="None"
+                KeyboardNavigation.DirectionalNavigation="None"
+                KeyboardNavigation.TabNavigation="None"
+                Orientation="Horizontal"
+                Visibility="{Binding Path=(local:AthensMainMenuState.ChatBrowserState).ChatBrowserExpanded, Mode=TwoWay, Converter={StaticResource FlippedBoolToVisibilityHidden}}">
+                <Grid
+                    Width="410"
+                    Height="42"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    KeyboardNavigation.ControlTabNavigation="None"
+                    KeyboardNavigation.DirectionalNavigation="None"
+                    KeyboardNavigation.TabNavigation="None"
+                    Visibility="{Binding Path=(local:AthensMainMenuState.ChatBrowserState).ChatBrowserExpanded, Mode=TwoWay, Converter={StaticResource FlippedBoolToVisibilityHidden}}">
+                    <Rectangle
+                        Margin="-1"
+                        Fill="{DynamicResource FrontEndChatInputFrame}" />
+                    <Grid
+                        Width="42"
+                        Height="42"
+                        HorizontalAlignment="Left">
+                        <Rectangle
+                            Width="28"
+                            Height="28"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Fill="{StaticResource FrontEndChatIcon}" />
+
+                        <!--  Notification Indicator  -->
+                        <Grid
+                            Grid.Column="0"
+                            KeyboardNavigation.ControlTabNavigation="None"
+                            KeyboardNavigation.DirectionalNavigation="None"
+                            KeyboardNavigation.TabNavigation="None"
+                            Visibility="{Binding ShowUnreadMessageCount, Converter={StaticResource BoolToVisibilityHidden}}">
+                            <controls:AthensCallToAction
+                                Margin="-4,7"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                IsEnabled="{Binding HasUnreadMessages}">
+                                <ContentPresenter>
+                                    <ContentPresenter.Resources>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                                        </Style>
+                                    </ContentPresenter.Resources>
+                                </ContentPresenter>
+                            </controls:AthensCallToAction>
+
+                            <TextBlock
+                                x:Name="UnreadMessagesTextBox"
+                                Foreground="Transparent"
+                                Style="{StaticResource RegularTextBlockStyleXtraLarge}"
+                                Text="{Binding UnreadMessageCount}" />
+                        </Grid>
+                    </Grid>
+                    <controls:PreviewTextBox
+                        x:Name="ChatTextBox"
+                        Margin="32,-4,0,-2"
+                        Visibility="{Binding ShowChatPreviewMessage, Converter={StaticResource FlippedBoolToVisibilityHidden}}">
+                        <controls:PreviewTextBox.Style>
+                            <Style
+                                BasedOn="{StaticResource SystemTextbox}"
+                                TargetType="{x:Type controls:PreviewTextBox}">
+                                <Setter Property="PreviewText" Value="{core:LocString STR_CHAT_PREVIEW_MESSAGE}" />
+                                <Style.Triggers>
+                                    <DataTrigger
+                                        Binding="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"
+                                        Value="False">
+                                        <Setter Property="PreviewText" Value="{core:LocString STR_CHAT_DISCONNECTED}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </controls:PreviewTextBox.Style>
+                    </controls:PreviewTextBox>
+
+
+                    <ContentControl
+                        Margin="42,0,0,0"
+                        IsEnabled="{Binding ShowChatPreviewMessage}"
+                        Template="{StaticResource ChatPreviewMessageElement}" />
+
+                    <Border
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Background="Transparent">
+                        <Button
+                            x:Name="HiddenChatButtonClick"
+                            Command="{Binding ToggleChatClick}"
+                            Focusable="False">
+                            <!--  Accessed via hotkey  -->
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate>
+                                                <Border>
+                                                    <Rectangle Fill="Transparent" />
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </Border>
+                </Grid>
+
+                <!--  Friends Button  -->
+                <Grid
+                    Width="80"
+                    Height="42">
+                    <Rectangle
+                        Margin="-1"
+                        Fill="{DynamicResource FrontEndChatInputFrame}" />
+
+                    <StackPanel
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+
+                        <Rectangle
+                            Width="36"
+                            Fill="{StaticResource MainMenuNavigation_IconProfile}" />
+
+                        <TextBlock
+                            Margin="0,0,6,0"
+                            HorizontalAlignment="Left"
+                            Foreground="#FADC71"
+                            Style="{StaticResource RegularTextBlockStyleLarge}"
+                            Text="{Binding SocialContent.FriendsManager.Friends.Count}"
+                            TextAlignment="Left" />
+                    </StackPanel>
+
+                    <Border
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Background="Transparent">
+                        <Button
+                            x:Name="HiddenFriendsButtonClick"
+                            Command="{Binding ToggleFriendsListClick}"
+                            Focusable="False">
+                            <!--  Accessed via hotkey  -->
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate>
+                                                <Border>
+                                                    <Rectangle Fill="Transparent" />
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </Border>
+                </Grid>
+            </StackPanel>
+
+            <!--  Chat room expanded state  -->
+            <!--  NOTE: Nested so keyboardNavigation is contained within this scope  -->
+            <Grid
+                KeyboardNavigation.ControlTabNavigation="Cycle"
+                KeyboardNavigation.DirectionalNavigation="Contained"
+                KeyboardNavigation.TabNavigation="Cycle"
+                Visibility="{Binding Path=(local:AthensMainMenuState.ChatBrowserState).ChatBrowserExpanded, Mode=TwoWay, Converter={StaticResource BoolToVisibilityHidden}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="500" />
+                    <ColumnDefinition Width="300" />
+                </Grid.ColumnDefinitions>
+
+                <Grid
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Focusable="False">
+                    <Rectangle
+                        Margin="-4,-4,-14,-14"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Fill="{DynamicResource FrameOrnateshadow}"
+                        Opacity="0.8" />
+                    <ContentPresenter ContentTemplate="{DynamicResource OrnatePanel}" />
+                </Grid>
+
+                <Grid
+                    Grid.Column="0"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{Binding ElementName=ChatUnavailableText, Converter={StaticResource WeakFrameworkElementConverter}}"
+                    Focusable="False">
+                    <Grid.Style>
+                        <Style TargetType="{x:Type Grid}">
+                            <Setter Property="Visibility" Value="Visible" />
+                            <Style.Triggers>
+                                <DataTrigger
+                                    Binding="{Binding CurrentTab, Converter={StaticResource NotNullToBool}}"
+                                    Value="True">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+
+                    <!--  Focusable while we have no current tab, so there is something to take focus  -->
+                    <ContentControl
+                        FocusVisualStyle="{x:Null}"
+                        Focusable="{Binding CurrentTab, Converter={StaticResource IsNullToBool}}" />
+                    <TextBlock
+                        x:Name="ChatUnavailableText"
+                        Foreground="Gray"
+                        TextAlignment="Center">
+                        <TextBlock.Style>
+                            <Style
+                                BasedOn="{StaticResource RegularTextBlockStyleXtraLarge}"
+                                TargetType="{x:Type TextBlock}">
+                                <Setter Property="Text" Value="{core:LocString STR_CHAT_NO_CHATROOMS}" />
+                                <Style.Triggers>
+                                    <DataTrigger
+                                        Binding="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"
+                                        Value="False">
+                                        <Setter Property="Text" Value="{core:LocString STR_CHAT_DISCONNECTED}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+
+                <!--  Current Tab  -->
+                <Grid
+                    x:Name="CurrentTabContainer"
+                    Grid.Column="0"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{Binding CurrentTab.NarrationTitle}"
+                    KeyboardNavigation.DirectionalNavigation="Local"
+                    Visibility="{Binding CurrentTab, Converter={StaticResource NotNullToVisibility}}">
+                    <core:AthensHotkeyInput.PagePrompts>
+                        <controls:ButtonPromptDataList>
+                            <!--  Room Options  -->
+                            <controls:AthensKeyMappingData
+                                HotkeyDisplayNameOverride="{core:LocString STR_CHAT_OPTIONS}"
+                                InputCommand="uiFrontendChatBrowserToggleRoomOptions()"
+                                InputContext="frontendChatRoom"
+                                NarrationOrderPriority="9" />
+                        </controls:ButtonPromptDataList>
+                    </core:AthensHotkeyInput.PagePrompts>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="40" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Rectangle
+                            Height="1"
+                            Margin="3,0,3,-1"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Bottom"
+                            Fill="#8f6b31" />
+
+                        <Grid FlowDirection="{Binding Path=(core:LanguageConfiguration.Configuration).FlowDirection}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="40" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock
+                                Grid.Column="0"
+                                Margin="10,0,0,0"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource RegularTextBlockStyleXtraLarge}"
+                                Text="{Binding CurrentTab.Title}"
+                                TextTrimming="CharacterEllipsis"
+                                TextWrapping="NoWrap" />
+                            <ToggleButton
+                                x:Name="HamburgerButton"
+                                Grid.Column="1"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Focusable="{Binding CurrentTab.IsTextChatEnabled, Converter={StaticResource BoolInversion}}"
+                                IsChecked="{Binding CurrentTab.HamburgerMenuExpanded, Mode=TwoWay}"
+                                Style="{StaticResource SystemHamburgerButton}"
+                                TabIndex="2"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{core:LocString STR_CHAT_SETTINGS}" />
+                            <!--  Accessed via Hotkey  -->
+                        </Grid>
+
+                        <!--  Hamburger Dropdown Menu  -->
+                        <Popup
+                            x:Name="HamburgerContextMenu"
+                            Grid.Column="0"
+                            Margin="0,50,0,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            core:AthensNavigation.PopupFocusOnOpen="True"
+                            IsOpen="{Binding CurrentTab.HamburgerMenuExpanded, Mode=TwoWay}"
+                            PlacementTarget="{Binding ElementName=HamburgerButton}"
+                            StaysOpen="False">
+                            <Border
+                                Width="auto"
+                                Height="auto"
+                                core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_CHAT_SETTINGS}"
+                                Background="#161F22">
+                                <Border
+                                    Margin="1"
+                                    Background="Transparent"
+                                    BorderThickness="3">
+                                    <Border.BorderBrush>
+                                        <SolidColorBrush
+                                            Opacity="0.25"
+                                            Color="White" />
+                                    </Border.BorderBrush>
+                                    <StackPanel
+                                        Margin="10"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Top">
+                                        <CheckBox
+                                            x:Name="ToggleTauntsCheckbox"
+                                            core:AthensAccessibility.NarrateActualValue="True"
+                                            Content="{core:LocString LocStringID=STR_TOGGLE_TAUNTS}"
+                                            Style="{StaticResource ToggleRight}"
+                                            ToolTipService.ShowDuration="999999999"
+                                            ToolTip="{core:LocString LocStringID=STR_TOGGLE_TAUNTS_TOOLTIP}"
+                                            Visibility="Collapsed" />
+                                        <CheckBox
+                                            x:Name="ToggleNotificationSoundCheckbox"
+                                            core:AthensAccessibility.NarrateActualValue="True"
+                                            Content="{core:LocString LocStringID=STR_TOGGLE_NOTIFICATIONS}"
+                                            IsChecked="{Binding CurrentTab.IsNotificationSoundOn, Mode=TwoWay}"
+                                            Style="{StaticResource ToggleRight}"
+                                            ToolTipService.ShowDuration="999999999"
+                                            ToolTip="{core:LocString LocStringID=STR_TOGGLE_NOTIFICATIONS_TOOLTIP}" />
+                                        <CheckBox
+                                            x:Name="ToggleChatNarrationCheckbox"
+                                            core:AthensAccessibility.NarrateActualValue="True"
+                                            Content="{core:LocString LocStringID=STR_TOGGLE_CHAT_NARRATION}"
+                                            IsChecked="{Binding CurrentTab.IsChatNarrationOn, Mode=TwoWay}"
+                                            Style="{StaticResource ToggleRight}"
+                                            ToolTipService.ShowDuration="999999999"
+                                            ToolTip="{core:LocString LocStringID=STR_TOGGLE_CHAT_NARRATION_TOOLTIP}" />
+                                        <CheckBox
+                                            x:Name="EnableTextChat"
+                                            Content="{core:LocString STR_ENABLE_TEXT_CHAT}"
+                                            IsChecked="{Binding CurrentTab.IsTextChatEnabled}"
+                                            Style="{StaticResource ToggleRight}"
+                                            ToolTipService.ShowDuration="999999999"
+                                            ToolTip="{core:LocString STR_ENABLE_TEXT_CHAT_TOOLTIP}" />
+                                        <Button
+                                            x:Name="LeaveButtonClick"
+                                            Command="{Binding CurrentTab.Leave, FallbackValue={x:Null}}"
+                                            Content="{core:LocString LocStringID=STR_LEAVE_CHAT}"
+                                            IsEnabled="{Binding CurrentTab.CanLeave}"
+                                            Style="{StaticResource ContextualButtons}"
+                                            ToolTipService.ShowDuration="999999999"
+                                            ToolTip="{core:LocString LocStringID=STR_LEAVE_CHAT_TOOLTIP}" />
+                                        <Button
+                                            x:Name="CollapseButtonClick"
+                                            Command="{Binding CurrentTab.CollapseButtonClick}"
+                                            Content="{core:LocString LocStringID=STR_COLLAPSE_CHAT}"
+                                            Style="{StaticResource ContextualButtons}"
+                                            ToolTipService.ShowDuration="999999999"
+                                            ToolTip="{core:LocString LocStringID=STR_COLLAPSE_CHAT_TOOLTIP}" />
+                                    </StackPanel>
+                                </Border>
+                            </Border>
+                        </Popup>
+
+                        <controls:AthensChatBox
+                            x:Name="ChatBox"
+                            Grid.Row="1"
+                            controls:AthensChatBox.ChatRoom="{Binding CurrentTab}"
+                            Focusable="False">
+                            <core:AthensHotkeyInput.VerticalScrollPrompts>
+                                <controls:ButtonPromptDataList>
+                                    <!--  Gampad  -->
+                                    <controls:AthensPromptDataReference
+                                        DataReference="{StaticResource FrontendVerticalScrollGamepad}"
+                                        HotkeyDisplayNameOverride="{core:LocString STR_HOTKEY_SCROLL}" />
+                                    <!--  Keyboard  -->
+                                    <controls:AthensPromptDataReference
+                                        DataReference="{StaticResource FrontendVerticalScrollUp}"
+                                        HotkeyDisplayNameOverride="{core:LocString STR_HOTKEY_SCROLL_UP}" />
+                                    <controls:AthensPromptDataReference
+                                        DataReference="{StaticResource FrontendVerticalScrollDown}"
+                                        HotkeyDisplayNameOverride="{core:LocString STR_HOTKEY_SCROLL_DOWN}" />
+                                </controls:ButtonPromptDataList>
+                            </core:AthensHotkeyInput.VerticalScrollPrompts>
+                        </controls:AthensChatBox>
+                    </Grid>
+
+                    <TextBlock
+                        Foreground="Gray"
+                        Style="{StaticResource RegularTextBlockStyleXtraLarge}"
+                        Text="{core:LocString LocStringID=STR_CHAT_DISABLED}"
+                        TextAlignment="Center"
+                        Visibility="{Binding CurrentTab.IsTextChatEnabled, Converter={StaticResource FlippedBoolToVisibilityHidden}}" />
+
+                    <Rectangle Style="{StaticResource ShadeRegionOnNotFocusWithin}" />
+                </Grid>
+
+                <!--  Chat Room List Section  -->
+                <Grid
+                    Grid.Column="1"
+                    Margin="15,0,0,0"
+                    HorizontalAlignment="Stretch"
+                    FlowDirection="{Binding Path=(core:LanguageConfiguration.Configuration).FlowDirection}"
+                    Style="{StaticResource RtlLeftAlign}"
+                    Visibility="{Binding Path=(local:AthensMainMenuState.ChatBrowserState).ChatBrowserExpanded, Mode=TwoWay, Converter={StaticResource BoolToVisibilityHidden}}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="40" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid
+                        Grid.RowSpan="2"
+                        Grid.ColumnSpan="2"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch">
+                        <Rectangle
+                            Margin="-4,-4,-14,-14"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Fill="{DynamicResource FrameOrnateshadow}"
+                            Opacity="0.8" />
+                        <ContentPresenter ContentTemplate="{DynamicResource OrnatePanel}" />
+                    </Grid>
+
+                    <TextBlock
+                        Margin="10,0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource RegularTextBlockStyleXtraLarge}"
+                        Text="{core:LocString STR_CHAT_CHATROOMS}" />
+
+                    <Rectangle
+                        Grid.ColumnSpan="2"
+                        Height="1"
+                        Margin="3,0,3,-1"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Bottom"
+                        Fill="#8f6b31" />
+
+                    <Button
+                        Grid.Column="1"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding ToggleChatClick}"
+                        Focusable="False"
+                        Style="{StaticResource SystemMinimizeButton}"
+                        TabIndex="3"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_MINI_CHAT_ROOM}" />
+                    <!--  Accessed via Hotkey  -->
+
+                    <Border
+                        x:Name="ChatRoomsContainer"
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_CHAT_CHATROOMS}">
+                        <core:AthensHotkeyInput.PagePrompts>
+                            <controls:ButtonPromptDataList>
+                                <!--  Context Menu  -->
+                                <controls:AthensPromptDataReference
+                                    DataReference="{StaticResource SelectPrompt}"
+                                    HotkeyDisplayNameOverride="{core:LocString STR_CHAT_ROOM_OPTIONS}" />
+                            </controls:ButtonPromptDataList>
+                        </core:AthensHotkeyInput.PagePrompts>
+                        <ListView
+                            Margin="5"
+                            core:AthensInput.HandleFocusWithinList="True"
+                            BorderBrush="Transparent"
+                            ItemsSource="{Binding Tabs}"
+                            KeyboardNavigation.DirectionalNavigation="Local"
+                            ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto"
+                            SelectedItem="{Binding CurrentTab}"
+                            SelectionMode="Single"
+                            TabIndex="4">
+                            <ListView.Resources>
+                                <Style TargetType="GridViewColumnHeader">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </Style>
+                            </ListView.Resources>
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <controls:AthensScrollViewer
+                                        AutoScroll="Horizontal"
+                                        HorizontalScrollBarVisibility="Hidden"
+                                        VerticalScrollBarVisibility="Hidden">
+                                        <TextBlock 
+                                          Text="{Binding Title}"
+                                          core:AthensAccessibility.NarrationText="{Binding NarrationTitle}" />
+                                    </controls:AthensScrollViewer>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Border>
+                    <Rectangle
+                        Grid.Row="0"
+                        Grid.RowSpan="2"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="2"
+                        Style="{StaticResource ShadeRegionOnNotFocusWithin}" />
+                </Grid>
+            </Grid>
+
+            <!--  Friends List Section  -->
+            <Grid
+                Width="480"
+                Height="400"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                KeyboardNavigation.ControlTabNavigation="Cycle"
+                KeyboardNavigation.DirectionalNavigation="Contained"
+                KeyboardNavigation.TabNavigation="Cycle"
+                Visibility="{Binding Path=(local:AthensMainMenuState.ChatBrowserState).FriendListExpanded, Converter={StaticResource BoolToVisibility}}">
+
+                <core:AthensHotkeyInput.PagePrompts>
+                    <controls:ButtonPromptDataList>
+                        <controls:AthensKeyMappingData
+                            HotkeyDisplayNameOverride="{core:LocString STR_SOCIAL_VIEW_CHAT_BROWSER}"
+                            InputCommand="uiFrontendChatSwapBetweenFriendsAndBrowser()"
+                            InputContext="frontendChatFriendsList" />
+                    </controls:ButtonPromptDataList>
+                </core:AthensHotkeyInput.PagePrompts>
+
+                <Grid
+                    HorizontalAlignment="Stretch"
+                    FlowDirection="{Binding Path=(core:LanguageConfiguration.Configuration).FlowDirection}"
+                    Style="{StaticResource RtlLeftAlign}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="66" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Grid
+                        Grid.RowSpan="2"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch">
+                        <Rectangle
+                            Margin="-4,-4,-14,-14"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            Fill="{DynamicResource FrameOrnateshadow}"
+                            Opacity="0.8" />
+                        <ContentPresenter ContentTemplate="{DynamicResource OrnatePanel}" />
+                    </Grid>
+
+                    <TextBlock
+                        Margin="10,0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource OverlayTitle}"
+                        Text="{core:LocString LocStringID=STR_SW_CAPS_SOCIALS}" />
+
+                    <controls:GraphicButton
+                        Margin="10"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Command="{Binding SocialContent.OnFriendAddClick}"
+                        Style="{StaticResource AddNewFriendButton}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_ADD_FRIEND}" />
+
+                    <Rectangle
+                        Height="1"
+                        Margin="3,0,3,-1"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Bottom"
+                        Fill="#8f6b31" />
+
+                    <ScrollViewer Grid.Row="1">
+                        <Frame
+                            Margin="0,5,25,10"
+                            DataContext="{Binding SocialContent}"
+                            Focusable="False"
+                            Source="pack://application:,,,/Content/Pregame/SocialSidebarContent.xaml" />
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+        </Grid>
+    </StackPanel>
+</Page>

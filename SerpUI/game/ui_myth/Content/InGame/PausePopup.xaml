@@ -1,0 +1,253 @@
+﻿<Page
+    x:Class="athenswpf.Content.InGame.PausePopup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:athenswpf.Content.InGame"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    core:AthensAccessibility.NarrationType="InGame"
+    core:AthensHotkeyInput.DisplayPrompts="True"
+    mc:Ignorable="d">
+
+    <Page.DataContext>
+        <local:AthensPausePopupViewModel />
+    </Page.DataContext>
+
+    <core:AthensHotkeyInput.PagePrompts>
+        <controls:ButtonPromptDataList>
+            <controls:AthensPromptDataReference DataReference="{StaticResource MedianPopupCancel}" />
+            <!--  [WWEmilT] : Controller quick save hot key  -->
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{core:LocString STR_HK_QUICK_SAVE_GAME}"
+                InputCommand="quickSave()"
+                InputContext="mainGameMenu"
+                ShouldDisplayOverride="{Binding CanQuickSave}" />
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{Binding GameSpeedText}"
+                InputCommand="uiGameSpeedToggle"
+                InputContext="mainGameMenu"
+                ShouldDisplayOverride="{Binding ShowGameSpeedToggle}" />
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{core:LocString STR_HK_PAUSE}"
+                InputCommand="pause2"
+                InputContext="mainGameMenu"
+                ShouldDisplayOverride="{Binding IsMultiplayerGame}" />
+        </controls:ButtonPromptDataList>
+    </core:AthensHotkeyInput.PagePrompts>
+
+    <Grid
+        HorizontalAlignment="Center"
+        VerticalAlignment="Center">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <!--  Button Prompt Offset  -->
+        <!--  Keeps the panel in the same relative position when switching from KB mode.  -->
+        <Grid
+            Grid.Row="0"
+            Height="{Binding ActualHeight, ElementName=ButtonPrompts}"
+            Margin="{Binding Margin, ElementName=ButtonPrompts}"
+            Visibility="{Binding Visibility, ElementName=ButtonPrompts}" />
+
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto" />
+                <RowDefinition Height="auto" />
+            </Grid.RowDefinitions>
+            <controls:AthensPanel
+                Grid.Row="0"
+                MinWidth="340"
+                MaxWidth="640"
+                Margin="0"
+                HorizontalAlignment="Center"
+                CloseButtonClick="{Binding OnResumeButtonClick}"
+                Focusable="False">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="60" />
+                        <RowDefinition Height="auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock
+                        Grid.Row="0"
+                        Margin="0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource OverlayTitleLarge}"
+                        Text="{core:LocString LocStringID=STR_INGAME_PAUSE_PAUSED}" />
+
+                    <StackPanel
+                        Grid.Row="1"
+                        Margin="0,10"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+                        <StackPanel.Resources>
+                            <Style
+                                BasedOn="{StaticResource MainMenuGraphicButton}"
+                                TargetType="{x:Type controls:GraphicButton}">
+                                <Setter Property="Margin" Value="8" />
+                                <Setter Property="ToolTipService.IsEnabled" Value="{Binding IsInGamepadMode, Source={x:Static core:AthensInput.Current}, Converter={StaticResource BoolInversion}}" />
+                                <Setter Property="ToolTip.Placement" Value="Right" />
+                            </Style>
+                        </StackPanel.Resources>
+
+                        <!--  Only Display during Post Game  -->
+                        <controls:GraphicButton
+                            x:Name="OnPostResumeButtonClick"
+                            Content="{core:LocString LocStringID=STR_INGAME_PAUSE_RESUME}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_INGAME_PAUSE_POSTGAME_TOOLTIP}"
+                            Visibility="Collapsed" />
+                        <!--  DEFAULT  -->
+                        <controls:GraphicButton
+                            x:Name="OnResumeButtonClick"
+                            Width="300"
+                            Command="{Binding OnResumeButtonClick}"
+                            Content="{core:LocString LocStringID=STR_INGAME_PAUSE_RESUME}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_INGAME_PAUSE_RESUME_TOOLTIP}"
+                            Visibility="{Binding IsInGamepadMode, Source={x:Static core:AthensInput.Current}, Converter={StaticResource FlippedBoolVisibility}}" />
+                        <controls:GraphicButton
+                            x:Name="OnChatButtonClick"
+                            Width="300"
+                            Command="{Binding OnChatButtonClick}"
+                            Content="{core:LocString LocStringID=STR_INGAME_PAUSE_CHAT}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_INGAME_PAUSE_CHAT_TOOLTIP}"
+                            Visibility="{Binding IsInGamepadMode, Source={x:Static core:AthensInput.Current}, Converter={StaticResource BoolToVisibility}}" />
+                        <controls:GraphicButton
+                            x:Name="OnDiplomacyButtonClick"
+                            Width="300"
+                            Command="{Binding OnDiplomacyButtonClick}"
+                            Content="{core:LocString LocStringID=STR_INGAME_PAUSE_DIPLOMACY}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_INGAME_PAUSE_DIPLOMACY_TOOLTIP}"
+                            Visibility="{Binding IsInGamepadMode, Source={x:Static core:AthensInput.Current}, Converter={StaticResource BoolToVisibility}}" />
+                        <controls:GraphicButton
+                            x:Name="OnSaveGameButtonClick"
+                            Width="300"
+                            Command="{Binding OnSaveGameButtonClick}"
+                            Content="{core:LocString LocStringID=STR_INGAME_PAUSE_SAVE}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_INGAME_PAUSE_SAVE_TOOLTIP}"
+                            Visibility="{Binding ShowSaveButton, Converter={StaticResource BoolToVisibility}}" />
+                        <controls:GraphicButton
+                            x:Name="OnLoadGameButtonClick"
+                            Width="300"
+                            Command="{Binding OnLoadGameButtonClick}"
+                            Content="{core:LocString LocStringID=STR_INGAME_PAUSE_LOAD}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_INGAME_PAUSE_LOAD_TOOLTIP}"
+                            Visibility="{Binding ShowLoadGameButton, Converter={StaticResource BoolToVisibility}}" />
+                        <controls:GraphicButton
+                            x:Name="OnLoadReplayButtonClick"
+                            Width="300"
+                            Command="{Binding OnLoadReplayButtonClick}"
+                            Content="{core:LocString LocStringID=STR_INGAME_PAUSE_LOAD_REPLAY}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_INGAME_PAUSE_LOAD_REPLAY_TOOLTIP}"
+                            Visibility="{Binding ShowLoadReplayButton, Converter={StaticResource BoolToVisibility}}" />
+                        <controls:GraphicButton
+                            x:Name="OnRestartButtonClick"
+                            Width="300"
+                            Command="{Binding OnRestartButtonClick}"
+                            Content="{core:LocString LocStringID=STR_INGAME_PAUSE_RESTART}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_INGAME_PAUSE_RESTART_TOOLTIP}"
+                            Visibility="{Binding ShowRestartButton, Converter={StaticResource BoolToVisibility}}" />
+                        <controls:GraphicButton
+                            x:Name="OnPhotoModeButtonClick"
+                            Width="300"
+                            Command="{Binding OnPhotoModeButtonClick}"
+                            Content="{core:LocString STR_HK_PHOTO_MODE}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_PHOTO_MODE_TOOLTIP}"
+                            Visibility="{Binding ShowPhotoModeButton, Converter={StaticResource BoolToVisibility}}" />
+                        <controls:GraphicButton
+                            x:Name="OnRetellButtonClick"
+                            Width="300"
+                            Command="{Binding OnRetellButtonClick}"
+                            Content="{core:LocString LocStringID=STR_INGAME_PAUSE_RETELL}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_INGAME_PAUSE_RETELL_TOOLTIP}"
+                            Visibility="{Binding ShowRetellingButton, Converter={StaticResource BoolToVisibility}}" />
+                        <controls:GraphicButton
+                            x:Name="OnOptionsButtonClick"
+                            Width="300"
+                            Command="{Binding OnOptionsButtonClick}"
+                            Content="{core:LocString LocStringID=STR_INGAME_PAUSE_SETTINGS}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_INGAME_PAUSE_SETTINGS_TOOLTIP}" />
+                        <controls:GraphicButton
+                            x:Name="OnControlsButtonClick"
+                            Width="300"
+                            Command="{Binding OnControlsButtonClick}"
+                            Content="{core:LocString LocStringID=STR_INGAME_PAUSE_CONTROLS}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_INGAME_PAUSE_CONTROLS_TOOLTIP}"
+                            Visibility="{Binding ShowControlsButton, Converter={StaticResource BoolToVisibility}}" />
+                        <controls:GraphicButton
+                            x:Name="OnGameSummaryButtonClick"
+                            Width="300"
+                            Command="{Binding OnGameSummaryButtonClick}"
+                            Content="{core:LocString STR_EDT_GAME_SUM}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_MGS_OPEN_GAME_SUMMARY_TOOLTIP}"
+                            Visibility="{Binding ShowGameSummaryButton, Converter={StaticResource BoolToVisibility}}" />
+                        <controls:GraphicButton
+                            x:Name="OnPostGameButtonClick"
+                            Width="300"
+                            Command="{Binding OnPostGameButtonClick}"
+                            Content="{core:LocString LocStringID=STR_WINLOSE_VIEW_POSTGAME}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_WINLOSE_VIEW_POSTGAME}"
+                            Visibility="{Binding ShowPostGameButton, Converter={StaticResource BoolToVisibility}}" />
+                        <controls:GraphicButton
+                            x:Name="OnTechTreeButtonClick"
+                            Width="300"
+                            Command="{Binding OnTechTreeButtonClick}"
+                            Content="{core:LocString LocStringID=STR_TECHTREE}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_TECHTREE_TOOLTOP}"
+                            Visibility="{Binding IsInGamepadMode, Source={x:Static core:AthensInput.Current}, Converter={StaticResource BoolToVisibility}}" />
+                        <controls:GraphicButton
+                            x:Name="OnResignButtonClick"
+                            Width="300"
+                            Command="{Binding OnResignButtonClick}"
+                            Content="{core:LocString LocStringID=STR_INGAME_PAUSE_RESIGN}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_INGAME_PAUSE_RESIGN_TOOLTIP}"
+                            Visibility="{Binding ShowResignButton, Converter={StaticResource BoolToVisibility}}" />
+                        <controls:GraphicButton
+                            x:Name="OnQuitButtonClick"
+                            Width="300"
+                            Command="{Binding OnQuitButtonClick}"
+                            Content="{core:LocString LocStringID=STR_INGAME_PAUSE_QUIT}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_INGAME_PAUSE_QUIT_TOOLTIP}"
+                            Visibility="{Binding ShowQuitButton, Converter={StaticResource BoolToVisibility}}" />
+                    </StackPanel>
+                </Grid>
+            </controls:AthensPanel>
+
+            <StackPanel
+                Grid.Row="1"
+                Margin="10">
+                <!--  Used for Multiplayer Pauses  -->
+                <!--  TODO: This text will need to be hooked up with a data binding when implementing, but the loc string is in and ready to be used.  -->
+                <TextBlock
+                    Style="{StaticResource SmallHeaderTextBlockStyle}"
+                    Text="{core:LocString LocStringID=STR_INGAME_PAUSE_MP_PAUSE_COUNT}"
+                    Visibility="Collapsed" />
+                <ItemsControl
+                    x:Name="ButtonPrompts"
+                    HorizontalAlignment="Center"
+                    Style="{StaticResource ButtonPromptWrapList}" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

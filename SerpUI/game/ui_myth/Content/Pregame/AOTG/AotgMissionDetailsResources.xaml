@@ -1,0 +1,746 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:gauntlet="clr-namespace:athenswpf.Content.Pregame.AOTG.Gauntlet"
+    xmlns:local="clr-namespace:athenswpf.Content.Pregame.AOTG"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:metagame="clr-namespace:CoreUI.Metagame"
+    xmlns:wpfextensions="clr-namespace:WPFExtensions"
+    mc:Ignorable="d">
+    <DataTemplate
+        x:Key="MissionBlessingRewards"
+        DataType="{x:Type metagame:ArenaMissionBlessingRewardViewModel}">
+        <StackPanel
+            x:Name="Root"
+            Margin="-4,0,0,0"
+            Orientation="Horizontal">
+            <Grid Margin="0,0,6,0">
+                <Rectangle
+                    Width="50"
+                    Height="50"
+                    Fill="#313131" />
+
+                <Rectangle
+                    Width="50"
+                    Height="50"
+                    SnapsToDevicePixels="True">
+                    <Rectangle.Fill>
+                        <ImageBrush ImageSource="{Binding Blessing.IconPath}" />
+                    </Rectangle.Fill>
+                </Rectangle>
+
+                <Rectangle
+                    x:Name="BlessingImage"
+                    Width="59"
+                    Height="59"
+                    SnapsToDevicePixels="True" />
+
+                <Rectangle
+                    Margin="3"
+                    Fill="Black"
+                    Opacity="0.5"
+                    Visibility="{Binding IsEarned, Converter={StaticResource BoolToVisibility}}" />
+            </Grid>
+            <!--<TextBlock
+            Name="BlessingRarity"
+            FontWeight="Normal"
+            Style="{StaticResource RegularTextBlockStyleMedium}"
+            Text="{Binding Blessing.Rarity, Converter={StaticResource EnumToString}}" />
+        <TextBlock
+            Name="BlessingName"
+            Margin="6,0,0,0"
+            FontWeight="Normal"
+            Style="{StaticResource RegularTextBlockStyleMedium}"
+            Text="{Binding Blessing.Name}" />-->
+        </StackPanel>
+
+        <DataTemplate.Triggers>
+            <DataTrigger
+                Binding="{Binding Blessing.Rarity}"
+                Value="{x:Static metagame:ArenaBlessingRarity.Simple}">
+                <!--<Setter TargetName="BlessingRarity" Property="Text" Value="{core:LocString STR_AOTG_BLESSINGS_NAME_SIMPLE}" />
+            <Setter TargetName="BlessingRarity" Property="Foreground" Value="{DynamicResource RaritySimpleForeground}" />-->
+                <Setter TargetName="BlessingImage" Property="Fill" Value="{StaticResource ArenaBlessingsFrameSimple}" />
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Blessing.Rarity}"
+                Value="{x:Static metagame:ArenaBlessingRarity.Fine}">
+                <!--<Setter TargetName="BlessingRarity" Property="Text" Value="{core:LocString STR_AOTG_BLESSINGS_NAME_FINE}" />
+            <Setter TargetName="BlessingRarity" Property="Foreground" Value="{DynamicResource RarityFineForeground}" />-->
+                <Setter TargetName="BlessingImage" Property="Fill" Value="{StaticResource ArenaBlessingsFrameFine}" />
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Blessing.Rarity}"
+                Value="{x:Static metagame:ArenaBlessingRarity.Heroic}">
+                <!--<Setter TargetName="BlessingRarity" Property="Text" Value="{core:LocString STR_AOTG_BLESSINGS_NAME_HEROIC}" />
+            <Setter TargetName="BlessingRarity" Property="Foreground" Value="{DynamicResource RarityHeroicForeground}" />-->
+                <Setter TargetName="BlessingImage" Property="Fill" Value="{StaticResource ArenaBlessingsFrameHeroic}" />
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Blessing.Rarity}"
+                Value="{x:Static metagame:ArenaBlessingRarity.Mythical}">
+                <!--<Setter TargetName="BlessingRarity" Property="Text" Value="{core:LocString STR_AOTG_BLESSINGS_NAME_MYTHICAL}" />
+            <Setter TargetName="BlessingRarity" Property="Foreground" Value="{DynamicResource RarityMythicalForeground}" />-->
+                <Setter TargetName="BlessingImage" Property="Fill" Value="{StaticResource ArenaBlessingsFrameMythical}" />
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Blessing.Rarity}"
+                Value="{x:Static metagame:ArenaBlessingRarity.Divine}">
+                <!--<Setter TargetName="BlessingRarity" Property="Text" Value="{core:LocString STR_AOTG_BLESSINGS_NAME_DIVINE}" />
+            <Setter TargetName="BlessingRarity" Property="Foreground" Value="{DynamicResource RarityDivineForeground}" />-->
+                <Setter TargetName="BlessingImage" Property="Fill" Value="{StaticResource ArenaBlessingsFrameDivine}" />
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Blessing.Rarity}"
+                Value="{x:Static metagame:ArenaBlessingRarity.Unique}">
+                <!--<Setter TargetName="BlessingRarity" Property="Text" Value="{core:LocString STR_AOTG_BLESSINGS_NAME_UNIQUE}" />
+            <Setter TargetName="BlessingRarity" Property="Foreground" Value="{DynamicResource RarityUniqueForeground}" />-->
+                <Setter TargetName="BlessingImage" Property="Fill" Value="{StaticResource ArenaBlessingsFrameUnique}" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <ItemsPanelTemplate x:Key="HorizontalStackPanelTemplate">
+        <StackPanel Orientation="Horizontal" />
+    </ItemsPanelTemplate>
+
+    <Style
+        x:Key="ReversedZIndexStyle"
+        TargetType="ContentPresenter">
+        <!--
+            TODO this works fine in WPF but sadly doesn't work in WPFG. Below we have a set of triggers as a workaround.
+            C++ MultiplyConverter converts values to float and then WPFG can't translate it back to int for ZIndex.
+        -->
+        <!--<Setter Property="StackPanel.ZIndex" Value="{Binding (ItemsControl.AlternationIndex), RelativeSource={RelativeSource Self}, Converter={StaticResource Multiply}, ConverterParameter=-1, FallbackValue=0}" />-->
+
+        <Style.Triggers>
+            <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                <Setter Property="StackPanel.ZIndex" Value="0" />
+            </Trigger>
+            <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                <Setter Property="StackPanel.ZIndex" Value="-1" />
+            </Trigger>
+            <Trigger Property="ItemsControl.AlternationIndex" Value="2">
+                <Setter Property="StackPanel.ZIndex" Value="-2" />
+            </Trigger>
+            <Trigger Property="ItemsControl.AlternationIndex" Value="3">
+                <Setter Property="StackPanel.ZIndex" Value="-3" />
+            </Trigger>
+            <Trigger Property="ItemsControl.AlternationIndex" Value="4">
+                <Setter Property="StackPanel.ZIndex" Value="-4" />
+            </Trigger>
+            <Trigger Property="ItemsControl.AlternationIndex" Value="5">
+                <Setter Property="StackPanel.ZIndex" Value="-5" />
+            </Trigger>
+            <Trigger Property="ItemsControl.AlternationIndex" Value="6">
+                <Setter Property="StackPanel.ZIndex" Value="-6" />
+            </Trigger>
+            <Trigger Property="ItemsControl.AlternationIndex" Value="7">
+                <Setter Property="StackPanel.ZIndex" Value="-7" />
+            </Trigger>
+            <Trigger Property="ItemsControl.AlternationIndex" Value="8">
+                <Setter Property="StackPanel.ZIndex" Value="-8" />
+            </Trigger>
+            <Trigger Property="ItemsControl.AlternationIndex" Value="9">
+                <Setter Property="StackPanel.ZIndex" Value="-9" />
+            </Trigger>
+            <Trigger Property="ItemsControl.AlternationIndex" Value="10">
+                <Setter Property="StackPanel.ZIndex" Value="-10" />
+            </Trigger>
+            <Trigger Property="ItemsControl.AlternationIndex" Value="11">
+                <Setter Property="StackPanel.ZIndex" Value="-11" />
+            </Trigger>
+            <Trigger Property="ItemsControl.AlternationIndex" Value="12">
+                <Setter Property="StackPanel.ZIndex" Value="-12" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <LinearGradientBrush x:Key="AotGTextGradient" wpfextensions:TextOutline.OutlineColor="Black" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Offset="0" Color="#FFFFF1BF" />
+        <GradientStop Offset="1" Color="#ffea9e" />
+        <GradientStop Offset="2" Color="#e8c760" />
+    </LinearGradientBrush>
+
+    <SolidColorBrush
+        x:Key="AotGTextBrush"
+        wpfextensions:TextOutline.OutlineColor="Black"
+        Color="White" />
+
+    <Style
+        x:Key="AotGHeadingTextStyle"
+        BasedOn="{StaticResource RegularTextBlockStyleXtraLarge}"
+        TargetType="TextBlock">
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="Foreground" Value="{StaticResource AotGTextGradient}" />
+        <Setter Property="core:TextFormatting.Casing" Value="UpperCase" />
+        <Setter Property="FontFamily" Value="{DynamicResource Constantia}" />
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect
+                    BlurRadius="20"
+                    Direction="315"
+                    Opacity="1"
+                    ShadowDepth="1"
+                    Color="Black" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style
+        x:Key="AotGSmallHeadingTextStyle"
+        BasedOn="{StaticResource RegularTextBlockStyleLarge}"
+        TargetType="TextBlock">
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="Foreground" Value="{StaticResource AotGTextGradient}" />
+        <Setter Property="core:TextFormatting.Casing" Value="UpperCase" />
+        <Setter Property="FontFamily" Value="{DynamicResource Constantia}" />
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect
+                    BlurRadius="20"
+                    Direction="315"
+                    Opacity="1"
+                    ShadowDepth="1"
+                    Color="Black" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style
+        x:Key="AotGTextStyle"
+        BasedOn="{StaticResource RegularTextBlockStyleXtraLarge}"
+        TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource AotGTextBrush}" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="FontFamily" Value="{DynamicResource Constantia}" />
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect
+                    BlurRadius="20"
+                    Direction="315"
+                    Opacity="0.6"
+                    ShadowDepth="0"
+                    Color="Black" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <DataTemplate
+        x:Key="HumanPlayerIcon"
+        DataType="{x:Type metagame:AotgHumanPlayerViewModel}">
+        <Grid Margin="0,0,-16,0">
+            <Rectangle
+                Width="50"
+                Height="50"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Fill="Black" />
+
+            <Rectangle
+                Width="50"
+                Height="50"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+                <Rectangle.Fill>
+                    <ImageBrush ImageSource="{Binding AvatarImage}" />
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle
+                x:Name="AvatarNone"
+                Width="50"
+                Height="50"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Visibility="Collapsed">
+                <Rectangle.Fill>
+                    <ImageBrush ImageSource="{DynamicResource AvatarNoneImage}" />
+                </Rectangle.Fill>
+            </Rectangle>
+
+            <Rectangle
+                Width="59"
+                Height="59"
+                Fill="{StaticResource ProfileIconFrame}" />
+        </Grid>
+
+        <DataTemplate.Triggers>
+            <DataTrigger
+                Binding="{Binding AvatarImage}"
+                Value="{x:Null}">
+                <Setter TargetName="AvatarNone" Property="Visibility" Value="Visible" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <DataTemplate
+        x:Key="HumanPlayer"
+        DataType="{x:Type metagame:AotgHumanPlayerViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="60" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <ContentPresenter
+                Grid.Column="0"
+                Margin="0,0,20,0"
+                Content="{Binding}"
+                ContentTemplate="{DynamicResource HumanPlayerIcon}" />
+            <TextBlock
+                Grid.Column="1"
+                Style="{StaticResource AotGTextStyle}"
+                Text="{Binding PlayerSetup.PlayerName}"
+                TextWrapping="Wrap" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate
+        x:Key="AIPlayerIcon"
+        DataType="{x:Type metagame:AotgAIPlayerViewModel}">
+        <Grid Margin="0,0,-16,0">
+            <ContentControl
+                Width="50"
+                Height="50"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Content="{Binding Civilizations}"
+                ContentTemplate="{StaticResource CivilizationsDisplay}"
+                Focusable="False" />
+
+            <Rectangle
+                Width="59"
+                Height="59"
+                Fill="{StaticResource LobbyCivButton}" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate
+        x:Key="AIPlayer"
+        DataType="{x:Type metagame:AotgAIPlayerViewModel}">
+        <Grid HorizontalAlignment="Stretch">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <StackPanel
+                Grid.Column="0"
+                HorizontalAlignment="Left"
+                Orientation="Horizontal">
+                <ContentPresenter
+                    Margin="0,0,20,0"
+                    Content="{Binding}"
+                    ContentTemplate="{DynamicResource AIPlayerIcon}" />
+                <TextBlock
+                    Style="{StaticResource AotGSmallHeadingTextStyle}"
+                    Text="{Binding Civilizations[0].DisplayName}" />
+            </StackPanel>
+            <TextBlock
+                Grid.Column="1"
+                Margin="12,0"
+                HorizontalAlignment="Left"
+                Style="{StaticResource AotGTextStyle}"
+                Text="{Binding AIPersonality.DisplayName}" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate
+        x:Key="VersusTextAndTeam"
+        DataType="{x:Type metagame:AotgTeamViewModel}">
+        <StackPanel Orientation="Horizontal">
+            <TextBlock
+                x:Name="Versus"
+                Margin="8,0,8,0"
+                VerticalAlignment="Center"
+                Style="{StaticResource AotGTextStyle}"
+                Text="{core:LocString LocStringID=STR_AOTG_PLAYERS_VS}" />
+
+            <StackPanel
+                Margin="0,0,16,0"
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+
+                <!--  Human players  -->
+                <ItemsControl
+                    core:AthensAccessibility.ControlSkip="True"
+                    AlternationCount="{Binding HumanPlayers.Count}"
+                    Focusable="False"
+                    ItemContainerStyle="{StaticResource ReversedZIndexStyle}"
+                    ItemTemplate="{StaticResource HumanPlayerIcon}"
+                    ItemsPanel="{StaticResource HorizontalStackPanelTemplate}"
+                    ItemsSource="{Binding HumanPlayers}" />
+
+                <!--  AI players  -->
+                <ItemsControl
+                    Panel.ZIndex="-1"
+                    core:AthensAccessibility.ControlSkip="True"
+                    AlternationCount="{Binding AIPlayers.Count}"
+                    Focusable="False"
+                    ItemContainerStyle="{StaticResource ReversedZIndexStyle}"
+                    ItemTemplate="{StaticResource AIPlayerIcon}"
+                    ItemsPanel="{StaticResource HorizontalStackPanelTemplate}"
+                    ItemsSource="{Binding AIPlayers}" />
+            </StackPanel>
+        </StackPanel>
+
+        <DataTemplate.Triggers>
+            <DataTrigger
+                Binding="{Binding RelativeSource={RelativeSource PreviousData}}"
+                Value="{x:Null}">
+                <Setter TargetName="Versus" Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <DataTemplate
+        x:Key="VictoryConditionView"
+        DataType="{x:Type metagame:AthensVictoryConditionViewModel}">
+        <StackPanel
+            core:AthensAccessibility.NarrationText="{Binding DisplayName}"
+            Orientation="Horizontal">
+            <TextBlock
+                Style="{StaticResource AotGHeadingTextStyle}"
+                Text="{core:LocString STR_VICTORY_CONDITION}" />
+            <TextBlock
+                Margin="12,0"
+                Style="{StaticResource AotGTextStyle}"
+                Text="{Binding DisplayName}" />
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate
+        x:Key="TeamsView"
+        DataType="{x:Type metagame:ArenaMissionDetailsViewModel}">
+        <StackPanel MaxWidth="475">
+            <ItemsControl
+                MinHeight="44"
+                HorizontalAlignment="Center"
+                core:AthensAccessibility.NarrationText="{Binding TeamsNarrationText}"
+                Focusable="False"
+                ItemTemplate="{StaticResource VersusTextAndTeam}"
+                ItemsSource="{Binding Teams}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate
+        x:Key="TeamsViewTooltip"
+        DataType="{x:Type metagame:ArenaMissionDetailsViewModel}">
+        <ItemsControl
+            HorizontalAlignment="Center"
+            Focusable="False"
+            ItemsSource="{Binding Teams}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Vertical" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="{x:Type metagame:AotgTeamViewModel}">
+                    <StackPanel Orientation="Vertical">
+                        <TextBlock
+                            x:Name="Versus"
+                            Margin="40,0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource AotGTextStyle}"
+                            Text="{core:LocString LocStringID=STR_AOTG_PLAYERS_VS}" />
+                        <ItemsControl
+                            core:AthensAccessibility.ControlSkip="True"
+                            AlternationCount="{Binding HumanPlayers.Count}"
+                            Focusable="False"
+                            ItemContainerStyle="{StaticResource ReversedZIndexStyle}"
+                            ItemTemplate="{DynamicResource HumanPlayer}"
+                            ItemsSource="{Binding HumanPlayers}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Vertical" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+                        <ItemsControl
+                            Panel.ZIndex="-1"
+                            core:AthensAccessibility.ControlSkip="True"
+                            AlternationCount="{Binding AIPlayers.Count}"
+                            Focusable="False"
+                            ItemContainerStyle="{StaticResource ReversedZIndexStyle}"
+                            ItemTemplate="{DynamicResource AIPlayer}"
+                            ItemsSource="{Binding AIPlayers}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Vertical" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+                    </StackPanel>
+
+                    <DataTemplate.Triggers>
+                        <DataTrigger
+                            Binding="{Binding RelativeSource={RelativeSource PreviousData}}"
+                            Value="{x:Null}">
+                            <Setter TargetName="Versus" Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </DataTemplate.Triggers>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </DataTemplate>
+
+    <DataTemplate
+        x:Key="RewardsView"
+        DataType="{x:Type metagame:ArenaMissionDetailsViewModel}">
+        <ContentControl
+            core:AthensAccessibility.NarrationText="{Binding RewardsNarrationText}"
+            Focusable="False">
+
+            <StackPanel
+                x:Name="Rewards"
+                HorizontalAlignment="Center"
+                Background="Transparent"
+                Orientation="Horizontal"
+                Visibility="Visible">
+
+                <TextBlock
+                    x:Name="RewardsText"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource AotGHeadingTextStyle}"
+                    Text="{core:LocString STR_C_AOTG_REWARDS}" />
+
+                <Grid>
+                    <ItemsControl
+                        Margin="12,0,0,0"
+                        VerticalAlignment="Center"
+                        core:AthensAccessibility.ControlSkip="True"
+                        Focusable="False"
+                        ItemTemplate="{StaticResource MissionBlessingRewards}"
+                        ItemsSource="{Binding Rewards}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+
+                    <!--  Rewards Tooltip with details  -->
+                    <Canvas
+                        x:Name="RewardsTooltip"
+                        HorizontalAlignment="Center"
+                        core:AthensAccessibility.NarrateOnVisible="True"
+                        core:AthensAccessibility.NarrationText="{Binding RewardsNarrationText}"
+                        core:AthensAccessibility.ShouldNarrateOnVisible="{Binding IsInMouseMode, Source={x:Static core:AthensInput.Current}, Converter={StaticResource BoolInversion}}"
+                        d:Visibility="Visible"
+                        Visibility="Collapsed">
+                        <Canvas.RenderTransform>
+                            <TranslateTransform X="{Binding ActualWidth, Converter={StaticResource Multiply}, ConverterParameter=-0.5, ElementName=RewardsTooltipContent}" Y="0" />
+                        </Canvas.RenderTransform>
+
+                        <Grid
+                            x:Name="RewardsTooltipContent"
+                            Width="623"
+                            Margin="0,65,0,0"
+                            Background="#3A3B3C">
+                            <ContentControl
+                                core:AthensAccessibility.ControlSkip="True"
+                                Focusable="False"
+                                Template="{StaticResource PanelFrameMarginless}" />
+
+                            <!--
+                                Keep the area between tooltip and Rewards hoverable as well as the PanelFrameTip below is doing this.
+                                This prevents hiding the tooltip when mouse is within this area.
+                            -->
+                            <Rectangle
+                                Width="{Binding ActualWidth, ElementName=RewardsTooltipContent}"
+                                Height="24"
+                                Margin="0,-24,0,0"
+                                VerticalAlignment="Top"
+                                Fill="Transparent" />
+
+                            <Rectangle
+                                Width="40"
+                                Height="30"
+                                Margin="0,-24,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                Fill="{StaticResource PanelFrameTip}" />
+
+                            <ItemsControl
+                                core:AthensAccessibility.ControlSkip="True"
+                                Focusable="False"
+                                ItemsSource="{Binding Rewards}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Margin="21,9" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type metagame:ArenaMissionBlessingRewardViewModel}">
+                                        <ContentPresenter
+                                            Margin="0,12,0,12"
+                                            Content="{Binding Blessing}"
+                                            ContentTemplate="{DynamicResource BlessingTooltipContent}"
+                                            Focusable="False" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Grid>
+                    </Canvas>
+                </Grid>
+            </StackPanel>
+        </ContentControl>
+
+        <DataTemplate.Resources>
+            <Storyboard x:Key="FadeIn">
+                <ObjectAnimationUsingKeyFrames
+                    Storyboard.TargetName="RewardsTooltip"
+                    Storyboard.TargetProperty="Visibility">
+                    <DiscreteObjectKeyFrame
+                        KeyTime="0:0:0"
+                        Value="{x:Static Visibility.Visible}" />
+                </ObjectAnimationUsingKeyFrames>
+
+                <DoubleAnimation
+                    EasingFunction="{StaticResource SineEaseOut}"
+                    Storyboard.TargetName="RewardsTooltip"
+                    Storyboard.TargetProperty="Opacity"
+                    From="0.0"
+                    To="1.0"
+                    Duration="0:0:.2" />
+            </Storyboard>
+
+            <Storyboard x:Key="FadeOut">
+                <DoubleAnimation
+                    EasingFunction="{StaticResource SineEaseOut}"
+                    Storyboard.TargetName="RewardsTooltip"
+                    Storyboard.TargetProperty="Opacity"
+                    From="1.0"
+                    To="0.0"
+                    Duration="0:0:.2" />
+
+                <ObjectAnimationUsingKeyFrames
+                    Storyboard.TargetName="RewardsTooltip"
+                    Storyboard.TargetProperty="Visibility">
+                    <DiscreteObjectKeyFrame
+                        KeyTime="0:0:.2"
+                        Value="{x:Static Visibility.Collapsed}" />
+                </ObjectAnimationUsingKeyFrames>
+            </Storyboard>
+        </DataTemplate.Resources>
+
+        <DataTemplate.Triggers>
+            <!--  IsComplete = Blessing.IsEarned  -->
+            <DataTrigger
+                Binding="{Binding IsComplete}"
+                Value="True">
+                <Setter TargetName="RewardsText" Property="Foreground" Value="#BBBBBB" />
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding IsMouseOver, ElementName=Rewards}"
+                Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard Storyboard="{StaticResource FadeIn}" />
+                </DataTrigger.EnterActions>
+                <DataTrigger.ExitActions>
+                    <BeginStoryboard Storyboard="{StaticResource FadeOut}" />
+                </DataTrigger.ExitActions>
+            </DataTrigger>
+
+            <DataTrigger Value="True">
+                <DataTrigger.Binding>
+                    <MultiBinding Converter="{StaticResource BooleanAndConverter}">
+                        <Binding
+                            Converter="{StaticResource BoolInversion}"
+                            Path="IsInMouseMode"
+                            Source="{x:Static core:AthensInput.Current}" />
+                        <Binding
+                            Path="DataContext.IsRewardsTooltipVisible"
+                            RelativeSource="{RelativeSource FindAncestor,
+                                                            AncestorType={x:Type local:LabyrinthPage}}" />
+                    </MultiBinding>
+                </DataTrigger.Binding>
+
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard Storyboard="{StaticResource FadeIn}" />
+                </DataTrigger.EnterActions>
+                <DataTrigger.ExitActions>
+                    <BeginStoryboard Storyboard="{StaticResource FadeOut}" />
+                </DataTrigger.ExitActions>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <DataTemplate
+        x:Key="DifficultyView"
+        DataType="{x:Type gauntlet:GauntletViewModel}">
+        <StackPanel
+            HorizontalAlignment="Left"
+            Orientation="Horizontal"
+            ToolTipService.ShowDuration="999999999"
+            ToolTip="{core:LocString STR_GAUNTLET_DIFFICULTY_TOOLTIP}">
+            <TextBlock
+                Style="{DynamicResource AotGHeadingTextStyle}"
+                Text="{core:LocString STR_SW_DIFFICULTY}" />
+            <TextBlock />
+            <TextBlock
+                x:Name="Name"
+                Margin="12,0"
+                Style="{DynamicResource AotGTextStyle}" />
+            <Rectangle
+                x:Name="Image"
+                Width="26"
+                Height="26"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center" />
+        </StackPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger
+                Binding="{Binding Difficulty}"
+                Value="{x:Static gauntlet:UiGauntletDifficulty.Standard}">
+                <Setter TargetName="Name" Property="Text" Value="{core:LocString STR_GAUNTLET_DIFFICULTY_STANDARD}" />
+            </DataTrigger>
+            <DataTrigger
+                Binding="{Binding Difficulty}"
+                Value="{x:Static gauntlet:UiGauntletDifficulty.Moderate}">
+                <Setter TargetName="Name" Property="Text" Value="{core:LocString STR_GAUNTLET_DIFFICULTY_MODERATE}" />
+                <Setter TargetName="Image" Property="Fill" Value="{StaticResource DifficultyBadge_1}" />
+            </DataTrigger>
+            <DataTrigger
+                Binding="{Binding Difficulty}"
+                Value="{x:Static gauntlet:UiGauntletDifficulty.Hard}">
+                <Setter TargetName="Name" Property="Text" Value="{core:LocString STR_GAUNTLET_DIFFICULTY_HARD}" />
+                <Setter TargetName="Image" Property="Fill" Value="{StaticResource DifficultyBadge_2}" />
+            </DataTrigger>
+            <DataTrigger
+                Binding="{Binding Difficulty}"
+                Value="{x:Static gauntlet:UiGauntletDifficulty.Titan}">
+                <Setter TargetName="Name" Property="Text" Value="{core:LocString STR_GAUNTLET_DIFFICULTY_TITAN}" />
+                <Setter TargetName="Image" Property="Fill" Value="{StaticResource DifficultyBadge_3}" />
+            </DataTrigger>
+            <DataTrigger
+                Binding="{Binding Difficulty}"
+                Value="{x:Static gauntlet:UiGauntletDifficulty.Extreme}">
+                <Setter TargetName="Name" Property="Text" Value="{core:LocString STR_GAUNTLET_DIFFICULTY_EXTREME}" />
+                <Setter TargetName="Image" Property="Fill" Value="{StaticResource DifficultyBadge_4}" />
+            </DataTrigger>
+            <DataTrigger
+                Binding="{Binding Difficulty}"
+                Value="{x:Static gauntlet:UiGauntletDifficulty.Legendary}">
+                <Setter TargetName="Name" Property="Text" Value="{core:LocString STR_GAUNTLET_DIFFICULTY_LEGENDARY}" />
+                <Setter TargetName="Image" Property="Fill" Value="{StaticResource DifficultyBadge_5}" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+</ResourceDictionary>

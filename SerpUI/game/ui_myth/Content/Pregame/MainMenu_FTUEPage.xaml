@@ -1,0 +1,1183 @@
+﻿<local:MainMenuSubPage
+    x:Class="athenswpf.Content.Pregame.FTUEPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:athenswpf.Content.Pregame"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:metagame="clr-namespace:CoreUI.Metagame"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    Title="{core:LocString STR_FTUE_TITLE}"
+    core:AthensHotkeyInput.DisplayPrompts="True"
+    core:AthensInput.DefaultFocus="{Binding ElementName=PagePresenter}"
+    d:DataContext="{d:DesignInstance local:AthensFTUEPage}"
+    d:DesignHeight="1080"
+    d:DesignWidth="1920"
+    IsFullScreen="True"
+    mc:Ignorable="d">
+
+    <local:MainMenuSubPage.BackgroundContent>
+        <Grid>
+            <Image
+                Source="{DynamicResource FTUESplashBack}"
+                Stretch="UniformToFill">
+                <Image.Effect>
+                    <BlurEffect Radius="6" />
+                </Image.Effect>
+            </Image>
+            <Rectangle
+                Width="600"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Stretch"
+                Fill="{DynamicResource FTUESplashPillarsL}" />
+            <Rectangle
+                Width="600"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Stretch"
+                Fill="{DynamicResource FTUESplashPillarsR}" />
+        </Grid>
+    </local:MainMenuSubPage.BackgroundContent>
+
+    <Page.Resources>
+        <Style
+            x:Key="SettingsOptionLabel"
+            BasedOn="{StaticResource MainHeaderTextBlockStyle}"
+            TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="FontWeight" Value="Normal" />
+        </Style>
+
+        <DataTemplate x:Key="SettingsOptionContentTemplate">
+            <TextBlock
+                Style="{StaticResource SettingsOptionLabel}"
+                Text="{Binding}"
+                TextTrimming="CharacterEllipsis" />
+        </DataTemplate>
+
+        <Style
+            x:Key="SettingsRightSliderBase"
+            BasedOn="{StaticResource SliderRight}"
+            TargetType="{x:Type controls:ContentSlider}">
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Padding" Value="30,0,40,0" />
+            <Setter Property="Height" Value="60" />
+            <Setter Property="ContentTemplate" Value="{StaticResource SettingsOptionContentTemplate}" />
+            <Setter Property="IsSnapToTickEnabled" Value="True" />
+        </Style>
+
+        <!--  Slider that ranges from 0 to 1 with a granularity of 0.05 (5%)  -->
+        <Style
+            x:Key="FivePercentSliderRightStyle"
+            BasedOn="{StaticResource SettingsRightSliderBase}"
+            TargetType="{x:Type controls:ContentSlider}">
+            <Setter Property="Maximum" Value="1.0" />
+            <Setter Property="Minimum" Value="0.0" />
+            <Setter Property="LargeChange" Value="0.2" />
+            <Setter Property="SmallChange" Value="0.05" />
+            <Setter Property="TickFrequency" Value="0.05" />
+        </Style>
+
+        <Style
+            x:Key="CodeOfConductHeaderStyle"
+            BasedOn="{StaticResource OverlayTitle}"
+            TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,30,0,10" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+        </Style>
+
+        <Style
+            x:Key="CodeOfConductContentStyle"
+            BasedOn="{StaticResource RegularTextBlockStyleLarge}"
+            TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Left" />
+        </Style>
+
+        <DataTemplate
+            x:Key="SharedToggleText"
+            DataType="{x:Type sys:String}">
+            <TextBlock
+                Margin="0,0,15,0"
+                FontWeight="Normal"
+                Style="{StaticResource MainHeaderTextBlockStyle}"
+                Text="{Binding}" />
+        </DataTemplate>
+
+        <!--  Page 1: Landing  -->
+        <DataTemplate
+            x:Key="LandingPageTemplate"
+            DataType="{x:Type local:AthensFTUEPage}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrame}" />
+                <StackPanel
+                    Margin="20"
+                    VerticalAlignment="Center"
+                    Orientation="Vertical">
+                    <core:AthensAccessibility.PrependNarrationOnFocusWithin>
+                        <core:NarrationSourceCollection>
+                            <core:NarrationSource Target="{core:LocString STR_FTUE_LANDING_TITLE}" />
+                            <core:NarrationSource Target="{core:LocString STR_FTUE_LANDING}" />
+                        </core:NarrationSourceCollection>
+                    </core:AthensAccessibility.PrependNarrationOnFocusWithin>
+                    <!--  Focusable so focus transitions/narrates nicely when next page is pressed  -->
+                    <ContentControl
+                        x:Name="DummyFocus"
+                        FocusVisualStyle="{x:Null}"
+                        Focusable="True" />
+                    <TextBlock
+                        Margin="0,0,0,0"
+                        VerticalAlignment="Top"
+                        core:TextFormatting.Casing="UpperCase"
+                        Style="{StaticResource OverlayTitleLarge}"
+                        Text="{core:LocString STR_FTUE_LANDING_TITLE}"
+                        TextAlignment="Center" />
+                    <TextBlock
+                        Margin="0,20,0,0"
+                        VerticalAlignment="Top"
+                        core:TextFormatting.Casing="UpperCase"
+                        Style="{StaticResource RegularTextBlockStyleXtraLarge}"
+                        Text="{core:LocString STR_FTUE_LANDING}"
+                        TextAlignment="Center" />
+                </StackPanel>
+
+                <!--  These buttons are hosted in the template, so focus still moves within on click  -->
+                <!--  Button inside panel due to requiring 2 visibility conditions :/  -->
+                <Grid
+                    Grid.Row="1"
+                    Margin="20"
+                    Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <controls:GraphicButton
+                        Grid.Column="0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Stretch"
+                        Command="{Binding DataContext.OnBackPressed, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}"
+                        Content="{core:LocString STR_SW_BACK}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_FTUE_BACK_TOOLTIP}"
+                        Visibility="{Binding DataContext.IsNotOnFirstPage, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}, Converter={StaticResource BoolToVisibility}}" />
+
+                    <controls:GraphicButton
+                        Grid.Column="1"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Stretch"
+                        Command="{Binding DataContext.OnContinuePressed, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}"
+                        Content="{core:LocString STR_SW_CAPS_CONTINUE}"
+                        IsEnabled="{Binding DataContext.CanContinue, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_FTUE_CONTINUE_TOOLTIP}" />
+                </Grid>
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger
+                    Binding="{Binding DataContext.CurrentPage, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}, Converter={StaticResource EnumToBool}, ConverterParameter=Landing}"
+                    Value="True">
+                    <Setter Property="FocusManager.FocusedElement" Value="{Binding ElementName=DummyFocus}" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!--  Page 2: Narrator  -->
+        <DataTemplate
+            x:Key="NarratorPageTemplate"
+            DataType="{x:Type local:AthensFTUEPage}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrame}" />
+
+                <StackPanel
+                    Margin="20"
+                    VerticalAlignment="Top"
+                    core:AthensAccessibility.AppendXofYWithin="True"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_ACCESSIBILITY_SETTINGS_1}"
+                    core:AthensHotkeyInput.VerticalScrollHotkey="{Binding ElementName=TextPreviewScroller}">
+                    <!--  Narrator  -->
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        core:AthensAccessibility.NarrateOnVisible="True"
+                        core:AthensAccessibility.ShouldNarrateOnVisible="{Binding IsInMouseMode, Source={x:Static core:AthensInput.Current}}"
+                        Style="{StaticResource OverlayTitleLarge}"
+                        Text="{core:LocString STR_ACCESSIBILITY_SETTINGS_1}" />
+                    <ContentPresenter
+                        Margin="15"
+                        ContentTemplate="{StaticResource DividerLine}" />
+                    <StackPanel Orientation="Vertical">
+                        <DockPanel>
+                            <TextBlock
+                                Margin="30,0"
+                                HorizontalAlignment="Left"
+                                core:AthensAccessibility.ControlSkip="True"
+                                Style="{StaticResource OverlayTitle}"
+                                Text="{core:LocString STR_CHARACTER_NARR}" />
+                            <CheckBox
+                                x:Name="ToggleAll"
+                                Margin="0,0,30,0"
+                                HorizontalAlignment="Right"
+                                core:AthensAccessibility.NarrateActualValue="True"
+                                core:AthensAccessibility.NarrationType="Always"
+                                Content="{core:LocString STR_NARRATOR_ALL}"
+                                ContentTemplate="{StaticResource SharedToggleText}"
+                                IsChecked="{Binding NarratorEnableAll}"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{core:LocString STR_NARRATOR_ALL_TOOLTIP}">
+                                <CheckBox.Style>
+                                    <Style
+                                        BasedOn="{StaticResource ToggleRight}"
+                                        TargetType="{x:Type CheckBox}">
+                                        <Setter Property="core:AthensAccessibility.NarrationText" Value="{core:LocString STR_SW_NARRATOR}" />
+                                        <Style.Triggers>
+                                            <!--  Add full narration instruction when in mouse mode, and narrator is off  -->
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Mode=Self}}" Value="False" />
+                                                    <Condition Binding="{Binding IsChecked, RelativeSource={RelativeSource Mode=Self}}" Value="False" />
+                                                    <Condition Binding="{Binding IsInMouseMode, Source={x:Static core:AthensInput.Current}}" Value="True" />
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="core:AthensAccessibility.NarrationText" Value="{core:LocString STR_FTUE_NARRATOR_INSTRUCTION}" />
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </CheckBox.Style>
+                            </CheckBox>
+                        </DockPanel>
+                        <ContentPresenter ContentTemplate="{StaticResource DividerLine}" />
+                        <DockPanel>
+                            <TextBlock
+                                Margin="30,0"
+                                HorizontalAlignment="Left"
+                                core:AthensAccessibility.ControlSkip="True"
+                                Style="{StaticResource OverlayTitle}"
+                                Text="{core:LocString STR_VIRTUAL_KEYBOARD_HEADER}" />
+                            <CheckBox
+                                x:Name="EnableUseVirtualKeyboard"
+                                Margin="0,0,30,0"
+                                HorizontalAlignment="Right"
+                                ContentTemplate="{StaticResource SharedToggleText}"
+                                IsChecked="{Binding Options.OptionUseVirtualKeyboard}"
+                                Style="{StaticResource ToggleRight}"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{core:LocString STR_VIRTUAL_KEYBOARD_TOOLTIP}"
+                                Visibility="{Binding PlatformFamily, Source={x:Static core:AthensInput.Current}, Converter={StaticResource EnumToVisibility}, ConverterParameter=Latitude}" />
+                        </DockPanel>
+                        <ContentPresenter ContentTemplate="{StaticResource DividerLine}" />
+                    </StackPanel>
+
+                    <!--  Font Scaling  -->
+                    <StackPanel
+                        core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_FONT_SCALING}"
+                        Orientation="Vertical">
+                        <TextBlock
+                            Margin="0,10,0,10"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource OverlayTitle}"
+                            Text="{core:LocString STR_FONT_SCALING}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_FONT_SIZE_TOOLTIP}" />
+                        <controls:ContentComboBox
+                            x:Name="FontSizeDropdown"
+                            Height="60"
+                            Margin="5,0,25,10"
+                            Content="{core:LocString STR_ADJUST_FONT_SIZE}"
+                            ContentTemplate="{StaticResource SharedToggleText}"
+                            SelectedIndex="{Binding AccessibilitySettings.SelectedFontScale, Mode=TwoWay}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_FONT_SIZE_TOOLTIP}">
+                            <ComboBoxItem Content="{core:LocString LocStringID=STR_EDT_NORMAL}" />
+                            <ComboBoxItem Content="{core:LocString LocStringID=STR_EDT_LRG}" />
+                            <ComboBoxItem Content="{core:LocString LocStringID=STR_EXTRA_LARGE}" />
+                        </controls:ContentComboBox>
+                    </StackPanel>
+                    <controls:AthensScrollViewer
+                        x:Name="TextPreviewScroller"
+                        Height="200"
+                        controls:AthensScrollViewer.DigitalScrolling="True"
+                        controls:AthensScrollViewer.FocusWithEnter="True"
+                        core:AthensHotkeyInput.HotkeyScrollBehaviour="Line"
+                        Focusable="False"
+                        Style="{StaticResource AthensScrollViewer}"
+                        VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="10,10,36,10">
+                            <TextBlock
+                                HorizontalAlignment="Left"
+                                FocusVisualStyle="{x:Null}"
+                                Focusable="True"
+                                Style="{StaticResource MainHeaderTextBlockStyleMedium}"
+                                Text="{core:LocString STR_CHARACTER_ARKA}"
+                                TextWrapping="Wrap" />
+                            <TextBlock
+                                HorizontalAlignment="Left"
+                                FocusVisualStyle="{x:Null}"
+                                Focusable="True"
+                                LineHeight="30"
+                                Style="{StaticResource SubHeaderTextBlockStyle}"
+                                Text="{core:LocString STR_HISTORY_UNITS_ARKANTOS}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <core:AthensHotkeyInput.VerticalScrollPrompts>
+                            <controls:ButtonPromptDataList>
+                                <!--  Gamepad  -->
+                                <controls:AthensPromptDataReference
+                                    DataReference="{StaticResource FrontendVerticalScrollGamepad}"
+                                    HotkeyDisplayNameOverride="{core:LocString STR_SCROLL_EXAMPLE_TEXT}" />
+                                <!--  Keyboard  -->
+                                <controls:AthensPromptDataReference
+                                    DataReference="{StaticResource FrontendVerticalScrollUp}"
+                                    HotkeyDisplayNameOverride="{core:LocString STR_SCROLL_EXAMPLE_TEXT_UP}" />
+                                <controls:AthensPromptDataReference
+                                    DataReference="{StaticResource FrontendVerticalScrollDown}"
+                                    HotkeyDisplayNameOverride="{core:LocString STR_SCROLL_EXAMPLE_TEXT_DOWN}" />
+                            </controls:ButtonPromptDataList>
+                        </core:AthensHotkeyInput.VerticalScrollPrompts>
+                    </controls:AthensScrollViewer>
+                </StackPanel>
+
+                <!--  These buttons are hosted in the template, so focus still moves within on click  -->
+                <!--  Button inside panel due to requiring 2 visibility conditions :/  -->
+                <Grid
+                    Grid.Row="1"
+                    Margin="20"
+                    Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <controls:GraphicButton
+                        Grid.Column="0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Stretch"
+                        Command="{Binding DataContext.OnBackPressed, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}"
+                        Content="{core:LocString STR_SW_BACK}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_FTUE_BACK_TOOLTIP}"
+                        Visibility="{Binding DataContext.IsNotOnFirstPage, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}, Converter={StaticResource BoolToVisibility}}" />
+
+                    <controls:GraphicButton
+                        Grid.Column="1"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Stretch"
+                        Command="{Binding DataContext.OnContinuePressed, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}"
+                        Content="{core:LocString STR_SW_CAPS_CONTINUE}"
+                        IsEnabled="{Binding DataContext.CanContinue, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_FTUE_CONTINUE_TOOLTIP}" />
+                </Grid>
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger
+                    Binding="{Binding DataContext.CurrentPage, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}, Converter={StaticResource EnumToBool}, ConverterParameter=AccessibilityVisual}"
+                    Value="True">
+                    <Setter Property="FocusManager.FocusedElement" Value="{Binding ElementName=ToggleAll}" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!--  Page 3: Graphics Calibration  -->
+        <DataTemplate
+            x:Key="GraphicsPageTemplate"
+            DataType="{x:Type local:AthensFTUEPage}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrame}" />
+
+                <StackPanel
+                    Margin="20"
+                    HorizontalAlignment="Stretch">
+                    <!--  Console Quality Preset Settings - Hidden on Desktop  -->
+                    <StackPanel
+                        core:AthensAccessibility.AppendXofYWithin="True"
+                        core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_CONSOLE_GRAPHICS_PRESET}"
+                        Orientation="Vertical"
+                        Visibility="{Binding HideOnDesktop, Source={x:Static core:AthensInput.Current}}">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            core:AthensAccessibility.NarrateOnVisible="True"
+                            core:AthensAccessibility.ShouldNarrateOnVisible="{Binding IsInMouseMode, Source={x:Static core:AthensInput.Current}}"
+                            Style="{StaticResource OverlayTitleLarge}"
+                            Text="{core:LocString STR_CONSOLE_GRAPHICS_PRESET}" />
+                        <ContentPresenter
+                            Margin="15"
+                            ContentTemplate="{StaticResource DividerLine}" />
+                        <controls:ContentComboBox
+                            x:Name="GraphicsPresets"
+                            Height="60"
+                            Margin="10,0,20,0"
+                            Content="{core:LocString STR_CONSOLE_GRAPHICS_PRESET}"
+                            ContentTemplate="{StaticResource SharedToggleText}"
+                            ItemsSource="{Binding ConsoleGraphicsPresets, Source={x:Static metagame:AthensSettingsCache.Current}}"
+                            SelectedValue="{Binding SelectedConsoleGraphicsPreset, Mode=TwoWay}"
+                            SelectedValuePath="Preset"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_CONSOLE_GRAPHICS_PRESET_TOOLTIP}"
+                            Visibility="{Binding ShouldDisplayConsoleGraphicsPresets, Source={x:Static metagame:AthensSettingsCache.Current}, Converter={StaticResource EnumToVisibility}}">
+                            <controls:ContentComboBox.ItemTemplate>
+                                <DataTemplate DataType="{x:Type metagame:AthensConsoleGraphicsPreset}">
+                                    <Grid ToolTipService.ShowDuration="999999999" ToolTip="{Binding Tooltip}">
+                                        <TextBlock Text="{Binding DisplayString}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </controls:ContentComboBox.ItemTemplate>
+                        </controls:ContentComboBox>
+                        <ContentPresenter ContentTemplate="{StaticResource DividerLine}" />
+                    </StackPanel>
+                    <!--  Desktop Video Settings  -->
+                    <StackPanel
+                        core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_VIDEO_SOUND}"
+                        Orientation="Vertical"
+                        Visibility="{Binding ShowOnDesktop, Source={x:Static core:AthensInput.Current}}">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            core:AthensAccessibility.NarrateOnVisible="True"
+                            core:AthensAccessibility.ShouldNarrateOnVisible="{Binding IsInMouseMode, Source={x:Static core:AthensInput.Current}}"
+                            Style="{StaticResource OverlayTitleLarge}"
+                            Text="{core:LocString STR_VIDEO_SOUND}" />
+                        <ContentPresenter
+                            Margin="15"
+                            ContentTemplate="{StaticResource DividerLine}" />
+                        <!--  Video - Quick Calibration  -->
+                        <StackPanel
+                            core:AthensAccessibility.AppendXofYWithin="True"
+                            core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_FTUE_QUICK_CALIBRATION_2}"
+                            Orientation="Vertical">
+                            <TextBlock
+                                Margin="0,0,0,10"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource OverlayTitle}"
+                                Text="{core:LocString LocStringID=STR_FTUE_QUICK_CALIBRATION_2}"
+                                TextWrapping="Wrap" />
+                            <Grid
+                                Height="60"
+                                Margin="10,0,20,0">
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    Style="{StaticResource MainHeaderTextBlockStyle}"
+                                    Text="{core:LocString STR_FTUE_BEGIN_SCAN}" />
+                                <controls:GraphicButton
+                                    x:Name="ScanButton"
+                                    HorizontalAlignment="Right"
+                                    Command="{Binding OnScanPressed}"
+                                    Content="{core:LocString STR_FTUE_BEGIN_SCAN}"
+                                    Style="{StaticResource MainMenuGraphicButton}" />
+                                <ContentPresenter ContentTemplate="{StaticResource DividerLine}" />
+                            </Grid>
+                            <controls:ContentComboBox
+                                Height="60"
+                                Margin="10,0,20,0"
+                                Content="{core:LocString STR_FTUE_PRESETS}"
+                                ContentTemplate="{StaticResource SharedToggleText}"
+                                SelectedIndex="{Binding SelectedGfxPreset, Mode=TwoWay}"
+                                Style="{StaticResource ComboBoxRight}">
+                                <ComboBoxItem Content="{core:LocString LocStringID=STR_EDT_QUAL_LOW}" />
+                                <ComboBoxItem Content="{core:LocString LocStringID=STR_EDT_QUAL_MED}" />
+                                <ComboBoxItem Content="{core:LocString LocStringID=STR_EDT_QUAL_HI}" />
+                                <ComboBoxItem Content="{core:LocString LocStringID=STR_OPTION_MYTHICAL}" />
+                            </controls:ContentComboBox>
+                            <ContentPresenter ContentTemplate="{StaticResource DividerLine}" />
+                        </StackPanel>
+                        <!--  Video - Manual Calibration  -->
+                        <StackPanel
+                            core:AthensAccessibility.AppendXofYWithin="True"
+                            core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_FTUE_MANUAL_CALIBRATION_2}"
+                            Orientation="Vertical">
+                            <TextBlock
+                                Margin="0,10,0,10"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource OverlayTitle}"
+                                Text="{core:LocString LocStringID=STR_FTUE_MANUAL_CALIBRATION_2}"
+                                TextWrapping="Wrap" />
+                            <Grid
+                                Height="60"
+                                Margin="10,0,20,0">
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    Style="{StaticResource MainHeaderTextBlockStyle}"
+                                    Text="{core:LocString LocStringID=STR_SW_CUSTOM}" />
+                                <controls:GraphicButton
+                                    HorizontalAlignment="Right"
+                                    Command="{Binding OnCustomPressed}"
+                                    Content="{core:LocString LocStringID=STR_SW_CUSTOM}"
+                                    Style="{StaticResource MainMenuGraphicButton}"
+                                    ToolTipService.ShowDuration="999999999"
+                                    ToolTip="{core:LocString LocStringID=STR_FTUE_CUSTOM_TOOLTIP}" />
+                                <ContentPresenter ContentTemplate="{StaticResource DividerLine}" />
+                            </Grid>
+                            <controls:ContentComboBox
+                                x:Name="DisplayMode"
+                                Height="60"
+                                Margin="10,0,20,0"
+                                Content="{core:LocString STR_DISPLAY_MODE}"
+                                ContentTemplate="{StaticResource SharedToggleText}"
+                                SelectedIndex="{Binding Options.OptionGrfxWindowMode}"
+                                Style="{StaticResource ComboBoxRight}"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{core:LocString STR_DISPLAY_MODE_TOOLTIP}">
+                                <ComboBoxItem Content="{core:LocString LocStringID=STR_SW_WINDOWED}" />
+                                <ComboBoxItem Content="{core:LocString LocStringID=STR_SW_BORDERLESS}" />
+                            </controls:ContentComboBox>
+                            <ContentPresenter ContentTemplate="{StaticResource DividerLine}" />
+                            <Grid>
+                                <controls:ContentComboBox
+                                    x:Name="ResolutionScale"
+                                    Height="60"
+                                    Margin="10,0,20,0"
+                                    Content="{core:LocString STR_RESOLUTION_SCALE}"
+                                    ContentTemplate="{StaticResource SharedToggleText}"
+                                    ItemsSource="{Binding AvailableResolutionScales}"
+                                    SelectedIndex="{Binding SelectedResolutionScale}"
+                                    Style="{StaticResource ComboBoxRight}"
+                                    ToolTipService.ShowDuration="999999999"
+                                    ToolTip="{core:LocString STR_RESOLUTION_SCALE_TOOLTIP}" />
+                                <ContentPresenter ContentTemplate="{StaticResource DividerLine}" />
+                                <Grid.Style>
+                                    <Style TargetType="Grid">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                        <Style.Triggers>
+                                            <DataTrigger
+                                                Binding="{Binding IsSelected, ElementName=IsDLSS}"
+                                                Value="True">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                            <DataTrigger
+                                                Binding="{Binding IsSelected, ElementName=IsFSR}"
+                                                Value="True">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Grid.Style>
+                            </Grid>
+                        </StackPanel>
+                    </StackPanel>
+                    <!--  Sound Settings  -->
+                    <StackPanel
+                        core:AthensAccessibility.AppendXofYWithin="True"
+                        core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_FTUE_SOUND}"
+                        Orientation="Vertical">
+                        <TextBlock
+                            Margin="0,10,0,10"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource OverlayTitle}"
+                            Text="{core:LocString LocStringID=STR_FTUE_SOUND}"
+                            TextWrapping="Wrap" />
+
+                        <controls:ContentSlider
+                            x:Name="SoundVolumeSlider"
+                            Content="{core:LocString STR_SOUND_EFFECTS_VOLUME}"
+                            IsEnabled="{Binding Options.OptionSoundOnOff}"
+                            LargeChange="0.25"
+                            Style="{StaticResource FivePercentSliderRightStyle}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_SOUND_EFFECTS_VOLUME_TOOLTIP}"
+                            ValueText="{Binding Options.OptionSoundLevel, Converter={StaticResource NumberToPercentageConverter}}"
+                            Value="{Binding Options.OptionSoundLevel}" />
+                        <ContentPresenter ContentTemplate="{StaticResource DividerLine}" />
+
+                        <controls:ContentSlider
+                            x:Name="SpeechVolumeSlider"
+                            Content="{core:LocString STR_SPEECH_VOLUME}"
+                            IsEnabled="{Binding Options.OptionSpeechOnOff}"
+                            LargeChange="0.25"
+                            Style="{StaticResource FivePercentSliderRightStyle}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_SPEECH_VOLUME_TOOLTIP}"
+                            ValueText="{Binding Options.OptionSpeechLevel, Converter={StaticResource NumberToPercentageConverter}}"
+                            Value="{Binding Options.OptionSpeechLevel}" />
+                        <ContentPresenter ContentTemplate="{StaticResource DividerLine}" />
+
+                        <controls:ContentSlider
+                            x:Name="MusicVolumeSlider"
+                            Content="{core:LocString STR_MUSIC_VOLUME}"
+                            IsEnabled="{Binding Options.OptionMusicOnOff}"
+                            LargeChange="0.25"
+                            Style="{StaticResource FivePercentSliderRightStyle}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_MUSIC_VOLUME_TOOLTIP}"
+                            ValueText="{Binding Options.OptionMusicLevel, Converter={StaticResource NumberToPercentageConverter}}"
+                            Value="{Binding Options.OptionMusicLevel}" />
+                        <ContentPresenter ContentTemplate="{StaticResource DividerLine}" />
+
+                        <controls:ContentSlider
+                            x:Name="NarratorVolumeSlider"
+                            Content="{core:LocString STR_NARRATOR_VOLUME}"
+                            IsEnabled="{Binding Options.OptionNarratorOnOff}"
+                            LargeChange="0.25"
+                            Style="{StaticResource FivePercentSliderRightStyle}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_NARRATOR_VOLUME_TOOLTIP}"
+                            ValueText="{Binding Options.OptionNarratorLevel, Converter={StaticResource NumberToPercentageConverter}}"
+                            Value="{Binding Options.OptionNarratorLevel}" />
+                        <ContentPresenter ContentTemplate="{StaticResource DividerLine}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!--  These buttons are hosted in the template, so focus still moves within on click  -->
+                <!--  Button inside panel due to requiring 2 visibility conditions :/  -->
+                <Grid
+                    Grid.Row="1"
+                    Margin="20"
+                    Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <controls:GraphicButton
+                        Grid.Column="0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Stretch"
+                        Command="{Binding DataContext.OnBackPressed, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}"
+                        Content="{core:LocString STR_SW_BACK}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_FTUE_BACK_TOOLTIP}"
+                        Visibility="{Binding DataContext.IsNotOnFirstPage, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}, Converter={StaticResource BoolToVisibility}}" />
+
+                    <controls:GraphicButton
+                        Grid.Column="1"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Stretch"
+                        Command="{Binding DataContext.OnContinuePressed, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}"
+                        Content="{core:LocString STR_SW_CAPS_CONTINUE}"
+                        IsEnabled="{Binding DataContext.CanContinue, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_FTUE_CONTINUE_TOOLTIP}" />
+                </Grid>
+            </Grid>
+
+            <DataTemplate.Triggers>
+                <!--  Default Focus - Desktop  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding DataContext.CurrentPage, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}, Converter={StaticResource EnumToBool}, ConverterParameter=DisplayCalibration}" Value="True" />
+                        <Condition Binding="{Binding PlatformFamily, Source={x:Static core:AthensInput.Current}, Converter={StaticResource EnumToBool}, ConverterParameter=Desktop}" Value="True" />
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="FocusManager.FocusedElement" Value="{Binding ElementName=ScanButton}" />
+                </MultiDataTrigger>
+                <!--  Default Focus - Console  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding DataContext.CurrentPage, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}, Converter={StaticResource EnumToBool}, ConverterParameter=DisplayCalibration}" Value="True" />
+                        <Condition Binding="{Binding PlatformFamily, Source={x:Static core:AthensInput.Current}, Converter={StaticResource FlippedEnumToBool}, ConverterParameter=Desktop}" Value="True" />
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="FocusManager.FocusedElement" Value="{Binding ElementName=GraphicsPresets}" />
+                </MultiDataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!--  Page 4: Code of Conduct  -->
+        <DataTemplate
+            x:Key="CoCPageTemplate"
+            DataType="{x:Type local:AthensFTUEPage}">
+            <Grid KeyboardNavigation.DirectionalNavigation="Contained">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrame}" />
+
+                <StackPanel
+                    Margin="20"
+                    VerticalAlignment="Top"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_CC}"
+                    core:AthensHotkeyInput.VerticalScrollHotkey="{Binding ElementName=CodeOfConductScroller}">
+                    <core:AthensAccessibility.AppendNarrationOnFocusWithin>
+                        <core:NarrationSourceCollection>
+                            <core:NarrationSource Target="{core:LocString STR_CODE_OF_CONDUCT_CONTENTS_0}" />
+                            <core:NarrationSource Target="{core:LocString STR_CODE_OF_CONDUCT_HEADER_1}" />
+                            <core:NarrationSource Target="{core:LocString STR_CODE_OF_CONDUCT_CONTENTS_1}" />
+                            <core:NarrationSource Target="{core:LocString STR_CODE_OF_CONDUCT_HEADER_2}" />
+                            <core:NarrationSource Target="{core:LocString STR_CODE_OF_CONDUCT_CONTENTS_2}" />
+                            <core:NarrationSource Target="{core:LocString STR_CODE_OF_CONDUCT_HEADER_3}" />
+                            <core:NarrationSource Target="{core:LocString STR_CODE_OF_CONDUCT_CONTENTS_3}" />
+                            <core:NarrationSource Target="{core:LocString STR_CODE_OF_CONDUCT_HEADER_4}" />
+                            <core:NarrationSource Target="{core:LocString STR_CODE_OF_CONDUCT_CONTENTS_4}" />
+                            <core:NarrationSource Target="{core:LocString STR_CODE_OF_CONDUCT_HEADER_5}" />
+                            <core:NarrationSource Target="{core:LocString STR_CODE_OF_CONDUCT_CONTENTS_5}" />
+                            <core:NarrationSource Target="{core:LocString STR_CODE_OF_CONDUCT_HEADER_6}" />
+                            <core:NarrationSource Target="{core:LocString STR_CODE_OF_CONDUCT_CONTENTS_6}" />
+                            <core:NarrationSource Target="{core:LocString STR_CODE_OF_CONDUCT_HEADER_7}" />
+                            <core:NarrationSource Target="{core:LocString STR_CODE_OF_CONDUCT_CONTENTS_7}" />
+                        </core:NarrationSourceCollection>
+                    </core:AthensAccessibility.AppendNarrationOnFocusWithin>
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        core:AthensAccessibility.NarrateOnVisible="True"
+                        core:AthensAccessibility.ShouldNarrateOnVisible="{Binding IsInMouseMode, Source={x:Static core:AthensInput.Current}}"
+                        Style="{StaticResource OverlayTitleLarge}"
+                        Text="{core:LocString LocStringID=STR_CC}" />
+                    <controls:AthensScrollViewer
+                        x:Name="CodeOfConductScroller"
+                        Height="720"
+                        controls:AthensScrollViewer.DigitalScrolling="True"
+                        controls:AthensScrollViewer.FocusWithEnter="True"
+                        core:AthensHotkeyInput.AcceptsHotkeyCommands="True"
+                        core:AthensHotkeyInput.HotkeyScrollBehaviour="Line"
+                        Focusable="False"
+                        IsFullyScrolled="{Binding CodeOfConductIsFullyScrolled, Mode=OneWayToSource}"
+                        Style="{StaticResource AthensScrollViewer}"
+                        VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="10,10,36,10">
+                            <TextBlock
+                                FocusVisualStyle="{x:Null}"
+                                Focusable="True"
+                                Style="{StaticResource CodeOfConductContentStyle}"
+                                Text="{core:LocString STR_CODE_OF_CONDUCT_CONTENTS_0}" />
+
+                            <TextBlock
+                                FocusVisualStyle="{x:Null}"
+                                Focusable="True"
+                                Style="{StaticResource CodeOfConductHeaderStyle}"
+                                Text="{core:LocString STR_CODE_OF_CONDUCT_HEADER_1}" />
+                            <TextBlock
+                                FocusVisualStyle="{x:Null}"
+                                Focusable="True"
+                                Style="{StaticResource CodeOfConductContentStyle}"
+                                Text="{core:LocString STR_CODE_OF_CONDUCT_CONTENTS_1}" />
+
+                            <TextBlock
+                                FocusVisualStyle="{x:Null}"
+                                Focusable="True"
+                                Style="{StaticResource CodeOfConductHeaderStyle}"
+                                Text="{core:LocString STR_CODE_OF_CONDUCT_HEADER_2}" />
+                            <TextBlock
+                                FocusVisualStyle="{x:Null}"
+                                Focusable="True"
+                                Style="{StaticResource CodeOfConductContentStyle}"
+                                Text="{core:LocString STR_CODE_OF_CONDUCT_CONTENTS_2}" />
+
+                            <TextBlock
+                                FocusVisualStyle="{x:Null}"
+                                Focusable="True"
+                                Style="{StaticResource CodeOfConductHeaderStyle}"
+                                Text="{core:LocString STR_CODE_OF_CONDUCT_HEADER_3}" />
+                            <TextBlock
+                                FocusVisualStyle="{x:Null}"
+                                Focusable="True"
+                                Style="{StaticResource CodeOfConductContentStyle}"
+                                Text="{core:LocString STR_CODE_OF_CONDUCT_CONTENTS_3}" />
+
+                            <TextBlock
+                                FocusVisualStyle="{x:Null}"
+                                Focusable="True"
+                                Style="{StaticResource CodeOfConductHeaderStyle}"
+                                Text="{core:LocString STR_CODE_OF_CONDUCT_HEADER_4}" />
+                            <TextBlock
+                                FocusVisualStyle="{x:Null}"
+                                Focusable="True"
+                                Style="{StaticResource CodeOfConductContentStyle}"
+                                Text="{core:LocString STR_CODE_OF_CONDUCT_CONTENTS_4}" />
+
+                            <TextBlock
+                                FocusVisualStyle="{x:Null}"
+                                Focusable="True"
+                                Style="{StaticResource CodeOfConductHeaderStyle}"
+                                Text="{core:LocString STR_CODE_OF_CONDUCT_HEADER_5}" />
+                            <TextBlock
+                                FocusVisualStyle="{x:Null}"
+                                Focusable="True"
+                                Style="{StaticResource CodeOfConductContentStyle}"
+                                Text="{core:LocString STR_CODE_OF_CONDUCT_CONTENTS_5}" />
+
+                            <TextBlock
+                                FocusVisualStyle="{x:Null}"
+                                Focusable="True"
+                                Style="{StaticResource CodeOfConductHeaderStyle}"
+                                Text="{core:LocString STR_CODE_OF_CONDUCT_HEADER_6}" />
+                            <TextBlock
+                                FocusVisualStyle="{x:Null}"
+                                Focusable="True"
+                                Style="{StaticResource CodeOfConductContentStyle}"
+                                Text="{core:LocString STR_CODE_OF_CONDUCT_CONTENTS_6}" />
+
+                            <TextBlock
+                                FocusVisualStyle="{x:Null}"
+                                Focusable="True"
+                                Style="{StaticResource CodeOfConductHeaderStyle}"
+                                Text="{core:LocString STR_CODE_OF_CONDUCT_HEADER_7}" />
+                            <TextBlock
+                                FocusVisualStyle="{x:Null}"
+                                Focusable="True"
+                                Style="{StaticResource CodeOfConductContentStyle}"
+                                Text="{core:LocString STR_CODE_OF_CONDUCT_CONTENTS_7}" />
+                        </StackPanel>
+
+                        <core:AthensHotkeyInput.VerticalScrollPrompts>
+                            <controls:ButtonPromptDataList>
+                                <!--  Gamepad  -->
+                                <controls:AthensPromptDataReference
+                                    DataReference="{StaticResource FrontendVerticalScrollGamepad}"
+                                    HotkeyDisplayNameOverride="{core:LocString STR_SCROLL_CODE_OF_CONDUCT}" />
+                                <!--  Keyboard  -->
+                                <controls:AthensPromptDataReference
+                                    DataReference="{StaticResource FrontendVerticalScrollUp}"
+                                    HotkeyDisplayNameOverride="{core:LocString STR_SCROLL_CODE_OF_CONDUCT_UP}" />
+                                <controls:AthensPromptDataReference
+                                    DataReference="{StaticResource FrontendVerticalScrollDown}"
+                                    HotkeyDisplayNameOverride="{core:LocString STR_SCROLL_CODE_OF_CONDUCT_DOWN}" />
+                            </controls:ButtonPromptDataList>
+                        </core:AthensHotkeyInput.VerticalScrollPrompts>
+                    </controls:AthensScrollViewer>
+                    <ContentPresenter ContentTemplate="{StaticResource DividerLine}" />
+                    <Grid>
+                        <Grid.Style>
+                            <Style TargetType="{x:Type Grid}">
+                                <Setter Property="core:AthensAccessibility.PrependNarrationOnFocusWithin" Value="{core:LocString STR_SCROLL_COC_WARNING}" />
+                                <Style.Triggers>
+                                    <DataTrigger
+                                        Binding="{Binding CodeOfConductIsFullyScrolled}"
+                                        Value="True">
+                                        <Setter Property="core:AthensAccessibility.PrependNarrationOnFocusWithin" Value="{x:Null}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <CheckBox
+                            x:Name="CodeOfConductToggle"
+                            Width="600"
+                            core:AthensAccessibility.NarrateActualValue="True"
+                            core:AthensAccessibility.NarrationText="{core:LocString STR_ACCEPT_CODE_OF_CONDUCT}"
+                            Content="{core:LocString STR_ACCEPT_CODE_OF_CONDUCT}"
+                            ContentTemplate="{StaticResource SharedToggleText}"
+                            IsChecked="{Binding CodeOfConductAccepted, Mode=TwoWay}"
+                            IsEnabled="{Binding CodeOfConductIsFullyScrolled}">
+                            <CheckBox.Style>
+                                <Style
+                                    BasedOn="{StaticResource ToggleRight}"
+                                    TargetType="{x:Type CheckBox}">
+                                    <Style.Triggers>
+                                        <DataTrigger
+                                            Binding="{Binding CodeOfConductIsFullyScrolled}"
+                                            Value="True">
+                                            <Setter Property="FocusManager.FocusedElement" Value="{Binding ElementName=CodeOfConductToggle}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </CheckBox.Style>
+                        </CheckBox>
+                    </Grid>
+                </StackPanel>
+
+                <!--  These buttons are hosted in the template, so focus still moves within on click  -->
+                <!--  Button inside panel due to requiring 2 visibility conditions :/  -->
+                <Grid
+                    Grid.Row="1"
+                    Margin="20"
+                    Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <controls:GraphicButton
+                        Grid.Column="0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Stretch"
+                        Command="{Binding DataContext.OnBackPressed, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}"
+                        Content="{core:LocString STR_SW_BACK}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_FTUE_BACK_TOOLTIP}"
+                        Visibility="{Binding DataContext.IsNotOnFirstPage, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}, Converter={StaticResource BoolToVisibility}}" />
+
+                    <controls:GraphicButton
+                        Grid.Column="1"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Stretch"
+                        Command="{Binding DataContext.OnContinuePressed, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}"
+                        Content="{core:LocString STR_SW_CAPS_CONTINUE}"
+                        IsEnabled="{Binding DataContext.CanContinue, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_FTUE_CONTINUE_TOOLTIP}" />
+                </Grid>
+            </Grid>
+        </DataTemplate>
+
+        <!--  Page 5 - Eula for Latitude  -->
+        <DataTemplate
+            x:Key="LatitudeCoCPageTemplate"
+            DataType="{x:Type local:AthensFTUEPage}">
+            <Grid KeyboardNavigation.DirectionalNavigation="Contained">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrame}" />
+
+                <StackPanel
+                    Margin="20"
+                    VerticalAlignment="Top"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_FTUE_EULA}"
+                    core:AthensHotkeyInput.VerticalScrollHotkey="{Binding ElementName=CodeOfConductScroller}">
+                    <core:AthensAccessibility.AppendNarrationOnFocusWithin>
+                        <core:NarrationSourceCollection>
+                            <core:NarrationSource Target="{Binding EulaText}" />
+                        </core:NarrationSourceCollection>
+                    </core:AthensAccessibility.AppendNarrationOnFocusWithin>
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        core:AthensAccessibility.NarrateOnVisible="True"
+                        core:AthensAccessibility.ShouldNarrateOnVisible="{Binding IsInMouseMode, Source={x:Static core:AthensInput.Current}}"
+                        Style="{StaticResource OverlayTitleLarge}"
+                        Text="{core:LocString LocStringID=STR_FTUE_EULA}" />
+                    <controls:AthensScrollViewer
+                        x:Name="CodeOfConductScroller"
+                        Height="720"
+                        controls:AthensScrollViewer.DigitalScrolling="True"
+                        controls:AthensScrollViewer.FocusWithEnter="True"
+                        core:AthensHotkeyInput.AcceptsHotkeyCommands="True"
+                        core:AthensHotkeyInput.HotkeyScrollBehaviour="Line"
+                        Focusable="False"
+                        IsFullyScrolled="{Binding CodeOfConductIsFullyScrolled, Mode=TwoWay}"
+                        Style="{StaticResource AthensScrollViewer}"
+                        VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="10,10,36,10">
+                            <TextBlock
+                                FocusVisualStyle="{x:Null}"
+                                Focusable="True"
+                                Style="{StaticResource CodeOfConductContentStyle}"
+                                Text="{Binding EulaText}" />
+                        </StackPanel>
+
+                        <core:AthensHotkeyInput.VerticalScrollPrompts>
+                            <controls:ButtonPromptDataList>
+                                <!--  Gamepad  -->
+                                <controls:AthensPromptDataReference
+                                    DataReference="{StaticResource FrontendVerticalScrollGamepad}"
+                                    HotkeyDisplayNameOverride="{core:LocString STR_SCROLL_CODE_OF_CONDUCT}" />
+                                <!--  Keyboard  -->
+                                <controls:AthensPromptDataReference
+                                    DataReference="{StaticResource FrontendVerticalScrollUp}"
+                                    HotkeyDisplayNameOverride="{core:LocString STR_SCROLL_CODE_OF_CONDUCT_UP}" />
+                                <controls:AthensPromptDataReference
+                                    DataReference="{StaticResource FrontendVerticalScrollDown}"
+                                    HotkeyDisplayNameOverride="{core:LocString STR_SCROLL_CODE_OF_CONDUCT_DOWN}" />
+                            </controls:ButtonPromptDataList>
+                        </core:AthensHotkeyInput.VerticalScrollPrompts>
+                    </controls:AthensScrollViewer>
+                    <ContentPresenter ContentTemplate="{StaticResource DividerLine}" />
+                    <Grid>
+                        <Grid.Style>
+                            <Style TargetType="{x:Type Grid}">
+                                <Setter Property="core:AthensAccessibility.PrependNarrationOnFocusWithin" Value="{core:LocString STR_SCROLL_COC_WARNING}" />
+                                <Style.Triggers>
+                                    <DataTrigger
+                                        Binding="{Binding CodeOfConductIsFullyScrolled}"
+                                        Value="True">
+                                        <Setter Property="core:AthensAccessibility.PrependNarrationOnFocusWithin" Value="{x:Null}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <StackPanel Orientation="Vertical">
+                            <CheckBox
+                                x:Name="CodeOfConductToggle"
+                                Width="600"
+                                core:AthensAccessibility.NarrateActualValue="True"
+                                core:AthensAccessibility.NarrationText="{core:LocString STR_FTUE_MS_SERVICE_AGREEMENT}"
+                                Content="{core:LocString STR_FTUE_MS_SERVICE_AGREEMENT}"
+                                ContentTemplate="{StaticResource SharedToggleText}"
+                                IsChecked="{Binding CodeOfConductAccepted, Mode=TwoWay}"
+                                IsEnabled="{Binding CodeOfConductIsFullyScrolled}">
+                                <CheckBox.Style>
+                                    <Style
+                                        BasedOn="{StaticResource ToggleRight}"
+                                        TargetType="{x:Type CheckBox}">
+                                        <Style.Triggers>
+                                            <DataTrigger
+                                                Binding="{Binding CodeOfConductIsFullyScrolled}"
+                                                Value="True">
+                                                <Setter Property="FocusManager.FocusedElement" Value="{Binding ElementName=CodeOfConductToggle}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </CheckBox.Style>
+                            </CheckBox>
+                            <CheckBox
+                                x:Name="ServiceAgreementToggle"
+                                Width="600"
+                                core:AthensAccessibility.NarrateActualValue="True"
+                                core:AthensAccessibility.NarrationText="{core:LocString STR_FTUE_MS_PRIVACY_STATEMENT}"
+                                Content="{core:LocString STR_FTUE_MS_PRIVACY_STATEMENT}"
+                                ContentTemplate="{StaticResource SharedToggleText}"
+                                IsChecked="{Binding ServiceAgreementAccepted, Mode=TwoWay}"
+                                IsEnabled="{Binding CodeOfConductIsFullyScrolled}"
+                                Style="{StaticResource ToggleRight}" />
+                            <CheckBox
+                                x:Name="AoMEulaAgreementToggle"
+                                Width="600"
+                                core:AthensAccessibility.NarrateActualValue="True"
+                                core:AthensAccessibility.NarrationText="{core:LocString STR_FTUE_AOM_EULA}"
+                                Content="{core:LocString STR_FTUE_AOM_EULA}"
+                                ContentTemplate="{StaticResource SharedToggleText}"
+                                IsChecked="{Binding AoMEulaAgreementAccepted, Mode=TwoWay}"
+                                IsEnabled="{Binding CodeOfConductIsFullyScrolled}"
+                                Style="{StaticResource ToggleRight}" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+
+                <!--  These buttons are hosted in the template, so focus still moves within on click  -->
+                <!--  Button inside panel due to requiring 2 visibility conditions :/  -->
+                <Grid
+                    Grid.Row="1"
+                    Margin="20"
+                    Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <controls:GraphicButton
+                        Grid.Column="0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Stretch"
+                        Command="{Binding DataContext.OnBackPressed, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}"
+                        Content="{core:LocString STR_SW_BACK}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_FTUE_BACK_TOOLTIP}"
+                        Visibility="{Binding DataContext.IsNotOnFirstPage, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}, Converter={StaticResource BoolToVisibility}}" />
+
+                    <controls:GraphicButton
+                        Grid.Column="1"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Stretch"
+                        Command="{Binding DataContext.OnContinuePressed, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}"
+                        Content="{core:LocString STR_SW_CAPS_CONTINUE}"
+                        IsEnabled="{Binding DataContext.CanContinue, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_FTUE_CONTINUE_TOOLTIP}" />
+                </Grid>
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+
+    <core:AthensHotkeyInput.PagePrompts>
+        <controls:ButtonPromptDataList>
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{core:LocString STR_SW_CAPS_CONTINUE}"
+                InputCommand="uiFtueContinue(false)"
+                InputContext="ftue"
+                IsEnabledOverride="{Binding CanContinue}"
+                NarrationOrderPriority="8" />
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{core:LocString STR_SW_BACK}"
+                InputCommand="uiFtueBack()"
+                InputContext="ftue"
+                IsEnabledOverride="{Binding IsNotOnFirstPage}"
+                NarrationOrderPriority="12" />
+        </controls:ButtonPromptDataList>
+    </core:AthensHotkeyInput.PagePrompts>
+
+    <Grid
+        HorizontalAlignment="Center"
+        VerticalAlignment="Center">
+        <Grid.Style>
+            <Style TargetType="{x:Type Grid}">
+                <Setter Property="core:AthensAccessibility.NarrationType" Value="Menu" />
+                <!--  Explicitly enable narration always while on the landing page  -->
+                <Style.Triggers>
+                    <DataTrigger
+                        Binding="{Binding CurrentPage, Converter={StaticResource EnumToBool}, ConverterParameter=Landing}"
+                        Value="True">
+                        <Setter Property="core:AthensAccessibility.NarrationType" Value="Always" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Grid.Style>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="800" />
+        </Grid.ColumnDefinitions>
+
+        <controls:FocusHandlingContentPresenter
+            x:Name="PagePresenter"
+            Grid.Row="0"
+            Content="{Binding}">
+            <controls:FocusHandlingContentPresenter.Style>
+                <Style TargetType="{x:Type controls:FocusHandlingContentPresenter}">
+                    <Setter Property="ContentTemplate" Value="{StaticResource LandingPageTemplate}" />
+                    <Style.Triggers>
+                        <DataTrigger
+                            Binding="{Binding CurrentPage, Converter={StaticResource EnumToBool}, ConverterParameter=AccessibilityVisual}"
+                            Value="True">
+                            <Setter Property="ContentTemplate" Value="{StaticResource NarratorPageTemplate}" />
+                        </DataTrigger>
+                        <DataTrigger
+                            Binding="{Binding CurrentPage, Converter={StaticResource EnumToBool}, ConverterParameter=DisplayCalibration}"
+                            Value="True">
+                            <Setter Property="ContentTemplate" Value="{StaticResource GraphicsPageTemplate}" />
+                        </DataTrigger>
+                        <DataTrigger
+                            Binding="{Binding CurrentPage, Converter={StaticResource EnumToBool}, ConverterParameter=CodeOfConduct}"
+                            Value="True">
+                            <Setter Property="ContentTemplate" Value="{StaticResource CoCPageTemplate}" />
+
+                        </DataTrigger>
+                        <DataTrigger
+                            Binding="{Binding CurrentPage, Converter={StaticResource EnumToBool}, ConverterParameter=LatitudeCodeOfConduct}"
+                            Value="True">
+                            <Setter Property="ContentTemplate" Value="{StaticResource LatitudeCoCPageTemplate}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </controls:FocusHandlingContentPresenter.Style>
+        </controls:FocusHandlingContentPresenter>
+
+        <ItemsControl
+            Grid.Row="1"
+            MinHeight="80"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Stretch">
+            <ItemsControl.Style>
+                <Style
+                    BasedOn="{StaticResource ButtonPromptList}"
+                    TargetType="{x:Type ItemsControl}">
+                    <!--  Always narrate button prompts on landing page, and accessibility page  -->
+                    <Style.Triggers>
+                        <DataTrigger
+                            Binding="{Binding CurrentPage, Converter={StaticResource EnumToBool}, ConverterParameter=Landing}"
+                            Value="True">
+                            <Setter Property="core:AthensAccessibility.NarrationType" Value="Always" />
+                        </DataTrigger>
+                        <DataTrigger
+                            Binding="{Binding CurrentPage, Converter={StaticResource EnumToBool}, ConverterParameter=AccessibilityVisual}"
+                            Value="True">
+                            <Setter Property="core:AthensAccessibility.NarrationType" Value="Always" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ItemsControl.Style>
+        </ItemsControl>
+
+    </Grid>
+</local:MainMenuSubPage>

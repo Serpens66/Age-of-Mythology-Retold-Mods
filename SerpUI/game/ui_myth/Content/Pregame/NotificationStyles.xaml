@@ -1,0 +1,1078 @@
+﻿<ResourceDictionary
+    x:Class="athenswpf.Content.Pregame.Notification"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:metagame="clr-namespace:CoreUI.Metagame"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:athenswpf.Content.Pregame"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <!--  Generic Notification type. Includes a body, progress, status, and two buttons. All optional.  -->
+    <DataTemplate DataType="{x:Type local:AthensPregameGenericNotificationViewModel}">
+        <Grid
+            x:Name="GenericNotificationRoot"
+            Focusable="False"
+            KeyboardNavigation.DirectionalNavigation="Local"
+            core:AthensHotkeyInput.DisplayAsInternalList="True">
+            <core:AthensHotkeyInput.PagePrompts>
+                <controls:ButtonPromptDataList>
+                    <controls:AthensPromptDataReference
+                        DataReference="{StaticResource SelectPrompt}"
+                        HotkeyDisplayNameOverride="{Binding LeftButton}"
+                        IsEnabledOverride="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"
+                        NarrationOrderPriority="17">
+                        <controls:AthensPromptDataReference.ShouldDisplayOverride>
+                            <MultiBinding Converter="{StaticResource BooleanAndConverter}">
+                                <Binding Path="LeftButton" Converter="{StaticResource StringNotEmpty}"/>
+                                <Binding Path="IsOnlineAndLoggedIn" Source="{x:Static metagame:AthensConnectivityCache.Current}"/>
+                            </MultiBinding>
+                        </controls:AthensPromptDataReference.ShouldDisplayOverride>
+                    </controls:AthensPromptDataReference>
+                    <controls:AthensKeyMappingData
+                        InputContext="notificationPanel"
+                        InputCommand="uiGenericAltPress()"
+                        HotkeyDisplayNameOverride="{Binding RightButton}"
+                        IsEnabledOverride="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"
+                        NarrationOrderPriority="18">
+                        <controls:AthensKeyMappingData.ShouldDisplayOverride>
+                            <MultiBinding Converter="{StaticResource BooleanAndConverter}">
+                                <Binding Path="RightButton" Converter="{StaticResource StringNotEmpty}"/>
+                                <Binding Path="IsOnlineAndLoggedIn" Source="{x:Static metagame:AthensConnectivityCache.Current}"/>
+                            </MultiBinding>
+                        </controls:AthensKeyMappingData.ShouldDisplayOverride>
+                    </controls:AthensKeyMappingData>
+                    <controls:AthensPromptDataReference
+                        DataReference="{StaticResource SelectPrompt}"
+                        HotkeyDisplayNameOverride="{core:LocString STR_SW_DISMISS}"
+                        NarrationOrderPriority="17">
+                        <controls:AthensPromptDataReference.ShouldDisplayOverride>
+                            <MultiBinding Converter="{StaticResource BooleanAndConverter}">
+                                <Binding Path="LeftButton" Converter="{StaticResource StringEmpty}"/>
+                                <Binding Path="RightButton" Converter="{StaticResource StringEmpty}"/>
+                                <Binding Path="IsOnlineAndLoggedIn" Source="{x:Static metagame:AthensConnectivityCache.Current}"/>
+                            </MultiBinding>
+                        </controls:AthensPromptDataReference.ShouldDisplayOverride>
+                    </controls:AthensPromptDataReference>
+                    <controls:AthensPromptDataReference
+                        DataReference="{StaticResource SelectPrompt}"
+                        HotkeyDisplayNameOverride="{core:LocString STR_SW_DISMISS}"
+                        ShouldDisplayOverride="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}, Converter={StaticResource BoolInversion}}"
+                        NarrationOrderPriority="17"/>
+                </controls:ButtonPromptDataList>
+            </core:AthensHotkeyInput.PagePrompts>
+            
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <core:AthensAccessibility.PrependNarrationOnFocusWithin>
+                <core:NarrationSourceCollection>
+                    <core:NarrationSource Target="{Binding Text}"/>
+                    <core:NarrationSource Target="{Binding Status}"/>
+                </core:NarrationSourceCollection>
+            </core:AthensAccessibility.PrependNarrationOnFocusWithin>
+            
+            <!-- Dummy element to eat focus for gamepad/keyboard mode -->
+            <ContentControl
+                FocusVisualStyle="{x:Null}"
+                Focusable="True"/>
+
+            <TextBlock
+                Grid.Row="0"
+                Margin="6,0"
+                HorizontalAlignment="Stretch"
+                Style="{StaticResource RegularTextBlockStyleLarge3}"
+                Text="{Binding Text}" />
+
+            <ProgressBar
+                Grid.Row="1"
+                Margin="5"
+                Maximum="1"
+                Minimum="0"
+                Style="{StaticResource ProgressBarSmall}"
+                Visibility="{Binding HasProgress, Converter={StaticResource BoolToVisibility}, Mode=OneWay, FallbackValue=Collapsed}"
+                Value="{Binding Progress, Mode=OneWay}" />
+
+            <TextBlock
+                Grid.Row="2"
+                Style="{StaticResource RegularTextBlockStyleLarge3}"
+                Text="{Binding Status}"
+				FontWeight="Bold"
+                Visibility="{Binding Status, Converter={StaticResource StringNotEmptyToVisibility}, FallbackValue=Collapsed}" />
+
+            <Grid 
+                Grid.Row="3"
+                Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}"
+                KeyboardNavigation.DirectionalNavigation="Local">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                
+                <controls:GraphicButton
+                    x:Name="NotificationLeftButton"
+                    Grid.Column="0"
+                    Width="150"
+                    Margin="3,10,3,0"
+                    Command="{Binding OnLeftButtonClicked}"
+                    Content="{Binding LeftButton}"
+                    Style="{StaticResource MainMenuGraphicButtonSmall}"
+                    Visibility="{Binding LeftButton, Converter={StaticResource StringNotEmptyToVisibility}, FallbackValue=Collapsed}" 
+                    IsEnabled="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"/>
+
+                <controls:GraphicButton
+                    x:Name="NotificationRightButton"
+                    Grid.Column="1"
+                    Width="150"
+                    Margin="3,10,3,0"
+                    Command="{Binding OnRightButtonClicked}"
+                    Content="{Binding RightButton}"
+                    Style="{StaticResource MainMenuGraphicButtonSmall}"
+                    Visibility="{Binding RightButton, Converter={StaticResource StringNotEmptyToVisibility}, FallbackValue=Collapsed}"
+                    IsEnabled="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"/>
+            </Grid>
+
+            <Grid
+                Grid.Row="3"
+                Visibility="{Binding IsKeyboardFocusWithin, ElementName=GenericNotificationRoot, Converter={StaticResource BoolToVisibility}}">
+                <ItemsControl
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    ItemsSource="{Binding Path=(core:AthensHotkeyInput.PromptsToDisplay), ElementName=GenericNotificationRoot}">
+                    <ItemsControl.Style>
+                        <Style 
+                            TargetType="{x:Type ItemsControl}"
+                            BasedOn="{StaticResource ButtonPromptList}">
+                            <Style.Resources>
+                                <Style 
+                                    TargetType="{x:Type controls:AthensButtonPrompt}"
+                                    BasedOn="{StaticResource AthensHotkeyDisplayInPromptList}">
+                                    <Setter Property="UseLargeIcons" Value="False"/>
+                                </Style>
+                            </Style.Resources>
+                        </Style>
+                    </ItemsControl.Style>
+                </ItemsControl>
+            </Grid>
+        </Grid>
+        <DataTemplate.Triggers>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}" Value="True"/>
+                    <Condition Binding="{Binding LeftButton, Converter={StaticResource StringNotEmpty}}" Value="True"/>
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="GenericNotificationRoot" Property="core:KeyCommands.AcceptKeyDownCommand" Value="{Binding OnLeftButtonClicked}"/>
+                <Setter TargetName="GenericNotificationRoot" Property="core:KeyCommands.ShouldHandleKeyDownCommand" Value="True"/>
+            </MultiDataTrigger>
+
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}" Value="True"/>
+                    <Condition Binding="{Binding RightButton, Converter={StaticResource StringNotEmpty}}" Value="True"/>
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="GenericNotificationRoot" Property="core:AthensHotkeyInput.AltPressCommand" Value="{Binding OnRightButtonClicked}"/>
+            </MultiDataTrigger>
+
+            <!-- Add a prompt for the 'Dismiss' button, if there is no left or right buttons available -->
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding LeftButton, Converter={StaticResource StringEmpty}}" Value="True"/>
+                    <Condition Binding="{Binding RightButton, Converter={StaticResource StringEmpty}}" Value="True"/>
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="GenericNotificationRoot" Property="core:KeyCommands.AcceptKeyDownCommand" Value="{Binding OnDismissButtonClick}"/>
+                <Setter TargetName="GenericNotificationRoot" Property="core:KeyCommands.ShouldHandleKeyDownCommand" Value="True"/>
+            </MultiDataTrigger>
+            <DataTrigger Binding="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}" Value="False">
+                <Setter TargetName="GenericNotificationRoot" Property="core:KeyCommands.AcceptKeyDownCommand" Value="{Binding OnDismissButtonClick}"/>
+                <Setter TargetName="GenericNotificationRoot" Property="core:KeyCommands.ShouldHandleKeyDownCommand" Value="True"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!--  Objective Complete Notification  -->
+    <DataTemplate DataType="{x:Type local:AthensObjectiveCompleteNotificationViewModel}">
+        <Grid
+        x:Name="GenericNotificationRoot"
+        core:AthensHotkeyInput.DisplayAsInternalList="True"
+        Focusable="False"
+        KeyboardNavigation.DirectionalNavigation="Local">
+            <core:AthensHotkeyInput.PagePrompts>
+                <controls:ButtonPromptDataList>
+                    <controls:AthensPromptDataReference
+                    DataReference="{StaticResource SelectPrompt}"
+                    HotkeyDisplayNameOverride="{Binding LeftButton}"
+                    IsEnabledOverride="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"
+                    NarrationOrderPriority="17">
+                        <controls:AthensPromptDataReference.ShouldDisplayOverride>
+                            <MultiBinding Converter="{StaticResource BooleanAndConverter}">
+                                <Binding
+                                Converter="{StaticResource StringNotEmpty}"
+                                Path="LeftButton" />
+                                <Binding
+                                Path="IsOnlineAndLoggedIn"
+                                Source="{x:Static metagame:AthensConnectivityCache.Current}" />
+                            </MultiBinding>
+                        </controls:AthensPromptDataReference.ShouldDisplayOverride>
+                    </controls:AthensPromptDataReference>
+                    <controls:AthensKeyMappingData
+                    HotkeyDisplayNameOverride="{Binding RightButton}"
+                    InputCommand="uiGenericAltPress()"
+                    InputContext="notificationPanel"
+                    IsEnabledOverride="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"
+                    NarrationOrderPriority="18">
+                        <controls:AthensKeyMappingData.ShouldDisplayOverride>
+                            <MultiBinding Converter="{StaticResource BooleanAndConverter}">
+                                <Binding
+                                Converter="{StaticResource StringNotEmpty}"
+                                Path="RightButton" />
+                                <Binding
+                                Path="IsOnlineAndLoggedIn"
+                                Source="{x:Static metagame:AthensConnectivityCache.Current}" />
+                            </MultiBinding>
+                        </controls:AthensKeyMappingData.ShouldDisplayOverride>
+                    </controls:AthensKeyMappingData>
+                    <controls:AthensPromptDataReference
+                    DataReference="{StaticResource SelectPrompt}"
+                    HotkeyDisplayNameOverride="{core:LocString STR_SW_DISMISS}"
+                    NarrationOrderPriority="17">
+                        <controls:AthensPromptDataReference.ShouldDisplayOverride>
+                            <MultiBinding Converter="{StaticResource BooleanAndConverter}">
+                                <Binding
+                                Converter="{StaticResource StringEmpty}"
+                                Path="LeftButton" />
+                                <Binding
+                                Converter="{StaticResource StringEmpty}"
+                                Path="RightButton" />
+                                <Binding
+                                Path="IsOnlineAndLoggedIn"
+                                Source="{x:Static metagame:AthensConnectivityCache.Current}" />
+                            </MultiBinding>
+                        </controls:AthensPromptDataReference.ShouldDisplayOverride>
+                    </controls:AthensPromptDataReference>
+                    <controls:AthensPromptDataReference
+                    DataReference="{StaticResource SelectPrompt}"
+                    HotkeyDisplayNameOverride="{core:LocString STR_SW_DISMISS}"
+                    NarrationOrderPriority="17"
+                    ShouldDisplayOverride="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}, Converter={StaticResource BoolInversion}}" />
+                </controls:ButtonPromptDataList>
+            </core:AthensHotkeyInput.PagePrompts>
+
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <core:AthensAccessibility.PrependNarrationOnFocusWithin>
+                <core:NarrationSourceCollection>
+                    <core:NarrationSource Target="{Binding Text}" />
+                    <core:NarrationSource Target="{Binding Status}" />
+                </core:NarrationSourceCollection>
+            </core:AthensAccessibility.PrependNarrationOnFocusWithin>
+
+            <!--  Dummy element to eat focus for gamepad/keyboard mode  -->
+            <ContentControl
+            FocusVisualStyle="{x:Null}"
+            Focusable="True" />
+
+            <Grid
+            Grid.Row="0"
+            Width="40"
+            Height="40"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top">
+                <Rectangle Fill="{StaticResource ObjectiveCheckBox_Frame}" />
+                <Rectangle Fill="{StaticResource ObjectiveCheckBox_Complete}" />
+            </Grid>
+
+            <TextBlock
+            Grid.Row="0"
+            Margin="46,0"
+            HorizontalAlignment="Stretch"
+            Style="{StaticResource RegularTextBlockStyleLarge3}"
+            Text="{Binding Text}" />
+
+            <ProgressBar
+            Grid.Row="1"
+            Margin="5"
+            Maximum="1"
+            Minimum="0"
+            Style="{StaticResource ProgressBarSmall}"
+            Visibility="{Binding HasProgress, Converter={StaticResource BoolToVisibility}, Mode=OneWay, FallbackValue=Collapsed}"
+            Value="{Binding Progress, Mode=OneWay}" />
+
+            <TextBlock
+            Grid.Row="2"
+            FontWeight="Bold"
+            Style="{StaticResource RegularTextBlockStyleLarge3}"
+            Text="{Binding Status}"
+            Visibility="{Binding Status, Converter={StaticResource StringNotEmptyToVisibility}, FallbackValue=Collapsed}" />
+
+            <Grid
+            Grid.Row="3"
+            KeyboardNavigation.DirectionalNavigation="Local"
+            Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+
+                <controls:GraphicButton
+                x:Name="NotificationLeftButton"
+                Grid.Column="0"
+                Width="150"
+                Margin="3,10,3,0"
+                Command="{Binding OnLeftButtonClicked}"
+                Content="{Binding LeftButton}"
+                IsEnabled="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"
+                Style="{StaticResource MainMenuGraphicButtonSmall}"
+                Visibility="{Binding LeftButton, Converter={StaticResource StringNotEmptyToVisibility}, FallbackValue=Collapsed}" />
+
+                <controls:GraphicButton
+                x:Name="NotificationRightButton"
+                Grid.Column="1"
+                Width="150"
+                Margin="3,10,3,0"
+                Command="{Binding OnRightButtonClicked}"
+                Content="{Binding RightButton}"
+                IsEnabled="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"
+                Style="{StaticResource MainMenuGraphicButtonSmall}"
+                Visibility="{Binding RightButton, Converter={StaticResource StringNotEmptyToVisibility}, FallbackValue=Collapsed}" />
+            </Grid>
+
+            <Grid
+            Grid.Row="3"
+            Visibility="{Binding IsKeyboardFocusWithin, ElementName=GenericNotificationRoot, Converter={StaticResource BoolToVisibility}}">
+                <ItemsControl
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                ItemsSource="{Binding Path=(core:AthensHotkeyInput.PromptsToDisplay), ElementName=GenericNotificationRoot}">
+                    <ItemsControl.Style>
+                        <Style
+                        BasedOn="{StaticResource ButtonPromptList}"
+                        TargetType="{x:Type ItemsControl}">
+                            <Style.Resources>
+                                <Style
+                                BasedOn="{StaticResource AthensHotkeyDisplayInPromptList}"
+                                TargetType="{x:Type controls:AthensButtonPrompt}">
+                                    <Setter Property="UseLargeIcons" Value="False" />
+                                </Style>
+                            </Style.Resources>
+                        </Style>
+                    </ItemsControl.Style>
+                </ItemsControl>
+            </Grid>
+        </Grid>
+        <DataTemplate.Triggers>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}" Value="True" />
+                    <Condition Binding="{Binding LeftButton, Converter={StaticResource StringNotEmpty}}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="GenericNotificationRoot" Property="core:KeyCommands.AcceptKeyDownCommand" Value="{Binding OnLeftButtonClicked}" />
+                <Setter TargetName="GenericNotificationRoot" Property="core:KeyCommands.ShouldHandleKeyDownCommand" Value="True" />
+            </MultiDataTrigger>
+
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}" Value="True" />
+                    <Condition Binding="{Binding RightButton, Converter={StaticResource StringNotEmpty}}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="GenericNotificationRoot" Property="core:AthensHotkeyInput.AltPressCommand" Value="{Binding OnRightButtonClicked}" />
+            </MultiDataTrigger>
+
+            <!--  Add a prompt for the 'Dismiss' button, if there is no left or right buttons available  -->
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding LeftButton, Converter={StaticResource StringEmpty}}" Value="True" />
+                    <Condition Binding="{Binding RightButton, Converter={StaticResource StringEmpty}}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="GenericNotificationRoot" Property="core:KeyCommands.AcceptKeyDownCommand" Value="{Binding OnDismissButtonClick}" />
+                <Setter TargetName="GenericNotificationRoot" Property="core:KeyCommands.ShouldHandleKeyDownCommand" Value="True" />
+            </MultiDataTrigger>
+            <DataTrigger
+            Binding="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"
+            Value="False">
+                <Setter TargetName="GenericNotificationRoot" Property="core:KeyCommands.AcceptKeyDownCommand" Value="{Binding OnDismissButtonClick}" />
+                <Setter TargetName="GenericNotificationRoot" Property="core:KeyCommands.ShouldHandleKeyDownCommand" Value="True" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!--  Invite Notification  -->
+    <DataTemplate DataType="{x:Type local:AthensPregameInviteNotificationViewModel}">
+        <Grid
+            x:Name="InviteNotificationRoot"
+            Focusable="False"
+            KeyboardNavigation.DirectionalNavigation="Local"
+            core:AthensAccessibility.PrependNarrationOnFocusWithin="{Binding Text}"
+            core:AthensHotkeyInput.DisplayAsInternalList="True">
+            <core:AthensHotkeyInput.PagePrompts>
+                <controls:ButtonPromptDataList>
+                    <controls:AthensPromptDataReference
+                        DataReference="{StaticResource SelectPrompt}"
+                        HotkeyDisplayNameOverride="{core:LocString STR_SW_DISMISS}"
+                        ShouldDisplayOverride="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}, Converter={StaticResource BoolInversion}}"
+                        NarrationOrderPriority="16"/>
+                    <controls:AthensPromptDataReference
+                        DataReference="{StaticResource SelectPrompt}"
+                        HotkeyDisplayNameOverride="{core:LocString STR_SW_ACCEPT}"
+                        ShouldDisplayOverride="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"
+                        NarrationOrderPriority="17"/>
+                    <controls:AthensKeyMappingData
+                        InputContext="notificationPanel"
+                        InputCommand="uiGenericAltPress()"
+                        HotkeyDisplayNameOverride="{core:LocString STR_SW_DECLINE}"
+                        ShouldDisplayOverride="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"
+                        NarrationOrderPriority="18"/>
+                </controls:ButtonPromptDataList>
+            </core:AthensHotkeyInput.PagePrompts>
+
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Dummy element to eat focus for gamepad/keyboard mode -->
+            <ContentControl
+                FocusVisualStyle="{x:Null}"
+                Focusable="True"/>
+            
+            <TextBlock
+                Grid.Row="0"
+                Grid.ColumnSpan="2"
+                Margin="6,0"
+                HorizontalAlignment="Stretch"
+                Style="{StaticResource RegularTextBlockStyleLarge3}"
+                Text="{Binding Text}" />
+
+            <Grid
+                Grid.Row="1"
+                Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}"
+                KeyboardNavigation.DirectionalNavigation="Local">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+
+                <controls:GraphicButton
+                    x:Name="NotificationRightButton"
+                    Grid.Column="0"
+                    Width="150"
+                    Margin="12"
+                    Command="{Binding OnAcceptButtonClicked}"
+                    Content="{core:LocString LocStringID=STR_SW_ACCEPT}"
+                    Style="{StaticResource MainMenuGraphicButtonSmall}" 
+                    IsEnabled="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"/>
+
+                <controls:GraphicButton
+                    x:Name="NotificationLeftButton"
+                    Grid.Column="1"
+                    Width="150"
+                    Margin="12"
+                    Command="{Binding OnDeclineButtonClicked}"
+                    Content="{core:LocString LocStringID=STR_SW_DECLINE}"
+                    Style="{StaticResource MainMenuGraphicButtonSmall}" 
+                    IsEnabled="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"/>
+            </Grid>
+
+            <Grid
+                Grid.Row="1"
+                Visibility="{Binding IsKeyboardFocusWithin, ElementName=InviteNotificationRoot, Converter={StaticResource BoolToVisibility}}">
+                <ItemsControl
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    ItemsSource="{Binding Path=(core:AthensHotkeyInput.PromptsToDisplay), ElementName=InviteNotificationRoot}">
+                    <ItemsControl.Style>
+                        <Style 
+                            TargetType="{x:Type ItemsControl}"
+                            BasedOn="{StaticResource ButtonPromptList}">
+                            <Style.Resources>
+                                <Style 
+                                    TargetType="{x:Type controls:AthensButtonPrompt}"
+                                    BasedOn="{StaticResource AthensHotkeyDisplayInPromptList}">
+                                    <Setter Property="UseLargeIcons" Value="False"/>
+                                </Style>
+                            </Style.Resources>
+                        </Style>
+                    </ItemsControl.Style>
+                </ItemsControl>
+            </Grid>
+        </Grid>
+        <DataTemplate.Triggers>
+            <!-- While online and connected, add accept/decline commands -->
+            <DataTrigger Binding="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}" Value="True">
+                <Setter Property="core:KeyCommands.AcceptKeyDownCommand" Value="{Binding OnAcceptButtonClicked}"/>
+                <Setter Property="core:KeyCommands.ShouldHandleKeyDownCommand" Value="True"/>
+                <Setter Property="core:AthensHotkeyInput.AltPressCommand" Value="{Binding OnDeclineButtonClicked}"/>
+            </DataTrigger>
+            <!-- While not online or connected, add dismiss command -->
+            <DataTrigger Binding="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}" Value="False">
+                <Setter Property="core:KeyCommands.AcceptKeyDownCommand" Value="{Binding OnDeclineButtonClicked}"/>
+                <Setter Property="core:KeyCommands.ShouldHandleKeyDownCommand" Value="True"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+    
+    <!-- Friend Request Template -->
+    <DataTemplate DataType="{x:Type local:AthensPregameFriendRequestNotificationViewModel}">
+        <Grid
+            x:Name="InviteNotificationRoot"
+            Focusable="False"
+            KeyboardNavigation.DirectionalNavigation="Local"
+            core:AthensAccessibility.PrependNarrationOnFocusWithin="{Binding Text}"
+            core:AthensHotkeyInput.DisplayAsInternalList="True">
+            <core:AthensHotkeyInput.PagePrompts>
+                <controls:ButtonPromptDataList>
+                    <controls:AthensPromptDataReference
+                        DataReference="{StaticResource SelectPrompt}"
+                        HotkeyDisplayNameOverride="{core:LocString STR_SW_DISMISS}"
+                        ShouldDisplayOverride="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}, Converter={StaticResource BoolInversion}}"
+                        NarrationOrderPriority="16"/>
+                    <controls:AthensPromptDataReference
+                        DataReference="{StaticResource SelectPrompt}"
+                        HotkeyDisplayNameOverride="{core:LocString STR_SW_ACCEPT}"
+                        ShouldDisplayOverride="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"
+                        NarrationOrderPriority="17"/>
+                    <controls:AthensKeyMappingData
+                        InputContext="notificationPanel"
+                        InputCommand="uiGenericAltPress()"
+                        HotkeyDisplayNameOverride="{core:LocString STR_SW_DECLINE}"
+                        ShouldDisplayOverride="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"
+                        NarrationOrderPriority="18"/>
+                </controls:ButtonPromptDataList>
+            </core:AthensHotkeyInput.PagePrompts>
+
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Dummy element to eat focus for gamepad/keyboard mode -->
+            <ContentControl
+                FocusVisualStyle="{x:Null}"
+                Focusable="True"/>
+            
+            <TextBlock
+                Grid.Row="0"
+                Grid.ColumnSpan="2"
+                Margin="6,0"
+                HorizontalAlignment="Stretch"
+                Style="{StaticResource RegularTextBlockStyleLarge3}"
+                Text="{Binding Text}" />
+
+            <Grid
+                Grid.Row="1"
+                Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}"
+                KeyboardNavigation.DirectionalNavigation="Local">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+
+                <controls:GraphicButton
+                    x:Name="NotificationRightButton"
+                    Grid.Column="0"
+                    Width="150"
+                    Margin="12"
+                    Command="{Binding OnAcceptClick}"
+                    Content="{core:LocString STR_SW_ACCEPT}"
+                    Style="{StaticResource MainMenuGraphicButtonSmall}" 
+                    IsEnabled="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"/>
+
+                <controls:GraphicButton
+                    x:Name="NotificationLeftButton"
+                    Grid.Column="1"
+                    Width="150"
+                    Margin="12"
+                    Command="{Binding OnDeclineClick}"
+                    Content="{core:LocString STR_SW_DECLINE}"
+                    Style="{StaticResource MainMenuGraphicButtonSmall}" 
+                    IsEnabled="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"/>
+            </Grid>
+
+            <Grid
+                Grid.Row="1"
+                Visibility="{Binding IsKeyboardFocusWithin, ElementName=RequestNotificationRoot, Converter={StaticResource BoolToVisibility}}">
+                <ItemsControl
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    ItemsSource="{Binding Path=(core:AthensHotkeyInput.PromptsToDisplay), ElementName=RequestNotificationRoot}">
+                    <ItemsControl.Style>
+                        <Style 
+                            TargetType="{x:Type ItemsControl}"
+                            BasedOn="{StaticResource ButtonPromptList}">
+                            <Style.Resources>
+                                <Style 
+                                    TargetType="{x:Type controls:AthensButtonPrompt}"
+                                    BasedOn="{StaticResource AthensHotkeyDisplayInPromptList}">
+                                    <Setter Property="UseLargeIcons" Value="False"/>
+                                </Style>
+                            </Style.Resources>
+                        </Style>
+                    </ItemsControl.Style>
+                </ItemsControl>
+            </Grid>
+        </Grid>
+        <DataTemplate.Triggers>
+            <!-- While online and connected, add accept/decline commands -->
+            <DataTrigger Binding="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}" Value="True">
+                <Setter Property="core:KeyCommands.AcceptKeyDownCommand" Value="{Binding OnAcceptClick}"/>
+                <Setter Property="core:KeyCommands.ShouldHandleKeyDownCommand" Value="True"/>
+                <Setter Property="core:AthensHotkeyInput.AltPressCommand" Value="{Binding OnDeclineClick}"/>
+            </DataTrigger>
+            <!-- While not online or connected, add dismiss command -->
+            <DataTrigger Binding="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}" Value="False">
+                <Setter Property="core:KeyCommands.AcceptKeyDownCommand" Value="{Binding OnDeclineClick}"/>
+                <Setter Property="core:KeyCommands.ShouldHandleKeyDownCommand" Value="True"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!--  Hosts the notification content, includes the title, dismiss button, and appear/dismiss animations  -->
+    <DataTemplate x:Key="NotificationFrame">
+        <Grid
+            x:Name="NotificationFrame"
+            Opacity="1">
+
+            <Grid 
+                x:Name="NotificationContent"
+                core:AthensAccessibility.PrependNarrationOnFocusWithin="{Binding Title}">
+
+                <Grid.LayoutTransform>
+                    <ScaleTransform />
+                </Grid.LayoutTransform>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto" />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+
+                <StackPanel
+                    Grid.Row="0"
+                    Margin="12"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Center"
+                    Orientation="Vertical">
+                    <Grid>
+                        <TextBlock
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource RegularTextBlockStyleLarge3}"
+                            Text="{Binding Title}" />
+                        <Button
+                            x:Name="NotificationCloseButtonClick"
+                            Width="30"
+                            Height="30"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Command="{Binding OnDismissButtonClick}"
+                            Style="{StaticResource XButton}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_CLOSE_MENU}" 
+                            Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}"/>
+                    </Grid>
+                    <Rectangle
+                        Height="2"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Bottom"
+                        Style="{StaticResource Divider}" />
+                </StackPanel>
+
+                <ContentPresenter
+                    Grid.Row="1"
+                    Margin="12"
+                    Content="{Binding}" />
+            </Grid>
+        </Grid>
+    </DataTemplate>
+
+    <!--  Used in the notification sidebar to host notification content  -->
+    <DataTemplate x:Key="SidebarNotification">
+        <Grid
+            x:Name="SidebarNotification"
+            Margin="2,2,40,2">
+
+            <Grid.RenderTransform>
+                <TranslateTransform />
+            </Grid.RenderTransform>
+
+            <Grid.LayoutTransform>
+                <ScaleTransform />
+            </Grid.LayoutTransform>
+
+            <controls:CommandHost
+                x:Name="DismissAnimationCompleteHost"
+                Command="{Binding OnDismissComplete}" />
+
+            <controls:CommandHost
+                x:Name="DismissFocusHandlerHost"
+                Command="{x:Static core:AthensInput.FocusPreviousItem}" 
+                CommandParameter="{Binding ElementName=NotificationFrame}"/>
+            
+            <Rectangle 
+                Grid.Row="0"
+                Grid.RowSpan="2"
+                Fill="{DynamicResource PregameNotificationToast}" />
+
+            <Rectangle
+                x:Name="Background_Focus"
+                Grid.Row="0"
+                Grid.RowSpan="2"
+                Margin="8"
+                Fill="{DynamicResource ControlFocusBackground}"
+                Opacity="0" />
+
+            <ContentPresenter
+                x:Name="NotificationFrame"
+                Margin="2"
+                Content="{Binding}"
+                ContentTemplate="{DynamicResource NotificationFrame}" />
+        </Grid>
+
+        <DataTemplate.Triggers>
+            <!--  appear animation  -->
+            <DataTrigger
+                Binding="{Binding AnimationState, Converter={StaticResource EnumToString}}"
+                Value="Appear">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource SineEaseOut}"
+                                Storyboard.TargetName="SidebarNotification"
+                                Storyboard.TargetProperty="RenderTransform.(TranslateTransform.Y)"
+                                From="200"
+                                To="0"
+                                Duration="0:00:00.500" />
+
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource SineEaseIn}"
+                                Storyboard.TargetName="SidebarNotification"
+                                Storyboard.TargetProperty="LayoutTransform.(ScaleTransform.ScaleY)"
+                                From="0"
+                                To="1"
+                                Duration="0:00:00.500" />
+
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource SineEaseIn}"
+                                Storyboard.TargetName="NotificationFrame"
+                                Storyboard.TargetProperty="LayoutTransform.(ScaleTransform.ScaleY)"
+                                From="2"
+                                To="1"
+                                Duration="0:00:00.500" />
+
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource SineEaseIn}"
+                                Storyboard.TargetName="SidebarNotification"
+                                Storyboard.TargetProperty="Opacity"
+                                From="0"
+                                To="1"
+                                Duration="0:00:00.500" />
+
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+
+            </DataTrigger>
+
+            <!--  dismiss animation  -->
+            <DataTrigger
+                Binding="{Binding AnimationState, Converter={StaticResource EnumToString}}"
+                Value="Dismiss">
+                <DataTrigger.EnterActions>
+
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource SineEaseOut}"
+                                Storyboard.TargetName="SidebarNotification"
+                                Storyboard.TargetProperty="RenderTransform.(TranslateTransform.X)"
+                                From="0"
+                                To="500"
+                                Duration="0:00:00.500" />
+
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource SineEaseIn}"
+                                Storyboard.TargetName="SidebarNotification"
+                                Storyboard.TargetProperty="Opacity"
+                                From="1"
+                                To="0"
+                                Duration="0:00:00.400" />
+
+                            <DoubleAnimationUsingKeyFrames
+                                Storyboard.TargetName="SidebarNotification"
+                                Storyboard.TargetProperty="LayoutTransform.(ScaleTransform.ScaleY)">
+                                <DiscreteDoubleKeyFrame
+                                    KeyTime="0"
+                                    Value="1" />
+                                <DiscreteDoubleKeyFrame
+                                    KeyTime="0:00:00.400"
+                                    Value="1" />
+                                <EasingDoubleKeyFrame
+                                    EasingFunction="{StaticResource SineEaseOut}"
+                                    KeyTime="0:00:00.800"
+                                    Value="0" />
+                            </DoubleAnimationUsingKeyFrames>
+
+                            <BooleanAnimationUsingKeyFrames
+                                Storyboard.TargetName="DismissAnimationCompleteHost"
+                                Storyboard.TargetProperty="ExecuteCommand">
+                                <DiscreteBooleanKeyFrame
+                                    KeyTime="0:00:01.000"
+                                    Value="True" />
+                            </BooleanAnimationUsingKeyFrames>
+
+                            <BooleanAnimationUsingKeyFrames
+                                Storyboard.TargetName="DismissFocusHandlerHost"
+                                Storyboard.TargetProperty="ExecuteCommand">
+                                <DiscreteBooleanKeyFrame
+                                    KeyTime="0:00:00"
+                                    Value="True"/>
+                            </BooleanAnimationUsingKeyFrames>
+                            
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+                
+                <!-- Prevent Focus Re-entering after dismissal -->
+                <Setter TargetName="SidebarNotification" Property="KeyboardNavigation.DirectionalNavigation" Value="None"/>
+                <Setter TargetName="SidebarNotification" Property="KeyboardNavigation.TabNavigation" Value="None"/>
+                <Setter TargetName="SidebarNotification" Property="KeyboardNavigation.ControlTabNavigation" Value="None"/>
+            </DataTrigger>
+
+            <!-- Show Focus Background -->
+            <DataTrigger Binding="{Binding IsKeyboardFocusWithin, ElementName=SidebarNotification}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <BeginStoryboard.Storyboard>
+                            <Storyboard>
+                                <DoubleAnimation
+                                    EasingFunction="{StaticResource SineEaseOut}"
+                                    Storyboard.TargetName="Background_Focus"
+                                    Storyboard.TargetProperty="Opacity"
+                                    To="1"
+                                    Duration="0:0:0.150" />
+                            </Storyboard>
+                        </BeginStoryboard.Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+                <DataTrigger.ExitActions>
+                    <BeginStoryboard>
+                        <BeginStoryboard.Storyboard>
+                            <Storyboard>
+                                <DoubleAnimation
+                                    EasingFunction="{StaticResource SineEaseOut}"
+                                    Storyboard.TargetName="Background_Focus"
+                                    Storyboard.TargetProperty="Opacity"
+                                    To="0"
+                                    Duration="0:0:0.250" />
+                            </Storyboard>
+                        </BeginStoryboard.Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.ExitActions>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!--  Used when notifications appear over the menu, outside of the sidebar. Includes the timeout animation.  -->
+    <DataTemplate x:Key="NotificationToast">
+        <Grid x:Name="NotificationToast">
+
+            <Grid.RenderTransform>
+                <TranslateTransform />
+            </Grid.RenderTransform>
+
+            <Grid.LayoutTransform>
+                <ScaleTransform />
+            </Grid.LayoutTransform>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <controls:CommandHost
+                x:Name="TimeOutAnimationCompleteHost"
+                Command="{Binding OnTimeOutComplete}" />
+
+            <controls:CommandHost
+                x:Name="DismissAnimationCompleteHost"
+                Command="{Binding OnDismissComplete}" />
+
+            <Rectangle
+                Margin="-6"
+                Grid.RowSpan="2"
+                Fill="{DynamicResource PregameNotificationToast}" />
+
+            <ContentPresenter
+                x:Name="NotificationFrame"
+                Grid.Row="0"
+                Margin="4"
+                Content="{Binding}"
+                ContentTemplate="{DynamicResource NotificationFrame}" />
+
+            <!-- Only displayed on the last notification -->
+            <Grid
+                x:Name="ButtonPromptWrapper"
+                Grid.Row="1"
+                Visibility="Collapsed">
+                <ItemsControl
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Style="{StaticResource ButtonPromptList}">
+                    <ItemsControl.ItemsSource>
+                        <controls:ButtonPromptDataList>
+                            <controls:AthensKeyMappingData
+                                InputContext="notificationToast"
+                                InputCommand="uiFrontendOpenNotificationPanel(false)"
+                                HotkeyDisplayNameOverride="{core:LocString STR_SW_CAPS_NOTIFICATIONS}"/>
+                        </controls:ButtonPromptDataList>
+                    </ItemsControl.ItemsSource>
+                </ItemsControl>
+            </Grid>
+        </Grid>
+
+        <DataTemplate.Triggers>
+            <!--  appear and Time Out animation  -->
+            <DataTrigger
+                Binding="{Binding AnimationState, Converter={StaticResource EnumToString}}"
+                Value="Appear">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource SineEaseOut}"
+                                Storyboard.TargetName="NotificationToast"
+                                Storyboard.TargetProperty="RenderTransform.(TranslateTransform.Y)"
+                                From="200"
+                                To="0"
+                                Duration="0:00:00.500" />
+
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource SineEaseIn}"
+                                Storyboard.TargetName="NotificationToast"
+                                Storyboard.TargetProperty="LayoutTransform.(ScaleTransform.ScaleY)"
+                                From="0"
+                                To="1"
+                                Duration="0:00:00.500" />
+
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource SineEaseIn}"
+                                Storyboard.TargetName="NotificationFrame"
+                                Storyboard.TargetProperty="LayoutTransform.(ScaleTransform.ScaleY)"
+                                From="2"
+                                To="1"
+                                Duration="0:00:00.500" />
+
+                            <DoubleAnimationUsingKeyFrames
+                                Storyboard.TargetName="NotificationToast"
+                                Storyboard.TargetProperty="Opacity">
+
+                                <DiscreteDoubleKeyFrame
+                                    KeyTime="0:00:00.000"
+                                    Value="0" />
+                                <EasingDoubleKeyFrame
+                                    EasingFunction="{StaticResource SineEaseIn}"
+                                    KeyTime="0:00:00.500"
+                                    Value="1" />
+
+                                <!--  Time Out the notification after an aditional 6 seconds  -->
+                                <DiscreteDoubleKeyFrame
+                                    KeyTime="0:00:06.500"
+                                    Value="1" />
+                                <EasingDoubleKeyFrame
+                                    EasingFunction="{StaticResource SineEaseOut}"
+                                    KeyTime="0:00:07.500"
+                                    Value="0" />
+                            </DoubleAnimationUsingKeyFrames>
+
+                            <!--  Notify that the Time Out animation has completed  -->
+                            <!--  Note: the keytime for this event should match the keytime for the last opacity keyframe above.  -->
+                            <BooleanAnimationUsingKeyFrames
+                                Storyboard.TargetName="TimeOutAnimationCompleteHost"
+                                Storyboard.TargetProperty="ExecuteCommand">
+                                <DiscreteBooleanKeyFrame
+                                    KeyTime="0:00:07.500"
+                                    Value="True" />
+                            </BooleanAnimationUsingKeyFrames>
+
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+
+            </DataTrigger>
+
+            <!--  dismiss animation  -->
+            <DataTrigger
+                Binding="{Binding AnimationState, Converter={StaticResource EnumToString}}"
+                Value="Dismiss">
+                <DataTrigger.EnterActions>
+
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource SineEaseOut}"
+                                Storyboard.TargetName="NotificationToast"
+                                Storyboard.TargetProperty="RenderTransform.(TranslateTransform.X)"
+                                From="0"
+                                To="500"
+                                Duration="0:00:00.500" />
+
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource SineEaseIn}"
+                                Storyboard.TargetName="NotificationToast"
+                                Storyboard.TargetProperty="Opacity"
+                                From="1"
+                                To="0"
+                                Duration="0:00:00.400" />
+
+                            <DoubleAnimationUsingKeyFrames
+                                Storyboard.TargetName="NotificationToast"
+                                Storyboard.TargetProperty="LayoutTransform.(ScaleTransform.ScaleY)">
+                                <DiscreteDoubleKeyFrame
+                                    KeyTime="0"
+                                    Value="1" />
+                                <DiscreteDoubleKeyFrame
+                                    KeyTime="0:00:00.400"
+                                    Value="1" />
+                                <EasingDoubleKeyFrame
+                                    EasingFunction="{StaticResource SineEaseOut}"
+                                    KeyTime="0:00:00.800"
+                                    Value="0" />
+                            </DoubleAnimationUsingKeyFrames>
+
+                            <BooleanAnimationUsingKeyFrames
+                                Storyboard.TargetName="DismissAnimationCompleteHost"
+                                Storyboard.TargetProperty="ExecuteCommand">
+                                <DiscreteBooleanKeyFrame
+                                    KeyTime="0:00:01.000"
+                                    Value="True" />
+                            </BooleanAnimationUsingKeyFrames>
+
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+
+            <!-- Show Button Prompts for the last notification only -->
+            <DataTrigger Value="True">
+                <DataTrigger.Binding>
+                    <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                        <Binding Path="(ItemsControl.AlternationIndex)" RelativeSource="{RelativeSource Mode=Self}"/>
+                        <Binding Path="ItemsSource.Count" RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType={x:Type ItemsControl}}" Converter="{StaticResource IndexOffsetConverter}"/>
+                    </MultiBinding>
+                </DataTrigger.Binding>
+                <Setter TargetName="ButtonPromptWrapper" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+
+    </DataTemplate>
+
+</ResourceDictionary>

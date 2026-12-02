@@ -1,0 +1,287 @@
+﻿<Page
+    x:Class="athenswpf.Content.Pregame.PublishPopup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:athenswpf.Content.Pregame"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="PublishPopup"
+    core:AthensHotkeyInput.DisplayPrompts="True"
+    core:AthensInput.DefaultFocus="{Binding ElementName=TitleInput}"
+    d:DataContext="{d:DesignInstance local:AthensPublishPopupViewModel,
+                                     IsDesignTimeCreatable=True}"
+    d:DesignHeight="1080"
+    d:DesignWidth="1920"
+    mc:Ignorable="d">
+
+    <core:AthensHotkeyInput.PagePrompts>
+        <controls:ButtonPromptDataList>
+            <!--  Publish Prompt  -->
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{core:LocString STR_MOD_PUBLISH_NOW}"
+                InputCommand="uiFrontendPublishMod()"
+                InputContext="modPublish"
+                IsEnabledOverride="{Binding CanPublish}"
+                ShouldDisplayOverride="{Binding ModInfo.IsLocalOnly}" />
+            <!--  Update Prompt  -->
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{core:LocString STR_MOD_PUBLISH_UPDATE_NOW}"
+                InputCommand="uiFrontendPublishMod()"
+                InputContext="modPublish"
+                IsEnabledOverride="{Binding CanPublish}"
+                ShouldDisplayOverride="{Binding ModInfo.IsLocalOnly, Converter={StaticResource BoolInversion}}" />
+            <!--  Attach Thumbnail  -->
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{core:LocString STR_MOD_ATTACH_THUMBNAIL}"
+                InputCommand="uiFrontendPublishModChangeThumbnail()"
+                InputContext="modPublish" />
+            <controls:AthensPromptDataReference DataReference="{StaticResource GenericPopupCancel}" />
+        </controls:ButtonPromptDataList>
+    </core:AthensHotkeyInput.PagePrompts>
+
+    <controls:AthensPanel
+        Width="1300"
+        Height="790"
+        ShowCloseButton="False"
+        Style="{StaticResource AthensOrnatePanel}">
+
+        <controls:AthensPanel.Resources>
+            <ResourceDictionary>
+                <Style
+                    x:Key="PublishButton"
+                    BasedOn="{StaticResource MainMenuGraphicButton}"
+                    TargetType="{x:Type controls:GraphicButton}">
+                    <Setter Property="Content" Value="{core:LocString LocStringID=STR_MOD_PUBLISH_NOW}" />
+                    <Setter Property="Command" Value="{Binding OnPublishButtonClicked}" />
+                    <Setter Property="IsEnabled" Value="{Binding CanPublish}" />
+                    <Style.Triggers>
+                        <DataTrigger
+                            Binding="{Binding ModInfo.IsLocalOnly}"
+                            Value="False">
+                            <Setter Property="Content" Value="{core:LocString LocStringID=STR_MOD_PUBLISH_UPDATE_NOW}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ResourceDictionary>
+        </controls:AthensPanel.Resources>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="70" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+            <TextBlock
+                x:Name="PublishHeader"
+                TextAlignment="Center">
+                <TextBlock.Style>
+                    <Style
+                        BasedOn="{StaticResource OverlayTitleLarge}"
+                        TargetType="{x:Type TextBlock}">
+                        <Setter Property="Text" Value="{core:LocString STR_PUBLISH_MOD_SCREEN}" />
+                        <Style.Triggers>
+                            <DataTrigger
+                                Binding="{Binding ModInfo.IsLocalOnly}"
+                                Value="False">
+                                <Setter Property="Text" Value="{core:LocString STR_PUBLISH_MOD_UPDATE_SCREEN}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3*" />
+                    <ColumnDefinition Width="4*" />
+                </Grid.ColumnDefinitions>
+
+                
+
+                <ContentPresenter
+                    Grid.Column="1"
+                    ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    
+                    <ContentPresenter
+                    Grid.Row="0"
+                    ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                    <ContentPresenter
+                        Grid.Row="1"
+                        ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                    <Grid
+                        Margin="20"
+                        Grid.Row="0"
+                        Grid.Column="0">
+                        <TextBlock
+                            Margin="15,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            Style="{DynamicResource SectionHeader}"
+                            Text="{core:LocString STR_MOD_TITLE}"
+                            TextAlignment="Left"
+                            TextWrapping="Wrap" />
+                        <Grid
+                            Margin="0,35,0,0"
+                            VerticalAlignment="Stretch">
+                            <Grid.RowDefinitions>
+                                <RowDefinition />
+                                <RowDefinition />
+                                <RowDefinition />
+                            </Grid.RowDefinitions>
+
+                            <controls:AthensNavWrapper
+                                x:Name="TitleInput"
+                                Margin="0,0,0,0"
+                                Style="{StaticResource TextInputKeyboardWrapper}">
+                                <controls:PreviewTextBox
+                                    MaxLength="100"
+                                    PreviewText="{core:LocString LocStringID=STR_MOD_TITLE}"
+                                    Text="{Binding ModTitle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                    ToolTipService.ShowDuration="999999999"
+                                    ToolTip="{core:LocString LocStringID=STR_MOD_TITLE}" />
+                            </controls:AthensNavWrapper>
+
+                            <Grid
+                                Grid.Row="1"
+                                Height="40"
+                                Margin="0,15">
+                                <TextBlock
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    HorizontalAlignment="Left"
+                                    Style="{DynamicResource DetailHeading}"
+                                    Text="{core:LocString STR_MOD_FILE_SIZE}"
+                                    TextWrapping="NoWrap" />
+                                <TextBlock
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    HorizontalAlignment="Right"
+                                    Style="{DynamicResource DetailContents}"
+                                    Text="{Binding ModInfo.SizeInBytes}"
+                                    TextWrapping="NoWrap" />
+                            </Grid>
+                            <Grid
+                                Grid.Row="2"
+                                Height="40"
+                                Margin="0,0,0,0">
+                                <TextBlock
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    HorizontalAlignment="Left"
+                                    Style="{DynamicResource DetailHeading}"
+                                    Text="{core:LocString STR_MOD_PUBLISH_DATE}"
+                                    TextWrapping="NoWrap" />
+                                <TextBlock
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    HorizontalAlignment="Right"
+                                    Style="{DynamicResource DetailContents}"
+                                    Text="{Binding ModInfo.CreationTime}"
+                                    TextWrapping="NoWrap" />
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                    <Grid
+                        Margin="20"
+                        Grid.Row="1"
+                        Grid.Column="0">
+                        <TextBlock
+                            Margin="15,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            Style="{DynamicResource SectionHeader}"
+                            Text="{core:LocString STR_MOD_THUMBNAIL}"
+                            TextAlignment="Left"
+                            TextWrapping="Wrap" />
+                        <ContentPresenter
+                            x:Name="ThumbnailImage"
+                            HorizontalAlignment="Stretch"
+                            Height="310"
+                            Margin="-4,31"
+                            VerticalAlignment="Top"
+                            Content="{Binding}"
+                            ContentTemplate="{StaticResource ModThumbnail}" />
+                        <controls:GraphicButton
+                            x:Name="ThumbnailSelectButton"
+                            VerticalAlignment="Bottom"
+                            Width="Auto"
+                            MinWidth="320"
+                            Command="{Binding OnAttachThumbnailButtonClicked}"
+                            Content="{core:LocString LocStringID=STR_MOD_ATTACH_THUMBNAIL}"
+                            Style="{StaticResource MainMenuGraphicButton}"
+                            Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}" />
+                    </Grid>
+                </Grid>
+                <Grid
+                    Margin="20"
+                    Grid.Column="1">
+                    <TextBlock
+                        Margin="15,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Style="{DynamicResource SectionHeader}"
+                        Text="{core:LocString STR_SW_MOD_DESCRIPTION}"
+                        TextAlignment="Left"
+                        TextWrapping="Wrap" />
+                    <controls:AthensNavWrapper
+                        Margin="0,35,0,0"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Style="{StaticResource TextInputKeyboardWrapper}">
+                        <controls:PreviewTextBox
+                            MaxLength="0"
+                            PreviewText="{core:LocString LocStringID=STR_PUBLISH_MOD_DESCRIPTION_PREVIEW}"
+                            Style="{StaticResource SystemTextboxMultiline}"
+                            Text="{Binding ModDescription, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_PUBLISH_MOD_DESCRIPTION_PREVIEW}"
+                            VerticalScrollBarVisibility="Auto" />
+                    </controls:AthensNavWrapper>
+                </Grid>
+
+            </Grid>
+
+            <Grid Grid.Row="2">
+                <ContentPresenter
+                    ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                <StackPanel
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal">
+                    <controls:GraphicButton
+                        x:Name="PublishButton"
+                        Width="Auto"
+                        MinWidth="300"
+                        Margin="30,15"
+                        Style="{StaticResource PublishButton}"
+                        Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}" />
+                    <controls:GraphicButton
+                        x:Name="CancelButton"
+                        Width="Auto"
+                        MinWidth="300"
+                        Margin="30,15"
+                        Command="{Binding OnCancelButtonClicked}"
+                        Content="{core:LocString LocStringID=STR_EDT_CANCEL}"
+                        Style="{StaticResource MainMenuGraphicButton}"
+                        Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}" />
+                </StackPanel>
+                <ItemsControl
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource ButtonPromptList}" />
+            </Grid>
+        </Grid>
+
+    </controls:AthensPanel>
+</Page>

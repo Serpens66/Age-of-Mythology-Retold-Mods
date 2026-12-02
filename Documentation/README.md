@@ -13,6 +13,7 @@ before relying on build-specific names or values.
 | Write XS for triggers, maps or AI | [XS and scenarios](XS_and_Scenarios.md) |
 | Look up differences in older XS or console documentation | [Doxygen comparison](XS_Reference_Differences.md) |
 | Find an asset, model, UI image, localization or audio bank | [Assets and editor](Assets_and_Editor.md), [BAR inventory](BAR_Inventory.md) |
+| Override a menu or HUD layout | [UI layout overrides](Assets_and_Editor.md#ui-layout-overrides) |
 | Refresh Data.bar, the BAR inventory or the retail XS docs after Steam updates | [Local snapshot and refresh](Local_Snapshot.md) |
 | Trace an assertion or compare the manuals with community examples | [Sources](Sources.md) |
 

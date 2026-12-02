@@ -35,9 +35,9 @@
     </armor>
     <armor type="Crush" value="0.1000">
     </armor>
-    <tech row="0" column="0">GrantLure_Serp</tech>
-    <tech row="1" column="0">GrantSentinel_Serp</tech>
-    <tech row="2" column="0">GrantBolt_Serp</tech>
+    <tech row="0" column="3">GrantLure_Serp</tech>
+    <tech row="1" column="3">GrantSentinel_Serp</tech>
+    <tech row="2" column="3">GrantBolt_Serp</tech>
     <!-- <tech row="3" column="0"></tech> -->
     <tech row="0" column="1">GrantRain_Serp</tech>
     <tech row="1" column="1">GrantProsperity_Serp</tech>
@@ -47,10 +47,10 @@
     <tech row="1" column="2">GrantGreatHunt_Serp</tech>
     <tech row="2" column="2">GrantSpy_Serp</tech>
     <tech row="3" column="2">GrantGullinbursti_Serp</tech>
-    <tech row="0" column="3">GrantDeconstruction_Serp</tech>
-    <tech row="1" column="3">GrantShockwave_Serp</tech>
-    <tech row="2" column="3">GrantGaiaForest_Serp</tech>
-    <!-- <tech row="3" column="3"></tech> -->
+    <tech row="0" column="0">GrantDeconstruction_Serp</tech>
+    <tech row="1" column="0">GrantShockwave_Serp</tech>
+    <tech row="2" column="0">GrantGaiaForest_Serp</tech>
+    <tech row="3" column="3">GrantWither_Serp</tech>
     <tech row="0" column="4">GrantThePeachBlossomSpring_Serp</tech>
     <tech row="1" column="4">GrantCreation_Serp</tech>
     <tech row="2" column="4">GrantProsperousSeeds_Serp</tech>

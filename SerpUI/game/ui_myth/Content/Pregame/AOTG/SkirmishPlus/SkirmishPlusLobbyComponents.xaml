@@ -1,0 +1,114 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:SkirmishPlusLobby="clr-namespace:athenswpf.Content.Pregame.AOTG.SkirmishPlus"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="SkirmishPlusLobbyPlayersPanel.xaml" />
+        <ResourceDictionary Source="SkirmishPlusLobbyMissionDetailsPanel.xaml" />
+        <ResourceDictionary Source="SkirmishPlusLobbyWorldTwistsPanel.xaml" />
+        <ResourceDictionary Source="../AotgLobby/AotgLobbyLegendLoadoutPanel.xaml" />
+        <ResourceDictionary Source="../../LobbyResources.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <DataTemplate
+        x:Key="SkirmishPlusLobbyFooter"
+        DataType="{x:Type SkirmishPlusLobby:SkirmishPlusLobbyPageViewModel}">
+
+        <StackPanel
+            Margin="0,0,20,10"
+            Orientation="Horizontal"
+            Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}">
+
+            <controls:GraphicButton
+                Width="250"
+                Command="{Binding OnLeaveButtonClick}"
+                Content="{core:LocString LocStringID=STR_SW_CAPS_LEAVE}"
+                Style="{StaticResource MainMenuGraphicButton}" />
+
+            <controls:GraphicButton
+                x:Name="PlayButton"
+                Width="250"
+                Margin="20,0,0,0"
+                Command="{Binding OnPlayButtonClick}"
+                Content="{core:LocString LocStringID=STR_SW_CAPS_PLAY}"
+                Focusable="False"
+                IsEnabled="{Binding IsCurrentMissionAvailable}"
+                Style="{StaticResource MainMenuGreenGraphicButton}" />
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate
+        x:Key="SkirmishPlusLobbyScorePanel"
+        DataType="{x:Type SkirmishPlusLobby:SkirmishPlusProgressViewModel}">
+
+        <Grid
+            Margin="0,16,0,0"
+            MinWidth="120"
+            Background="Black">
+            <ContentPresenter ContentTemplate="{DynamicResource OrnatePortraitFrame}" />
+
+            <Grid
+                Margin="0,-20,0,0"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top">
+                <Grid.Background>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                        <GradientStop Offset="0" Color="#EFCB82" />
+                        <GradientStop Offset="1" Color="#AD823E" />
+                    </LinearGradientBrush>
+                </Grid.Background>
+
+                <Border
+                    Margin="2"
+                    BorderBrush="Black"
+                    BorderThickness="1">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Offset="0" Color="#927A40" />
+                            <GradientStop Offset="1" Color="#3C2919" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+
+                    <TextBlock
+                        Margin="10,2"
+                        FontStyle="Normal"
+                        FontWeight="Bold"
+                        Foreground="White"
+                        Style="{StaticResource ConstantiaTextBlockStyleMedium}"
+                        Text="{core:LocString LocStringID=STR_SKPLS_HIGHSCORE}" />
+                </Border>
+            </Grid>
+
+            <StackPanel
+                Margin="15,12,15,5"
+                Orientation="Horizontal"
+                HorizontalAlignment="Center">
+                <TextBlock
+                    Style="{StaticResource RegularTextBlockStyleXtraLarge3}"
+                    Text="{Binding CurrentHighscore}" />
+
+                <controls:GraphicButton
+                    Width="64"
+                    Margin="10,8,0,0"
+                    Visibility="{Binding ShowLeaderboard, Converter={StaticResource BoolToVisibility}}"
+                    Style="{StaticResource MainMenuGraphicButton}"
+                    ToolTipService.ShowDuration="999999999"
+                    ToolTip="{core:LocString STR_SKPLS_LEADERBOARD_TITLE}"
+                    Command="{Binding OnLeaderboardButtonClick}">
+                    <controls:GraphicButton.ContentTemplate>
+                        <DataTemplate>
+                            <Image
+                                Width="24"
+                                Height="24"
+                                Source="resources/front_end/DailySkirmishPlus/leaderboard.png" />
+                        </DataTemplate>
+                    </controls:GraphicButton.ContentTemplate>
+                </controls:GraphicButton>
+
+            </StackPanel>
+        </Grid>
+    </DataTemplate>
+</ResourceDictionary>

@@ -1,0 +1,9 @@
+1.03:
+- Added generated base stats for the 16 Greek god powers to both mouse HUDs. The tooltip keeps the game's own description and status. Statically checked on Retold 19.17020. In-game rendering still needs verification.
+
+1.02:
+- Extended the display time for XAML hover tooltips, including both mouse HUD age buttons, the command grid, and menus. Statically checked on Retold 19.17020. World tooltip duration remains open.
+
+1.01:
+- Matched the height of the tag filter and search box in Browse Mods and added full-title tooltips to the results.
+- Added an experimental My Mods scroll change that disables automatic list focus handling in mouse mode. Statically checked on Retold 19.17020. The effect on scroll resets still needs a game test.

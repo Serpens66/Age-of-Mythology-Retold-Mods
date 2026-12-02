@@ -1,0 +1,2323 @@
+﻿<Page
+    x:Class="athenswpf.Content.PostGame.AthensPostGameStatistics"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:athenswpf.Content.PostGame"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    Title="AthensPostGameStatistics"
+    d:DesignHeight="900"
+    d:DesignWidth="1920"
+    mc:Ignorable="d"
+    core:AthensAccessibility.NarrationType="Menu">
+
+    <Page.DataContext>
+        <local:AthensPostGameStatisticsViewModel />
+    </Page.DataContext>
+
+    <Page.Resources>
+
+        <Style
+            x:Key="SortButtonStyle"
+            BasedOn="{StaticResource ButtonSounds}"
+            TargetType="{x:Type Button}">
+            <Setter Property="Command" Value="{Binding OnSortButtonClick}" />
+            <Setter Property="ToolTipService.ShowDuration" Value="999999999" />
+            <Setter Property="ToolTip" Value="{Binding Content, RelativeSource={RelativeSource Mode=Self}}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="25" />
+                            </Grid.ColumnDefinitions>
+
+                            <Rectangle
+                                x:Name="SortButtonBackground"
+                                Grid.ColumnSpan="2"
+                                Fill="{StaticResource AlternatingListBlackSolid}" />
+
+                            <TextBlock
+                                Margin="25,2,0,2"
+                                Style="{StaticResource DetailHeading}"
+                                Text="{TemplateBinding Content}"
+                                TextAlignment="Center"
+                                TextTrimming="CharacterEllipsis"
+                                TextWrapping="NoWrap"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{TemplateBinding Content}" />
+
+                            <Rectangle
+                                x:Name="SortArrowImage"
+                                Grid.Column="1"
+                                Width="15"
+                                Height="15"
+                                Fill="{StaticResource Arrow_Up_Default}"
+                                Visibility="Hidden" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <DataTrigger
+                                Binding="{Binding SortDescending}"
+                                Value="True">
+                                <Setter TargetName="SortArrowImage" Property="Fill" Value="{StaticResource Arrow_Down_Default}" />
+                            </DataTrigger>
+
+                            <DataTrigger Value="True">
+                                <DataTrigger.Binding>
+                                    <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                        <Binding Path="SortPropertyName" />
+                                        <Binding
+                                            Path="CommandParameter"
+                                            RelativeSource="{RelativeSource Mode=Self}" />
+                                    </MultiBinding>
+                                </DataTrigger.Binding>
+                                <Setter TargetName="SortArrowImage" Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+
+                            <!--  Change Background Colours When Focused/Hovered (Prioritise these over BG colour change from being the current tab)  -->
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="SortButtonBackground" Property="Fill" Value="{StaticResource AlternatingListHoveredSolid}" />
+                            </Trigger>
+
+                            <!--<Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="SortButtonBackground" Property="Fill" Value="{StaticResource AlternatingListSelectedSolid}" />
+                            </Trigger>-->
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="core:AthensHotkeyInput.PagePrompts">
+                <Setter.Value>
+                    <controls:ButtonPromptDataList>
+                        <controls:AthensPromptDataReference
+                            DataReference="{StaticResource SelectPrompt}"
+                            HotkeyDisplayNameOverride="{core:LocString STR_SW_SORT}" />
+                    </controls:ButtonPromptDataList>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <DataTemplate
+            x:Key="EconomyEntry"
+            DataType="{x:Type local:AthensPlayerMatchStatsViewModel}">
+            <Grid 
+                Height="58"
+                KeyboardNavigation.DirectionalNavigation="Local"
+                core:AthensAccessibility.PrependNarrationOnFocusWithin="{Binding PlayerName}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="0.6*" />
+                    <ColumnDefinition Width="0.6*" />
+                    <ColumnDefinition Width="0.6*" />
+                    <ColumnDefinition Width="0.6*" />
+                    <ColumnDefinition Width="0.6*" />
+                    <ColumnDefinition Width="0.6*" />
+                    <ColumnDefinition Width="0.6*" />
+                </Grid.ColumnDefinitions>
+
+                <Rectangle
+                    x:Name="EntryBackground"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="8"
+                    Fill="{StaticResource AlternatingListBlack}" />
+
+                <!--  Player Entry  -->
+                <Border
+                    Grid.Column="0"
+                    Style="{StaticResource StatBorder}">
+                    <ContentControl
+                        Content="{Binding}"
+                        Style="{StaticResource PostGamePlayerCivWithContextMenu}"
+                        Focusable="True"/>
+                </Border>
+
+                <!--  Total Food  -->
+                <Border
+                    x:Name="TotalFoodBackground"
+                    Grid.Column="1"
+                    Style="{StaticResource StatBorder}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_ECONOMY_FOOD}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="TotalFoodText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding TotalFood}" />
+                            <Rectangle
+                                x:Name="HighestTotalFood"
+                                Grid.Column="2"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+
+                <!--  Total Wood  -->
+                <Border
+                    x:Name="TotalWoodBackground"
+                    Grid.Column="2"
+                    Style="{StaticResource StatBorder}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_ECONOMY_WOOD}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="TotalWoodText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding TotalWood}" />
+                            <Rectangle
+                                x:Name="HighestTotalWood"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+
+                <!--  Total Gold  -->
+                <Border
+                    x:Name="TotalGoldBackground"
+                    Grid.Column="3"
+                    Style="{StaticResource StatBorder}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_ECONOMY_GOLD}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="TotalGoldText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding TotalGold}" />
+                            <Rectangle
+                                x:Name="HighestTotalGold"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+
+                <!--  Total Favor  -->
+                <Border
+                    x:Name="TotalFavorBackground"
+                    Grid.Column="4"
+                    Style="{StaticResource StatBorder}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_ECONOMY_FAVOR}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="TotalFavorText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding TotalFavor}" />
+                            <Rectangle
+                                x:Name="HighestTotalFavor"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+
+                <!--  Tribute Sent  -->
+                <Border
+                    x:Name="TributeSentBackground"
+                    Grid.Column="5"
+                    Style="{StaticResource StatBorder}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_ECONOMY_TRIBUTE_SENT}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="TributeSentText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding TributeSent}" />
+                            <Rectangle
+                                x:Name="HighestTributeSent"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+
+                <!--  Villager Peak  -->
+                <Border
+                    x:Name="CivilianHighBackground"
+                    Grid.Column="6"
+                    Style="{StaticResource StatBorder}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_ECONOMY_CIVILIAN_PEAK_NO_SHIPS}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="CivilianHighText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding CivilianHigh}" />
+                            <Rectangle
+                                x:Name="HighestCivilianHigh"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+
+                <!--  Fishing Ship Peak  -->
+                <Border
+                    x:Name="FishingShipHighBackground"
+                    Grid.Column="7"
+                    Style="{StaticResource StatBorderRight}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_ECONOMY_CIVILAN_SHIP_PEAK}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="FishingShipHighText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding FishingShipHigh}" />
+                            <Rectangle
+                                x:Name="HighestFishingShipHigh"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+            </Grid>
+            <DataTemplate.Triggers>
+                <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                    <Setter TargetName="EntryBackground" Property="Fill" Value="{StaticResource AlternatingListWhite}" />
+                </Trigger>
+
+                <!--  Highest Total Food  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding TotalFood, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="False" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="TotalFood" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.TotalFood"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="TotalFoodText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestTotalFood" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="TotalFoodBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <!--  Highest Total Wood  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding TotalWood, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="False" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="TotalWood" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.TotalWood"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="TotalWoodText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestTotalWood" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="TotalWoodBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <!--  Highest Total Gold  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding TotalGold, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="False" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="TotalGold" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.TotalGold"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="TotalGoldText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestTotalGold" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="TotalGoldBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <!--  Highest Total Favor  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding TotalFavor, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="False" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="TotalFavor" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.TotalFavor"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="TotalFavorText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestTotalFavor" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="TotalFavorBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <!--  Highest Tribute Sent  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding TributeSent, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="False" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="TributeSent" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.TributeSent"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="TributeSentText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestTributeSent" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="TributeSentBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <!--  Highest Civilian High  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding CivilianHighNoFishingShip, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="False" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="CivilianHighNoFishingShip" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.CivilianHighNoFishingShip"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="CivilianHighText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestCivilianHigh" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="CivilianHighBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <!--  Highest Fishing Ship High  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding FishingShipHigh, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="False" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="FishingShipHigh" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.FishingShipHigh"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="FishingShipHighText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestFishingShipHigh" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="FishingShipHighBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <DataTemplate
+            x:Key="MilitaryEntry"
+            DataType="{x:Type local:AthensPlayerMatchStatsViewModel}">
+            <Grid 
+                Height="58"
+                KeyboardNavigation.DirectionalNavigation="Local"
+                core:AthensAccessibility.PrependNarrationOnFocusWithin="{Binding PlayerName}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="0.8*" />
+                    <ColumnDefinition Width="0.8*" />
+                    <ColumnDefinition Width="0.8*" />
+                    <ColumnDefinition Width="0.8*" />
+                    <ColumnDefinition Width="0.8*" />
+                </Grid.ColumnDefinitions>
+
+                <Rectangle
+                    x:Name="EntryBackground"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="6"
+                    Fill="{StaticResource AlternatingListBlack}" />
+
+                <!--  Player Entry  -->
+                <Border
+                    Grid.Column="0"
+                    Style="{StaticResource StatBorder}">
+                    <ContentControl
+                        Content="{Binding}"
+                        Style="{StaticResource PostGamePlayerCivWithContextMenu}" 
+                        Focusable="True"/>
+                </Border>
+
+                <!--  Largest Army  -->
+                <Border
+                    x:Name="LargestArmyBackground"
+                    Grid.Column="1"
+                    Style="{StaticResource StatBorder}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_MILITARY_ARMY_PEAK}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="LargestArmyText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding LargestArmy}" />
+                            <Rectangle
+                                x:Name="HighestLargestArmy"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+
+                <!--  Units Killed  -->
+                <Border
+                    x:Name="UnitsKilledBackground"
+                    Grid.Column="2"
+                    Style="{StaticResource StatBorder}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_MILITARY_UNITS_KILLED}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="UnitsKilledText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding MilitaryUnitsKilled}" />
+                            <Rectangle
+                                x:Name="HighestUnitsKilled"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+
+                <!--  Villagers Killed  -->
+                <Border
+                    x:Name="VillagersKilledBackground"
+                    Grid.Column="3"
+                    Style="{StaticResource StatBorder}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_MILITARY_VILLAGERS_KILLED}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="VillagersKilledText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding VillagersKilled}" />
+                            <Rectangle
+                                x:Name="HighestVillagersKilled"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+
+                <!--  Buildlings Killed  -->
+                <Border
+                    x:Name="BuildingsKilledBackground"
+                    Grid.Column="4"
+                    Style="{StaticResource StatBorder}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_MILITARY_BUILDINGS_KILLED}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="BuildingsKilledText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding BuildingsKilled}" />
+                            <Rectangle
+                                x:Name="HighestBuildingsKilled"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+
+                <!--  Favourite Unit  -->
+                <Border
+                    x:Name="FavouriteUnitBackground"
+                    Grid.Column="6"
+                    Style="{StaticResource StatBorderRight}"
+                    ToolTipService.ShowDuration="999999999"
+                    ToolTip="{Binding FavouriteNonMythUnit.DisplayName}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_MILITARY_FAVOURITE_NON_MYTH_UNIT}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal">
+                                <Image
+                                    x:Name="FavouriteUnitIcon"
+                                    Width="30"
+                                    Height="30"
+                                    Margin="5,0"
+                                    core:Image.AlphaBlendColor="{Binding PlayerColor}"
+                                    Source="{Binding FavouriteNonMythUnit.Icon}"
+                                    ToolTipService.ShowDuration="999999999"
+                                    ToolTip="{Binding FavouriteNonMythUnit.DisplayName}" />
+                                <TextBlock
+                                    x:Name="FavouriteUnitText"
+                                    Style="{StaticResource RegularTextBlockStyleMedium}"
+                                    Text="{Binding FavouriteNonMythUnitCount}" />
+                            </StackPanel>
+                            <Rectangle
+                                x:Name="HighestFavouriteUnit"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+            </Grid>
+            <DataTemplate.Triggers>
+                <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                    <Setter TargetName="EntryBackground" Property="Fill" Value="{StaticResource AlternatingListWhite}" />
+                </Trigger>
+
+                <!--  Highest Largest Army  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding LargestArmy, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="False" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="LargestArmy" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.LargestArmy"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="LargestArmyText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestLargestArmy" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="LargestArmyBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <!--  Highest Units Killed  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding MilitaryUnitsKilled, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="False" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="MilitaryUnitsKilled" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.MilitaryUnitsKilled"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="UnitsKilledText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestUnitsKilled" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="UnitsKilledBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <!--  Highest Villagers Killed  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding VillagersKilled, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="False" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="VillagersKilled" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.VillagersKilled"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="VillagersKilledText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestVillagersKilled" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="VillagersKilledBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <!--  Highest Buildings Killed  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding BuildingsKilled, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="False" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="BuildingsKilled" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.BuildingsKilled"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="BuildingsKilledText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestBuildingsKilled" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="BuildingsKilledBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <!--  Highest Favourite Unit  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding FavouriteNonMythUnitCount, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="False" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="FavouriteNonMythUnitCount" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.FavouriteNonMythUnitCount"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="FavouriteUnitText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestFavouriteUnit" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="FavouriteUnitBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <!--  Hide the favourite unit if the count is zero, or the unit viewmodel is null  -->
+                <DataTrigger Value="True">
+                    <DataTrigger.Binding>
+                        <MultiBinding Converter="{StaticResource BooleanOrConverter}">
+                            <MultiBinding.Bindings>
+                                <Binding
+                                    Converter="{StaticResource NumberEquality}"
+                                    ConverterParameter="0"
+                                    Path="FavouriteNonMythUnitCount" />
+                                <Binding
+                                    Converter="{StaticResource IsNullToBool}"
+                                    Path="FavouriteNonMythUnit" />
+                            </MultiBinding.Bindings>
+                        </MultiBinding>
+                    </DataTrigger.Binding>
+                    <Setter TargetName="FavouriteUnitIcon" Property="Visibility" Value="Collapsed" />
+                    <Setter TargetName="FavouriteUnitText" Property="Text" Value="{core:LocString LocStringID=STR_POST_GAME_STATISTICS_EMPTY_STAT}" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <DataTemplate
+            x:Key="TechnologyEntry"
+            DataType="{x:Type local:AthensPlayerMatchStatsViewModel}">
+            <Grid 
+                Height="58"
+                KeyboardNavigation.DirectionalNavigation="Local"
+                core:AthensAccessibility.PrependNarrationOnFocusWithin="{Binding PlayerName}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Rectangle
+                    x:Name="EntryBackground"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="5"
+                    Fill="{StaticResource AlternatingListBlack}" />
+
+                <!--  Player Entry  -->
+                <Border
+                    Grid.Column="0"
+                    Style="{StaticResource StatBorder}">
+                    <ContentControl
+                        Content="{Binding}"
+                        Style="{StaticResource PostGamePlayerCivWithContextMenu}" 
+                        Focusable="True"/>
+                </Border>
+
+                <!--  Classical Age Time  -->
+                <Border
+                    x:Name="ClassicAgeBackground"
+                    Grid.Column="1"
+                    Style="{StaticResource StatBorder}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_TECH_CLASSICAL_AGE}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="ClassicAgeText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding ClassicAgeTimeFormatted}" />
+                            <Rectangle
+                                x:Name="HighestClassicAge"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+
+                <!--  Heroic Age Time  -->
+                <Border
+                    x:Name="HeroicAgeBackground"
+                    Grid.Column="2"
+                    Style="{StaticResource StatBorder}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_TECH_HEROIC_AGE}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="HeroicAgeText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding HeroicAgeTimeFormatted}" />
+                            <Rectangle
+                                x:Name="HighestHeroicAge"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+
+                <!--  Mythic Age Time  -->
+                <Border
+                    x:Name="MythicAgeBackground"
+                    Grid.Column="3"
+                    Style="{StaticResource StatBorder}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_TECH_MYTHIC_AGE}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="MythicAgeText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding MythicAgeTimeFormatted}" />
+                            <Rectangle
+                                x:Name="HighestMythicAge"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+
+                <!--  Total Research  -->
+                <Border
+                    x:Name="TotalResearchBackground"
+                    Grid.Column="4"
+                    Style="{StaticResource StatBorderRight}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_TECH_TOTAL_RESEARCH}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="TotalResearchText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding TotalResearch}" />
+                            <Rectangle
+                                x:Name="HighestTotalResearch"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+            </Grid>
+            <DataTemplate.Triggers>
+                <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                    <Setter TargetName="EntryBackground" Property="Fill" Value="{StaticResource AlternatingListWhite}" />
+                </Trigger>
+
+                <!--  Fastest Classic Age  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding ClassicAgeTime, Converter={StaticResource NumberThreshold}, ConverterParameter=0}" Value="True" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="ClassicAgeTime" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.ClassicAgeTime"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="ClassicAgeText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestClassicAge" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="ClassicAgeBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <DataTrigger
+                    Binding="{Binding ClassicAgeTime, Converter={StaticResource NumberThreshold}, ConverterParameter=0}"
+                    Value="False">
+                    <Setter TargetName="ClassicAgeText" Property="Text" Value="{core:LocString LocStringID=STR_POST_GAME_STATISTICS_EMPTY_STAT}" />
+                </DataTrigger>
+
+                <!--  Fastest Heroic Age  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding HeroicAgeTime, Converter={StaticResource NumberThreshold}, ConverterParameter=0}" Value="True" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="HeroicAgeTime" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.HeroicAgeTime"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="HeroicAgeText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestHeroicAge" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="HeroicAgeBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <DataTrigger
+                    Binding="{Binding HeroicAgeTime, Converter={StaticResource NumberThreshold}, ConverterParameter=0}"
+                    Value="False">
+                    <Setter TargetName="HeroicAgeText" Property="Text" Value="{core:LocString LocStringID=STR_POST_GAME_STATISTICS_EMPTY_STAT}" />
+                </DataTrigger>
+
+                <!--  Fastest Mythic Age  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding MythicAgeTime, Converter={StaticResource NumberThreshold}, ConverterParameter=0}" Value="True" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="MythicAgeTime" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.MythicAgeTime"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="MythicAgeText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestMythicAge" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="MythicAgeBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <DataTrigger
+                    Binding="{Binding MythicAgeTime, Converter={StaticResource NumberThreshold}, ConverterParameter=0}"
+                    Value="False">
+                    <Setter TargetName="MythicAgeText" Property="Text" Value="{core:LocString LocStringID=STR_POST_GAME_STATISTICS_EMPTY_STAT}" />
+                </DataTrigger>
+
+                <!--  Highest Total Research  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding TotalResearch, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="False" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="TotalResearch" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.TotalResearch"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="TotalResearchText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestTotalResearch" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="TotalResearchBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <DataTemplate
+            x:Key="MythologyEntry"
+            DataType="{x:Type local:AthensPlayerMatchStatsViewModel}">
+            <Grid 
+                Height="58"
+                KeyboardNavigation.DirectionalNavigation="Local"
+                core:AthensAccessibility.PrependNarrationOnFocusWithin="{Binding PlayerName}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="0.8*" />
+                    <ColumnDefinition Width="0.8*" />
+                    <ColumnDefinition Width="0.8*" />
+                    <ColumnDefinition Width="0.8*" />
+                    <ColumnDefinition Width="0.8*" />
+                </Grid.ColumnDefinitions>
+
+                <Rectangle
+                    x:Name="EntryBackground"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="6"
+                    Fill="{StaticResource AlternatingListBlack}" />
+
+                <!--  Player Entry  -->
+                <Border
+                    Grid.Column="0"
+                    Style="{StaticResource StatBorder}">
+                    <ContentControl
+                        Content="{Binding}"
+                        Style="{StaticResource PostGamePlayerCivWithContextMenu}" 
+                        Focusable="True"/>
+                </Border>
+
+                <!--  Relics Captured  -->
+                <Border
+                    x:Name="RelicsCapturedBackground"
+                    Grid.Column="1"
+                    Style="{StaticResource StatBorder}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_MYTH_RELICS}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="RelicsCapturedText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding RelicsCaptured}" />
+                            <Rectangle
+                                x:Name="HighestRelicsCaptured"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+
+                <!--  Settlements Captured  -->
+                <Border
+                    x:Name="SettlementsCapturedBackground"
+                    Grid.Column="2"
+                    Style="{StaticResource StatBorder}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_MYTH_SETTLEMENTS}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="SettlementsCapturedText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding SettlementsCaptured}" />
+                            <Rectangle
+                                x:Name="HighestSettlementsCaptured"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+
+                <!--  Favourite Myth Unit  -->
+                <Border
+                    x:Name="FavouriteMythUnitBackground"
+                    Grid.Column="3"
+                    Style="{StaticResource StatBorder}"
+                    ToolTipService.ShowDuration="999999999"
+                    ToolTip="{Binding FavouriteMythUnit.DisplayName}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_MYTH_FAVOURITE_MYTH_UNIT}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal">
+                                <Image
+                                    x:Name="FavouriteMythUnitIcon"
+                                    Width="30"
+                                    Height="30"
+                                    Margin="5,0"
+                                    core:Image.AlphaBlendColor="{Binding PlayerColor}"
+                                    Source="{Binding FavouriteMythUnit.Icon}"
+                                    ToolTipService.ShowDuration="999999999"
+                                    ToolTip="{Binding FavouriteMythUnit.DisplayName}" />
+                                <TextBlock
+                                    x:Name="FavouriteMythUnitText"
+                                    Style="{StaticResource RegularTextBlockStyleMedium}"
+                                    Text="{Binding FavouriteMythUnitCount}" />
+                            </StackPanel>
+                            <Rectangle
+                                x:Name="HighestFavouriteMythUnit"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+
+                <!--  Favourite Hero Unit  -->
+                <Border
+                    x:Name="FavouriteHeroUnitBackground"
+                    Grid.Column="4"
+                    Style="{StaticResource StatBorder}"
+                    ToolTipService.ShowDuration="999999999"
+                    ToolTip="{Binding FavouriteHeroUnit}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_MYTH_FAVOURITE_HERO_UNIT}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal">
+                                <Image
+                                    x:Name="FavouriteHeroUnitIcon"
+                                    Width="30"
+                                    Height="30"
+                                    Margin="5,0"
+                                    core:Image.AlphaBlendColor="{Binding PlayerColor}"
+                                    Source="{Binding FavouriteHeroUnit.Icon}"
+                                    ToolTipService.ShowDuration="999999999"
+                                    ToolTip="{Binding FavouriteHeroUnit.DisplayName}" />
+                                <TextBlock
+                                    x:Name="FavouriteHeroUnitText"
+                                    Style="{StaticResource RegularTextBlockStyleMedium}"
+                                    Text="{Binding FavouriteHeroUnitCount}" />
+                            </StackPanel>
+                            <Rectangle
+                                x:Name="HighestFavouriteHeroUnit"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+
+                <!--  God Powers Cast  -->
+                <Border
+                    x:Name="GodPowersBackground"
+                    Grid.Column="5"
+                    Style="{StaticResource StatBorderRight}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_MYTH_POWERS_USED}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="GodPowersText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding GodPowersUsed}" />
+                            <Rectangle
+                                x:Name="HighestGodPowers"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+            </Grid>
+            <DataTemplate.Triggers>
+                <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                    <Setter TargetName="EntryBackground" Property="Fill" Value="{StaticResource AlternatingListWhiteSolid}" />
+                </Trigger>
+
+                <!--  Highest Relics Captured  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding RelicsCaptured, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="False" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="RelicsCaptured" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.RelicsCaptured"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="RelicsCapturedText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestRelicsCaptured" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="RelicsCapturedBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <!--  Highest Settlements Captured  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding SettlementsCaptured, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="False" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="SettlementsCaptured" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.SettlementsCaptured"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="SettlementsCapturedText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestSettlementsCaptured" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="SettlementsCapturedBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <!--  Highest Myth Unit  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding FavouriteMythUnitCount, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="False" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="FavouriteMythUnitCount" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.FavouriteMythUnitCount"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="FavouriteMythUnitText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestFavouriteMythUnit" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="FavouriteMythUnitBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <!--  Hide the favourite myth unit if the count is zero, or the unit viewmodel is null  -->
+                <DataTrigger Value="True">
+                    <DataTrigger.Binding>
+                        <MultiBinding Converter="{StaticResource BooleanOrConverter}">
+                            <MultiBinding.Bindings>
+                                <Binding
+                                    Converter="{StaticResource NumberEquality}"
+                                    ConverterParameter="0"
+                                    Path="FavouriteMythUnitCount" />
+                                <Binding
+                                    Converter="{StaticResource IsNullToBool}"
+                                    Path="FavouriteMythUnit" />
+                            </MultiBinding.Bindings>
+                        </MultiBinding>
+                    </DataTrigger.Binding>
+                    <Setter TargetName="FavouriteMythUnitIcon" Property="Visibility" Value="Collapsed" />
+                    <Setter TargetName="FavouriteMythUnitText" Property="Text" Value="{core:LocString LocStringID=STR_POST_GAME_STATISTICS_EMPTY_STAT}" />
+                </DataTrigger>
+
+                <!--  Highest Hero Unit  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding FavouriteHeroUnitCount, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="False" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="FavouriteHeroUnitCount" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.FavouriteHeroUnitCount"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="FavouriteHeroUnitText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestFavouriteHeroUnit" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="FavouriteHeroUnitBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <!--  Hide the favourite unit if the count is zero, or the unit viewmodel is null  -->
+                <DataTrigger Value="True">
+                    <DataTrigger.Binding>
+                        <MultiBinding Converter="{StaticResource BooleanOrConverter}">
+                            <MultiBinding.Bindings>
+                                <Binding
+                                    Converter="{StaticResource NumberEquality}"
+                                    ConverterParameter="0"
+                                    Path="FavouriteHeroUnitCount" />
+                                <Binding
+                                    Converter="{StaticResource IsNullToBool}"
+                                    Path="FavouriteHeroUnit" />
+                            </MultiBinding.Bindings>
+                        </MultiBinding>
+                    </DataTrigger.Binding>
+                    <Setter TargetName="FavouriteHeroUnitIcon" Property="Visibility" Value="Collapsed" />
+                    <Setter TargetName="FavouriteHeroUnitText" Property="Text" Value="{core:LocString LocStringID=STR_POST_GAME_STATISTICS_EMPTY_STAT}" />
+                </DataTrigger>
+
+                <!--  Highest God Powers Used  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding GodPowersUsed, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="False" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="GodPowersUsed" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.GodPowersUsed"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="GodPowersText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestGodPowers" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="GodPowersBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <DataTemplate
+            x:Key="EfficiencyEntry"
+            DataType="{x:Type local:AthensPlayerMatchStatsViewModel}">
+            <Grid 
+                Height="58"
+                KeyboardNavigation.DirectionalNavigation="Local"
+                core:AthensAccessibility.PrependNarrationOnFocusWithin="{Binding PlayerName}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="0.8*" />
+                    <ColumnDefinition Width="0.8*" />
+                    <ColumnDefinition Width="0.8*" />
+                    <ColumnDefinition Width="0.8*" />
+                    <ColumnDefinition Width="0.8*" />
+                </Grid.ColumnDefinitions>
+
+                <Rectangle
+                    x:Name="EntryBackground"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="6"
+                    Fill="{StaticResource AlternatingListBlack}" />
+
+                <!--  Player Entry  -->
+                <Border
+                    Grid.Column="0"
+                    Style="{StaticResource StatBorder}">
+                    <ContentControl
+                        Content="{Binding}"
+                        Style="{StaticResource PostGamePlayerCivWithContextMenu}" 
+                        Focusable="True"/>
+                </Border>
+
+                <!--  Town Idle  -->
+                <Border
+                    x:Name="TownIdleBackground"
+                    Grid.Column="1"
+                    Style="{StaticResource StatBorder}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_EFFICIENCY_TOWN_CENTRE_IDLE}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="TownIdleText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding TownCentreIdleTimeFormatted}" />
+                            <Rectangle
+                                x:Name="HighestTownIdle"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+
+                <!--  Villager Idle  -->
+                <Border
+                    x:Name="VillagerIdleBackground"
+                    Grid.Column="2"
+                    Style="{StaticResource StatBorder}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_EFFICIENCY_VILLAGER_IDLE}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="VillagerIdleText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding VillagerIdleTimeFormatted}" />
+                            <Rectangle
+                                x:Name="HighestVillagerIdle"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+
+                <!--  Total Housed Time  -->
+                <Border
+                    x:Name="TotalHousedBackground"
+                    Grid.Column="3"
+                    Style="{StaticResource StatBorder}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_EFFICIENCY_TOTAL_HOUSED}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="TotalHousedText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding TotalHousedTimeFormatted}" />
+                            <Rectangle
+                                x:Name="HighestTotalHoused"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+
+                <!--  Economic APM  -->
+                <Border
+                    x:Name="EconomicAPMBackground"
+                    Grid.Column="4"
+                    Style="{StaticResource StatBorder}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_EFFICIENCY_ECONOMIC_APM}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="EconomicAPMText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding EconomicAPM}" />
+                            <Rectangle
+                                x:Name="HighestEconomicAPM"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+
+                <!--  Military APM  -->
+                <Border
+                    x:Name="MilitaryAPMBackground"
+                    Grid.Column="5"
+                    Style="{StaticResource StatBorder}"
+                    core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_POST_GAME_STAT_EFFICIENCY_MILITARY_APM}">
+                    <ContentControl Focusable="True">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="34" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="MilitaryAPMText"
+                                Grid.Column="0"
+                                Margin="34,0,0,0"
+                                Style="{StaticResource RegularTextBlockStyleMedium}"
+                                Text="{Binding MilitaryAPM}" />
+                            <Rectangle
+                                x:Name="HighestMilitaryAPM"
+                                Grid.Column="1"
+                                Width="30"
+                                Height="30"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Fill="{StaticResource PostGameHighlightStar}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </ContentControl>
+                </Border>
+            </Grid>
+            <DataTemplate.Triggers>
+                <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                    <Setter TargetName="EntryBackground" Property="Fill" Value="{StaticResource AlternatingListWhite}" />
+                </Trigger>
+
+                <!--  Lowest Town Idle Time  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding TownCentreIdleTime, Converter={StaticResource NumberThreshold}, ConverterParameter=0}" Value="True" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="TownCentreIdleTime" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.TownCentreIdleTime"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="TownIdleText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestTownIdle" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="TownIdleBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <DataTrigger
+                    Binding="{Binding TownCentreIdleTime, Converter={StaticResource NumberThreshold}, ConverterParameter=0}"
+                    Value="False">
+                    <Setter TargetName="TownIdleText" Property="Text" Value="{core:LocString LocStringID=STR_POST_GAME_STATISTICS_EMPTY_STAT}" />
+                </DataTrigger>
+
+                <!--  Lowest Villager Idle Time  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding VillagerIdleTime, Converter={StaticResource NumberThreshold}, ConverterParameter=0}" Value="True" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="VillagerIdleTime" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.VillagerIdleTime"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="VillagerIdleText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestVillagerIdle" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="VillagerIdleBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <DataTrigger
+                    Binding="{Binding VillagerIdleTime, Converter={StaticResource NumberThreshold}, ConverterParameter=0}"
+                    Value="False">
+                    <Setter TargetName="VillagerIdleText" Property="Text" Value="{core:LocString LocStringID=STR_POST_GAME_STATISTICS_EMPTY_STAT}" />
+                </DataTrigger>
+
+                <!--  Lowest Total Housed Time  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding TotalHousedTime, Converter={StaticResource NumberThreshold}, ConverterParameter=0}" Value="True" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="TotalHousedTime" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.TotalHousedTime"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="TotalHousedText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestTotalHoused" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="TotalHousedBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <DataTrigger
+                    Binding="{Binding TotalHousedTime, Converter={StaticResource NumberThreshold}, ConverterParameter=0}"
+                    Value="False">
+                    <Setter TargetName="TotalHousedText" Property="Text" Value="{core:LocString LocStringID=STR_POST_GAME_STATISTICS_EMPTY_STAT}" />
+                </DataTrigger>
+
+                <!--  Highest Economic APM  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding EconomicAPM, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="False" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="EconomicAPM" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.EconomicAPM"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="EconomicAPMText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestEconomicAPM" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="EconomicAPMBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+
+                <!--  Highest Military APM  -->
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding MilitaryAPM, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="False" />
+                        <Condition Value="True">
+                            <Condition.Binding>
+                                <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                    <Binding Path="MilitaryAPM" />
+                                    <Binding
+                                        Path="DataContext.HighestStats.MilitaryAPM"
+                                        RelativeSource="{RelativeSource Mode=FindAncestor,
+                                                                        AncestorType={x:Type Page}}" />
+                                </MultiBinding>
+                            </Condition.Binding>
+                        </Condition>
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="MilitaryAPMText" Property="FontWeight" Value="Bold" />
+                    <Setter TargetName="HighestMilitaryAPM" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="MilitaryAPMBackground" Property="Background" Value="{StaticResource PostGameCellHighlight}" />
+                </MultiDataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </Page.Resources>
+
+    <Grid>
+        <controls:AthensTabControl 
+            SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+            <!--  Economy Tab  -->
+            <controls:AthensTabItem>
+                <controls:AthensTabItem.Header>
+                    <TextBlock
+                        core:AthensAccessibility.NarrationText="{core:LocString STR_SW_ECONOMY}"
+                        Style="{StaticResource TabItemText}"
+                        Text="{core:LocString STR_SW_ECONOMY}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_SW_ECONOMY}" />
+                </controls:AthensTabItem.Header>
+                <controls:AthensTabItem.Content>
+                    <controls:AthensScrollViewer
+                            MaxHeight="800"
+                            VerticalScrollBarVisibility="Auto"
+                            core:AthensHotkeyInput.HotkeyScrollBehaviour="Line"
+                            Focusable="false">
+                        <Grid core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_SW_ECONOMY}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="40" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <Grid Grid.Row="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="0.6*" />
+                                    <ColumnDefinition Width="0.6*" />
+                                    <ColumnDefinition Width="0.6*" />
+                                    <ColumnDefinition Width="0.6*" />
+                                    <ColumnDefinition Width="0.6*" />
+                                    <ColumnDefinition Width="0.6*" />
+                                    <ColumnDefinition Width="0.6*" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border
+                                    Grid.Column="0"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="PlayerName"
+                                        Content="{core:LocString STR_POST_GAME_STAT_NAME}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="1"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="TotalFood"
+                                        Content="{core:LocString STR_POST_GAME_STAT_ECONOMY_FOOD}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="2"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="TotalWood"
+                                        Content="{core:LocString STR_POST_GAME_STAT_ECONOMY_WOOD}"
+                                        Style="{StaticResource SortButtonStyle}" />
+
+                                </Border>
+
+                                <Border
+                                    Grid.Column="3"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="TotalGold"
+                                        Content="{core:LocString STR_POST_GAME_STAT_ECONOMY_GOLD}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="4"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="TotalFavor"
+                                        Content="{core:LocString STR_POST_GAME_STAT_ECONOMY_FAVOR}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="5"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="TributeSent"
+                                        Content="{core:LocString STR_POST_GAME_STAT_ECONOMY_TRIBUTE_SENT}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="6"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="CivilianHigh"
+                                        Content="{core:LocString STR_POST_GAME_STAT_ECONOMY_CIVILIAN_PEAK_NO_SHIPS}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="7"
+                                    Style="{StaticResource StatBorderRight}">
+                                    <Button
+                                        CommandParameter="FishingShipHigh"
+                                        Content="{core:LocString STR_POST_GAME_STAT_ECONOMY_CIVILIAN_SHIP_PEAK}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+                            </Grid>
+
+
+                            <ItemsControl
+                                    Grid.Row="1"
+                                    AlternationCount="2"
+                                    Focusable="False"
+                                    ItemTemplate="{StaticResource EconomyEntry}"
+                                    ItemsSource="{Binding ItemView}" />
+
+                        </Grid>
+                    </controls:AthensScrollViewer>
+                </controls:AthensTabItem.Content>
+            </controls:AthensTabItem>
+
+            <!--  Military Tab  -->
+            <controls:AthensTabItem>
+                <controls:AthensTabItem.Header>
+                    <TextBlock
+                        core:AthensAccessibility.NarrationText="{core:LocString STR_SW_MILITARY}"
+                        Style="{StaticResource TabItemText}"
+                        Text="{core:LocString STR_SW_MILITARY}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_SW_MILITARY}" />
+                </controls:AthensTabItem.Header>
+                <controls:AthensTabItem.Content>
+                    <controls:AthensScrollViewer
+                        MaxHeight="800"
+                        VerticalScrollBarVisibility="Auto"
+                        core:AthensHotkeyInput.HotkeyScrollBehaviour="Line"
+                        Focusable="false">
+                        <Grid core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_SW_MILITARY}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="40" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <Grid Grid.Row="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="0.8*" />
+                                    <ColumnDefinition Width="0.8*" />
+                                    <ColumnDefinition Width="0.8*" />
+                                    <ColumnDefinition Width="0.8*" />
+                                    <ColumnDefinition Width="0.8*" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border
+                                    Grid.Column="0"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="PlayerName"
+                                        Content="{core:LocString STR_POST_GAME_STAT_NAME}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="1"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="LargestArmy"
+                                        Content="{core:LocString STR_POST_GAME_STAT_MILITARY_ARMY_PEAK}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="2"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="MilitaryUnitsKilled"
+                                        Content="{core:LocString STR_POST_GAME_STAT_MILITARY_UNITS_KILLED}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="3"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="VillagersKilled"
+                                        Content="{core:LocString STR_POST_GAME_STAT_MILITARY_VILLAGERS_KILLED}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="4"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="BuildingsKilled"
+                                        Content="{core:LocString STR_POST_GAME_STAT_MILITARY_BUILDINGS_KILLED}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="5"
+                                    Style="{StaticResource StatBorderRight}">
+                                    <Button
+                                        CommandParameter="FavouriteNonMythUnitCount"
+                                        Content="{core:LocString STR_POST_GAME_STAT_MILITARY_FAVOURITE_NON_MYTH_UNIT}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+                            </Grid>
+
+                            <ItemsControl
+                                Grid.Row="1"
+                                AlternationCount="2"
+                                Focusable="False"
+                                ItemTemplate="{StaticResource MilitaryEntry}"
+                                ItemsSource="{Binding ItemView}" />
+                        </Grid>
+                    </controls:AthensScrollViewer>
+                </controls:AthensTabItem.Content>
+            </controls:AthensTabItem>
+
+            <!--  Technology Tab  -->
+            <controls:AthensTabItem>
+                <controls:AthensTabItem.Header>
+                    <TextBlock
+                        core:AthensAccessibility.NarrationText="{core:LocString STR_SW_TECH}"
+                        Style="{StaticResource TabItemText}"
+                        Text="{core:LocString STR_SW_TECH}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_SW_TECH}" />
+                </controls:AthensTabItem.Header>
+                <controls:AthensTabItem.Content>
+                    <controls:AthensScrollViewer
+                        MaxHeight="800"
+                        VerticalScrollBarVisibility="Auto"
+                        core:AthensHotkeyInput.HotkeyScrollBehaviour="Line"
+                        Focusable="false">
+                        <Grid core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_SW_TECH}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="40" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <Grid Grid.Row="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border
+                                    Grid.Column="0"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="PlayerName"
+                                        Content="{core:LocString STR_POST_GAME_STAT_NAME}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="1"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="ClassicAgeTime"
+                                        Content="{core:LocString STR_POST_GAME_STAT_TECH_CLASSICAL_AGE}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="2"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="HeroicAgeTime"
+                                        Content="{core:LocString STR_POST_GAME_STAT_TECH_HEROIC_AGE}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="3"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="MythicAgeTime"
+                                        Content="{core:LocString STR_POST_GAME_STAT_TECH_MYTHIC_AGE}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="4"
+                                    Style="{StaticResource StatBorderRight}">
+                                    <Button
+                                        CommandParameter="TotalResearch"
+                                        Content="{core:LocString STR_POST_GAME_STAT_TECH_TOTAL_RESEARCH}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+                            </Grid>
+
+                            <ItemsControl
+                                Grid.Row="1"
+                                AlternationCount="2"
+                                Focusable="False"
+                                ItemTemplate="{StaticResource TechnologyEntry}"
+                                ItemsSource="{Binding ItemView}" />
+                        </Grid>
+                    </controls:AthensScrollViewer>
+                </controls:AthensTabItem.Content>
+            </controls:AthensTabItem>
+
+            <!--  Mythology Tab  -->
+            <controls:AthensTabItem>
+                <controls:AthensTabItem.Header>
+                    <TextBlock
+                        core:AthensAccessibility.NarrationText="{core:LocString STR_SW_MYTH}"
+                        Style="{StaticResource TabItemText}"
+                        Text="{core:LocString STR_SW_MYTH}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_SW_MYTH}" />
+                </controls:AthensTabItem.Header>
+                <controls:AthensTabItem.Content>
+                    <controls:AthensScrollViewer
+                        MaxHeight="800"
+                        VerticalScrollBarVisibility="Auto"
+                        core:AthensHotkeyInput.HotkeyScrollBehaviour="Line"
+                        Focusable="false">
+                        <Grid core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_SW_MYTH}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="40" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <Grid Grid.Row="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="0.8*" />
+                                    <ColumnDefinition Width="0.8*" />
+                                    <ColumnDefinition Width="0.8*" />
+                                    <ColumnDefinition Width="0.8*" />
+                                    <ColumnDefinition Width="0.8*" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border
+                                    Grid.Column="0"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="PlayerName"
+                                        Content="{core:LocString STR_POST_GAME_STAT_NAME}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="1"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="RelicsCaptured"
+                                        Content="{core:LocString STR_POST_GAME_STAT_MYTH_RELICS}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="2"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="SettlementsCaptured"
+                                        Content="{core:LocString STR_POST_GAME_STAT_MYTH_SETTLEMENTS}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="3"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="FavouriteMythUnitCount"
+                                        Content="{core:LocString STR_POST_GAME_STAT_MYTH_FAVOURITE_MYTH_UNIT}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="4"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="FavouriteHeroUnitCount"
+                                        Content="{core:LocString STR_POST_GAME_STAT_MYTH_FAVOURITE_HERO_UNIT}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="5"
+                                    Style="{StaticResource StatBorderRight}">
+                                    <Button
+                                        CommandParameter="GodPowersUsed"
+                                        Content="{core:LocString STR_POST_GAME_STAT_MYTH_GOD_POWERS_USED}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+                            </Grid>
+
+                            <ItemsControl
+                                Grid.Row="1"
+                                AlternationCount="2"
+                                Focusable="False"
+                                ItemTemplate="{StaticResource MythologyEntry}"
+                                ItemsSource="{Binding ItemView}" />
+                        </Grid>
+                    </controls:AthensScrollViewer>
+                </controls:AthensTabItem.Content>
+            </controls:AthensTabItem>
+
+
+            <!--  Efficiency Tab  -->
+            <controls:AthensTabItem Visibility="Collapsed">
+                <controls:AthensTabItem.Header>
+                    <TextBlock
+                        core:AthensAccessibility.NarrationText="{core:LocString STR_SW_EFFICIENCY}"
+                        Style="{StaticResource TabItemText}"
+                        Text="{core:LocString STR_SW_EFFICIENCY}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_SW_EFFICIENCY}" />
+                </controls:AthensTabItem.Header>
+                <controls:AthensTabItem.Content>
+                    <controls:AthensScrollViewer
+                        MaxHeight="800"
+                        VerticalScrollBarVisibility="Auto"
+                        core:AthensHotkeyInput.HotkeyScrollBehaviour="Line"
+                        Focusable="false">
+                        <Grid core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_SW_EFFICIENCY}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <Grid Grid.Row="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="0.8*" />
+                                    <ColumnDefinition Width="0.8*" />
+                                    <ColumnDefinition Width="0.8*" />
+                                    <ColumnDefinition Width="0.8*" />
+                                    <ColumnDefinition Width="0.8*" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border
+                                    Grid.Column="0"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="PlayerName"
+                                        Content="{core:LocString STR_POST_GAME_STAT_NAME}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="1"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="TownCentreIdleTime"
+                                        Content="{core:LocString STR_POST_GAME_STAT_EFFICIENCY_TOWN_CENTRE_IDLE}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="2"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="VillagerIdleTime"
+                                        Content="{core:LocString STR_POST_GAME_STAT_EFFICIENCY_VILLAGER_IDLE}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="3"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="TotalHousedTime"
+                                        Content="{core:LocString STR_POST_GAME_STAT_EFFICIENCY_TOTAL_HOUSED}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="4"
+                                    Style="{StaticResource StatBorder}">
+                                    <Button
+                                        CommandParameter="EconomicAPM"
+                                        Content="{core:LocString STR_POST_GAME_STAT_EFFICIENCY_ECONOMIC_APM}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="5"
+                                    Style="{StaticResource StatBorderRight}">
+                                    <Button
+                                        CommandParameter="MilitaryAPM"
+                                        Content="{core:LocString STR_POST_GAME_STAT_EFFICIENCY_MILITARY_APM}"
+                                        Style="{StaticResource SortButtonStyle}" />
+                                </Border>
+                            </Grid>
+
+                            <ItemsControl
+                                Grid.Row="1"
+                                AlternationCount="2"
+                                Focusable="False"
+                                ItemTemplate="{StaticResource EfficiencyEntry}"
+                                ItemsSource="{Binding ItemView}" />
+                        </Grid>
+                    </controls:AthensScrollViewer>
+                </controls:AthensTabItem.Content>
+            </controls:AthensTabItem>
+        </controls:AthensTabControl>
+
+        <controls:AthensButtonPrompt
+            Margin="10,2"
+            VerticalAlignment="Top"
+            HorizontalAlignment="Left">
+            <controls:AthensKeyMappingData
+                InputContext="postgame"
+                InputCommand="uiPostgameStatisticsChangeTab(false)"
+                HotkeyDisplayNameOverride="{core:LocString STR_HK_POSTGAME_STAT_PREV_TAB}"
+                NarrationOrderPriority="67" />
+        </controls:AthensButtonPrompt>
+
+        <controls:AthensButtonPrompt
+            Margin="10,2"
+            VerticalAlignment="Top"
+            HorizontalAlignment="Right">
+            <controls:AthensKeyMappingData
+                InputContext="postgame"
+                InputCommand="uiPostgameStatisticsChangeTab(true)"
+                HotkeyDisplayNameOverride="{core:LocString STR_HK_POSTGAME_STAT_NEXT_TAB}"
+                NarrationOrderPriority="68" />
+        </controls:AthensButtonPrompt>
+    </Grid>
+</Page>

@@ -1,23 +1,62 @@
 (Additive Mod)
 - AgeUp does not grant a godpower, instead you can research one of any godpower fitting to the age, regardless of chosen god or culture.
 - You get a respawning Mod-Villager (called "Mod Manager") who can build the Major God Statue to research these godpowers. He can also pray at any temple for small amount of Favor.
-- Use the Next Page and Previous Page buttons on the statue to see the additional powers for the displayed age. Choosing a power locks both pages for that age.
-- Includes the Aztec and Demeter god powers as of Retold 19.17020.
 - AI will still get the normal godpowers
 - Son of Osiris spell can be casted on any hero. 
 - Ragnarok affects every type of villager. 
-- Alternative Power for "Valor" (Heroes) for non-atlantean civs: It does not transform to hero, but increases the Stats of the selected unit (+25% MaxHP, +10% Damage, +1% GatherRate, +10% BuildRate, +1 Range, little bit bigger and glow ring. Unfortunately not possible to add damagebonus against MythUnit this way..).
+- Valor (Heroes) boosts non atlantean units. 
 - Chinese "Creation" will only summon the chinese clay villagers, which are limited to to build in common buildings only.
 - japanese "ShrineOfTheHunt" can also be casted on all Dropsites (except Towncenter)
 - japanese "Shogun" can be also casted on all heroes (except AbstractPharaoh and EconomicUnit)
 
+
 Compatibility:
-This mod needs update and is incompatible to mods/game updates which do:
+This mod needs update and is incompatible to mods/updates which do:
 - add new powers/major/minor gods (new powers will not be researchable and the powers on ageup not removed)
 - change the godpower a god provides
 - change the cooldown of a power
 Its not a gamebreaker if you have such mods enabled, but best load this mod after them.
 
-If you want to report bugs, write to User "serp66" in the official "Age of Empires" discord channel.
+v1.01:
+- Added alternative Power for "Valor" (Heroes) for non-atlantean civs. It does not transform to hero, but increases the Stats of the selected unit (+25% MaxHP, +10% Damage, +1% GatherRate, +10% BuildRate, +1 Range, little bit bigger and glow ring. Unfortunately not possible to add damagebonus against MythUnit this way..).
+1.02:
+- Added chinese godpowers
+- added button to manually switch ages
+1.03:
+- fixed bug that choosing Vanish as power did not disable other options
+1.04:
+- added chinese skin for MajorGodStatue
+1.05:
+- adjust cooldowns (to be again in line with vanilla) for:
+- SpiderLair from 90 to 60 
+- LightningWeapons from 120 to 240
+- EarthWall from 90 to 120
+- Vanish from 180 to 150
+- Citadel from 30 to 120
+- ForestProtection from 120 to 180
+- DroughtLand from 90 to 240
+- VenomBeast from 180 to 240
+- Vortex from 120 to 60
+- GreatFlood from 120 to 240
+- YinglongsWrath from 90 to 240
+- BlazingPrairie from 180 to 300
+- relocate the delete and swtich age button in god statue (to have space for japanese powers)
+- add japanese powers
+- japanese "ShrineOfTheHunt" can also be casted on all Dropsites (except Towncenter)
+- japanese "Shogun" can be also casted on all heroes (except AbstractPharaoh and EconomicUnit)
+1.06:
+- minor code fix
+1.07:
+- fix for Goshinboku, should now work like intended (did not respawn myth units)
+- improve check-human/computer code (previous did remove ability button from SkyPassage)
+1.08:
+- Added the 16 Aztec and Demeter god powers on second pages of the Major God Statue. Both pages share one power choice per age.
+- Kept the standard AI grants and added the Aztec statue appearance.
+- Updated seven existing god power cooldowns to match the current game.
+- Verified from the Retold 19.17020 data that the new powers use cross-culture targeting, placement and unit rules.
+1.09:
+- Grouped the Greek powers in a four-slot column on the first statue page and the Aztec powers in the first column of the second page.
+- Added culture names to all 92 statue power tooltips in all 27 languages using mod-specific string IDs.
 
-v1.08
+
+If you want to report bugs, write to User "serp66" in the official "Age of Empires" discord channel.

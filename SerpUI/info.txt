@@ -1,0 +1,20 @@
+SerpUI
+
+Interface improvements for Age of Mythology: Retold.
+
+- Aligns the tag filter and search field, with compact text and matching heights.
+- Shows the full mod title on hover when the list truncates it.
+- My Mods has an experimental change for the list jumping to the top. It turns off automatic list focus handling in mouse mode.
+- Extends XAML hover tooltips to about 11.6 days, including the age button, command grid, and menus.
+- Adds data-derived details to Greek god power tooltips in both mouse HUD layouts. The game's own tooltip supplies the description and status.
+
+Compatibility
+- Based on Retold 19.17020 (Steam 23996698). Statically checked.
+- SerpUI and Mythic UI both replace Browse Mods, both mouse HUD resource dictionaries, and the game summary. Mod priority selects the entire layout at each shared path.
+- Search results come from the game's existing search. The COOP/CO-OP search report remains open.
+
+The My Mods change still needs a game test. Compare fresh sessions with and without SerpUI. Scroll down with the mouse wheel as soon as My Mods opens and watch for jumps and flicker while the list loads. Also check keyboard and controller selection and mod toggling.
+
+Tooltip durations were checked in the XAML. Verify in a fresh session that the age, command, and menu tooltips stay visible for at least 60 seconds and close on mouse exit. World tooltips use a separate game-controlled popup, and their lifetime still needs a game test.
+
+Greek god power values come from the standard 19.17020 data. If a variant shares the standard power's title and icon, its numbers are explicitly labeled as standard power base values. God power tooltip bindings still need an in-game check.

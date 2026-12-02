@@ -1,0 +1,589 @@
+﻿<Page
+    x:Class="athenswpf.Content.Shared.AthensLadderView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:athenswpf.Content.Pregame"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:metagame="clr-namespace:CoreUI.Metagame"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    Title="AthensLadderView"
+    d:DataContext="{d:DesignInstance metagame:AthensMPLadderViewModel,
+                                     IsDesignTimeCreatable=True}"
+    d:DesignWidth="1920"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <ResourceDictionary>
+
+            <LinearGradientBrush x:Key="LadderItemGradient" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="#23282d" />
+                <GradientStop Offset="1" Color="#282d32" />
+            </LinearGradientBrush>
+
+            <LinearGradientBrush x:Key="LadderItemGradientHover" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="#373c40" />
+                <GradientStop Offset="1" Color="#32373c" />
+            </LinearGradientBrush>
+
+            <LinearGradientBrush x:Key="LadderItemGradientSelected" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Offset="0" Color="#0c0e0e" />
+                <GradientStop Offset="1" Color="#0e0f10" />
+            </LinearGradientBrush>
+
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <core:AthensHotkeyInput.PagePrompts>
+        <controls:ButtonPromptDataList>
+            <controls:AthensPromptDataReference
+                DataReference="{StaticResource SelectPrompt}"
+                HotkeyDisplayNameOverride="{core:LocString STR_SW_SELECT}" />
+            <controls:AthensPromptDataReference
+                DataReference="{StaticResource GenericPopupCancel}"
+                HotkeyDisplayNameOverride="{core:LocString STR_SW_CLOSE}" />
+            <controls:AthensKeyMappingData
+                HotkeyDisplayNameOverride="{core:LocString STR_SW_REFRESH}"
+                InputCommand="uiLeaderboardRefresh()"
+                InputContext="leaderboardPopup" />
+        </controls:ButtonPromptDataList>
+    </core:AthensHotkeyInput.PagePrompts>
+
+    <Grid>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50" />
+                <RowDefinition Height="50" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="50" />
+                <RowDefinition Height="70" />
+            </Grid.RowDefinitions>
+
+            <core:AthensNavigation.Down>
+                <core:ExplicitNavigationTarget Target="{Binding ElementName=LadderOption, Converter={StaticResource WeakFrameworkElementConverter}}" />
+            </core:AthensNavigation.Down>
+
+            <!--  Top Section - Ladder Options and Refresh  -->
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <!--  Ladder Options  -->
+
+                <ContentPresenter
+                    Grid.Column="0"
+                    Grid.ColumnSpan="10"
+                    ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                <StackPanel
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Orientation="Horizontal">
+                    <TextBlock
+                        Visibility="{Binding IsMPLadder, Converter={StaticResource BoolToVisibility}}"
+                        Margin="10,0"
+                        Style="{StaticResource SubHeaderTextBlockStyle}"
+                        Text="{core:LocString STR_HOST_HEADER_GAME_TYPE}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_GAMETYPE_NO_SAVED_GAME_TOOLTIP}" />
+
+                    <ComboBox
+                        x:Name="LadderOption"
+                        Width="480"
+                        Height="40"
+                        DisplayMemberPath="TextValue"
+                        Focusable="True"
+                         Visibility="{Binding IsMPLadder, Converter={StaticResource BoolToVisibility}}"
+                        IsEnabled="{Binding IsLoading, Converter={StaticResource BoolInversion}}"
+                        ItemsSource="{Binding Options[0].Choices}"
+                        SelectedIndex="{Binding Options[0].Choice}"
+                        Style="{StaticResource OptionsCombobox}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{Binding Tooltip}" />
+
+                </StackPanel>
+
+                <controls:AthensNavWrapper
+                    x:Name="SearchTextBox"
+                    Grid.Column="2"
+                    Margin="10,0,5,0"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource TextInputKeyboardWrapper}">
+                    <controls:PreviewTextBox
+                        PreviewText="{core:LocString STR_SEARCH_BY_PLAYER}"
+                        Text="{Binding InputText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </controls:AthensNavWrapper>
+
+                <!--  Refresh Button  -->
+                <controls:GraphicButton
+                    x:Name="RefreshButton"
+                    Grid.Column="3"
+                    Width="300"
+                    Margin="0,0,20,0"
+                    HorizontalAlignment="Right"
+                    Command="{Binding RefreshCmd}"
+                    Content="{core:LocString STR_SW_REFRESH}"
+                    Style="{StaticResource MainMenuGraphicButton}"
+                    Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}" />
+            </Grid>
+
+            <!--  List Headers  -->
+            <Grid
+                Grid.Row="1"
+                Visibility="{Binding ResultsVisible}">
+
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                <!--  Sort By  -->
+                <Grid Margin="3,3,33,3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="90" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="200" />
+                        <ColumnDefinition Width="120" />
+                        <ColumnDefinition Width="120" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock
+                        Grid.Column="0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource RegularTextBlockStyleHuge}"
+                        Text="#" />
+                    <TextBlock
+                        Grid.Column="1"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource RegularTextBlockStyleHuge}"
+                        Text="{core:LocString STR_POST_GAME_STAT_NAME}"
+                        TextAlignment="Left" />
+                    <TextBlock
+                        Visibility="{Binding IsMPLadder, Converter={StaticResource BoolToVisibility}}"
+                        Grid.Column="2"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource RegularTextBlockStyleHuge}"
+                        Text="{core:LocString STR_LEADERBOARD_HEADING_ELO}" />   
+                    <TextBlock
+                        Visibility="{Binding IsSkirmishPlusLadder, Converter={StaticResource BoolToVisibility}}"
+                        Grid.Column="2"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource RegularTextBlockStyleHuge}"
+                        Text="{core:LocString STR_SKPLS_LEADERBOARD_SCORE}" />
+                    <TextBlock
+                        Visibility="{Binding IsCustomWinsColumnLadder, Converter={StaticResource BoolToVisibility}}"
+                        Grid.Column="2"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource RegularTextBlockStyleHuge}"
+                        Text="{Binding CustomWinsColumnText, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock
+                        Visibility="{Binding IsMPLadder, Converter={StaticResource BoolToVisibility}}"
+                        Grid.Column="3"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource RegularTextBlockStyleHuge}"
+                        Text="{core:LocString STR_LEADERBOARD_HEADING_WINS}" />
+                    <TextBlock
+                         Visibility="{Binding IsMPLadder, Converter={StaticResource BoolToVisibility}}"
+                        Grid.Column="4"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource RegularTextBlockStyleHuge}"
+                        Text="{core:LocString STR_LEADERBOARD_HEADING_LOSSES}" />
+                </Grid>
+            </Grid>
+
+            <!--  Main List  -->
+            <Grid
+                Grid.Row="2"
+                Height="auto">
+
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                <TextBlock
+                    Style="{StaticResource RegularTextBlockStyleLarge}"
+                    Text="{Binding ErrorText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                    Visibility="{Binding ErrorVisible}" />
+
+                <ListView
+                    Name="ResultsList"
+                    Margin="3"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Top"
+                    core:AthensInput.HandleFocusWithinList="True"
+                    ItemsSource="{Binding CurrentLadder.Results}"
+                    KeyboardNavigation.DirectionalNavigation="Local"
+                    ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                    ScrollViewer.VerticalScrollBarVisibility="Auto"
+                    Style="{StaticResource AlternatingList}"
+                    Visibility="{Binding ResultsVisible}">
+                    <ListView.Resources>
+                        <Style TargetType="GridViewColumnHeader">
+                            <Setter Property="Visibility" Value="Visible" />
+                        </Style>
+                        <Style
+                            BasedOn="{StaticResource RegularTextBlockStyleHuge}"
+                            TargetType="{x:Type TextBlock}" />
+
+                        <LinearGradientBrush x:Key="ListHovered" StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Offset="0" Color="#00000000" />
+                            <GradientStop Offset="0.15" Color="#20202020" />
+                            <GradientStop Offset="0.85" Color="#20202020" />
+                            <GradientStop Offset="1" Color="#00000000" />
+                        </LinearGradientBrush>
+
+                        <LinearGradientBrush x:Key="ListSelected" StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Offset="0" Color="#00000000" />
+                            <GradientStop Offset="0.15" Color="#80808080" />
+                            <GradientStop Offset="0.85" Color="#80808080" />
+                            <GradientStop Offset="1" Color="#00000000" />
+                        </LinearGradientBrush>
+
+                    </ListView.Resources>
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="{x:Type ListViewItem}">
+                            <Setter Property="Foreground" Value="White" />
+                            <Setter Property="Height" Value="50" />
+                            <Setter Property="HorizontalContentAlignment" Value="Center" />
+                            <Setter Property="VerticalContentAlignment" Value="Center" />
+                            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                            <Setter Property="FontFamily" Value="{DynamicResource Segoe UI}" />
+                            <Setter Property="ContextMenu">
+                                <Setter.Value>
+                                    <ContextMenu
+                                        ItemsSource="{Binding User.Actions}"
+                                        Style="{StaticResource ProfileContextMenu}" />
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type ListViewItem}">
+                                        <Grid>
+                                            <!--  Hitbox  -->
+                                            <Rectangle />
+
+                                            <Rectangle
+                                                x:Name="background"
+                                                Grid.ColumnSpan="2"
+                                                Margin="0,-2"
+                                                Fill="{StaticResource Multiplayer_Divider_Mainlist}" />
+
+                                            <Rectangle
+                                                x:Name="BackgroundHover"
+                                                Grid.ColumnSpan="2"
+                                                Margin="2"
+                                                Fill="{DynamicResource ListHovered}"
+                                                Opacity="0" />
+
+                                            <Grid
+                                                Margin="0,0,30,0"
+                                                HorizontalAlignment="Stretch"
+                                                VerticalAlignment="Stretch">
+
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="90" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="200" />
+                                                    <ColumnDefinition Width="120" />
+                                                    <ColumnDefinition Width="120" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <TextBlock
+                                                    Grid.Column="0"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    Style="{StaticResource RegularTextBlockStyleHuge}"
+                                                    Text="{Binding Ranking}" />
+
+                                                <Image
+                                                    Grid.Column="1"
+                                                    DataContext="{Binding User}"
+                                                    Style="{StaticResource ProfilePlatformIcon}" />
+
+                                                <TextBlock
+                                                    Grid.Column="2"
+                                                    HorizontalAlignment="Left"
+                                                    VerticalAlignment="Center"
+                                                    Style="{StaticResource RegularTextBlockStyleHuge}"
+                                                    Text="{Binding UserAlias}"
+                                                    TextAlignment="Left" />
+
+                                                <TextBlock
+                                                    Grid.Column="3"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    Style="{StaticResource RegularTextBlockStyleHuge}"
+                                                    Text="{Binding Rating}" />
+
+                                                <TextBlock
+                                                    Grid.Column="4"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    Style="{StaticResource RegularTextBlockStyleHuge}"
+                                                    Text="{Binding Wins}" />
+
+                                                <TextBlock
+                                                    Grid.Column="5"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    Style="{StaticResource RegularTextBlockStyleHuge}"
+                                                    Text="{Binding Losses}" />
+                                            </Grid>
+                                        </Grid>
+
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="BackgroundHover" Property="Opacity" Value="1" />
+                                            </Trigger>
+                                            <Trigger Property="IsFocused" Value="True">
+                                                <Setter TargetName="BackgroundHover" Property="Opacity" Value="1" />
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="BackgroundHover" Property="Opacity" Value="1" />
+                                                <Setter TargetName="BackgroundHover" Property="Fill" Value="{DynamicResource ListSelected}" />
+                                            </Trigger>
+                                            <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                                                <Setter TargetName="background" Property="Opacity" Value="0" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <MultiTrigger>
+                                    <MultiTrigger.Conditions>
+                                        <Condition Property="IsSelected" Value="True" />
+                                        <Condition Property="IsFocused" Value="False" />
+                                    </MultiTrigger.Conditions>
+                                    <Setter Property="Background" Value="{StaticResource LadderItemGradientHover}" />
+                                </MultiTrigger>
+                            </Style.Triggers>
+
+                        </Style>
+                    </ListView.ItemContainerStyle>
+
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid
+                                x:Name="ladderGrid"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                core:AthensNavigation.OpenContextMenuAccept="True"
+                                Columns="1"
+                                Focusable="False"
+                                IsItemsHost="True" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+
+                    <core:AthensHotkeyInput.VerticalScrollPrompts>
+                        <controls:ButtonPromptDataList>
+                            <!--  Gampad  -->
+                            <controls:AthensPromptDataReference
+                                DataReference="{StaticResource MedianPopupVerticalScrollGamepad}"
+                                ShouldDisplayOverride="{Binding IsKeyboardFocusWithin, ElementName=ResultsList}" />
+                            <!--  Keyboard  -->
+                            <controls:AthensPromptDataReference
+                                DataReference="{StaticResource MedianPopupVerticalScrollUp}"
+                                ShouldDisplayOverride="{Binding IsKeyboardFocusWithin, ElementName=ResultsList}" />
+                            <controls:AthensPromptDataReference
+                                DataReference="{StaticResource MedianPopupVerticalScrollDown}"
+                                ShouldDisplayOverride="{Binding IsKeyboardFocusWithin, ElementName=ResultsList}" />
+                        </controls:ButtonPromptDataList>
+                    </core:AthensHotkeyInput.VerticalScrollPrompts>
+
+                </ListView>
+
+            </Grid>
+
+            <!--  Current User Placement  -->
+            <Grid Grid.Row="3">
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                <ContentPresenter
+                    Margin="3"
+                    HorizontalAlignment="Stretch"
+                    Content="{Binding CurrentLadder.UserPlacement}">
+                    <ContentPresenter.Resources>
+                        <DataTemplate DataType="{x:Type metagame:AthensLadderEntry}">
+                            <Grid Margin="0,0,30,0">
+                                <Grid.Resources>
+                                    <Style
+                                        BasedOn="{StaticResource RegularTextBlockStyleXtraLarge}"
+                                        TargetType="TextBlock">
+                                        <Setter Property="Margin" Value="5" />
+                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                        <Setter Property="HorizontalAlignment" Value="Center" />
+                                        <Setter Property="TextAlignment" Value="Center" />
+                                        <Setter Property="Width" Value="Auto" />
+                                    </Style>
+                                </Grid.Resources>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="200" />
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="120" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock
+                                    Grid.Column="0"
+                                    Foreground="White"
+                                    Text="{Binding Ranking}"
+                                    ToolTipService.ShowDuration="999999999"
+                                    ToolTip="{Binding RankingMouseover}" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    Foreground="White"
+                                    Style="{StaticResource RegularTextBlockStyleMedium}"
+                                    Text="{Binding User.Alias}" />
+                                <TextBlock
+                                    Grid.Column="2"
+                                    Foreground="White"
+                                    Style="{StaticResource RegularTextBlockStyleMedium}"
+                                    Text="{Binding Rating}" />
+                                
+                                <TextBlock
+                                    Grid.Column="3"
+                                    Foreground="White"
+                                    Style="{StaticResource RegularTextBlockStyleMedium}"
+                                    Text="{Binding Wins}" />
+                                <TextBlock
+                                    Grid.Column="4"
+                                    Foreground="White"
+                                    Style="{StaticResource RegularTextBlockStyleMedium}"
+                                    Text="{Binding Losses}" />
+                            </Grid>
+                        </DataTemplate>
+
+                        <DataTemplate DataType="{x:Type sys:String}">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource RegularTextBlockStyleXtraLarge2}"
+                                Text="{Binding}" />
+                        </DataTemplate>
+                        <DataTemplate DataType="{x:Type core:AthensString}">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource RegularTextBlockStyleXtraLarge2}"
+                                Text="{Binding TextValue}" />
+                        </DataTemplate>
+                    </ContentPresenter.Resources>
+                </ContentPresenter>
+            </Grid>
+
+            <!--  Nav Buttons  -->
+            <Grid
+                Grid.Row="4"
+                Visibility="{Binding NavBarVisible}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition MinWidth="100" />
+                    <ColumnDefinition MinWidth="40" />
+                    <ColumnDefinition MinWidth="100" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <ContentPresenter
+                    Grid.Column="0"
+                    Grid.ColumnSpan="10"
+                    ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                <!--  Previous pages  -->
+                <StackPanel
+                    Grid.Column="1"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+                    <controls:AthensButtonPrompt UseLargeIcons="True">
+                        <controls:AthensKeyMappingData
+                            InputCommand="uiLeaderboardsFirstPage()"
+                            InputContext="leaderboardPopup" />
+                    </controls:AthensButtonPrompt>
+                    <controls:AthensButtonPrompt UseLargeIcons="True">
+                        <controls:AthensKeyMappingData
+                            InputCommand="uiLeaderboardsPreviousPage()"
+                            InputContext="leaderboardPopup" />
+                    </controls:AthensButtonPrompt>
+                    <Button
+                        x:Name="PageStart"
+                        Width="30"
+                        Height="30"
+                        Command="{Binding NavFirstCmd}"
+                        Style="{StaticResource DoubleArrowLeftButton}"
+                        Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}" />
+                    <Button
+                        x:Name="PageBackwards"
+                        Width="30"
+                        Height="30"
+                        Command="{Binding NavPrevCmd}"
+                        Style="{StaticResource ArrowLeftButton}"
+                        Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}" />
+                </StackPanel>
+                <!--  Selected page  -->
+                <StackPanel
+                    Grid.Column="2"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+                    <TextBlock
+                        FontWeight="Bold"
+                        Style="{StaticResource RegularTextBlockStyleXtraLarge2}"
+                        Text="{Binding CurrentLadder.CurrentPage}"
+                        TextDecorations="Underline" />
+                </StackPanel>
+                <StackPanel
+                    Grid.Column="3"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+                    <Button
+                        x:Name="PageForwards"
+                        Width="30"
+                        Height="30"
+                        Command="{Binding NavNextCmd}"
+                        Style="{StaticResource ArrowRightButton}"
+                        Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}" />
+                    <Button
+                        x:Name="PageEnd"
+                        Width="30"
+                        Height="30"
+                        Command="{Binding NavLastCmd}"
+                        Style="{StaticResource DoubleArrowRightButton}"
+                        Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}" />
+                    <controls:AthensButtonPrompt UseLargeIcons="True">
+                        <controls:AthensKeyMappingData
+                            InputCommand="uiLeaderboardsNextPage()"
+                            InputContext="leaderboardPopup" />
+                    </controls:AthensButtonPrompt>
+                    <controls:AthensButtonPrompt UseLargeIcons="True">
+                        <controls:AthensKeyMappingData
+                            InputCommand="uiLeaderboardsLastPage()"
+                            InputContext="leaderboardPopup" />
+                    </controls:AthensButtonPrompt>
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!--  Loading State  -->
+        <Grid
+            Grid.Row="0"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Visibility="{Binding LoadingVisible}">
+            <ProgressBar
+                Width="50"
+                Height="50"
+                Style="{StaticResource LoadingSpinner}" />
+        </Grid>
+    </Grid>
+
+</Page>

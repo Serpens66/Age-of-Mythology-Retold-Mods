@@ -1,0 +1,1008 @@
+﻿<controls:AthensTrackedPage
+    x:Class="athenswpf.Content.Pregame.MainMenuPageBeta"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:athenswpf.Content.Pregame"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:metagame="clr-namespace:CoreUI.Metagame"
+    Title="MainMenuPageBeta"
+    core:AthensAccessibility.NarrationType="Menu"
+    d:DesignHeight="1080"
+    d:DesignWidth="1920"
+    mc:Ignorable="d"
+    core:AthensHotkeyInput.DisplayPrompts="True">
+    <Page.DataContext>
+        <local:AthensMainMenuViewModel />
+    </Page.DataContext>
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <!--  Navigation Bar Title animation style  -->
+            <Style
+                x:Key="NavigationBarAnimations"
+                TargetType="{x:Type FrameworkElement}">
+
+                <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+
+                <Setter Property="RenderTransform">
+                    <Setter.Value>
+                        <TranslateTransform />
+                    </Setter.Value>
+                </Setter>
+
+                <Style.Triggers>
+
+                    <!--  Right  -->
+                    <DataTrigger
+                        Binding="{Binding PageDirection, Converter={StaticResource EnumToString}}"
+                        Value="In">
+                        <DataTrigger.EnterActions>
+                            <BeginStoryboard x:Name="StorybardRight">
+                                <Storyboard>
+                                    <DoubleAnimation
+                                        EasingFunction="{StaticResource SineEaseOut}"
+                                        Storyboard.TargetProperty="(RenderTransform).(TranslateTransform.X)"
+                                        From="50"
+                                        To="0"
+                                        Duration="0:00:00.300" />
+                                    <DoubleAnimation
+                                        EasingFunction="{StaticResource SineEaseOut}"
+                                        Storyboard.TargetProperty="Opacity"
+                                        From="0"
+                                        To="1"
+                                        Duration="0:00:00.200" />
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </DataTrigger.EnterActions>
+                        <DataTrigger.ExitActions>
+                            <StopStoryboard BeginStoryboardName="StorybardRight" />
+                        </DataTrigger.ExitActions>
+                    </DataTrigger>
+
+                    <!--  Left  -->
+                    <DataTrigger
+                        Binding="{Binding PageDirection, Converter={StaticResource EnumToString}}"
+                        Value="Out">
+                        <DataTrigger.EnterActions>
+                            <BeginStoryboard x:Name="StorybardLeft">
+                                <Storyboard>
+                                    <DoubleAnimation
+                                        EasingFunction="{StaticResource SineEaseOut}"
+                                        Storyboard.TargetProperty="(RenderTransform).(TranslateTransform.X)"
+                                        From="-50"
+                                        To="0"
+                                        Duration="0:00:00.300" />
+                                    <DoubleAnimation
+                                        EasingFunction="{StaticResource SineEaseOut}"
+                                        Storyboard.TargetProperty="Opacity"
+                                        From="0"
+                                        To="1"
+                                        Duration="0:00:00.200" />
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </DataTrigger.EnterActions>
+                        <DataTrigger.ExitActions>
+                            <StopStoryboard BeginStoryboardName="StorybardLeft" />
+                        </DataTrigger.ExitActions>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style
+                x:Key="GridHiddenForFullScreenPages"
+                TargetType="{x:Type Grid}">
+                <Style.Triggers>
+                    <DataTrigger
+                        Binding="{Binding CurrentPageContent.IsFullScreen, FallbackValue=False}"
+                        Value="True">
+                        <Setter Property="IsEnabled" Value="False" />
+                        <Setter Property="IsHitTestVisible" Value="False" />
+                        <DataTrigger.EnterActions>
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation
+                                        Storyboard.TargetProperty="Opacity"
+                                        To="0"
+                                        Duration="0:00:00.250" />
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </DataTrigger.EnterActions>
+                        <DataTrigger.ExitActions>
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation
+                                        Storyboard.TargetProperty="Opacity"
+                                        To="1"
+                                        Duration="0:00:00.250" />
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </DataTrigger.ExitActions>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Grid FlowDirection="{Binding Path=(core:LanguageConfiguration.Configuration).FlowDirection}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="118" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="66" />
+        </Grid.RowDefinitions>
+
+        <ContentControl
+            Grid.RowSpan="3"
+            Focusable="False"
+            IsEnabled="{Binding CurrentPageViewModel.ShowBackgroundScene}"
+            IsHitTestVisible="False"
+            Template="{StaticResource CloudsEffect}" />
+
+        <Grid Grid.RowSpan="3">
+            <ContentPresenter Content="{Binding CurrentBackground}" />
+
+            <Grid.Style>
+                <Style TargetType="{x:Type Grid}">
+                    <Style.Triggers>
+                        <DataTrigger
+                            Binding="{Binding HasBackground}"
+                            Value="True">
+
+                            <!--  New page has a background  -->
+                            <DataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation
+                                            EasingFunction="{StaticResource SineEaseOut}"
+                                            Storyboard.TargetProperty="Opacity"
+                                            From="0"
+                                            To="1"
+                                            Duration="00:00:00.100" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.EnterActions>
+
+                            <!--  New page does not have a background  -->
+                            <DataTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation
+                                            EasingFunction="{StaticResource SineEaseIn}"
+                                            Storyboard.TargetProperty="Opacity"
+                                            From="1"
+                                            To="0"
+                                            Duration="00:00:00.250" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.ExitActions>
+                        </DataTrigger>
+
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+        </Grid>
+
+        <!--  Focus Routers  -->
+        <!--  Give dropdowns priority, then social/notifications sidebars, then minimised MP lobby/chat  -->
+        <!-- Route From Main Content into sidebars -->
+        <core:FocusRerouter FocusFrom="{Binding ElementName=MainContentGrid}">
+            <core:FocusRoute 
+                Target="{Binding ElementName=SocialsSidebar}"
+                ShouldRouteFocus="{Binding SocialBarExpanded, Source={x:Static local:AthensMainMenuState.SidebarState}}"/>
+            <core:FocusRoute
+                Target="{Binding ElementName=NotificationsSidebar}"
+                ShouldRouteFocus="{Binding NotificationBarExpanded, Source={x:Static local:AthensMainMenuState.SidebarState}}"/>
+            <core:FocusRoute 
+                Target="{Binding Content, ElementName=MinimisedLobby}"
+                ShouldRouteFocus="{Binding MinimisedLobbyExpanded, Source={x:Static local:AthensMainMenuState.ChatBrowserState}}"/>
+            <core:FocusRoute 
+                Target="{Binding Content, ElementName=ChatBrowser}"
+                ShouldRouteFocus="{Binding ChatBrowserExpanded, Source={x:Static local:AthensMainMenuState.ChatBrowserState}}"/>
+        </core:FocusRerouter>
+        <!-- Route from Socials into chat -->
+        <core:FocusRerouter FocusFrom="{Binding ElementName=SocialsSidebar}">
+            <core:FocusRoute
+                Target="{Binding Content, ElementName=ChatBrowser}"
+                ShouldRouteFocus="{Binding ChatBrowserExpanded, Source={x:Static local:AthensMainMenuState.ChatBrowserState}}"/>
+        </core:FocusRerouter>
+        <!-- Route from notifications into chat/minimised lobby -->
+        <core:FocusRerouter FocusFrom="{Binding ElementName=NotificationsSidebar}">
+            <core:FocusRoute
+                Target="{Binding Content, ElementName=ChatBrowser}"
+                ShouldRouteFocus="{Binding ChatBrowserExpanded, Source={x:Static local:AthensMainMenuState.ChatBrowserState}}"/>
+        </core:FocusRerouter>
+        <!-- Route from chat into minimised lobby -->
+        <core:FocusRerouter FocusFrom="{Binding Content, ElementName=ChatBrowser}">
+            <core:FocusRoute 
+                Target="{Binding Content, ElementName=MinimisedLobby}"
+                ShouldRouteFocus="{Binding MinimisedLobbyExpanded, Source={x:Static local:AthensMainMenuState.ChatBrowserState}}"/>
+        </core:FocusRerouter>
+
+        <!--  Main Frame Content  -->
+        <Grid
+            x:Name="MainContentGrid"
+            Margin="0,-15,0,0">
+
+            <Grid.Style>
+                <Style TargetType="{x:Type Grid}">
+                    <Style.Triggers>
+                        <DataTrigger
+                            Binding="{Binding CurrentPageContent.IsFullScreen, FallbackValue=False}"
+                            Value="True">
+                            <Setter Property="Grid.Row" Value="0" />
+                            <Setter Property="Grid.RowSpan" Value="3" />
+                        </DataTrigger>
+                        <DataTrigger
+                            Binding="{Binding CurrentPageContent.IsFullScreen, FallbackValue=False}"
+                            Value="False">
+                            <Setter Property="Grid.Row" Value="1" />
+                            <Setter Property="Grid.RowSpan" Value="1" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!--  Reserves space for the sidebars if requested  -->
+            <Grid
+                Grid.Column="1"
+                Visibility="{Binding Path=(local:AthensMainMenuState.SidebarState).ReserveSidebarSpace, Converter={StaticResource BoolToVisibility}}">
+
+                <Grid
+                    Width="{Binding Width, ElementName=SocialsSidebar}"
+                    Visibility="{Binding Path=(local:AthensMainMenuState.SidebarState).SocialBarExpanded, Converter={StaticResource BoolToVisibility}}" />
+
+                <Grid
+                    Width="{Binding Width, ElementName=NotificationsSidebar}"
+                    Visibility="{Binding Path=(local:AthensMainMenuState.SidebarState).NotificationBarExpanded, Converter={StaticResource BoolToVisibility}}" />
+            </Grid>
+
+            <Frame
+                Name="MainMenuContentFrame"
+                Grid.Column="0"
+                core:GenericCommands.Complete="{Binding OnPageTransitionComplete}"
+                ClipToBounds="False"
+                Content="{Binding CurrentPageContent}"
+                Focusable="False"
+                NavigationUIVisibility="Hidden"
+                Style="{StaticResource NavigationAnimations}" />
+
+        </Grid>
+
+        <!-- Shade main content when external sidebars are opened in gamepad/keyboard only mode -->
+        <Rectangle 
+            Grid.Row="0"
+            Grid.RowSpan="3">
+            <Rectangle.Style>
+                <Style
+                    TargetType="{x:Type Rectangle}"
+                    BasedOn="{StaticResource ShadeRegionOnNotFocusWithin}">
+                    <Style.Triggers>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding LastInputType, Source={x:Static core:AthensInput.Current}, Converter={StaticResource EnumToBool}, ConverterParameter=Mouse}" Value="False"/>
+                                <Condition Value="True">
+                                    <Condition.Binding>
+                                        <MultiBinding Converter="{StaticResource BooleanOrConverter}">
+                                            <Binding Path="IsAnySidebarOpened" Source="{x:Static local:AthensMainMenuState.SidebarState}"/>
+                                            <Binding Path="ChatBrowserExpanded" Source="{x:Static local:AthensMainMenuState.ChatBrowserState}"/>
+                                        </MultiBinding>
+                                    </Condition.Binding>
+                                </Condition>
+                            </MultiDataTrigger.Conditions>
+                            <MultiDataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation
+                                            Storyboard.TargetProperty="Opacity"
+                                            To="0.6"
+                                            Duration="00:00:00.300"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiDataTrigger.EnterActions>
+                            <MultiDataTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation
+                                            Storyboard.TargetProperty="Opacity"
+                                            To="0.0"
+                                            Duration="00:00:00.100"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiDataTrigger.ExitActions>
+                        </MultiDataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Rectangle.Style>
+        </Rectangle>
+
+        <!--  Socials Panel  -->
+        <Frame
+            x:Name="SocialsSidebar"
+            Grid.Row="0"
+            Grid.RowSpan="3"
+            Width="460"
+            HorizontalAlignment="Right"
+            Focusable="False"
+            Source="pack://application:,,,/Content/Pregame/SocialSidebar.xaml" />
+
+        <!--  Notifications panel  -->
+        <Frame
+            x:Name="NotificationsSidebar"
+            Grid.Row="0"
+            Grid.RowSpan="3"
+            Width="460"
+            HorizontalAlignment="Right"
+            Focusable="False"
+            Source="pack://application:,,,/Content/Pregame/NotificationsSidebar.xaml" />
+
+        <!-- Shade sidebars when chat is opened in gamepad/keyboard only mode -->
+        <Rectangle 
+            Grid.Row="0"
+            Grid.RowSpan="3"
+            HorizontalAlignment="Right"
+            Width="460">
+            <Rectangle.Style>
+                <Style
+                    TargetType="{x:Type Rectangle}"
+                    BasedOn="{StaticResource ShadeRegionOnNotFocusWithin}">
+                    <Style.Triggers>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding LastInputType, Source={x:Static core:AthensInput.Current}, Converter={StaticResource EnumToBool}, ConverterParameter=Mouse}" Value="False"/>
+                                <Condition Value="True">
+                                    <Condition.Binding>
+                                        <MultiBinding Converter="{StaticResource BooleanAndConverter}">
+                                            <Binding Path="IsAnySidebarOpened" Source="{x:Static local:AthensMainMenuState.SidebarState}"/>
+                                            <Binding Path="ChatBrowserExpanded" Source="{x:Static local:AthensMainMenuState.ChatBrowserState}"/>
+                                        </MultiBinding>
+                                    </Condition.Binding>
+                                </Condition>
+                            </MultiDataTrigger.Conditions>
+                            <MultiDataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation
+                                            Storyboard.TargetProperty="Opacity"
+                                            To="0.6"
+                                            Duration="00:00:00.300"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiDataTrigger.EnterActions>
+                            <MultiDataTrigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation
+                                            Storyboard.TargetProperty="Opacity"
+                                            To="0.0"
+                                            Duration="00:00:00.100"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </MultiDataTrigger.ExitActions>
+                        </MultiDataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Rectangle.Style>
+        </Rectangle>
+
+        <!--  TopBar  -->
+        <Grid
+            Grid.Row="0"
+            Width="1920"
+            HorizontalAlignment="Center"
+            Style="{StaticResource GridHiddenForFullScreenPages}">
+
+            <!--  Top Bar Features  -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!--  Background  -->
+                <Rectangle
+                    Grid.Column="0"
+                    Grid.ColumnSpan="3"
+                    Margin="7,-2,7,4"
+                    Fill="{DynamicResource MainMenu_HeaderPanel}"
+                    Opacity="1" />
+
+                <Rectangle
+                    Grid.Column="0"
+                    Grid.ColumnSpan="3"
+                    Margin="32,0,32,26"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Fill="{DynamicResource MainMenu_HeaderStars}" />
+
+                <StackPanel
+                    Grid.Column="1"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+
+                    <StackPanel.Style>
+                        <Style TargetType="{x:Type StackPanel}">
+                            <Style.Triggers>
+                                <!--  Hide the tab bar if the current tab is 'none' as it means we've navigated away from here.  -->
+                                <DataTrigger
+                                    Binding="{Binding CurrentTab, Converter={StaticResource EnumToBool}, ConverterParameter=None}"
+                                    Value="True">
+                                    <Setter Property="IsHitTestVisible" Value="False" />
+                                    <Setter Property="IsEnabled" Value="False" />
+                                    <DataTrigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    EasingFunction="{StaticResource SineEaseIn}"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    To="0"
+                                                    Duration="0:00:00.250" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.EnterActions>
+                                    <DataTrigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    EasingFunction="{StaticResource SineEaseIn}"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    To="1"
+                                                    Duration="0:00:00.250" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.ExitActions>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+
+                    <Rectangle
+                        Width="540"
+                        Height="80"
+                        Margin="30,0,0,20"
+                        HorizontalAlignment="Left"
+                        core:AthensAccessibility.NarrationText="{core:LocString LocStringID=STR_LOGO_NARRATION}"
+                        Fill="{DynamicResource MainMenuNavigation_Logo}" />
+
+                    <controls:AthensButtonPrompt
+                        Margin="0,10,0,0"
+                        VerticalAlignment="Top">
+                        <controls:AthensHotkeyData
+                            HotkeyGroup="Main Menu Hotkeys"
+                            HotkeyName="Previous Tab" />
+                    </controls:AthensButtonPrompt>
+
+                    <ToggleButton
+                        x:Name="PlayTabButton"
+                        Focusable="False"
+                        IsChecked="{Binding CurrentTab, Converter={StaticResource EnumToBool}, ConverterParameter=Play}"
+                        Style="{StaticResource GlobalNavButton}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_PLAY_TOOLTIP}">
+                        <!--  Accessed via hotkey  -->
+                        <TextBlock
+                            Style="{StaticResource TopbarButtonText}"
+                            Text="{core:LocString STR_SW_CAPS_PLAY}" />
+                    </ToggleButton>
+
+                    <ToggleButton
+                        x:Name="GodsTabButton"
+                        Focusable="False"
+                        IsChecked="{Binding CurrentTab, Converter={StaticResource EnumToBool}, ConverterParameter=Gods}"
+                        Style="{StaticResource GlobalNavButton}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_TECHTREE_TOOLTOP}">
+                        <!--  Accessed via hotkey  -->
+                        <TextBlock
+                            Style="{StaticResource TopbarButtonText}"
+                            Text="{core:LocString STR_TECHTREE_SHORT}" />
+                    </ToggleButton>
+
+                    <ToggleButton
+                        x:Name="CompendiumTabButton"
+                        Focusable="False"
+                        IsChecked="{Binding CurrentTab, Converter={StaticResource EnumToBool}, ConverterParameter=Compendium}"
+                        Style="{StaticResource GlobalNavButton}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_TREASURY_TOOLTIP}">
+                        <!--  Accessed via hotkey  -->
+                        <TextBlock
+                            Style="{StaticResource TopbarButtonText}"
+                            Text="{core:LocString STR_SW_CAPS_TREASURY}" />
+                    </ToggleButton>
+
+                    <!--  Mods are hidden on Xbox, until official mods are implemeted  -->
+                    <ToggleButton
+                        x:Name="ModsTabButton"
+                        Focusable="False"
+                        IsChecked="{Binding CurrentTab, Converter={StaticResource EnumToBool}, ConverterParameter=Mods}"
+                        IsEnabled="False"
+                        Style="{StaticResource GlobalNavButton}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_MODS_TOOLTIP}"
+                        Visibility="Collapsed"> 
+                        <!--  Accessed via hotkey  -->
+                        <!--  Block Entry to mod screens when MP is active  -->
+                        <TextBlock
+                            Style="{StaticResource TopbarButtonText}"
+                            Text="{core:LocString STR_SW_CAPS_MODS}" />
+                    </ToggleButton>
+
+                    <controls:AthensButtonPrompt
+                        Margin="0,10,0,0"
+                        VerticalAlignment="Top">
+                        <controls:AthensHotkeyData
+                            HotkeyGroup="Main Menu Hotkeys"
+                            HotkeyName="Next Tab" />
+                    </controls:AthensButtonPrompt>
+
+                </StackPanel>
+
+                <Grid
+                    Grid.Column="1"
+                    Margin="50,0,50,20"
+                    VerticalAlignment="Center"
+                    Opacity="0">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1100" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.Style>
+                        <Style TargetType="{x:Type Grid}">
+                            <Style.Triggers>
+                                <!--  Show the title bar if the current tab is 'none'  -->
+                                <DataTrigger
+                                    Binding="{Binding CurrentTab, Converter={StaticResource EnumToBool}, ConverterParameter=None}"
+                                    Value="True">
+                                    <Setter Property="IsHitTestVisible" Value="True" />
+                                    <Setter Property="IsEnabled" Value="True" />
+                                    <DataTrigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    EasingFunction="{StaticResource SineEaseIn}"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    To="1"
+                                                    Duration="0:00:00.250" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.EnterActions>
+                                    <DataTrigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    EasingFunction="{StaticResource SineEaseIn}"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    To="0"
+                                                    Duration="0:00:00.250" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.ExitActions>
+                                </DataTrigger>
+                                <DataTrigger
+                                    Binding="{Binding CurrentTab, Converter={StaticResource EnumToBool}, ConverterParameter=None}"
+                                    Value="False">
+                                    <Setter Property="IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button
+                            x:Name="BackButton"
+                            Width="64"
+                            Height="64"
+                            core:AthensAccessibility.NarrationText="{core:LocString STR_SW_BACK}"
+                            Background="{DynamicResource ArrowButtonL}"
+                            Command="{Binding OnBackClick}"
+                            Focusable="False"
+                            Foreground="{DynamicResource ArrowButtonLHover}"
+                            Style="{StaticResource FillButton}" 
+                            IsEnabled="{Binding CurrentPageViewModel.CanUserLeavePage}"/>
+
+                        <Rectangle
+                            Width="2"
+                            Height="55"
+                            Margin="5,0,0,0"
+                            Fill="{StaticResource DividerGradientVertical}" />
+                        <!--  Accessed via hotkey  -->
+
+                        <StackPanel
+                            Orientation="Horizontal"
+                            Style="{StaticResource NavigationBarAnimations}">
+
+                            <TextBlock
+                                Width="1000"
+                                Margin="15,0,0,0"
+                                Style="{StaticResource OverlayTitleLarge}"
+                                Text="{Binding CurrentPageContent.Title, FallbackValue=Unknown}"
+                                TextTrimming="CharacterEllipsis"
+                                TextWrapping="NoWrap" />
+
+                        </StackPanel>
+                    </StackPanel>
+
+                    <ContentPresenter
+                        Grid.Column="1"
+                        Content="{Binding CurrentHeader}" />
+
+                </Grid>
+            </Grid>
+
+            <!--  Config Buttons  -->
+            <StackPanel
+                Margin="0,0,64,18"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+
+                <Grid
+                    Margin="0,0,20,0">
+                    <TextBlock
+                        MaxWidth="240"
+                        Foreground="White"
+                        Style="{StaticResource OverlayTitleLarge}"
+                        Text="Beta"
+                        TextTrimming="CharacterEllipsis"
+                        TextWrapping="NoWrap" />
+                </Grid>
+                
+                <!--  Social  -->
+                <Grid Margin="0,0,12,0">
+                    <controls:GraphicToggleButton
+                        x:Name="SocialButtonClick"
+                        Height="48"
+                        CheckedBrush="{DynamicResource PanelPlayerNameplate_Selected}"
+                        Focusable="False"
+                        HoverBrush="{DynamicResource PanelPlayerNameplate_Hovered}"
+                        IsChecked="{Binding Path=(local:AthensMainMenuState.DropdownMenuState).SocialMenuExpanded, Mode=TwoWay}"
+                        NormalBrush="{DynamicResource PanelPlayerNameplate_Normal}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString LocStringID=STR_SOCIAL_TOOLTIP}">
+                        <!--  Accessed via Hotkey  -->
+                        <StackPanel
+                            Margin="0,0,48,0"
+                            Orientation="Horizontal">
+                            <ContentPresenter
+                                x:Name="Client_ProfileIcon"
+                                Width="38"
+                                Height="38"
+                                Margin="5,0,0,0"
+                                VerticalAlignment="Center"
+                                Content="{Binding LocalUser, Source={x:Static metagame:AthensSocialDataCache.Current}}"
+                                ContentTemplate="{StaticResource ProfileAvatarNameplateTemplate}" />
+                            <StackPanel
+                                Margin="5,0,0,2"
+                                VerticalAlignment="Center">
+                                <TextBlock
+                                    MaxWidth="240"
+                                    Foreground="White"
+                                    Style="{StaticResource UsernameInfoTextSmall}"
+                                    Text="{Binding LocalUser.Alias, Source={x:Static metagame:AthensSocialDataCache.Current}}"
+                                    TextTrimming="CharacterEllipsis"
+                                    TextWrapping="NoWrap" />
+                            </StackPanel>
+                        </StackPanel>
+                    </controls:GraphicToggleButton>
+                    <controls:AthensCallToAction
+                        Margin="0,0,0,0"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        IsEnabled="{Binding HasTopSocialCallToAction}" />
+                    <controls:AthensButtonPrompt
+                        Margin="-20,0,-20,-36"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Bottom">
+                        <controls:AthensHotkeyData
+                            HotkeyGroup="Main Menu Hotkeys"
+                            HotkeyName="Toggle Social Dropdown" 
+                            ShouldDisplayOverride="{Binding Path=(local:AthensMainMenuState.DropdownMenuState).SocialMenuExpanded, Converter={StaticResource BoolInversion}}"/>
+                    </controls:AthensButtonPrompt>
+                </Grid>
+
+                <Grid Margin="10,0,0,0">
+                    <!--  Hamburger  -->
+                    <controls:GraphicToggleButton
+                        x:Name="HamburgerButtonClick"
+                        Width="42"
+                        Height="42"
+                        CheckedBrush="{DynamicResource MainMenuNavigation_IconHamburger_On}"
+                        Focusable="False"
+                        HoverBrush="{DynamicResource MainMenuNavigation_IconHamburger_On}"
+                        IsChecked="{Binding Path=(local:AthensMainMenuState.DropdownMenuState).HamburgerMenuExpanded, Mode=TwoWay}"
+                        NormalBrush="{DynamicResource MainMenuNavigation_IconHamburger}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString LocStringID=STR_HAMBURGER_TOOLTIP}" />
+                    <!--  Accessed via hotkey  -->
+                    <controls:AthensButtonPrompt
+                        Margin="-20,0,-20,-36"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Bottom">
+                        <controls:AthensHotkeyData
+                            HotkeyGroup="Main Menu Hotkeys"
+                            HotkeyName="Toggle Menu Dropdown" 
+                            ShouldDisplayOverride="{Binding Path=(local:AthensMainMenuState.DropdownMenuState).HamburgerMenuExpanded, Converter={StaticResource BoolInversion}}"/>
+                    </controls:AthensButtonPrompt>
+                </Grid>
+            </StackPanel>
+        </Grid>
+
+        <!--  Hamburger Dropdown Menu  -->
+        <Popup
+            core:AthensNavigation.PopupFocusOnOpen="True"
+            IsOpen="{Binding Path=(local:AthensMainMenuState.DropdownMenuState).HamburgerMenuExpanded, Mode=TwoWay}"
+            PlacementTarget="{Binding ElementName=HamburgerButtonClick}"
+            PopupAnimation="Slide"
+            StaysOpen="False">
+            <Border
+                x:Name="HamburgerContextMenu"
+                Width="auto"
+                Height="auto"
+                VerticalAlignment="Top"
+                Background="#161F22">
+                <Border
+                    x:Name="HamburgerContextMenuInternal"
+                    Margin="1"
+                    Background="Transparent"
+                    BorderThickness="2">
+                    <Border.BorderBrush>
+                        <SolidColorBrush
+                            Opacity="0.25"
+                            Color="White" />
+                    </Border.BorderBrush>
+                    <StackPanel
+                        Margin="10"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top">
+                        <Button
+                            x:Name="SettingsButtonClick"
+                            Command="{Binding SettingsButtonClick}"
+                            Content="{core:LocString LocStringID=STR_SW_SETTINGS}"
+                            Style="{StaticResource ContextualButtons}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_SETTINGS_TOOLTIP}" />
+                        <Button
+                            x:Name="BenchmarkButtonClick"
+                            Command="{Binding BenchmarkButtonClick}"
+                            Content="{core:LocString LocStringID=STR_BENCHMARK}"
+                            Style="{StaticResource ContextualButtons}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_BENCHMARK_TOOLTIP}" 
+                            Visibility="{Binding PlatformFamily, Source={x:Static core:AthensInput.Current}, Converter={StaticResource EnumToVisibility}, ConverterParameter=Desktop}" />
+                        <!--  Hidden on non-desktop platforms  -->
+                        <Button
+                            x:Name="EditorButtonClick"
+                            Command="{Binding EditorButtonClick}"
+                            Content="{core:LocString LocStringID=STR_SW_CAPS_EDITOR}"
+                            IsEnabled="False"
+                            Style="{StaticResource ContextualButtons}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_EDITOR_TOOLTIP}"
+                            Visibility="{Binding PlatformFamily, Source={x:Static core:AthensInput.Current}, Converter={StaticResource EnumToVisibility}, ConverterParameter=Desktop}" />
+                        <!--  Hidden on non-desktop platforms  -->
+                        <Button
+                            x:Name="QuitButtonClick"
+                            Command="{Binding CloseButtonClick}"
+                            Content="{core:LocString LocStringID=STR_SW_CAPS_QUIT}"
+                            Style="{StaticResource ContextualButtons}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_EXIT_TOOLTIP}"
+                            Visibility="{Binding PlatformFamily, Source={x:Static core:AthensInput.Current}, Converter={StaticResource EnumToVisibility}, ConverterParameter=Desktop}" />
+                    </StackPanel>
+                </Border>
+            </Border>
+        </Popup>
+
+        <!--  Socials Dropdown Menu  -->
+        <Popup
+            core:AthensNavigation.PopupFocusOnOpen="True"
+            IsOpen="{Binding Path=(local:AthensMainMenuState.DropdownMenuState).SocialMenuExpanded, Mode=TwoWay}"
+            PlacementTarget="{Binding ElementName=SocialButtonClick}"
+            PopupAnimation="Slide"
+            StaysOpen="False">
+            <Border
+                x:Name="SocialContextMenu"
+                Width="auto"
+                Height="auto"
+                VerticalAlignment="Top"
+                Background="#161F22">
+                <Border
+                    x:Name="SocialContextMenuInternal"
+                    Margin="1"
+                    Background="Transparent"
+                    BorderThickness="2">
+                    <Border.BorderBrush>
+                        <SolidColorBrush
+                            Opacity="0.25"
+                            Color="White" />
+                    </Border.BorderBrush>
+
+                    <StackPanel
+                        Margin="4,10,10,10"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top">
+
+                        <Button
+                            x:Name="XboxSignInButtonClick"
+                            Command="{Binding XboxLogin.SignInCommand, Source={x:Static metagame:AthensSocialDataCache.Current}}"
+                            IsEnabled="{Binding IsOnlineAndLoggedIn, Source={x:Static metagame:AthensConnectivityCache.Current}}"
+                            Style="{StaticResource ContextualButtons}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_SIGNIN_TOOLTIP}"
+                            Visibility="{Binding XboxLogin.ShowMenuItem, Source={x:Static metagame:AthensSocialDataCache.Current}, Converter={StaticResource BoolToVisibility}}">
+                            <controls:AthensCallToAction
+                                Content="{Binding XboxLogin.StatusString, Source={x:Static metagame:AthensSocialDataCache.Current}}"
+                                IsEnabled="False" />
+                        </Button>
+
+                        <Button
+                            x:Name="ProfileButtonClick"
+                            Command="{Binding LocalUser.ViewProfile, Source={x:Static metagame:AthensSocialDataCache.Current}}"
+                            Style="{StaticResource ContextualButtons}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_PLAYER_PROFILE_TOOLTIP}">
+                            <controls:AthensCallToAction
+                                Content="{core:LocString LocStringID=STR_SW_CAPS_PROFILE}"
+                                IsEnabled="False" />
+                        </Button>
+
+                        <!--  Social button needs hooking up  -->
+                        <Button
+                            x:Name="SocialBarButtonClick"
+                            Command="{Binding SocialExpandClick}"
+                            Style="{StaticResource ContextualButtons}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_SW_CAPS_SOCIALS_TOOLTIP}">
+                            <controls:AthensCallToAction
+                                Content="{core:LocString LocStringID=STR_SW_CAPS_SOCIALS}"
+                                IsEnabled="{Binding HasSocialCallToAction}" />
+                        </Button>
+
+                        <Button
+                            x:Name="ChatButtonClick"
+                            Command="{Binding ChatExpandClick}"
+                            Style="{StaticResource ContextualButtons}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_SW_CAPS_CHAT_TOOLTIP}">
+                            <controls:AthensCallToAction
+                                Content="{core:LocString LocStringID=STR_SW_CAPS_CHAT}"
+                                Intensity="High"
+                                IsEnabled="{Binding Content.DataContext.UnreadMessageCount, ElementName=ChatBrowser, Converter={StaticResource NumberThreshold}, ConverterParameter=1}" />
+                        </Button>
+
+                        <!--  Notifications button needs hooking up  -->
+                        <Button
+                            x:Name="NotificationsButtonClick"
+                            Command="{Binding NotificationExpandClick}"
+                            Style="{StaticResource ContextualButtons}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString LocStringID=STR_SW_CAPS_NOTIFICATIONS_TOOLTIP}">
+                            <controls:AthensCallToAction
+                                Content="{core:LocString LocStringID=STR_SW_CAPS_NOTIFICATIONS}"
+                                IsEnabled="{Binding HasNotificationCallToAction}" />
+                        </Button>
+                    </StackPanel>
+
+                </Border>
+            </Border>
+        </Popup>
+
+        <!--  Footer  -->
+        <Grid
+            Grid.Row="1"
+            Grid.RowSpan="2"
+            Width="1920"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Bottom"
+            Style="{StaticResource GridHiddenForFullScreenPages}">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Border
+                Grid.Column="0"
+                Margin="20,0,0,10"
+                Background="Transparent">
+                <StackPanel Orientation="Horizontal">
+                    <Frame
+                        x:Name="ChatBrowser"
+                        Focusable="False"
+                        Source="pack://application:,,,/Content/Pregame/Chat_OOG.xaml" />
+                    <controls:AthensButtonPrompt
+                        Margin="0,0,0,-5"
+                        VerticalAlignment="Bottom">
+                        <controls:AthensHotkeyData
+                            HotkeyGroup="Main Menu Hotkeys"
+                            HotkeyName="Toggle Chat Browser" />
+                    </controls:AthensButtonPrompt>
+                </StackPanel>
+            </Border>
+
+            <Border
+                Grid.Column="1"
+                Margin="10,0,0,10"
+                Background="Transparent"
+                Visibility="{Binding ShowMinimisedMPLobby, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel Orientation="Horizontal">
+                    <Frame
+                        x:Name="MinimisedLobby"
+                        DataContext="{Binding CachedMPLobbyViewModel}"
+                        Focusable="False"
+                        Source="pack://application:,,,/Content/Pregame/MinimisedLobbyPanel.xaml" />
+                    <controls:AthensButtonPrompt
+                        Margin="0,0,0,-5"
+                        VerticalAlignment="Bottom">
+                        <controls:AthensHotkeyData
+                            HotkeyGroup="Main Menu Hotkeys"
+                            HotkeyName="Open/Close Minimised MP Lobby" />
+                    </controls:AthensButtonPrompt>
+                </StackPanel>
+            </Border>
+
+            <Grid Grid.Column="2">
+                <Grid.Style>
+                    <Style TargetType="{x:Type Grid}">
+                        <Style.Triggers>
+                            <DataTrigger
+                                Binding="{Binding CurrentFooter, Converter={StaticResource NotNullToBool}}"
+                                Value="True">
+                                <DataTrigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation
+                                                EasingFunction="{StaticResource SineEaseIn}"
+                                                Storyboard.TargetProperty="Opacity"
+                                                To="1"
+                                                Duration="0:00:00.500" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </DataTrigger.EnterActions>
+                                <DataTrigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation
+                                                EasingFunction="{StaticResource SineEaseIn}"
+                                                Storyboard.TargetProperty="Opacity"
+                                                To="0"
+                                                Duration="0:00:00.100" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </DataTrigger.ExitActions>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
+
+                <ContentPresenter
+                    Content="{Binding CurrentFooter}"
+                    Visibility="{Binding HasFooter, Converter={StaticResource BoolToVisibility}}" />
+            </Grid>
+
+            <Grid
+                Grid.Column="3"
+                Width="Auto"
+                Height="Auto"
+                VerticalAlignment="Bottom">
+                <ItemsControl
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Style="{StaticResource ButtonPromptList}"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</controls:AthensTrackedPage>

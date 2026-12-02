@@ -1,0 +1,2823 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:local="clr-namespace:athenswpf.Content.Pregame"
+    xmlns:metagame="clr-namespace:CoreUI.Metagame"
+    xmlns:wpfextensions="clr-namespace:WPFExtensions">
+
+    <DataTemplate x:Key="LobbySettingsContentTemplate">
+        <TextBlock
+            HorizontalAlignment="Left"
+            Style="{StaticResource SubHeaderTextBlockStyle}"
+            Text="{Binding}"
+            TextTrimming="CharacterEllipsis"
+            TextWrapping="NoWrap" />
+    </DataTemplate>
+
+    <Style
+        x:Key="MapPickerButton"
+        BasedOn="{StaticResource ButtonSounds}"
+        TargetType="{x:Type Button}">
+        <Setter Property="KeyboardNavigation.AcceptsReturn" Value="True" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Background" Value="{StaticResource LobbyMapFrame}" />
+        <Setter Property="Foreground" Value="{StaticResource EditButtonBG}" />
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+
+                    <ControlTemplate.Resources>
+                        <Storyboard x:Key="HighlightOn">
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource BackEaseOut}"
+                                Storyboard.TargetName="buttoncontainer"
+                                Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                To="1.06"
+                                Duration="0:0:0.250" />
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource BackEaseOut}"
+                                Storyboard.TargetName="buttoncontainer"
+                                Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                To="1.06"
+                                Duration="0:0:0.250" />
+                        </Storyboard>
+                        <Storyboard x:Key="HighlightOff">
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource SineEaseOut}"
+                                Storyboard.TargetName="buttoncontainer"
+                                Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                To="1"
+                                Duration="0:0:0.300" />
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource SineEaseOut}"
+                                Storyboard.TargetName="buttoncontainer"
+                                Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                To="1"
+                                Duration="0:0:0.300" />
+                        </Storyboard>
+                    </ControlTemplate.Resources>
+
+                    <Grid
+                        x:Name="buttoncontainer"
+                        RenderTransformOrigin="0.5, 0.5">
+                        <Grid.RenderTransform>
+                            <ScaleTransform ScaleX="1" ScaleY="1" />
+                        </Grid.RenderTransform>
+
+                        <ContentPresenter Content="{TemplateBinding Content}" />
+
+                        <Rectangle Fill="{TemplateBinding Background}" />
+
+                        <Rectangle
+                            Width="42"
+                            Height="42"
+                            Margin="20"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Bottom"
+                            Fill="{TemplateBinding Foreground}" />
+                    </Grid>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard x:Name="PressedOn">
+                                    <Storyboard>
+                                        <DoubleAnimation
+                                            Storyboard.TargetProperty="Opacity"
+                                            To="0.5"
+                                            Duration="0:00:00.100" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+
+
+                            <Trigger.ExitActions>
+                                <BeginStoryboard x:Name="PressedOff">
+                                    <Storyboard>
+                                        <DoubleAnimation
+                                            Storyboard.TargetProperty="Opacity"
+                                            From="0.5"
+                                            To="1"
+                                            Duration="0:00:00.200" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="{StaticResource LobbyMapFrameHighlighted}" />
+                            <Setter Property="Foreground" Value="{StaticResource EditButtonBG_Hover}" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard Storyboard="{StaticResource HighlightOn}" />
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard Storyboard="{StaticResource HighlightOff}" />
+                            </Trigger.ExitActions>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style
+        x:Key="PickerPersonalityButton"
+        BasedOn="{StaticResource ButtonSounds}"
+        TargetType="{x:Type Button}">
+        <Setter Property="KeyboardNavigation.AcceptsReturn" Value="True" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Background" Value="{StaticResource ComboBoxBG}" />
+        <Setter Property="Foreground" Value="{StaticResource EditButtonBG}" />
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <ControlTemplate.Resources>
+                        <Storyboard x:Key="HighlightOn">
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource BackEaseOut}"
+                                Storyboard.TargetName="buttoncontainer"
+                                Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                To="1.06"
+                                Duration="0:0:0.250" />
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource BackEaseOut}"
+                                Storyboard.TargetName="buttoncontainer"
+                                Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                To="1.06"
+                                Duration="0:0:0.250" />
+                        </Storyboard>
+                        <Storyboard x:Key="HighlightOff">
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource SineEaseOut}"
+                                Storyboard.TargetName="buttoncontainer"
+                                Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                To="1"
+                                Duration="0:0:0.300" />
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource SineEaseOut}"
+                                Storyboard.TargetName="buttoncontainer"
+                                Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                To="1"
+                                Duration="0:0:0.300" />
+                        </Storyboard>
+                    </ControlTemplate.Resources>
+
+                    <Grid
+                        x:Name="buttoncontainer"
+                        Height="36"
+                        MinWidth="200"
+                        VerticalAlignment="Center"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_LOBBY_PERSONALITY}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Grid HorizontalAlignment="Stretch">
+                            <Rectangle
+                                x:Name="ToggleButtonBackground"
+                                Fill="{TemplateBinding Background}"
+                                RadiusX="3"
+                                RadiusY="3"
+                                SnapsToDevicePixels="True" />
+                            <StackPanel
+                                MinHeight="36"
+                                Margin="10,0,0,0"
+                                Orientation="Horizontal"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{core:LocString STR_LOBBY_PERSONALITY}">
+                                <TextBlock
+                                    IsEnabled="{Binding CanModifyGameSettings}"
+                                    Text="{Binding SelectedPersonality.DisplayName}">
+                                    <TextBlock.Style>
+                                        <Style
+                                            BasedOn="{StaticResource RegularTextBlockStyleLarge4}"
+                                            TargetType="{x:Type TextBlock}">
+                                            <Style.Triggers>
+                                                <Trigger Property="IsEnabled" Value="False">
+                                                    <Setter Property="Foreground" Value="Gray" />
+                                                </Trigger>
+                                                <Trigger Property="IsEnabled" Value="True">
+                                                    <Setter Property="Foreground" Value="White" />
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
+                        </Grid>
+
+                        <Rectangle
+                            Grid.Column="1"
+                            Width="36"
+                            Height="36"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Bottom"
+                            Fill="{TemplateBinding Foreground}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_LOBBY_PERSONALITY}" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="ToggleButtonBackground" Property="Opacity" Value="0.25" />
+                        </Trigger>
+
+                        <Trigger Property="IsPressed" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard x:Name="PressedOn">
+                                    <Storyboard>
+                                        <DoubleAnimation
+                                            Storyboard.TargetProperty="Opacity"
+                                            To="0.5"
+                                            Duration="0:00:00.100" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+
+
+                            <Trigger.ExitActions>
+                                <BeginStoryboard x:Name="PressedOff">
+                                    <Storyboard>
+                                        <DoubleAnimation
+                                            Storyboard.TargetProperty="Opacity"
+                                            From="0.5"
+                                            To="1"
+                                            Duration="0:00:00.200" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="{StaticResource ComboBoxBG_Hover}" />
+                            <Setter Property="Foreground" Value="{StaticResource EditButtonBG_Hover}" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard Storyboard="{StaticResource HighlightOn}" />
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard Storyboard="{StaticResource HighlightOff}" />
+                            </Trigger.ExitActions>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style
+        x:Key="PickerDifficultyButton"
+        BasedOn="{StaticResource ButtonSounds}"
+        TargetType="{x:Type Button}">
+        <Setter Property="KeyboardNavigation.AcceptsReturn" Value="True" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Background" Value="{StaticResource ComboBoxBG}" />
+        <Setter Property="Foreground" Value="{StaticResource EditButtonBG}" />
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <ControlTemplate.Resources>
+                        <Storyboard x:Key="HighlightOn">
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource BackEaseOut}"
+                                Storyboard.TargetName="buttoncontainer"
+                                Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                To="1.06"
+                                Duration="0:0:0.250" />
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource BackEaseOut}"
+                                Storyboard.TargetName="buttoncontainer"
+                                Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                To="1.06"
+                                Duration="0:0:0.250" />
+                        </Storyboard>
+                        <Storyboard x:Key="HighlightOff">
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource SineEaseOut}"
+                                Storyboard.TargetName="buttoncontainer"
+                                Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                To="1"
+                                Duration="0:0:0.300" />
+                            <DoubleAnimation
+                                EasingFunction="{StaticResource SineEaseOut}"
+                                Storyboard.TargetName="buttoncontainer"
+                                Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                To="1"
+                                Duration="0:0:0.300" />
+                        </Storyboard>
+                    </ControlTemplate.Resources>
+
+                    <Grid
+                        x:Name="buttoncontainer"
+                        Height="36"
+                        MinWidth="200"
+                        VerticalAlignment="Center"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_LOBBY_DIFFICULTY}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Grid HorizontalAlignment="Stretch">
+                            <Rectangle
+                                x:Name="ToggleButtonBackground"
+                                Fill="{TemplateBinding Background}"
+                                RadiusX="3"
+                                RadiusY="3"
+                                SnapsToDevicePixels="True" />
+                            <StackPanel
+                                MinHeight="36"
+                                Margin="10,0,0,0"
+                                Orientation="Horizontal"
+                                ToolTipService.ShowDuration="999999999"
+                                ToolTip="{core:LocString STR_LOBBY_DIFFICULTY}">
+                                <TextBlock
+                                    IsEnabled="{Binding CanModifyGameSettings}"
+                                    Text="{Binding SelectedDifficulty.DisplayName}">
+                                    <TextBlock.Style>
+                                        <Style
+                                            BasedOn="{StaticResource RegularTextBlockStyleLarge4}"
+                                            TargetType="{x:Type TextBlock}">
+                                            <Style.Triggers>
+                                                <Trigger Property="IsEnabled" Value="False">
+                                                    <Setter Property="Foreground" Value="Gray" />
+                                                </Trigger>
+                                                <Trigger Property="IsEnabled" Value="True">
+                                                    <Setter Property="Foreground" Value="White" />
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
+                        </Grid>
+
+                        <Rectangle
+                            Grid.Column="1"
+                            Width="36"
+                            Height="36"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Bottom"
+                            Fill="{TemplateBinding Foreground}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_LOBBY_DIFFICULTY}" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="ToggleButtonBackground" Property="Opacity" Value="0.25" />
+                        </Trigger>
+
+                        <Trigger Property="IsPressed" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard x:Name="PressedOn">
+                                    <Storyboard>
+                                        <DoubleAnimation
+                                            Storyboard.TargetProperty="Opacity"
+                                            To="0.5"
+                                            Duration="0:00:00.100" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+
+
+                            <Trigger.ExitActions>
+                                <BeginStoryboard x:Name="PressedOff">
+                                    <Storyboard>
+                                        <DoubleAnimation
+                                            Storyboard.TargetProperty="Opacity"
+                                            From="0.5"
+                                            To="1"
+                                            Duration="0:00:00.200" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="{StaticResource ComboBoxBG_Hover}" />
+                            <Setter Property="Foreground" Value="{StaticResource EditButtonBG_Hover}" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard Storyboard="{StaticResource HighlightOn}" />
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard Storyboard="{StaticResource HighlightOff}" />
+                            </Trigger.ExitActions>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <DataTemplate x:Key="LobbySettings">
+        <DataTemplate.Resources>
+            <Style
+                BasedOn="{StaticResource ToggleRight}"
+                TargetType="{x:Type CheckBox}">
+                <Setter Property="ContentTemplate" Value="{StaticResource LobbySettingsContentTemplate}" />
+                <Setter Property="Margin" Value="0" />
+            </Style>
+
+            <Style
+                BasedOn="{StaticResource ComboBoxRight}"
+                TargetType="{x:Type controls:ContentComboBox}">
+                <Setter Property="ContentTemplate" Value="{StaticResource LobbySettingsContentTemplate}" />
+                <Setter Property="Margin" Value="0" />
+            </Style>
+
+            <ImageBrush
+                x:Key="PipBG"
+                ImageSource="/resources/front_end/Mods_Page/Scroll_Dot_Off.png" />
+            <ImageBrush
+                x:Key="PipFill"
+                ImageSource="/resources/front_end/Mods_Page/Scroll_Dot_On_Fill.png" />
+        </DataTemplate.Resources>
+
+        <Grid core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_LOBBY_SETTINGS}">
+
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="80" />
+            </Grid.RowDefinitions>
+
+            <Grid Height="50">
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    Style="{StaticResource OverlayTitle}"
+                    Text="{Binding SelectedMap.DisplayName, FallbackValue={core:LocString STR_UNKNOWN}}" />
+            </Grid>
+
+            <!--  Map Selection Options  -->
+            <Grid
+                Grid.Row="1"
+                Visibility="{Binding SettingsTab, Converter={StaticResource EnumToVisibility}, ConverterParameter=MapSelection}">
+
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                <Grid Margin="10">
+                    <Grid
+                        MinHeight="230"
+                        Margin="-7"
+                        HorizontalAlignment="Center">
+
+                        <!--  Map image button  -->
+                        <Button
+                            x:Name="MapPreviewButton"
+                            Width="230"
+                            Height="230"
+                            Command="{Binding OnMapPickerButtonClick}"
+                            KeyboardNavigation.AcceptsReturn="True"
+                            Style="{StaticResource MapPickerButton}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{Binding SelectedMap}"
+                            Visibility="{Binding SelectedMap.Icon, Converter={StaticResource StringNotEmptyToVisibility}}">
+                            <Button.IsEnabled>
+                                <MultiBinding Converter="{StaticResource BooleanOrConverter}">
+                                    <Binding Path="HasConflictingUGC" />
+                                    <Binding Path="CanModifyGameSettings" />
+                                </MultiBinding>
+                            </Button.IsEnabled>
+                            <Image
+                                Margin="21"
+                                Source="{Binding SelectedMap.Icon}" />
+                        </Button>
+
+                        <!--  Static Default Map Image Fallback (E.g. for custom scenarios, etc.)  -->
+                        <Grid
+                            x:Name="MapPreviewImageFallback"
+                            Width="230"
+                            Height="230"
+                            Focusable="False"
+                            Visibility="{Binding SelectedMap.Icon, Converter={StaticResource StringEmptyToVisibility}}">
+
+                            <Image
+                                Margin="21"
+                                Source="resources/maps/all_maps.png" />
+                            <Rectangle Fill="{StaticResource LobbyMapFrame}"/>
+                        </Grid>
+
+                        <!--  Map UGC Warning  -->
+                        <Grid
+                            Margin="15"
+                            IsHitTestVisible="False"
+                            Visibility="{Binding HasConflictingUGC, Converter={StaticResource BoolToVisibility}}">
+                            <Rectangle
+                                Margin="4"
+                                Stroke="Yellow"
+                                StrokeThickness="2" />
+                            <Image
+                                Width="64"
+                                Height="64"
+                                Margin="0,-15,-15,0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                Source="/resources/front_end/Lobby/Icon_UGC_Warning.png" />
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Grid>
+
+            <!--  First Page Options (Visible Under the Map Section)  -->
+            <Grid
+                Grid.Row="2"
+                Visibility="{Binding SettingsTab, Converter={StaticResource EnumToVisibility}, ConverterParameter=MapSelection}">
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                <Grid IsEnabled="{Binding CanModifyGameSettings}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Rectangle
+                        Grid.Row="0"
+                        Margin="0,-2"
+                        Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                        Opacity="0.5" />
+                    <Rectangle
+                        Grid.Row="2"
+                        Margin="0,-2"
+                        Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                        Opacity="0.5" />
+                    <Rectangle
+                        Grid.Row="4"
+                        Margin="0,-2"
+                        Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                        Opacity="0.5" />
+                    <Rectangle
+                        Grid.Row="6"
+                        Margin="0,-2"
+                        Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                        Opacity="0.5" />
+
+                    <!--  player count  -->
+                    <Grid
+                        Grid.Row="0"
+                        IsEnabled="{Binding CanModifyGameSettings}">
+                        <controls:ContentComboBox
+                            x:Name="PlayerCountDropdown"
+                            Margin="10,0"
+                            VerticalAlignment="Stretch"
+                            Content="{core:LocString STR_PLAYER_COUNT}"
+                            ContentTemplate="{StaticResource LobbySettingsContentTemplate}"
+                            IsEnabled="{Binding IsCustomScenario, Converter={StaticResource BoolInversion}}"
+                            SelectedIndex="{Binding SelectedPlayerCountIndex, Mode=TwoWay}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_PLAYER_COUNT_TOOLTIP}">
+                            <ComboBoxItem Content="2" />
+                            <ComboBoxItem Content="3" />
+                            <ComboBoxItem Content="4" />
+                            <ComboBoxItem Content="5" />
+                            <ComboBoxItem Content="6" />
+                            <ComboBoxItem Content="7" />
+                            <ComboBoxItem Content="8" />
+                            <ComboBoxItem
+                                Content="9"
+                                IsEnabled="{Binding Max8Players, Converter={StaticResource BoolInversion}}" />
+                            <ComboBoxItem
+                                Content="10"
+                                IsEnabled="{Binding Max8Players, Converter={StaticResource BoolInversion}}" />
+                            <ComboBoxItem
+                                Content="11"
+                                IsEnabled="{Binding Max8Players, Converter={StaticResource BoolInversion}}" />
+                            <ComboBoxItem
+                                Content="12"
+                                IsEnabled="{Binding Max8Players, Converter={StaticResource BoolInversion}}" />
+                        </controls:ContentComboBox>
+                    </Grid>
+
+                    <!--  map size  -->
+                    <Grid Grid.Row="1">
+                        <controls:ContentComboBox
+                            x:Name="MapSizeDropdown"
+                            Margin="10,0"
+                            VerticalAlignment="Stretch"
+                            Content="{core:LocString STR_MAP_SIZE}"
+                            ContentTemplate="{StaticResource LobbySettingsContentTemplate}"
+                            IsEnabled="{Binding CanModifyGameSettings}"
+                            SelectedIndex="{Binding SelectedMapSize, Mode=TwoWay}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_MAP_SIZE_TOOLTIP}"
+                            Visibility="{Binding IsCustomScenario, Converter={StaticResource FlippedBoolVisibility}}">
+                            <ComboBoxItem Content="{core:LocString STR_SW_NORMAL}" />
+                            <ComboBoxItem Content="{core:LocString STR_SW_LARGE}" />
+                            <ComboBoxItem Content="{core:LocString STR_EDT_GIANT}" />
+                        </controls:ContentComboBox>
+
+                        <!--  When a custom scenario is selected the combo box should display "Custom"  -->
+                        <controls:ContentComboBox
+                            x:Name="MapSizeCustomDropdown"
+                            Margin="10,0"
+                            VerticalAlignment="Stretch"
+                            Content="{core:LocString STR_MAP_SIZE}"
+                            ContentTemplate="{StaticResource LobbySettingsContentTemplate}"
+                            IsEnabled="False"
+                            SelectedIndex="0"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_MAP_SIZE_TOOLTIP}"
+                            Visibility="{Binding IsCustomScenario, Converter={StaticResource BoolToVisibility}}">
+                            <ComboBoxItem Content="{core:LocString STR_SW_CUSTOM}" />
+                        </controls:ContentComboBox>
+                    </Grid>
+
+                    <!--  map visibility  -->
+                    <Grid
+                        Grid.Row="2"
+                        IsEnabled="{Binding CanModifyGameSettings}">
+                        <controls:ContentComboBox
+                            x:Name="MapVisDropdown"
+                            Margin="10,0"
+                            VerticalAlignment="Stretch"
+                            Content="{core:LocString STR_MAP_VIS}"
+                            ContentTemplate="{StaticResource LobbySettingsContentTemplate}"
+                            IsEnabled="{Binding IsCustomScenario, Converter={StaticResource BoolInversion}}"
+                            SelectedIndex="{Binding SelectedMapVis, Mode=TwoWay}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_MAP_VIS_TOOLTIP}">
+                            <ComboBoxItem Content="{core:LocString STR_SW_NORMAL}" />
+                            <ComboBoxItem Content="{core:LocString STR_SW_REVEALED}" />
+                            <ComboBoxItem Content="{core:LocString STR_SW_VISIBLE}" />
+                        </controls:ContentComboBox>
+                    </Grid>
+
+                    <Border
+                        Grid.Row="3"
+                        Grid.RowSpan="2"
+                        Margin="225,-4,-4,-4"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        Style="{StaticResource TutorialBreathingBorder}">
+                        <core:Tutorial.VisibilityConfig>
+                            <core:TutorialVisibilityConfig>
+                                <core:TutorialCondition
+                                    SequenceName="{x:Static core:TutorialData.AIPersonalitiesFtue_SkirmishScreen_Sequence}"
+                                    StepName="{x:Static core:TutorialData.AIPersonalitiesFtue_SkirmishScreen_Step_LobbyPersonality}" />
+                            </core:TutorialVisibilityConfig>
+                        </core:Tutorial.VisibilityConfig>
+                    </Border>
+
+                    <Grid
+                        Grid.Row="3"
+                        Margin="10,0,5,0"
+                        Panel.ZIndex="5"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_LOBBY_DIFFICULTY}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!--  Difficulty label  -->
+                        <TextBlock
+                            Grid.Column="0"
+                            Width="230"
+                            Margin="4,0,0,0"
+                            IsEnabled="{Binding CanModifyGameSettings}"
+                            Text="{core:LocString STR_SW_DIFFICULTY}"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="NoWrap">
+                            <TextBlock.Style>
+                                <Style
+                                    BasedOn="{StaticResource SubHeaderTextBlockStyle}"
+                                    TargetType="{x:Type TextBlock}">
+                                    <Style.Triggers>
+                                        <Trigger Property="IsEnabled" Value="False">
+                                            <Setter Property="Foreground" Value="Gray" />
+                                        </Trigger>
+                                        <Trigger Property="IsEnabled" Value="True">
+                                            <Setter Property="Foreground" Value="White" />
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+
+                        <!--  Difficulty button  -->
+                        <Button
+                            x:Name="DifficultyPreviewButton"
+                            Grid.Column="1"
+                            Margin="5,0"
+                            Command="{Binding OnDifficultyPickerButtonClick}"
+                            IsEnabled="{Binding CanModifyGameSettings}"
+                            KeyboardNavigation.AcceptsReturn="True"
+                            Style="{StaticResource PickerDifficultyButton}">
+                            <core:Tutorial.InteractionConfig>
+                                <core:TutorialInteractionConfig>
+                                    <core:TutorialInteraction
+                                        ExpectedResult="NextSequenceStep"
+                                        InteractionKind="Click">
+                                        <core:TutorialCondition
+                                            SequenceName="{x:Static core:TutorialData.AIPersonalitiesFtue_SkirmishScreen_Sequence}"
+                                            StepName="{x:Static core:TutorialData.AIPersonalitiesFtue_SkirmishScreen_Step_LobbyPersonality}" />
+                                    </core:TutorialInteraction>
+                                </core:TutorialInteractionConfig>
+                            </core:Tutorial.InteractionConfig>
+                        </Button>
+                    </Grid>
+
+                    <Grid
+                        Grid.Row="4"
+                        Margin="10,0,5,0"
+                        Panel.ZIndex="4"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_LOBBY_PERSONALITY}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!--  Personality label  -->
+                        <TextBlock
+                            x:Name="PersonalitySelectionLabel"
+                            Grid.Column="0"
+                            Width="230"
+                            Margin="4,0,0,0"
+                            IsEnabled="{Binding CanModifyGameSettings}"
+                            Text="{core:LocString STR_SW_PERSONALITY}"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="NoWrap">
+                            <TextBlock.Style>
+                                <Style
+                                    BasedOn="{StaticResource SubHeaderTextBlockStyle}"
+                                    TargetType="{x:Type TextBlock}">
+                                    <Style.Triggers>
+                                        <Trigger Property="IsEnabled" Value="False">
+                                            <Setter Property="Foreground" Value="Gray" />
+                                        </Trigger>
+                                        <Trigger Property="IsEnabled" Value="True">
+                                            <Setter Property="Foreground" Value="White" />
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+
+                        <!--  Personality button  -->
+                        <Button
+                            x:Name="PersonalityPreviewButton"
+                            Grid.Column="1"
+                            Margin="5,0"
+                            Command="{Binding OnPersonalityPickerButtonClick}"
+                            IsEnabled="{Binding CanModifyGameSettings}"
+                            KeyboardNavigation.AcceptsReturn="True"
+                            Style="{StaticResource PickerPersonalityButton}">
+
+                            <core:Tutorial.InteractionConfig>
+                                <core:TutorialInteractionConfig>
+                                    <core:TutorialInteraction
+                                        ExpectedResult="NextSequenceStep"
+                                        InteractionKind="Click">
+                                        <core:TutorialCondition
+                                            SequenceName="{x:Static core:TutorialData.AIPersonalitiesFtue_SkirmishScreen_Sequence}"
+                                            StepName="{x:Static core:TutorialData.AIPersonalitiesFtue_SkirmishScreen_Step_LobbyPersonality}" />
+                                    </core:TutorialInteraction>
+                                </core:TutorialInteractionConfig>
+                            </core:Tutorial.InteractionConfig>
+                        </Button>
+
+                        <Canvas Grid.Column="1">
+                            <core:Tutorial.VisibilityConfig>
+                                <core:TutorialVisibilityConfig>
+                                    <core:TutorialCondition
+                                        SequenceName="{x:Static core:TutorialData.AIPersonalitiesFtue_SkirmishScreen_Sequence}"
+                                        StepName="{x:Static core:TutorialData.AIPersonalitiesFtue_SkirmishScreen_Step_LobbyPersonality}" />
+                                </core:TutorialVisibilityConfig>
+                            </core:Tutorial.VisibilityConfig>
+                            <Border
+                                MaxWidth="400"
+                                Margin="-125,45,0,-25">
+                                <Grid Background="#1A1A1A">
+                                    <ContentControl Template="{StaticResource TutorialTooltipFrame}" />
+
+                                    <Rectangle
+                                        Width="40"
+                                        Height="30"
+                                        Margin="75,-24,0,0"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Top"
+                                        Fill="{StaticResource TutorialTooltipArrow}"
+                                        RenderTransformOrigin="0.5,0.5">
+
+                                        <Rectangle.RenderTransform>
+                                            <ScaleTransform ScaleX="1" ScaleY="-1" />
+                                        </Rectangle.RenderTransform>
+                                    </Rectangle>
+
+                                    <StackPanel Margin="32">
+                                        <TextBlock
+                                            Style="{StaticResource RegularTextBlockStyleHuge}"
+                                            Text="{core:LocString STR_AI_PERS_TUT_02}"
+                                            TextAlignment="Center"
+                                            TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </Canvas>
+                    </Grid>
+
+                    <!--  Starting Resources  -->
+                    <controls:ContentComboBox
+                        x:Name="StartingResourcesDropdown"
+                        Grid.Row="5"
+                        Margin="10,0"
+                        Content="{core:LocString STR_STARTING_RESOURCES}"
+                        SelectedIndex="{Binding SelectedStartingResources, Mode=TwoWay}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_STARTING_RESOURCES_TOOLTIP}">
+                        <ComboBoxItem Content="{core:LocString STR_SW_STANDARD}" />
+                        <ComboBoxItem Content="{core:LocString STR_EDT_MED}" />
+                        <ComboBoxItem Content="{core:LocString STR_SW_HIGH}" />
+                        <ComboBoxItem Content="{core:LocString STR_SW_ULTRA}" />
+                        <ComboBoxItem Content="{core:LocString STR_SW_INFINITE}" />
+                        <ComboBoxItem Content="{core:LocString STR_SW_RANDOM}" />
+                    </controls:ContentComboBox>
+
+                    <!--  Game Speed  -->
+                    <controls:ContentComboBox
+                        x:Name="GameSpeedDropdown"
+                        Grid.Row="6"
+                        Margin="10,0"
+                        Content="{core:LocString STR_GAME_SPEED}"
+                        SelectedIndex="{Binding SelectedGameSpeed, Mode=TwoWay}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_GAME_SPEED_TOOLTIP}">
+                        <ComboBoxItem Content="{core:LocString STR_EDT_SLOW}" />
+                        <ComboBoxItem Content="{core:LocString STR_SW_STANDARD}" />
+                        <ComboBoxItem Content="{core:LocString STR_EDT_FAST}" />
+                    </controls:ContentComboBox>
+
+                    <!--  Team Mode  -->
+                    <controls:ContentComboBox
+                        x:Name="TeamModeDropDown"
+                        Grid.Row="7"
+                        Margin="10,0"
+                        Content="{core:LocString STR_TEAM_MODE}"
+                        SelectedIndex="{Binding SelectedTeamMode, Mode=TwoWay}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_TEAM_MODE_TOOLTIP}">
+                        <ComboBoxItem
+                            Content="{core:LocString STR_FFA}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_FFA_TOOLTIP_02}" />
+                        <ComboBoxItem
+                            Content="{core:LocString STR_EDT_DIPLOMACY}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_DIPLOMACY_TOOLTIP}" />
+                        <ComboBoxItem
+                            Content="{core:LocString STR_TEAMS}"
+                            ToolTipService.ShowDuration="999999999"
+                            ToolTip="{core:LocString STR_TEAMS_TOOLTIP}" />
+                    </controls:ContentComboBox>
+
+                </Grid>
+            </Grid>
+
+            <!--  Second Page Options  -->
+            <Grid
+                Grid.Row="1"
+                Grid.RowSpan="2"
+                Visibility="{Binding SettingsTab, Converter={StaticResource EnumToVisibility}, ConverterParameter=GameSettings}">
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                <Grid
+                    Grid.Row="2"
+                    IsEnabled="{Binding CanModifyGameSettings}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition
+                            Height="*"
+                            IsEnabled="{Binding IsControllerOnlyMutable}" />
+                    </Grid.RowDefinitions>
+
+                    <Rectangle
+                        Grid.Row="0"
+                        Margin="0,-2"
+                        Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                        Opacity="0.5" />
+                    <Rectangle
+                        Grid.Row="2"
+                        Margin="0,-2"
+                        Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                        Opacity="0.5" />
+                    <Rectangle
+                        Grid.Row="4"
+                        Margin="0,-2"
+                        Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                        Opacity="0.5" />
+                    <Rectangle
+                        Grid.Row="6"
+                        Margin="0,-2"
+                        Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                        Opacity="0.5" />
+
+                    <CheckBox
+                        x:Name="VillagerPrioritiesCheckbox"
+                        Grid.Row="0"
+                        Margin="10,0"
+                        core:AthensAccessibility.NarrateActualValue="True"
+                        Content="{core:LocString STR_VILLAGER_PRIORITY}"
+                        IsChecked="{Binding IsVillagerPrioritiesAllowed, Mode=TwoWay}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_VILLAGER_PRIORITY_TOOLTIP}" />
+
+                    <CheckBox
+                        x:Name="MilitaryAutotrainCheckbox"
+                        Grid.Row="1"
+                        Margin="10,0"
+                        core:AthensAccessibility.NarrateActualValue="True"
+                        Content="{core:LocString STR_MIL_AUTOTRAIN}"
+                        IsChecked="{Binding IsMilitaryAutoTrainAllowed, Mode=TwoWay}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_MIL_AUTOTRAIN_TOOLTIP}" />
+
+                    <CheckBox
+                        x:Name="TitansCheckbox"
+                        Grid.Row="2"
+                        Margin="10,0"
+                        core:AthensAccessibility.NarrateActualValue="True"
+                        Content="{core:LocString STR_ALLOW_TITANS}"
+                        IsChecked="{Binding IsTitansAllowed, Mode=TwoWay}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_ALLOW_TITANS_TOOLTIP}" />
+
+                    <CheckBox
+                        x:Name="HandicappedCheckbox"
+                        Grid.Row="3"
+                        Margin="10,0"
+                        core:AthensAccessibility.NarrateActualValue="True"
+                        Content="{core:LocString STR_SW_BONUS}"
+                        IsChecked="{Binding IsHandicapEnabled, Mode=TwoWay}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_SW_BONUS_TOOLTIP}"
+                        Visibility="{Binding IsCustomScenario, Converter={StaticResource FlippedBoolVisibility}}" />
+
+                    <CheckBox
+                        x:Name="ChaosEventsEnabledCheckbox"
+                        Grid.Row="4"
+                        Margin="10,0"
+                        core:AthensAccessibility.NarrateActualValue="True"
+                        Content="{core:LocString STR_CHAOS_EVENTS_ENABLED}"
+                        IsChecked="{Binding AreChaosEventsEnabled, Mode=TwoWay}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_CHAOS_EVENTS_ENABLED_TOOLTIP}" />
+
+                    <controls:ContentComboBox
+                        x:Name="PlayerBlessingEventsDropdown"
+                        Grid.Row="5"
+                        Margin="10,0"
+                        Content="{core:LocString STR_PLAYER_BLESSINGS_ENABLED}"
+                        SelectedIndex="{Binding PlayerBlessingEventMaxRarity, Mode=TwoWay}"
+                        ToolTip="{core:LocString STR_PLAYER_BLESSINGS_ENABLED_TOOLTIP}"
+                        ToolTipService.ShowDuration="999999999">
+                        <ComboBoxItem Content="{core:LocString STR_BLESSING_DROPDOWN_DISABLED}" />
+                        <ComboBoxItem Content="{core:LocString STR_AOTG_BLESSINGS_NAME_SIMPLE}" />
+                        <ComboBoxItem Content="{core:LocString STR_AOTG_BLESSINGS_NAME_FINE}" />
+                        <ComboBoxItem Content="{core:LocString STR_AOTG_BLESSINGS_NAME_HEROIC}" />
+                        <ComboBoxItem Content="{core:LocString STR_AOTG_BLESSINGS_NAME_MYTHICAL}" />
+                        <ComboBoxItem Content="{core:LocString STR_AOTG_BLESSINGS_NAME_DIVINE}" />
+                        <ComboBoxItem Content="{core:LocString STR_BLESSING_DROPDOWN_LOBBY_SETTING}" />
+                    </controls:ContentComboBox>
+
+                    <controls:ContentComboBox
+                        x:Name="AIBlessingEventsDropdown"
+                        Grid.Row="6"
+                        Margin="10,0"
+                        Content="{core:LocString STR_AI_BLESSINGS_ENABLED}"
+                        SelectedIndex="{Binding EnemyBlessingEventMaxRarity, Mode=TwoWay}"
+                        ToolTip="{core:LocString STR_AI_BLESSINGS_ENABLED_TOOLTIP}"
+                        ToolTipService.ShowDuration="999999999">
+                        <ComboBoxItem Content="{core:LocString STR_BLESSING_DROPDOWN_DISABLED}" />
+                        <ComboBoxItem Content="{core:LocString STR_AOTG_BLESSINGS_NAME_SIMPLE}" />
+                        <ComboBoxItem Content="{core:LocString STR_AOTG_BLESSINGS_NAME_FINE}" />
+                        <ComboBoxItem Content="{core:LocString STR_AOTG_BLESSINGS_NAME_HEROIC}" />
+                        <ComboBoxItem Content="{core:LocString STR_AOTG_BLESSINGS_NAME_MYTHICAL}" />
+                        <ComboBoxItem Content="{core:LocString STR_AOTG_BLESSINGS_NAME_DIVINE}" />
+                        <ComboBoxItem Content="{core:LocString STR_BLESSING_DROPDOWN_LOBBY_SETTING}" />
+                    </controls:ContentComboBox>
+
+                    <Grid
+                        Grid.Row="7"
+                        Margin="10,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="50" />
+                        </Grid.ColumnDefinitions>
+
+                        <controls:ContentComboBox
+                            x:Name="WorldTwistCountDropdown"
+                            Grid.Row="7"
+                            Margin="10,0"
+                            Content="{core:LocString STR_WORLD_TWISTS_ENABLED}"
+                            DisplayMemberPath="DisplayName"
+                            ItemsSource="{Binding WorldTwistSelections}"
+                            SelectedItem="{Binding SelectedWorldTwist, Mode=TwoWay}"
+                            ToolTip="{core:LocString STR_WORLD_TWISTS_ENABLED_TOOLTIP}"
+                            ToolTipService.ShowDuration="999999999" />
+
+                        <Rectangle
+                            x:Name="WorldTwistsHelpInfoIcon"
+                            Grid.Column="1"
+                            Width="30"
+                            Height="30"
+                            Margin="10,0"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Fill="{StaticResource Multiplayer_Icon_Info}"
+                            Focusable="True"
+                            ToolTip="{Binding WorldTwistHelpTooltip}"
+                            ToolTipService.ShowDuration="999999999" />
+                    </Grid>
+
+                    <!--  Multiplayer Only  -->
+                    <CheckBox
+                        x:Name="CheatsAllowedCheckbox"
+                        Grid.Row="8"
+                        Margin="10,0"
+                        core:AthensAccessibility.NarrateActualValue="True"
+                        Content="{core:LocString STR_CHEATS_ALLOWED}"
+                        IsChecked="{Binding IsCheatsAllowed, Mode=TwoWay}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_CHEATS_ALLOWED_TOOLTIP}"
+                        Visibility="{Binding IsCheatsOptionMutable, Converter={StaticResource BoolToVisibility}}" />
+
+                    <!--  Controller Only  -->
+                    <CheckBox
+                        x:Name="CrossInputCheckbox"
+                        Grid.Row="9"
+                        Margin="10,0"
+                        core:AthensAccessibility.NarrateActualValue="True"
+                        Content="{core:LocString STR_CROSS_INPUT}"
+                        IsChecked="{Binding IsControllerOnly, Mode=TwoWay, Converter={StaticResource BoolInversion}}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_CROSS_INPUT_TOOLTIP_03}"
+                        Visibility="{Binding IsControllerOnlyMutable, Converter={StaticResource BoolToVisibility}}" />
+                </Grid>
+            </Grid>
+
+            <!--  Tab Switch Controls  -->
+            <Grid Grid.Row="3">
+                <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                <Grid
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="30" />
+                        <ColumnDefinition Width="auto" />
+                        <ColumnDefinition Width="30" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0">
+                        <Button
+                            Width="30"
+                            Height="30"
+                            Command="{Binding PreviousSettingsTab}"
+                            Style="{StaticResource ArrowLeftButton}"
+                            Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}" />
+                        <controls:AthensButtonPrompt IsEnabled="{Binding CanPageForward}">
+
+                            <controls:AthensKeyMappingData
+                                InputCommand="uiFrontendModBrowserChangePage(true)"
+                                InputContext="skirmishLobby" />
+                        </controls:AthensButtonPrompt>
+                    </Grid>
+
+                    <ItemsControl
+                        Grid.Column="1"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Focusable="False"
+                        ItemsSource="{Binding TabSelections}">
+
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel
+                                    HorizontalAlignment="Stretch"
+                                    Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="local:LobbyTabSelection">
+                                <Button
+                                    Width="15"
+                                    Height="15"
+                                    Margin="5,0,5,0"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Command="{Binding DataContext.SelectTabSelection, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
+                                    CommandParameter="{Binding}"
+                                    Focusable="False">
+                                    <Button.Template>
+                                        <ControlTemplate>
+                                            <Grid>
+                                                <Rectangle Fill="{StaticResource PipBG}" />
+                                                <Rectangle
+                                                    Fill="{StaticResource PipFill}"
+                                                    Visibility="{Binding IsSelected, Converter={StaticResource BoolToVisibility}}" />
+                                            </Grid>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Button
+                        Grid.Column="2"
+                        Width="30"
+                        Height="30"
+                        Command="{Binding NextSettingsTab}"
+                        Style="{StaticResource ArrowRightButton}"
+                        Visibility="{Binding ShowInMouseMode, Source={x:Static core:AthensInput.Current}}" />
+                </Grid>
+            </Grid>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger
+                Binding="{Binding HasConflictingUGC}"
+                Value="True">
+                <Setter TargetName="MapPreviewButton" Property="ToolTipService.ShowDuration" Value="999999999" />
+                <Setter TargetName="MapPreviewButton" Property="ToolTip" Value="{core:LocString STR_MAP_UGC_WARNING}" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <DataTemplate
+        x:Key="LobbyProfileDisplay"
+        DataType="{x:Type metagame:AthensProfileInfo}">
+
+        <Grid
+            HorizontalAlignment="Left"
+            VerticalAlignment="Center"
+            Background="Transparent">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Grid
+                Grid.Column="0"
+                Width="48"
+                Height="48"
+                VerticalAlignment="Center">
+
+                <Rectangle
+                    Margin="6"
+                    Fill="{DynamicResource RandomGod}" />
+
+                <Image
+                    x:Name="Client_ProfileIcon"
+                    Margin="6"
+                    Source="{Binding Avatar.Avatar}" />
+
+                <Rectangle Fill="{DynamicResource UserIconFrame}" />
+            </Grid>
+
+            <Image
+                Grid.Column="1"
+                MaxWidth="42"
+                MaxHeight="42"
+                DataContext="{Binding}"
+                Style="{StaticResource ProfilePlatformIcon}" />
+            <Image
+                Grid.Column="3"
+                Margin="6"
+                Style="{StaticResource SupporterIcon}"
+                Visibility="{Binding IsSupporter, Converter={StaticResource BoolToVisibility}}" />
+
+            <controls:AthensScrollViewer
+                Grid.Column="2"
+                MaxWidth="290"
+                AutoScroll="Horizontal"
+                HorizontalScrollBarVisibility="Hidden"
+                VerticalScrollBarVisibility="Hidden">
+                <TextBlock
+                    x:Name="Client_Name"
+                    Margin="0,0,4,0"
+                    HorizontalAlignment="Stretch"
+                    FontWeight="Bold"
+                    Foreground="White"
+                    Style="{StaticResource SubHeaderTextBlockStyleMedium}"
+                    Text="{Binding AliasWithClan}"
+                    TextTrimming="CharacterEllipsis"
+                    TextWrapping="NoWrap" />
+            </controls:AthensScrollViewer>
+
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate
+        x:Key="LobbyPersonalityDisplay"
+        DataType="{x:Type core:AthensPersonalityViewModel}">
+
+        <Grid
+            HorizontalAlignment="Left"
+            VerticalAlignment="Center"
+            Background="Transparent">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Grid
+                Grid.Column="0"
+                Width="48"
+                Height="48"
+                VerticalAlignment="Center">
+
+                <Rectangle
+                    Margin="6"
+                    Fill="{DynamicResource RandomGod}" />
+
+                <Image
+                    x:Name="Client_ProfileIcon"
+                    Margin="6"
+                    Source="{Binding Image}" />
+
+                <Rectangle Fill="{DynamicResource UserIconFrame}" />
+            </Grid>
+
+            <Image
+                Grid.Column="1"
+                MaxWidth="41"
+                MaxHeight="41"
+                DataContext="{Binding}"
+                Style="{StaticResource ProfilePlatformIcon}" />
+        </Grid>
+    </DataTemplate>
+    <DataTemplate
+        x:Key="LobbyPlayerInputMode"
+        DataType="{x:Type local:AthensSkirmishSetupPlayer}">
+        <Rectangle
+            x:Name="controlIcon"
+            Width="26"
+            Height="26"
+            Margin="0,0"
+            Fill="{DynamicResource LobbyMouseIcon}"
+            Visibility="{Binding Path=DataContext.IsMultiplayer, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Page}, Converter={StaticResource BoolToVisibility}}" />
+        <DataTemplate.Triggers>
+            <DataTrigger
+                Binding="{Binding IsInGamepadMode}"
+                Value="True">
+                <Setter TargetName="controlIcon" Property="Fill" Value="{DynamicResource LobbyGamepadIcon}" />
+            </DataTrigger>
+            <DataTrigger
+                Binding="{Binding IsHumanPlayer}"
+                Value="False">
+                <Setter TargetName="controlIcon" Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <DataTemplate x:Key="CivilizationsDisplay">
+        <Grid>
+
+            <!--  God icon shown when 1 civ is chosen  -->
+            <Ellipse
+                Margin="3"
+                Visibility="{Binding Count, Converter={StaticResource NumberEquality}, ConverterParameter=1}">
+                <Ellipse.Fill>
+                    <ImageBrush ImageSource="{Binding [0].Icon}" />
+                </Ellipse.Fill>
+            </Ellipse>
+
+            <!--  random icon shown when no civ is chosen (NOTE: this icon may change depending if 'no selection' is allowed or not)  -->
+            <Ellipse
+                Margin="3"
+                Fill="{DynamicResource RandomGod}"
+                Visibility="{Binding Count, Converter={StaticResource NumberEquality}, ConverterParameter=0}" />
+
+            <!--  random icon shown when more than 1 civ is chosen  -->
+            <Ellipse
+                Margin="3"
+                Fill="{DynamicResource RandomGod}"
+                Visibility="{Binding Count, Converter={StaticResource NumberThreshold}, ConverterParameter=2}" />
+        </Grid>
+    </DataTemplate>
+
+    <Style
+        x:Key="CivilizationArea"
+        TargetType="{x:Type ContentPresenter}">
+
+        <Setter Property="Width" Value="52" />
+        <Setter Property="Height" Value="52" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <Grid ToolTipService.ShowDuration="999999999" IsEnabled="{Binding IsModifiable}">
+                        <ContentControl
+                            Content="{Binding Civilizations}"
+                            ContentTemplate="{DynamicResource CivilizationsDisplay}"
+                            Focusable="False" />
+
+                        <Button
+                            x:Name="Client_God"
+                            core:AthensAccessibility.NarrationText="{core:LocString STR_SELECT_PANTH}"
+                            Background="{StaticResource LobbyCivButton}"
+                            BorderBrush="{StaticResource LobbyCivDisabledButton}"
+                            Command="{Binding Path=OnSelectGodClick}"
+                            Foreground="{StaticResource LobbyCivHoverButton}"
+                            Style="{StaticResource FillButton}" />
+
+                        <Grid.ToolTip>
+                            <ToolTip>
+                                <Grid>
+                                    <TextBlock
+                                        Grid.Row="0"
+                                        Text="{core:LocString STR_SELECT_PANTH}"
+                                        Visibility="{Binding Civilizations.Count, Converter={StaticResource NumberEquality}, ConverterParameter=0}" />
+                                    <ItemsControl
+                                        ItemsSource="{Binding Civilizations}"
+                                        Visibility="{Binding Civilizations.Count, Converter={StaticResource NumberInequality}, ConverterParameter=0}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate DataType="{x:Type core:AthensCivilizationViewModel}">
+                                                <Grid MinHeight="34">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="32" />
+                                                        <ColumnDefinition />
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <Image
+                                                        Grid.Column="0"
+                                                        Source="{Binding Icon}" />
+
+                                                    <TextBlock
+                                                        Grid.Column="1"
+                                                        Margin="6,0,0,0"
+                                                        HorizontalAlignment="Left"
+                                                        Style="{StaticResource RegularTextBlockStyleMedium}"
+                                                        Text="{Binding DisplayName}" />
+
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Grid>
+                            </ToolTip>
+                        </Grid.ToolTip>
+                    </Grid>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <DataTemplate
+        x:Key="SocialsButtons"
+        DataType="{x:Type local:AthensSkirmishSetupPlayer}">
+        <StackPanel
+            Orientation="Horizontal"
+            Visibility="{Binding CanViewPlayerInfoInRanked, Converter={StaticResource BoolToVisibility}}">
+
+            <Button
+                x:Name="Client_XBLProfile"
+                Width="40"
+                Height="40"
+                Command="{Binding Profile.ViewPlatformProfile}"
+                Style="{StaticResource ViewPlatformProfileButton}" />
+
+            <Button
+                x:Name="Client_Mute"
+                Width="40"
+                Height="40"
+                Command="{Binding OnPlayerMute}"
+                ToolTipService.ShowDuration="999999999"
+                ToolTip="{core:LocString STR_SOCIAL_TOGGLE_MUTE_TOOLTIP}"
+                Visibility="{Binding IsHumanOpponent, Converter={StaticResource BoolToVisibility}}">
+                <Button.Style>
+                    <Style
+                        BasedOn="{StaticResource FillButton}"
+                        TargetType="{x:Type Button}">
+                        <Style.Triggers>
+                            <DataTrigger
+                                Binding="{Binding Profile.IsUserMuted}"
+                                Value="False">
+                                <Setter Property="Background" Value="{StaticResource ToggleMuteSpeakerOn}" />
+                                <Setter Property="Foreground" Value="{StaticResource ToggleMuteSpeakerOn_Hover}" />
+                                <Setter Property="core:AthensAccessibility.NarrationText" Value="{core:LocString STR_SOCIAL_MUTE}" />
+                            </DataTrigger>
+                            <DataTrigger
+                                Binding="{Binding Profile.IsUserMuted}"
+                                Value="True">
+                                <Setter Property="Background" Value="{StaticResource ToggleMuteSpeakerOff}" />
+                                <Setter Property="Foreground" Value="{StaticResource ToggleMuteSpeakerOff_Hover}" />
+                                <Setter Property="core:AthensAccessibility.NarrationText" Value="{core:LocString STR_SOCIAL_UNMUTE}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+
+            <Button
+                x:Name="Client_Report"
+                Width="40"
+                Height="40"
+                Command="{Binding OnPlayerReport}"
+                Style="{StaticResource ReportButton}"
+                Visibility="{Binding IsHumanOpponent, Converter={StaticResource BoolToVisibility}}" />
+
+            <Button
+                x:Name="Client_Kick"
+                Width="40"
+                Height="40"
+                Command="{Binding OnPlayerKick}"
+                Style="{StaticResource KickButton}"
+                Visibility="{Binding IsKickable, Converter={StaticResource BoolToVisibility}}" />
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate
+        x:Key="ColorSelector"
+        DataType="{x:Type local:AthensSkirmishSetupPlayer}">
+
+        <Grid
+            Grid.Column="2"
+            Margin="10,0"
+            Visibility="{Binding IsOpenSlot, Converter={StaticResource FlippedBoolToVisibilityHidden}}">
+
+            <ComboBox
+                VerticalAlignment="Center"
+                core:AthensAccessibility.NarrationText="{core:LocString STR_PLAYER_COLOR}"
+                IsEnabled="{Binding IsModifiable}"
+                ItemsSource="{Binding PlayerColors}"
+                SelectedIndex="{Binding SelectedColorIndex}"
+                Style="{StaticResource ColorComboBox}"
+                ToolTipService.ShowDuration="999999999"
+                ToolTip="{core:LocString STR_SELECT_COLOR}">
+
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Rectangle
+                                Margin="0"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                Fill="{Binding FillColor}"
+                                RadiusX="2"
+                                RadiusY="2"
+                                Stretch="Fill" />
+
+                            <Rectangle
+                                Margin="0"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                Fill="{DynamicResource LobbyTeamColorBorder}"
+                                Stretch="Fill" />
+
+                        </Grid>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <TextBlock
+                Margin="0,0,32,2"
+                FontWeight="Bold"
+                Style="{StaticResource RegularTextBlockStyleLarge}"
+                Text="{Binding PlayerNumberString}">
+                <TextBlock.Foreground>
+                    <SolidColorBrush
+                        wpfextensions:TextOutline.OutlineColor="Black"
+                        Color="LightGray" />
+                </TextBlock.Foreground>
+            </TextBlock>
+
+            <Image
+                Width="20"
+                Height="20"
+                Margin="0,5,-5,0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Source="/resources/front_end/Lobby/Icon_Color_Warning.png"
+                Visibility="{Binding HasConflictingColor, Converter={StaticResource BoolToVisibility}}" />
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate
+        x:Key="ReadyOverlay"
+        DataType="{x:Type local:AthensSkirmishSetupPlayer}">
+        <Grid
+            ClipToBounds="True"
+            Opacity="0">
+
+            <Rectangle
+                HorizontalAlignment="Stretch"
+                Fill="{DynamicResource LobbyReadyBar}" />
+
+            <Rectangle
+                HorizontalAlignment="Stretch"
+                Fill="{DynamicResource LobbyReadyBar}">
+                <Rectangle.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform ScaleY="2" />
+                        <TranslateTransform x:Name="ReadyGlowLayerTranslate" Y="0" />
+                    </TransformGroup>
+                </Rectangle.RenderTransform>
+            </Rectangle>
+
+            <Grid.Triggers>
+                <EventTrigger RoutedEvent="Loaded">
+                    <StopStoryboard BeginStoryboardName="ReadyGlowAnimation" />
+                    <BeginStoryboard x:Name="ReadyGlowAnimation">
+                        <Storyboard RepeatBehavior="Forever">
+                            <DoubleAnimationUsingKeyFrames
+                                Storyboard.TargetName="ReadyGlowLayerTranslate"
+                                Storyboard.TargetProperty="Y">
+                                <EasingDoubleKeyFrame
+                                    EasingFunction="{StaticResource SineEaseInOut}"
+                                    KeyTime="0"
+                                    Value="-50" />
+                                <EasingDoubleKeyFrame
+                                    EasingFunction="{StaticResource SineEaseInOut}"
+                                    KeyTime="0:00:10.000"
+                                    Value="0" />
+                                <EasingDoubleKeyFrame
+                                    EasingFunction="{StaticResource SineEaseInOut}"
+                                    KeyTime="0:00:20.000"
+                                    Value="-50" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Grid.Triggers>
+
+            <!--  Use a binding value trigger to handle the fade in/out  -->
+            <Grid.Style>
+                <Style TargetType="{x:Type Grid}">
+                    <Style.Triggers>
+                        <DataTrigger
+                            Binding="{Binding IsReady}"
+                            Value="True">
+                            <DataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation
+                                            EasingFunction="{StaticResource SineEaseIn}"
+                                            Storyboard.TargetProperty="Opacity"
+                                            To="1"
+                                            Duration="0:00:00.150" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.EnterActions>
+                        </DataTrigger>
+
+                        <DataTrigger
+                            Binding="{Binding IsReady}"
+                            Value="False">
+                            <DataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation
+                                            EasingFunction="{StaticResource SineEaseIn}"
+                                            Storyboard.TargetProperty="Opacity"
+                                            To="0"
+                                            Duration="0:00:00.150" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.EnterActions>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate
+        x:Key="VoiceIndicator"
+        DataType="{x:Type local:AthensSkirmishSetupPlayer}">
+        <Grid Visibility="{Binding IsHumanPlayer, Converter={StaticResource BoolToVisibility}}">
+
+            <Image
+                Width="50"
+                Height="50">
+                <Image.Style>
+                    <Style TargetType="{x:Type Image}">
+                        <Style.Triggers>
+                            <DataTrigger
+                                Binding="{Binding MicIndicatorState}"
+                                Value="0">
+                                <Setter Property="Source" Value="/resources/in_game/Icon_Speeking_Anim0.png" />
+                            </DataTrigger>
+                            <DataTrigger
+                                Binding="{Binding MicIndicatorState}"
+                                Value="1">
+                                <Setter Property="Source" Value="/resources/in_game/Icon_Speeking_Anim2.png" />
+                            </DataTrigger>
+                            <DataTrigger
+                                Binding="{Binding MicIndicatorState}"
+                                Value="2">
+                                <Setter Property="Source" Value="/resources/in_game/Icon_SpeekingMuted.png" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Image.Style>
+            </Image>
+        </Grid>
+    </DataTemplate>
+
+    <!--  Lobby Players  -->
+    <DataTemplate
+        x:Key="LobbyPlayer"
+        DataType="{x:Type local:AthensSkirmishSetupPlayer}">
+        <!--  Active Player  -->
+        <Grid
+            core:AthensAccessibility.PrependNarrationOnFocusWithin="{Binding PlayerName}"
+            KeyboardNavigation.DirectionalNavigation="Local"
+            Visibility="{Binding IsActive, Converter={StaticResource BoolToVisibility}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="130" />
+                <ColumnDefinition Width="130" />
+                <ColumnDefinition Width="160" />
+                <ColumnDefinition Width="180" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!--  Ready Status  -->
+            <ContentPresenter
+                Grid.Column="0"
+                Grid.ColumnSpan="6"
+                Margin="0,3,-4,3"
+                Content="{Binding}"
+                ContentTemplate="{DynamicResource ReadyOverlay}"
+                Visibility="{Binding Path=DataContext.IsMultiplayer, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Page}, Converter={StaticResource BoolToVisibility}}" />
+
+            <!--  Personality highlight  -->
+            <Rectangle
+                x:Name="PersonalityHighlight"
+                Grid.Column="0"
+                Grid.ColumnSpan="6"
+                HorizontalAlignment="Stretch"
+                Fill="White"
+                Opacity="0"
+                Visibility="Visible">
+                <Rectangle.Style>
+                    <Style>
+                        <Style.Triggers>
+                            <DataTrigger Value="True">
+                                <DataTrigger.Binding>
+                                    <MultiBinding Converter="{StaticResource BooleanAndConverter}">
+                                        <MultiBinding.Bindings>
+                                            <Binding Path="IsActive" />
+                                            <Binding Path="AISelected" />
+                                            <Binding Path="CanAnimateWhenBecomeActive" />
+                                        </MultiBinding.Bindings>
+                                    </MultiBinding>
+                                </DataTrigger.Binding>
+                                <DataTrigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation
+                                                EasingFunction="{StaticResource SineEaseOut}"
+                                                Storyboard.TargetProperty="Opacity"
+                                                From="0"
+                                                To="0.33"
+                                                Duration="0:00:1.000" />
+                                            <DoubleAnimation
+                                                BeginTime="0:00:1.000"
+                                                EasingFunction="{StaticResource SineEaseOut}"
+                                                Storyboard.TargetProperty="Opacity"
+                                                From="0.33"
+                                                To="0"
+                                                Duration="0:00:1.000" />
+                                            <DoubleAnimation
+                                                BeginTime="0:00:2.000"
+                                                EasingFunction="{StaticResource SineEaseOut}"
+                                                Storyboard.TargetProperty="Opacity"
+                                                From="0"
+                                                To="0.33"
+                                                Duration="0:00:1.000" />
+                                            <DoubleAnimation
+                                                BeginTime="0:00:3.000"
+                                                EasingFunction="{StaticResource SineEaseOut}"
+                                                Storyboard.TargetProperty="Opacity"
+                                                From="0.33"
+                                                To="0"
+                                                Duration="0:00:1.000" />
+                                            <DoubleAnimation
+                                                BeginTime="0:00:4.000"
+                                                EasingFunction="{StaticResource SineEaseOut}"
+                                                Storyboard.TargetProperty="Opacity"
+                                                From="0"
+                                                To="0.33"
+                                                Duration="0:00:1.000" />
+                                            <DoubleAnimation
+                                                BeginTime="0:00:5.000"
+                                                EasingFunction="{StaticResource SineEaseOut}"
+                                                Storyboard.TargetProperty="Opacity"
+                                                From="0.33"
+                                                To="0"
+                                                Duration="0:00:1.000" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </DataTrigger.EnterActions>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Rectangle.Style>
+            </Rectangle>
+
+            <!--  Player info / AI type area  -->
+            <Grid
+                Grid.Column="0"
+                Margin="5,0,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Grid Visibility="{Binding IsHumanPlayer, Converter={StaticResource BoolToVisibility}}">
+                    <ContentControl
+                        Content="{Binding Profile}"
+                        ContentTemplate="{DynamicResource LobbyProfileDisplay}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{Binding Profile}"
+                        Visibility="{Binding CanViewPlayerInfoInRanked, Converter={StaticResource BoolToVisibility}}">
+                        <ContentControl.Resources>
+                            <!--  A datatemplate filled with a content presenter is gross, but inlining a tooltip causes a cyclic referenece and a memory leak  -->
+                            <DataTemplate DataType="{x:Type metagame:AthensProfileInfo}">
+                                <ContentPresenter
+                                    Content="{Binding}"
+                                    ContentTemplate="{StaticResource AthensProfileInfoToolTipLeaderboard}" />
+                            </DataTemplate>
+                        </ContentControl.Resources>
+                    </ContentControl>
+                    <ContentControl Visibility="{Binding CanViewPlayerInfoInRanked, Converter={StaticResource FlippedBoolVisibility}}">
+                        <Grid
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Background="Transparent">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Grid
+                                Grid.Column="0"
+                                Width="48"
+                                Height="48"
+                                VerticalAlignment="Center">
+                                <Rectangle
+                                    Margin="6"
+                                    Fill="{DynamicResource RandomGod}" />
+                                <Rectangle Fill="{DynamicResource UserIconFrame}" />
+                            </Grid>
+
+                            <Image
+                                Grid.Column="1"
+                                MaxWidth="42"
+                                MaxHeight="42"
+                                DataContext="{Binding}"
+                                Style="{StaticResource ProfilePlatformIcon}" />
+
+                            <TextBlock
+                                Grid.Column="2"
+                                MaxWidth="270"
+                                HorizontalAlignment="Stretch"
+                                FontWeight="Bold"
+                                Foreground="White"
+                                Style="{StaticResource SubHeaderTextBlockStyleMedium}"
+                                Text="{core:LocString STR_RANKED_OPPONENT}"
+                                TextTrimming="CharacterEllipsis"
+                                TextWrapping="NoWrap" />
+
+                        </Grid>
+                    </ContentControl>
+                </Grid>
+                <Grid
+                    Grid.Column="0"
+                    Visibility="{Binding IsHumanPlayer, Converter={StaticResource FlippedBoolToVisibilityHidden}}">
+                    <ContentControl
+                        Content="{Binding SelectedPersonality}"
+                        ContentTemplate="{DynamicResource LobbyPersonalityDisplay}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{Binding SelectedPersonality}">
+                        <ContentControl.Resources>
+                            <!--  A datatemplate filled with a content presenter is gross, but inlining a tooltip causes a cyclic referenece and a memory leak  -->
+                            <DataTemplate DataType="{x:Type core:AthensPersonalityViewModel}">
+                                <ContentPresenter
+                                    Content="{Binding}"
+                                    ContentTemplate="{StaticResource AthensAIPersonalityToolTip}" />
+                            </DataTemplate>
+                        </ContentControl.Resources>
+                    </ContentControl>
+                </Grid>
+
+                <Grid Grid.Column="1">
+                    <!--  IsEnabled="{Binding Path=DataContext.IsCustomScenario, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Page}, Converter={StaticResource BoolInversion}}"  -->
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock
+                        Grid.Column="0"
+                        Width="300"
+                        HorizontalAlignment="Stretch"
+                        FontWeight="Bold"
+                        Foreground="White"
+                        Style="{StaticResource SubHeaderTextBlockStyleMedium}"
+                        Text="{core:LocString STR_DEFEATED_PLAYER}"
+                        TextAlignment="Center"
+                        TextTrimming="CharacterEllipsis"
+                        TextWrapping="NoWrap"
+                        Visibility="{Binding IsDefeated, Converter={StaticResource BoolToVisibility}}" />
+
+                    <Grid
+                        Grid.Column="0"
+                        Grid.ColumnSpan="2"
+                        Width="390"
+                        Margin="-15,0,-25,0"
+                        Visibility="{Binding IsFirstAIPlayer, Converter={StaticResource BoolToVisibility}}">
+                        <Border
+                            Margin="-4"
+                            Style="{StaticResource TutorialBreathingBorder}"
+                            Visibility="Collapsed">
+                            <core:Tutorial.VisibilityConfig>
+                                <core:TutorialVisibilityConfig>
+                                    <core:TutorialCondition
+                                        SequenceName="{x:Static core:TutorialData.AIPersonalitiesFtue_SkirmishScreen_Sequence}"
+                                        StepName="{x:Static core:TutorialData.AIPersonalitiesFtue_SkirmishScreen_Step_RowPersonality}" />
+                                </core:TutorialVisibilityConfig>
+                            </core:Tutorial.VisibilityConfig>
+                        </Border>
+                        <Canvas>
+                            <Border
+                                MaxWidth="400"
+                                Margin="25,75,0,0">
+
+                                <core:Tutorial.VisibilityConfig>
+                                    <core:TutorialVisibilityConfig>
+                                        <core:TutorialCondition
+                                            SequenceName="{x:Static core:TutorialData.AIPersonalitiesFtue_SkirmishScreen_Sequence}"
+                                            StepName="{x:Static core:TutorialData.AIPersonalitiesFtue_SkirmishScreen_Step_RowPersonality}" />
+                                    </core:TutorialVisibilityConfig>
+                                </core:Tutorial.VisibilityConfig>
+
+                                <Grid Background="#1A1A1A">
+                                    <ContentControl Template="{StaticResource TutorialTooltipFrame}" />
+
+                                    <Rectangle
+                                        Width="40"
+                                        Height="30"
+                                        Margin="0,-24,0,0"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Top"
+                                        Fill="{StaticResource TutorialTooltipArrow}"
+                                        RenderTransformOrigin="0.5,0.5">
+
+                                        <Rectangle.RenderTransform>
+                                            <ScaleTransform ScaleX="1" ScaleY="-1" />
+                                        </Rectangle.RenderTransform>
+                                    </Rectangle>
+
+                                    <StackPanel Margin="32">
+                                        <TextBlock
+                                            Style="{StaticResource RegularTextBlockStyleHuge}"
+                                            Text="{core:LocString STR_AI_PERS_TUT_01}"
+                                            TextAlignment="Center"
+                                            TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </Canvas>
+                    </Grid>
+                    <ComboBox
+                        x:Name="Client_Slot"
+                        Grid.Column="0"
+                        Width="190"
+                        Margin="0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        core:AthensAccessibility.NarrationText="{core:LocString STR_MP_SLOT_TYPE}"
+                        IsEnabled="{Binding IsModifiable}"
+                        ItemsSource="{Binding AvailablePersonalities}"
+                        SelectedItem="{Binding SelectedPersonality, Mode=TwoWay}"
+                        Style="{StaticResource OptionsCombobox}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_MP_SLOT_TOOLTIP}"
+                        Visibility="{Binding DisplayAIComboBox, Converter={StaticResource BoolToVisibility}}">
+                        <core:Tutorial.InteractionConfig>
+                            <core:TutorialInteractionConfig>
+                                <core:TutorialInteraction
+                                    ExpectedResult="NextSequenceStep"
+                                    InteractionKind="Focus">
+                                    <core:TutorialCondition
+                                        SequenceName="{x:Static core:TutorialData.AIPersonalitiesFtue_SkirmishScreen_Sequence}"
+                                        StepName="{x:Static core:TutorialData.AIPersonalitiesFtue_SkirmishScreen_Step_RowPersonality}" />
+                                </core:TutorialInteraction>
+                            </core:TutorialInteractionConfig>
+                        </core:Tutorial.InteractionConfig>
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate DataType="{x:Type core:AthensPersonalityViewModel}">
+                                <StackPanel
+                                    MinHeight="34"
+                                    Orientation="Horizontal">
+                                    <Image
+                                        Height="32"
+                                        Margin="1"
+                                        Source="{Binding Image}">
+                                        <Image.Style>
+                                            <Style TargetType="Image">
+                                                <Style.Triggers>
+                                                    <DataTrigger
+                                                        Binding="{Binding RelativeSource={RelativeSource AncestorType=ComboBoxItem}}"
+                                                        Value="{x:Null}">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Image.Style>
+                                    </Image>
+                                    <TextBlock Text="{Binding DisplayName}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+
+                    <ComboBox
+                        x:Name="PersonalityDifficulty"
+                        Grid.Column="1"
+                        Width="190"
+                        Margin="2,0,-15,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        core:AthensAccessibility.NarrationText="{core:LocString STR_MP_AI_DIFFICULTY}"
+                        IsEnabled="{Binding IsModifiable}"
+                        ItemsSource="{Binding AvailableDifficulties}"
+                        SelectedItem="{Binding SelectedDifficulty, Mode=TwoWay}"
+                        Style="{StaticResource OptionsCombobox}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_MP_AI_DIFFICULTY_TOOLTIP}"
+                        Visibility="{Binding AISelected, Converter={StaticResource BoolToVisibility}}">
+                        <core:Tutorial.InteractionConfig>
+                            <core:TutorialInteractionConfig>
+                                <core:TutorialInteraction
+                                    ExpectedResult="NextSequenceStep"
+                                    InteractionKind="Focus">
+                                    <core:TutorialCondition
+                                        SequenceName="{x:Static core:TutorialData.AIPersonalitiesFtue_SkirmishScreen_Sequence}"
+                                        StepName="{x:Static core:TutorialData.AIPersonalitiesFtue_SkirmishScreen_Step_RowPersonality}" />
+                                </core:TutorialInteraction>
+                            </core:TutorialInteractionConfig>
+                        </core:Tutorial.InteractionConfig>
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate DataType="{x:Type core:AthensDifficultyViewModel}">
+                                <StackPanel
+                                    MinHeight="34"
+                                    Orientation="Horizontal">
+                                    <Image
+                                        Height="32"
+                                        Margin="1"
+                                        Source="{Binding Icon}" />
+                                    <TextBlock Text="{Binding DisplayName}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <ContentPresenter
+                        Grid.Column="2"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Content="{Binding}"
+                        ContentTemplate="{StaticResource LobbyPlayerInputMode}" />
+
+                    <ContentPresenter
+                        Grid.Column="3"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Content="{Binding}"
+                        ContentTemplate="{DynamicResource VoiceIndicator}"
+                        Visibility="{Binding Path=DataContext.IsMultiplayer, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Page}, Converter={StaticResource BoolToVisibility}}" />
+                </Grid>
+            </Grid>
+
+            <ContentPresenter
+                Grid.Column="1"
+                Content="{Binding}"
+                Style="{DynamicResource CivilizationArea}"
+                Visibility="{Binding IsOpenSlot, Converter={StaticResource FlippedBoolToVisibilityHidden}}" />
+
+            <ContentPresenter
+                Grid.Column="2"
+                Margin="10,0"
+                Content="{Binding}"
+                ContentTemplate="{StaticResource ColorSelector}"
+                Visibility="{Binding IsOpenSlot, Converter={StaticResource FlippedBoolToVisibilityHidden}}" />
+
+            <ComboBox
+                x:Name="Client_Team"
+                Grid.Column="3"
+                Margin="10,0"
+                core:AthensAccessibility.NarrationText="{core:LocString STR_TEAM}"
+                IsEnabled="{Binding IsModifiableAndCanChangeTeams}"
+                ItemsSource="{Binding AvailableTeams}"
+                SelectedIndex="{Binding SelectedTeamIndex, Mode=TwoWay}"
+                ToolTipService.ShowDuration="999999999"
+                ToolTip="{core:LocString STR_SELECT_TEAM}">
+                <ComboBox.Style>
+                    <Style
+                        BasedOn="{StaticResource OptionsCombobox}"
+                        TargetType="ComboBox">
+                        <Setter Property="Visibility" Value="{Binding IsOpenSlot, Converter={StaticResource FlippedBoolToVisibilityHidden}}" />
+                        <Style.Triggers>
+                            <DataTrigger
+                                Binding="{Binding DataContext.IsFreeForAll, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Page}}"
+                                Value="true">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ComboBox.Style>
+            </ComboBox>
+
+            <controls:AthensNavWrapper
+                x:Name="Client_HandicappedWrapper"
+                Grid.Column="4"
+                IsActive="{Binding IsModifiable}"
+                Visibility="Collapsed">
+                <controls:ValuePicker
+                    x:Name="Client_Handicapped"
+                    Grid.Column="4"
+                    Width="160"
+                    Margin="-5,0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    core:AthensAccessibility.NarrationText="{core:LocString STR_SW_BONUS}"
+                    IsEnabled="{Binding IsModifiable}"
+                    LargeChange="10"
+                    Maximum="500"
+                    Minimum="-95"
+                    SmallChange="5"
+                    ToolTipService.ShowDuration="999999999"
+                    ToolTip="{core:LocString STR_SELECT_HANDICAPPED}"
+                    Visibility="Collapsed"
+                    Value="{Binding HandicapAmount, Mode=TwoWay}" />
+                <core:AthensHotkeyInput.PagePrompts>
+                    <controls:ButtonPromptDataList>
+                        <controls:AthensPromptDataReference
+                            DataReference="{StaticResource SelectPrompt}"
+                            HotkeyDisplayNameOverride="{core:LocString STR_EDT_EDIT}" />
+                    </controls:ButtonPromptDataList>
+                </core:AthensHotkeyInput.PagePrompts>
+            </controls:AthensNavWrapper>
+
+            <TextBlock
+                Grid.Column="4"
+                Foreground="White"
+                Opacity="0.5"
+                Style="{StaticResource RegularTextBlockStyleLarge}"
+                Text="{core:LocString STR_SW_CUSTOM}"
+                Visibility="{Binding DataContext.IsCustomScenario, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Page}, Converter={StaticResource BoolToVisibility}}" />
+
+
+            <!--  Multiplayer section  -->
+            <Grid
+                Grid.Column="5"
+                Width="250"
+                Margin="0,0,10,0"
+                Visibility="{Binding Path=DataContext.IsMultiplayer, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}, Converter={StaticResource BoolToVisibility}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel
+                    Grid.Column="0"
+                    Orientation="Horizontal">
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsHumanPlayer}" Value="true" />
+                                        <Condition Binding="{Binding IsDownloading}" Value="true" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </MultiDataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+
+                    <ProgressBar
+                        Maximum="1"
+                        Minimum="0"
+                        Style="{StaticResource RadialBar}"
+                        Value="{Binding DownloadProgress, Mode=OneWay}" />
+
+                    <TextBlock
+                        Style="{StaticResource RegularTextBlockStyleXtraLarge}"
+                        Text="{Binding DownloadProgressString}" />
+                </StackPanel>
+
+                <ContentPresenter
+                    Grid.Column="1"
+                    Content="{Binding}"
+                    ContentTemplate="{StaticResource SocialsButtons}" />
+            </Grid>
+
+            <!--  Inactive Player - Add Player Button  -->
+            <StackPanel
+                MinHeight="60"
+                Margin="20,0,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                IsEnabled="{Binding IsModifiable}"
+                Orientation="Horizontal"
+                ToolTipService.ShowDuration="999999999"
+                ToolTip="{core:LocString STR_SELECT_ADD_PLAYER}"
+                Visibility="{Binding IsActive, Converter={StaticResource FlippedBoolVisibility}}" />
+        </Grid>
+        <DataTemplate.Triggers>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding DataContext.IsHandicapEnabled, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Page}}" Value="True" />
+                    <Condition Binding="{Binding DataContext.IsCustomScenario, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Page}}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="Client_Handicapped" Property="Visibility" Value="Visible" />
+                <Setter TargetName="Client_HandicappedWrapper" Property="Visibility" Value="Visible" />
+            </MultiDataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <DataTemplate x:Key="LobbyPlayerList">
+        <Grid
+            Margin="6,0"
+            core:AthensAccessibility.PrependNarrationOnFocusWithin="{core:LocString STR_PLAYER_LIST}"
+            KeyboardNavigation.DirectionalNavigation="Local">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="36" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="130" />
+                    <ColumnDefinition Width="160" />
+                    <ColumnDefinition Width="180" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock
+                    Grid.Column="0"
+                    Margin="10,0,0,0"
+                    HorizontalAlignment="Left"
+                    Style="{StaticResource MainHeaderTextBlockStyle}"
+                    Text="{core:LocString STR_EDT_NAME}" />
+                <TextBlock
+                    Grid.Column="1"
+                    Style="{StaticResource MainHeaderTextBlockStyle}"
+                    Text="{core:LocString STR_SW_PANTHEON}"
+                    TextWrapping="NoWrap" />
+                <TextBlock
+                    Grid.Column="2"
+                    Style="{StaticResource MainHeaderTextBlockStyle}"
+                    Text="{core:LocString STR_EDT_PLYR}"
+                    TextWrapping="NoWrap" />
+                <TextBlock
+                    Grid.Column="3"
+                    Style="{StaticResource MainHeaderTextBlockStyle}"
+                    Text="{core:LocString STR_TEAM}" />
+                <TextBlock
+                    Grid.Column="4"
+                    Style="{StaticResource MainHeaderTextBlockStyle}"
+                    Text="{core:LocString STR_SW_BONUS}" />
+                <Rectangle
+                    Grid.Column="5"
+                    Width="260"
+                    Visibility="{Binding IsMultiplayer, Converter={StaticResource BoolToVisibility}}" />
+            </Grid>
+
+            <ContentPresenter
+                x:Name="PlayerSlot1"
+                Grid.Row="1"
+                Content="{Binding Player1}"
+                ContentTemplate="{StaticResource LobbyPlayer}">
+                <core:AthensNavigation.Down>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot2, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Down>
+            </ContentPresenter>
+            <ContentPresenter
+                x:Name="PlayerSlot2"
+                Grid.Row="2"
+                Panel.ZIndex="1"
+                Content="{Binding Player2}"
+                ContentTemplate="{StaticResource LobbyPlayer}">
+                <core:AthensNavigation.Up>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot1, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Up>
+                <core:AthensNavigation.Down>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot3, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Down>
+            </ContentPresenter>
+            <ContentPresenter
+                x:Name="PlayerSlot3"
+                Grid.Row="3"
+                Content="{Binding Player3}"
+                ContentTemplate="{StaticResource LobbyPlayer}">
+                <core:AthensNavigation.Up>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot2, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Up>
+                <core:AthensNavigation.Down>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot4, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Down>
+            </ContentPresenter>
+            <ContentPresenter
+                x:Name="PlayerSlot4"
+                Grid.Row="4"
+                Content="{Binding Player4}"
+                ContentTemplate="{StaticResource LobbyPlayer}">
+                <core:AthensNavigation.Up>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot3, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Up>
+                <core:AthensNavigation.Down>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot5, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Down>
+            </ContentPresenter>
+            <ContentPresenter
+                x:Name="PlayerSlot5"
+                Grid.Row="5"
+                Content="{Binding Player5}"
+                ContentTemplate="{StaticResource LobbyPlayer}">
+                <core:AthensNavigation.Up>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot4, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Up>
+                <core:AthensNavigation.Down>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot6, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Down>
+            </ContentPresenter>
+            <ContentPresenter
+                x:Name="PlayerSlot6"
+                Grid.Row="6"
+                Content="{Binding Player6}"
+                ContentTemplate="{StaticResource LobbyPlayer}">
+                <core:AthensNavigation.Up>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot5, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Up>
+                <core:AthensNavigation.Down>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot7, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Down>
+            </ContentPresenter>
+            <ContentPresenter
+                x:Name="PlayerSlot7"
+                Grid.Row="7"
+                Content="{Binding Player7}"
+                ContentTemplate="{StaticResource LobbyPlayer}">
+                <core:AthensNavigation.Up>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot6, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Up>
+                <core:AthensNavigation.Down>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot8, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Down>
+            </ContentPresenter>
+            <ContentPresenter
+                x:Name="PlayerSlot8"
+                Grid.Row="8"
+                Content="{Binding Player8}"
+                ContentTemplate="{StaticResource LobbyPlayer}">
+                <core:AthensNavigation.Up>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot7, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Up>
+                <core:AthensNavigation.Down>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot9, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Down>
+            </ContentPresenter>
+            <ContentPresenter
+                x:Name="PlayerSlot9"
+                Grid.Row="9"
+                Content="{Binding Player9}"
+                ContentTemplate="{StaticResource LobbyPlayer}">
+                <core:AthensNavigation.Up>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot8, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Up>
+                <core:AthensNavigation.Down>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot10, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Down>
+            </ContentPresenter>
+            <ContentPresenter
+                x:Name="PlayerSlot10"
+                Grid.Row="10"
+                Content="{Binding Player10}"
+                ContentTemplate="{StaticResource LobbyPlayer}">
+                <core:AthensNavigation.Up>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot9, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Up>
+                <core:AthensNavigation.Down>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot11, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Down>
+            </ContentPresenter>
+            <ContentPresenter
+                x:Name="PlayerSlot11"
+                Grid.Row="11"
+                Content="{Binding Player11}"
+                ContentTemplate="{StaticResource LobbyPlayer}">
+                <core:AthensNavigation.Up>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot10, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Up>
+                <core:AthensNavigation.Down>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot12, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Down>
+            </ContentPresenter>
+            <ContentPresenter
+                x:Name="PlayerSlot12"
+                Grid.Row="12"
+                Content="{Binding Player12}"
+                ContentTemplate="{StaticResource LobbyPlayer}">
+                <core:AthensNavigation.Up>
+                    <core:ExplicitNavigationTarget
+                        Target="{Binding ElementName=PlayerSlot11, Converter={StaticResource WeakFrameworkElementConverter}}"
+                        TargetClosestInDirection="True" />
+                </core:AthensNavigation.Up>
+            </ContentPresenter>
+        </Grid>
+    </DataTemplate>
+
+    <Style
+        x:Key="CountdownBannerStyle"
+        TargetType="{x:Type ContentControl}">
+
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Width" Value="1920" />
+        <Setter Property="Height" Value="355" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Focusable" Value="False" />
+
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate DataType="{x:Type local:MatchSetupReadyViewModel}">
+                    <Grid Visibility="{Binding IsCountingDown, Converter={StaticResource BoolToVisibility}}">
+
+                        <Grid.OpacityMask>
+                            <LinearGradientBrush x:Name="OpacityMaskBrush" Opacity="1" StartPoint="0,0" EndPoint="1,1">
+                                <LinearGradientBrush.GradientStops>
+                                    <GradientStop x:Name="Opacity0Left" Offset="0" Color="Transparent" />
+                                    <GradientStop x:Name="Opacity1Left" Offset="0" Color="White" />
+                                    <GradientStop x:Name="Opacity1Right" Offset="0" Color="White" />
+                                    <GradientStop x:Name="Opacity0Right" Offset="0" Color="Transparent" />
+                                </LinearGradientBrush.GradientStops>
+                            </LinearGradientBrush>
+                        </Grid.OpacityMask>
+
+
+                        <Grid
+                            FocusManager.IsFocusScope="True"
+                            FocusVisualStyle="{x:Null}"
+                            Focusable="True">
+                            <!--  Have Banner Content eat focus while visible  -->
+                            <Rectangle Fill="{DynamicResource LobbyCountDownBanner}" />
+
+                            <Grid
+                                Width="1920"
+                                Height="200"
+                                VerticalAlignment="Center">
+
+                                <Grid.RowDefinitions>
+                                    <RowDefinition />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <Grid
+                                    Grid.Row="0"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center">
+
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition />
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock
+                                        Grid.Row="0"
+                                        Margin="0,20,0,0"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        FlowDirection="{Binding Path=(core:LanguageConfiguration.Configuration).FlowDirection}"
+                                        FontFamily="{DynamicResource Constantia}"
+                                        FontSize="28"
+                                        Foreground="White"
+                                        Text="{core:LocString STR_MP_GAME_LAUNCH_COUNTDOWN}" />
+
+                                    <TextBlock
+                                        x:Name="CountdownTextBlock"
+                                        Grid.Row="1"
+                                        Height="80"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        FlowDirection="{Binding Path=(core:LanguageConfiguration.Configuration).FlowDirection}"
+                                        FontFamily="{DynamicResource Constantia}"
+                                        FontSize="50"
+                                        Foreground="White"
+                                        Text="{Binding Countdown, NotifyOnTargetUpdated=True}" />
+
+                                    <Grid.Triggers>
+                                        <EventTrigger
+                                            RoutedEvent="Binding.TargetUpdated"
+                                            SourceName="CountdownTextBlock">
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation
+                                                        Storyboard.TargetName="CountdownTextBlock"
+                                                        Storyboard.TargetProperty="Opacity"
+                                                        From="0"
+                                                        To="1"
+                                                        Duration="0:00:00.500" />
+                                                    <DoubleAnimation
+                                                        EasingFunction="{StaticResource SineEaseOut}"
+                                                        Storyboard.TargetName="CountdownTextBlock"
+                                                        Storyboard.TargetProperty="FontSize"
+                                                        From="70"
+                                                        To="50"
+                                                        Duration="0:00:00.250" />
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </Grid.Triggers>
+                                </Grid>
+
+                                <controls:GraphicButton
+                                    Grid.Row="1"
+                                    Margin="0,10,0,30"
+                                    Command="{Binding OnCancelClick}"
+                                    Content="{core:LocString STR_SW_CAPS_CANCEL}"
+                                    Focusable="False"
+                                    IsEnabled="{Binding IsAbortingCountdown, Converter={StaticResource BoolInversion}}"
+                                    Style="{StaticResource MainMenuGraphicButton}">
+                                    <controls:GraphicButton.Visibility>
+                                        <MultiBinding Converter="{StaticResource MultiBoolAndToVisibilityConverter}">
+                                            <Binding Path="ShowCancelButton" />
+                                            <Binding
+                                                Path="IsInMouseMode"
+                                                Source="{x:Static core:AthensInput.Current}" />
+                                        </MultiBinding>
+                                    </controls:GraphicButton.Visibility>
+                                </controls:GraphicButton>
+
+                                <controls:AthensButtonPrompt
+                                    Grid.Row="1"
+                                    Margin="0,10,0,30"
+                                    IsEnabled="{Binding IsAbortingCountdown, Converter={StaticResource BoolInversion}}"
+                                    UseLargeIcons="True">
+                                    <controls:AthensButtonPrompt.Visibility>
+                                        <MultiBinding Converter="{StaticResource MultiBoolAndToVisibilityConverter}">
+                                            <Binding Path="ShowCancelButton" />
+                                            <Binding
+                                                Converter="{StaticResource BoolInversion}"
+                                                Path="IsInMouseMode"
+                                                Source="{x:Static core:AthensInput.Current}" />
+                                        </MultiBinding>
+                                    </controls:AthensButtonPrompt.Visibility>
+
+                                    <controls:AthensKeyMappingData
+                                        HotkeyDisplayNameOverride="{core:LocString STR_SW_CAPS_CANCEL}"
+                                        InputCommand="uiFrontendSkirmishCancelCountdown()"
+                                        InputContext="skirmishLobbyCountdown" />
+                                </controls:AthensButtonPrompt>
+
+                                <TextBlock
+                                    x:Name="ErorrMessageTextBlock"
+                                    Grid.Row="2"
+                                    Height="40"
+                                    Margin="0,0,0,0"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Bottom"
+                                    FontFamily="{DynamicResource Constantia}"
+                                    Foreground="White"
+                                    Style="{StaticResource RegularTextBlockStyleLarge3}"
+                                    Text="{core:LocString STR_MP_COUNTDOWN_ERROR}"
+                                    Visibility="{Binding ShowErrorMessage, Converter={StaticResource BoolToVisibility}}" />
+
+                            </Grid>
+                        </Grid>
+
+
+                        <Grid
+                            x:Name="GlowContainer"
+                            IsHitTestVisible="False"
+                            Opacity="0">
+
+                            <Rectangle Fill="{StaticResource LobbyCountDownBannerGlow}" />
+                        </Grid>
+                    </Grid>
+
+                    <DataTemplate.Triggers>
+
+                        <DataTrigger
+                            Binding="{Binding IsCountingDown}"
+                            Value="True">
+
+                            <!--  Ready  -->
+                            <DataTrigger.EnterActions>
+                                <StopStoryboard BeginStoryboardName="FadeOut" />
+                                <BeginStoryboard x:Name="FadeIn">
+                                    <Storyboard>
+                                        <DoubleAnimation
+                                            EasingFunction="{StaticResource SineEaseOut}"
+                                            Storyboard.TargetName="Opacity0Right"
+                                            Storyboard.TargetProperty="Offset"
+                                            From="0"
+                                            To="1.5"
+                                            Duration="0:00:0.500" />
+
+                                        <DoubleAnimation
+                                            EasingFunction="{StaticResource SineEaseOut}"
+                                            Storyboard.TargetName="Opacity1Right"
+                                            Storyboard.TargetProperty="Offset"
+                                            From="-0.1"
+                                            To="1.4"
+                                            Duration="0:00:0.500" />
+
+                                        <DoubleAnimation
+                                            EasingFunction="{StaticResource SineEaseOut}"
+                                            Storyboard.TargetName="GlowContainer"
+                                            Storyboard.TargetProperty="Opacity"
+                                            From="1"
+                                            To="0"
+                                            Duration="0:00:0.500" />
+
+                                        <DoubleAnimationUsingKeyFrames
+                                            Storyboard.TargetName="OpacityMaskBrush"
+                                            Storyboard.TargetProperty="Opacity">
+                                            <DiscreteDoubleKeyFrame
+                                                KeyTime="0:00:0.000"
+                                                Value="1" />
+                                            <DiscreteDoubleKeyFrame
+                                                KeyTime="0:00:0.500"
+                                                Value="{StaticResource AthensOpacityMaskDisabled}" />
+                                        </DoubleAnimationUsingKeyFrames>
+
+                                        <ObjectAnimationUsingKeyFrames
+                                            Storyboard.TargetName="GlowContainer"
+                                            Storyboard.TargetProperty="Visibility">
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0:00:0.000"
+                                                Value="{x:Static Visibility.Visible}" />
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0:00:0.500"
+                                                Value="{x:Static Visibility.Collapsed}" />
+                                        </ObjectAnimationUsingKeyFrames>
+
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.EnterActions>
+
+                            <!--  Unready  -->
+                            <DataTrigger.ExitActions>
+                                <StopStoryboard BeginStoryboardName="FadeIn" />
+                                <BeginStoryboard x:Name="FadeOut">
+                                    <Storyboard>
+                                        <DoubleAnimation
+                                            EasingFunction="{StaticResource SineEaseOut}"
+                                            Storyboard.TargetName="Opacity1Left"
+                                            Storyboard.TargetProperty="Offset"
+                                            From="0"
+                                            To="1.5"
+                                            Duration="0:00:0.500" />
+
+                                        <DoubleAnimation
+                                            EasingFunction="{StaticResource SineEaseOut}"
+                                            Storyboard.TargetName="Opacity0Left"
+                                            Storyboard.TargetProperty="Offset"
+                                            From="-0.1"
+                                            To="1.4"
+                                            Duration="0:00:0.500" />
+
+                                        <DoubleAnimation
+                                            EasingFunction="{StaticResource SineEaseOut}"
+                                            Storyboard.TargetName="Opacity0Right"
+                                            Storyboard.TargetProperty="Offset"
+                                            To="1.5"
+                                            Duration="0:00:0.0" />
+
+                                        <DoubleAnimation
+                                            EasingFunction="{StaticResource SineEaseOut}"
+                                            Storyboard.TargetName="Opacity1Right"
+                                            Storyboard.TargetProperty="Offset"
+                                            To="1.4"
+                                            Duration="0:00:0.0" />
+
+
+                                        <DoubleAnimationUsingKeyFrames
+                                            Storyboard.TargetName="OpacityMaskBrush"
+                                            Storyboard.TargetProperty="Opacity">
+                                            <DiscreteDoubleKeyFrame
+                                                KeyTime="0:00:0.000"
+                                                Value="1" />
+                                            <DiscreteDoubleKeyFrame
+                                                KeyTime="0:00:0.500"
+                                                Value="{StaticResource AthensOpacityMaskDisabled}" />
+                                        </DoubleAnimationUsingKeyFrames>
+
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Visibility">
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0:00:0.000"
+                                                Value="{x:Static Visibility.Visible}" />
+                                            <DiscreteObjectKeyFrame
+                                                KeyTime="0:00:0.500"
+                                                Value="{x:Static Visibility.Collapsed}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.ExitActions>
+                        </DataTrigger>
+                    </DataTemplate.Triggers>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style
+        x:Key="LoadingScreenGameTypeTextStyle"
+        BasedOn="{StaticResource RegularTextBlockStyleXtraLarge3}"
+        TargetType="TextBlock">
+        <Setter Property="TextAlignment" Value="Right" />
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+        <Setter Property="FontWeight" Value="Normal" />
+
+        <Setter Property="Foreground">
+            <Setter.Value>
+                <LinearGradientBrush wpfextensions:TextOutline.OutlineColor="Black" StartPoint="0.5,0" EndPoint="0.5,1">
+                    <GradientStop Offset="0.1" Color="#FDD27D" />
+                    <GradientStop Offset="0.5" Color="#D5A757" />
+                    <GradientStop Offset="1" Color="#916725" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style
+        x:Key="LoadingScreenMapTextStyle"
+        TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource Segoe UI}" />
+        <Setter Property="FontSize" Value="78" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{StaticResource WhiteForegroundBlackOutline}" />
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Width" Value="Auto" />
+        <Setter Property="Height" Value="Auto" />
+        <!--<Setter Property="FontStyle" Value="Italic" />-->
+        <Setter Property="TextWrapping" Value="NoWrap" />
+        <Setter Property="FlowDirection" Value="{Binding Path=(core:LanguageConfiguration.Configuration).FlowDirection}" />
+
+        <Style.Triggers>
+            <DataTrigger
+                Binding="{Binding Path=(core:AthensAccessibility.Configuration).UseLargeFontScale}"
+                Value="True">
+                <Setter Property="FontSize" Value="82" />
+            </DataTrigger>
+
+            <DataTrigger
+                Binding="{Binding Path=(core:AthensAccessibility.Configuration).UseExtraLargeFontScale}"
+                Value="True">
+                <Setter Property="FontSize" Value="85" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <DataTemplate
+        x:Key="LoadingScreenMapAndGameTypeText"
+        DataType="local:AthensSkirmishLoadingScreenViewModel">
+        <Grid
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch">
+            <StackPanel
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center">
+                <StackPanel
+                    Margin="0,0,20,0"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+                    <TextBlock
+                        core:TextFormatting.Casing="UpperCase"
+                        FontStyle="Italic"
+                        Style="{StaticResource LoadingScreenGameTypeTextStyle}"
+                        Text="{Binding SelectedGameTypeString}" />
+
+                    <TextBlock
+                        Margin="20,0,20,0"
+                        FontStyle="Italic"
+                        Style="{StaticResource LoadingScreenGameTypeTextStyle}"
+                        Text="-" />
+
+                    <TextBlock
+                        core:TextFormatting.Casing="UpperCase"
+                        FontStyle="Italic"
+                        Style="{StaticResource LoadingScreenGameTypeTextStyle}"
+                        Text="{Binding SelectedVictoryConditionString}" />
+                </StackPanel>
+
+                <TextBlock
+                    Margin="0,0,20,0"
+                    HorizontalAlignment="Right"
+                    core:TextFormatting.Casing="UpperCase"
+                    Style="{StaticResource LoadingScreenMapTextStyle}"
+                    Text="{Binding SelectedMapName}"
+                    TextAlignment="Right" />
+            </StackPanel>
+        </Grid>
+    </DataTemplate>
+
+</ResourceDictionary>

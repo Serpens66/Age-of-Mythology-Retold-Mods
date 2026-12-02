@@ -39,6 +39,13 @@ loose game files, Doxygen and the VS Code extension. [BAR inventory](BAR_Invento
   `game_aab_23_10_25` and the installed snapshot have `simdata.xml`.
   This confirms the practical format change for comparing old mods. The
   `game_ab*` snapshots and `doxygen_old_aber_mehr` are historical sources.
+- Mythic UI (mod ID 308410) was inspected in the Steam profile at
+  `%USERPROFILE%/Games/Age of Mythology Retold/<SteamID>/mods/subscribed/308410_mythic ui`.
+  The local package contained four XAML files and 21 PNGs. Its XAML was
+  compared with the installed `game/ui/UI.bar` on Retold 19.17020
+  (Steam 23996698) on 2026-12-02. See
+  [UI layout overrides](Assets_and_Editor.md#ui-layout-overrides).
+  [Mythic UI discussion](https://forums.ageofempires.com/t/mythic-ui/262468)
 
 ## Public sources used
 

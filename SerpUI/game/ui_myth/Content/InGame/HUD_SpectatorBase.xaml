@@ -1,0 +1,626 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:aotg="clr-namespace:athenswpf.Content.Pregame.AOTG"
+    xmlns:controls="clr-namespace:athenswpf.Controls"
+    xmlns:core="clr-namespace:CoreUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:athenswpf.Content.InGame"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:metagame="clr-namespace:CoreUI.Metagame"
+    xmlns:wpfextensions="clr-namespace:WPFExtensions"
+    mc:Ignorable="d">
+
+    <!-- Base style for spectator mode god power stack panel (with age up and major god) -->
+    <Style x:Key="SpectatorUIGodPowerStackPanel" TargetType="StackPanel">
+        <Setter Property="Margin" Value="1,5,1,0" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="Focusable" Value="False" />
+        <Style.Resources>
+            <Style TargetType="Border">
+                <Setter Property="Width" Value="50" />
+                <Setter Property="Height" Value="50" />
+                <Setter Property="FlowDirection" Value="LeftToRight" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="BorderBrush">
+                    <Setter.Value>
+                        <SolidColorBrush Color="{Binding PlayerColor}" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="BorderThickness" Value="2" />
+            </Style>
+        </Style.Resources>
+    </Style>
+
+    <!-- Control template for spectator mode god power control template (with age up and major god) -->
+    <ControlTemplate x:Key="SpectGodPowersTemplate">
+        <StackPanel>
+            <StackPanel.Resources>
+                <Style x:Key="LocalButtonStyle" TargetType="Button" BasedOn="{StaticResource GodAbilityButton}">
+                    <Setter Property="IsEnabled" Value="True" />
+                    <Setter Property="Width" Value="50" />
+                    <Setter Property="Height" Value="50" />
+                    <Setter Property="HorizontalAlignment" Value="Left" />
+                    <Setter Property="ToolTipService.ShowDuration" Value="999999999" />
+                    <Setter Property="ToolTip" Value="{Binding ToolTip}" />
+                    <Setter Property="Margin" Value="-3" />
+                </Style>
+            </StackPanel.Resources>
+            <!-- GPs are grouped in a separate stack panel to keep them in ordered also when the panel is mirrored -->
+            <StackPanel FlowDirection="LeftToRight" Margin="0">
+                <Border>
+                    <Button DataContext="{Binding GodAbility0Button}" Style="{DynamicResource LocalButtonStyle}" />
+                </Border>
+                <Border>
+                    <Button DataContext="{Binding GodAbility1Button}" Style="{DynamicResource LocalButtonStyle}"/>
+                </Border>
+                <Border>
+                    <Button DataContext="{Binding GodAbility2Button}" Style="{DynamicResource LocalButtonStyle}" />
+                </Border>
+                <Border>
+                    <Button DataContext="{Binding GodAbility3Button}" Style="{DynamicResource LocalButtonStyle}" />
+                </Border>
+            </StackPanel>
+            <Border>
+                <Button DataContext="{Binding AgeUpButton}" Style="{DynamicResource LocalButtonStyle}" />
+            </Border>
+            <Button
+                Command="{Binding OnGodButtonClick}"
+                Style="{StaticResource BorderlessButton}">
+                <Grid>
+                    <Ellipse
+                        Width="50"
+                        Height="50">
+                        <Ellipse.Fill>
+                            <SolidColorBrush Color="{Binding PlayerColor}" />
+                        </Ellipse.Fill>
+                    </Ellipse>
+                    <Image
+                        Width="47"
+                        Height="47"
+                        Source="{Binding MajorGodIcon}" />
+                </Grid>
+            </Button>
+        </StackPanel>
+    </ControlTemplate>
+
+
+    <ControlTemplate x:Key="SpectTopPanelLeft">
+        <!--  Replay Mode God power panel FFA layout  -->
+        <ItemsControl
+                Width="480"
+                Height="280"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                    Focusable="False"
+                    ItemsSource="{Binding ReplayPlayers.AllPlayers}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Button
+                        Width="70"
+                        Height="120"
+                        HorizontalAlignment="Right"
+                        Background="{DynamicResource FFALayoutBackground}"
+                        Command="{Binding OnGodButtonClick}"
+                        Focusable="False"
+                        Style="{StaticResource BorderlessButton}">
+                        <StackPanel
+                            VerticalAlignment="Top"
+                            Orientation="Vertical">
+                            <StackPanel
+                                Margin="0,-5,0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Top"
+                                Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0,-5,-5,0"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Top"
+                                    FontWeight="Bold"
+                                    Foreground="White"
+                                    Style="{StaticResource RegularTextBlockStyleLarge2}"
+                                    Text="{Binding ID}">
+                                    <TextBlock.Effect>
+                                        <DropShadowEffect
+                                            Direction="315"
+                                            Opacity="1.0"
+                                            ShadowDepth="2"
+                                            Color="Black" />
+                                    </TextBlock.Effect>
+                                </TextBlock>
+                                <Grid
+                                    Width="40"
+                                    Height="40"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Top">
+                                    <Ellipse
+                                        Width="40"
+                                        Height="40">
+                                        <Ellipse.Fill>
+                                            <SolidColorBrush Color="{Binding PlayerColor}" />
+                                        </Ellipse.Fill>
+                                    </Ellipse>
+                                    <Image
+                                        Width="35"
+                                        Height="35"
+                                        ClipToBounds="True"
+                                        Source="{Binding MajorGodIcon}" />
+                                </Grid>
+                            </StackPanel>
+                            <StackPanel
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal">
+                                <Image
+                                    Width="20"
+                                    Height="20"
+                                    HorizontalAlignment="Left"
+                                    Source="/resources/spectator/ffa/ffa_military.png" />
+                                <TextBlock
+                                    FontWeight="Bold"
+                                    Foreground="White"
+                                    Style="{StaticResource RegularTextBlockStyleLarge2}"
+                                    Text="{Binding MilitaryUnitsAmount}">
+                                    <TextBlock.Effect>
+                                        <DropShadowEffect
+                                            Direction="315"
+                                            Opacity="1.0"
+                                            ShadowDepth="3"
+                                            Color="Black" />
+                                    </TextBlock.Effect>
+                                </TextBlock>
+                            </StackPanel>
+                            <StackPanel
+                                HorizontalAlignment="Center"
+                                Orientation="Horizontal">
+                                <Image
+                                    Width="20"
+                                    Height="20"
+                                    HorizontalAlignment="Left"
+                                    Source="/resources/spectator/ffa/ffa_civilian.png" />
+                                <TextBlock
+                                    FontWeight="Bold"
+                                    Foreground="White"
+                                    Style="{StaticResource RegularTextBlockStyleLarge2}"
+                                    Text="{Binding WorkerAmount}">
+                                    <TextBlock.Effect>
+                                        <DropShadowEffect
+                                            Direction="315"
+                                            Opacity="1.0"
+                                            ShadowDepth="2"
+                                            Color="Black" />
+                                    </TextBlock.Effect>
+                                </TextBlock>
+                            </StackPanel>
+                            <Rectangle
+                                Width="50"
+                                Height="7">
+
+                                <Rectangle.Fill>
+                                    <SolidColorBrush Color="{Binding TeamColor}" />
+                                </Rectangle.Fill>
+                            </Rectangle>
+                        </StackPanel>
+                    </Button>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SpectTopPanelUpperPart">
+        <!--  Replay Mode Team Games God Power Panels  -->
+        <Grid
+            Margin="0,5,0,0"
+            Width="790"
+            Height="70"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Top"
+            Focusable="False">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="20" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!--  Replay Mode God power panel Team 1  -->
+            <ItemsControl
+                Grid.Column="0"
+                Focusable="False"
+                ItemsSource="{Binding ReplayPlayers.TeamLHS.Players}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid 
+                            Rows="{Binding ReplayPlayers.TeamLHS.Rows}" 
+                            Columns="{Binding ReplayPlayers.TeamLHS.Columns}"
+                            Focusable="False"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Viewbox>
+                            <Control
+                                Margin="5,0,5,0"
+                                Focusable="False"
+                                Template="{DynamicResource SpectGodPowersTemplate}">
+                                <Control.Resources>
+                                    <Style 
+                                        TargetType="StackPanel" 
+                                        BasedOn="{StaticResource SpectatorUIGodPowerStackPanel}"/>
+                                </Control.Resources>
+                            </Control>
+                        </Viewbox>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!--  Replay Mode God power panel Team 2  -->
+            <ItemsControl
+                Grid.Column="2"
+                Focusable="False"
+                ItemsSource="{Binding ReplayPlayers.TeamRHS.Players}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid 
+                            Rows="{Binding ReplayPlayers.TeamRHS.Rows}" 
+                            Columns="{Binding ReplayPlayers.TeamRHS.Columns}"
+                            Focusable="False"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Viewbox>
+                            <Control
+                                Margin="5,0,5,0"
+                                Focusable="False"
+                                Template="{DynamicResource SpectGodPowersTemplate}">
+                                <Control.Resources>
+                                    <Style 
+                                        TargetType="StackPanel" 
+                                        BasedOn="{StaticResource SpectatorUIGodPowerStackPanel}"/>
+                                </Control.Resources>
+                            </Control>
+                        </Viewbox>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Grid>
+    </ControlTemplate>
+
+
+    <Style x:Key="PowerProgressBar" TargetType="ProgressBar">
+        <Setter Property="Width" Value="190"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ProgressBar}">
+                    <Grid MinHeight="2" MinWidth="2" Width="{TemplateBinding Width}">
+                        <Rectangle
+                                        Height="{TemplateBinding Height}"
+                                        Width="{TemplateBinding Width}"
+                                        Fill="{TemplateBinding Background}" />
+                        <Rectangle
+                            Grid.Column="0"
+                            Height="auto"
+                            Margin="7"
+                            VerticalAlignment="Stretch"
+                            HorizontalAlignment="Stretch">
+                            <Rectangle.Fill>
+                                <SolidColorBrush Color="{Binding ReplayPlayers.TeamRHS.Players[0].TeamColor}" />
+                            </Rectangle.Fill>
+                        </Rectangle>
+                        <Border x:Name="PART_Track" 
+                                            Margin="7">
+                            <Grid MinHeight="2" MinWidth="2" Width="{TemplateBinding Width}">
+                                <Decorator Grid.Column="0" 
+                                                       x:Name="PART_Indicator"
+                                                       HorizontalAlignment="Left" VerticalAlignment="Center">
+                                    <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Rectangle Grid.Column="0" Height="{TemplateBinding Height}"
+                                                               VerticalAlignment="Stretch"
+                                                               HorizontalAlignment="Stretch">
+                                            <Rectangle.Fill>
+                                                <SolidColorBrush Color="{Binding  ReplayPlayers.TeamLHS.Players[0].TeamColor}" />
+                                            </Rectangle.Fill>
+                                        </Rectangle>
+                                    </Grid>
+                                </Decorator>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <ControlTemplate x:Key="SpectTopPanelBottomPart">
+        <Grid
+            HorizontalAlignment="Center"
+            Width="550" Height="80"
+            Focusable="False">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="90" />
+                <ColumnDefinition Width="30" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="210" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="30" />
+                <ColumnDefinition Width="90" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="24" />
+                <RowDefinition Height="24" />
+                <RowDefinition Height="24" />
+            </Grid.RowDefinitions>
+            <Grid.Style>
+                <Style>
+                    <Style.Resources>
+                        <Style TargetType="Image">
+                            <Setter Property="Width" Value="23"/>
+                            <Setter Property="Height" Value="23"/>
+                            <Setter Property="HorizontalAlignment" Value="Left"/>
+                            <Setter Property="VerticalAlignment" Value="Top"/>
+                        </Style>
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource RegularTextBlockStyleLarge2}">
+                            <Setter Property="TextAlignment" Value="Center"/>
+                            <Setter Property="Height" Value="25"/>
+                            <Setter Property="Margin" Value="0,-5,0,0"/>
+                            <Setter Property="VerticalAlignment" Value="Top"/>
+                            <Setter Property="HorizontalAlignment" Value="Left"/>
+                        </Style>
+                    </Style.Resources>
+                </Style>
+            </Grid.Style>
+            <!-- Power bars row 1 (total resource value) -->
+            <Image
+                Grid.Row="0"
+                Grid.Column="1"
+                Source="/resources/spectator/icons/vs_totalresourcevalue.png" />
+            <TextBlock
+                Grid.Row="0" Grid.Column="2"
+                HorizontalAlignment="Right"
+                TextAlignment="Right"
+                Text="{Binding ReplayPlayers.TeamLHS.UnitCost}" />
+            <ProgressBar
+                x:Name="MilitaryValueBar"
+                Grid.Row="0"
+                Grid.Column="3"
+                Height="20"
+                Margin="0,-10,0,0"
+                Style="{StaticResource PowerProgressBar}"
+                Value="{Binding ReplayPlayers.TeamLHS.CostBar, Mode=OneWay}">
+                <ProgressBar.Background>
+                    <ImageBrush ImageSource="/resources/spectator/progressbar/vs_pwrbg1.png"/>
+                </ProgressBar.Background>
+            </ProgressBar>
+            <TextBlock
+                Grid.Row="0"
+                Grid.Column="4"
+                HorizontalAlignment="Left"
+                TextAlignment="Left"
+                Text="{Binding ReplayPlayers.TeamRHS.UnitCost}" />
+            <Image
+                Grid.Row="0"
+                Grid.Column="5"
+                Source="/resources/spectator/icons/vs_totalresourcevalue.png"/>
+
+            <!-- Power bars row 2 (military) -->
+            <Image Grid.Row="1" Grid.Column="1"
+                   Source="/resources/spectator/icons/vs_military.png" />
+            <TextBlock
+                Grid.Row="1" Grid.Column="2"
+                HorizontalAlignment="Right"
+                TextAlignment="Right"
+                Text="{Binding ReplayPlayers.TeamLHS.MilitaryUnitsAmount}" />
+            <ProgressBar
+                x:Name="MilitaryPowerBar"
+                Grid.Row="1"
+                Grid.Column="3"
+                Height="31"
+                Margin="0,-12,0,0"
+                Style="{StaticResource PowerProgressBar}"
+                Value="{Binding ReplayPlayers.TeamLHS.MilitaryUnitsBar, Mode=OneWay}">
+                <ProgressBar.Background>
+                    <ImageBrush ImageSource="/resources/spectator/progressbar/vs_pwrbg2.png"/>
+                </ProgressBar.Background>
+            </ProgressBar>
+            <TextBlock
+                Grid.Row="1" Grid.Column="4"
+                HorizontalAlignment="Left"
+                TextAlignment="Left"
+                Text="{Binding ReplayPlayers.TeamRHS.MilitaryUnitsAmount}" />
+            <Image Grid.Row="1" Grid.Column="5"
+                   Source="/resources/spectator/icons/vs_military.png" />
+
+            <!-- Power bars row 3 (vills) -->
+            <Image
+                Grid.Row="2" Grid.Column="1"
+                Source="/resources/spectator/icons/vs_civilian.png"
+                ToolTipService.ShowDuration="999999999"
+                ToolTip="{Binding ReplayPlayers.TeamLHS.IdleVillagerAmount}"/>
+            <TextBlock
+                Grid.Row="2" Grid.Column="2"
+                HorizontalAlignment="Right"
+                TextAlignment="Right"
+                Text="{Binding ReplayPlayers.TeamLHS.VillagerAmount}"/>
+            <ProgressBar
+                x:Name="VillagerPowerBar"
+                Grid.Row="2"
+                Grid.Column="3"
+                Height="25"
+                Margin="0,-8,0,0"
+                Style="{StaticResource PowerProgressBar}"
+                Value="{Binding ReplayPlayers.TeamLHS.VillagerBar, Mode=OneWay}">
+                <ProgressBar.Background>
+                    <ImageBrush ImageSource="/resources/spectator/progressbar/vs_pwrbg3.png"/>
+                </ProgressBar.Background>
+            </ProgressBar>
+            <TextBlock
+                Grid.Row="2" Grid.Column="4"
+                HorizontalAlignment="Left"
+                TextAlignment="Left"
+                Text="{Binding ReplayPlayers.TeamRHS.VillagerAmount}" />
+            <Image
+                Grid.Row="2" Grid.Column="5"
+                Source="/resources/spectator/icons/vs_civilian.png"
+                ToolTipService.ShowDuration="999999999"
+                ToolTip="{Binding ReplayPlayers.TeamRHS.IdleVillagerAmount}"/>
+
+            <!-- Top panel total pop (Team 1) -->
+            <StackPanel
+                Grid.Row="0" Grid.RowSpan="3"
+                Grid.Column="0"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Orientation="Vertical">
+                <Image
+                    Width="30"
+                    Height="30"
+                    HorizontalAlignment="Center"
+                    Source="/resources/spectator/icons/vs_totalpopulation.png" />
+                <TextBlock
+                    Margin="3,0,0,3"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Foreground="White"
+                    Style="{StaticResource SubHeaderTextBlockStyle}"
+                    Text="{Binding ReplayPlayers.TeamLHS.PopulationAmount}" />
+            </StackPanel>
+
+            <!-- Top panel total pop (Team 2) -->
+            <StackPanel
+                Grid.Row="0" Grid.RowSpan="3"
+                Grid.Column="6"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Orientation="Vertical">
+                <Image
+                    Width="30"
+                    Height="30"
+                    HorizontalAlignment="Center"
+                    Source="/resources/spectator/icons/vs_totalpopulation.png" />
+                <TextBlock
+                    Margin="3,0,0,3"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Foreground="White"
+                    Style="{StaticResource SubHeaderTextBlockStyle}"
+                    Text="{Binding ReplayPlayers.TeamRHS.PopulationAmount}" />
+            </StackPanel>
+        </Grid>
+
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SpectatorResourcesHeader">
+        <Grid
+            Width="1920"
+            Height="280"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Top"
+            Focusable="False">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="405" />
+                <ColumnDefinition Width="405" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="80" />
+                <RowDefinition Height="100" />
+                <RowDefinition Height="100" />
+            </Grid.RowDefinitions>
+
+            <!--  Replay Mode resource panel left area hook-->
+            <Control
+                Grid.Column="0"
+                Grid.Row="0"
+                Grid.RowSpan="3"
+                Focusable="False"
+                Template="{DynamicResource SpectResPanelLeft}">
+            </Control>
+            <!--  Replay Mode resource panel right area hook-->
+            <Control
+                Grid.Column="3"
+                Grid.Row="0"
+                Grid.RowSpan="3"
+                Focusable="False"
+                Template="{DynamicResource SpectResPanelRight}">
+            </Control>
+            <!--  Replay Mode resource panel background (Team 1) -->
+            <Image
+                Grid.Column="1"
+                Grid.Row="0"
+                Grid.RowSpan="2"
+                Width="405"
+                Height="Auto"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Source="{Binding ReplayPlayers.BGPanelLeft}"
+                Stretch="Fill"
+                Focusable="False"
+                Visibility="{Binding ReplayPlayers.PowerBarsVisible, Converter={StaticResource BoolToVisibilityHidden}}" />
+            <!--  Replay Mode resource panel background (Team 2) -->
+            <Image
+                Grid.Column="2"
+                Grid.Row="0"
+                Grid.RowSpan="2"
+                Width="405"
+                Height="Auto"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Source="{Binding ReplayPlayers.BGPanelRight}"
+                Stretch="Fill"
+                Focusable="False"
+                Visibility="{Binding ReplayPlayers.PowerBarsVisible, Converter={StaticResource BoolToVisibilityHidden}}" />
+
+            <!--  Replay Mode top panel hook for watermarks-->
+            <Control
+                Grid.Column="1"
+                Grid.ColumnSpan="2"
+                Grid.Row="0"
+                Grid.RowSpan="2"
+                Focusable="False"
+                Template="{DynamicResource SpectTopPanelCenter}"
+                Visibility="{Binding ReplayPlayers.PowerBarsVisible, Converter={StaticResource BoolToVisibilityHidden}}">
+            </Control>
+
+            <!--  Replay Mode top panel hook for upper part-->
+            <Control
+                Grid.Column="1"
+                Grid.ColumnSpan="2"
+                Grid.Row="0"
+                HorizontalAlignment="Center"
+                Focusable="False"
+                Template="{DynamicResource SpectTopPanelUpperPart}"
+                Visibility="{Binding ReplayPlayers.PowerBarsVisible, Converter={StaticResource BoolToVisibilityHidden}}" />
+
+
+            <!--  Replay Mode hook for power bars -->
+            <Control
+                Grid.Column="1"
+                Grid.ColumnSpan="2"
+                Grid.Row="1"
+                HorizontalAlignment="Center"
+                Focusable="False"
+                Template="{DynamicResource SpectTopPanelBottomPart}"
+                Visibility="{Binding ReplayPlayers.PowerBarsVisible, Converter={StaticResource BoolToVisibilityHidden}}" />
+
+        </Grid>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="ControlGroups"></ControlTemplate>
+</ResourceDictionary>
