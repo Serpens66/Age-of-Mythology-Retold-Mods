@@ -259,6 +259,33 @@ The window stayed responsive and the simulation advanced 28,526 ms in 29
 seconds. The regular mouse-hover event and the other language layouts were
 outside this test.
 
+**Internal power identity, 19.17020 / Steam 23996698.** Read-only inspection
+of `AoMRT_s.exe` with Cutter's Rizin tools found the HUD model name
+`AthensMGSGodAbilityButtonViewModel`. The `GodPowerID` string in the binary
+appears next to `GodPowersClicks`, `GodPowersUsed`, and `AgeTime` in the
+statistics data. The string alone does not establish a bindable HUD property.
+In Watering Hole (seed `29259`), a mouse-free XAML test for Bolt and Restoration
+resolved the button's `Title`. The tested identity paths, including `GodPowerID`,
+`PowerID`, `Id`, and `InternalName`, fell back to the missing-binding marker.
+
+An XSBridge test module used `trGodPowerRedefine()` before granting Bolt and
+after granting Restoration. `ToolTip.Description` exposed each replacement
+name with its hotkey and the replacement rollover, as one field. The button's
+`Title` retained the stock localized title. Tested tooltip ID fields and string
+indexers did not resolve. A hidden `ListBox` with `SelectedValuePath="Tag"`
+selected the correct XAML `DataTemplate` for each stock title through
+`SelectedItem.Content`, with no per-power `DataTrigger` in the probe. This
+confirms declarative template selection given a bindable key. It still used
+localized titles, and its performance at catalog size was not measured.
+
+A separate probe sent the internal ID and name for each slot through
+`trSetUniqueCounterDisplay()`. XAML read `132 | Bolt` and `135 | Restoration`
+via `TimerPanel.Timers[].DisplayText` with XSBridge, Fast Mythic Age, and
+Choose Any GodPower active. The counter name passed to XS was unavailable
+through the tested timer properties. Selecting by `Name` returned no timer.
+This establishes a text channel separate from the stock tooltip. The probe
+did not establish a stable slot-to-counter binding in a mixed timer list.
+
 ## Sound
 
 Trace a ProtoUnit's `soundsetfile` to its action-to-soundset mapping. The
