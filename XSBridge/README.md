@@ -31,15 +31,27 @@ Install and enable **XSBridge**, either by download from Releases or in the inga
 The [example mod](Example) shows the file layout and an **optional XML ingame
 warning** for when users did not install XSBridge.
 
-## Build the package
+## Update XSBridge after a game patch
 
-Maintainers can build the mod from the repository root with PowerShell 7.3
-or later. Use the Steam folder containing `AoMRT_s.exe`.
+If Retold changes `game/random_maps/lib2/rm_core.xs`, open the game folder
+using **Steam → Manage → Browse local files**. Copy that file from the
+game into the [XSBridge mod's `game/random_maps/lib2/`](game/random_maps/lib2)
+folder. Edit the mod copy in a text editor.
 
-```powershell
-./XSBridge/Build-XSBridge.ps1 -InstallRoot '<Retold folder>' -OutputRoot ./XSBridge/Package/XSBridge
-```
+1. Insert this line immediately above `mutable void main()`.
 
-Zip the resulting `XSBridge` folder. If a Retold update changes the stock
-map core, rebuild XSBridge. The consumer registration format stays the same.
-See the [map coverage and test results](../Documentation/XS_and_Scenarios.md#map-coverage-and-mode-selection).
+   ```xs
+   include "lib2/xsbridge_auto.xs";
+   ```
+
+2. Inside `main()`, insert this line immediately after `generate();`
+   and before `postGenerate();`.
+
+   ```xs
+   xsBridgeAutoRegisterV1();
+   ```
+
+Keep `xsbridge_auto.xs` next to the patched file. It is XSBridge code and
+only needs changes if a patch breaks the XS interfaces it uses. Test
+XSBridge and the [example mod](Example) on Ghost Lake. The release ZIP
+contains the XSBridge folder with `info.txt` and `game/`.
