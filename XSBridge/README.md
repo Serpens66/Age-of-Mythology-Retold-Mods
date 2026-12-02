@@ -1,26 +1,23 @@
 # XSBridge
 
-XSBridge loads scripts from other mods on supported Retold random maps (those which use `rm_core.xs`).
-This package targets **Retold 19.17020 (Steam build 23996698)**.
+XSBridge loads xs-scripts from other mods on supported Retold random maps (those which use `rm_core.xs`).  
+This way multiple mods can load their xs-script at once, without each of them needing to overwrite `rm_core.xs`.  
 
-## Install and play
+## Version and updates
+**Retold 19.17020 (Steam build 23996698)**.  
+XSBridge contains the vanilla code from `rm_core.xs` and therefore this file needs to update if the game had an update and changed this file.  
 
-Install and enable **XSBridge** and your consumer mods, then start a new
-random-map match. To install the ZIP locally, open your local mods folder
-from Retold's Mod Manager and extract the `XSBridge` folder there.
-It should contain `info.txt` and `game/`.
+## Install
 
-XSBridge and its consumers can be in either order. If another mod replaces
-`rm_core.xs`, Retold uses the higher-priority copy. Use fresh consumer
-packages if your previous versions bundled this file.
+Install and enable **XSBridge**, either by download from Releases or in the ingame Mod Browser. (release: C:\Users\Serpens66\Games\Age of Mythology Retold\76561198102311542\mods\local)
 
 ## Add XSBridge to your mod
 
-1. Add this entry inside `game/data/gameplay/techtree_mods.xml`'s
+1. Add this entry inside your mods `game/data/gameplay/techtree_mods.xml`'s
    `techtreemods` root. Replace `author_mymod` with your own unique ID.
    Use lowercase letters, digits and underscores, starting with a letter.
 2. Put your script at `game/data/trigger/xsbridge_v1/author_mymod.xs`.
-3. List XSBridge as a required mod. Leave its map files in the XSBridge package.
+3. List XSBridge as a required mod in your mod description.
 
 ```xml
 <tech name="XSBridgeModuleV1_author_mymod">
@@ -31,9 +28,8 @@ packages if your previous versions bundled this file.
 </tech>
 ```
 
-The [example mod](Example) shows the file layout and an optional XML
-warning for when the script fails to load. Enable it with XSBridge and
-start Ghost Lake to see its test message.
+The [example mod](Example) shows the file layout and an **optional XML ingame
+warning** for when users did not install XSBridge.
 
 ## Build the package
 
