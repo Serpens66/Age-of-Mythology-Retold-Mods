@@ -113,17 +113,19 @@ the test did not isolate its cause.
 
 ### SerpUI Live on standard random maps
 
-The [SerpUI Live builder](../SerpUI/Build-SerpUILive.ps1) creates a standalone
-package from the UI mod and the installed Retold 19.17020 / Steam 23996698
-`lib2/rm_core.xs`. The library override adds a trigger registration between
-`generate()` and `postGenerate()`. Registration uses
-`rmTriggerAddScriptLine()` so stock scripts using that function keep their
-own generated trigger lines. Ghost Lake and 39 other installed map scripts
+The [SerpUI Live builder](../SerpUI/Build-SerpUILive.ps1) creates a UI package
+with a Random Map XS Bridge module. The separate
+[Random Map XS Bridge](<../Random Map XS Bridge/README.md>) supplies the
+library override for Retold 19.17020 / Steam 23996698. It calls registered
+modules between `generate()` and `postGenerate()`. Registration uses
+`rmTriggerAddScriptLine()` so stock scripts can keep their generated trigger
+lines. Ghost Lake and 39 other installed map scripts
 include the library directly. `land_unknown.xs` includes it indirectly.
 Coverage of the remaining map scripts has not been established.
 
 From the repository root, build a regular or acceptance package into a new
-directory. Both builds use the same live script and UI templates.
+directory. Both builds use the same live script and UI templates. Generate
+the bridge package with the SerpUI Live module before enabling the pair.
 
 ```powershell
 pwsh -NoProfile -File ./SerpUI/Build-SerpUILive.ps1 -InstallRoot 'E:/ProgrammeE/Steam/steamapps/common/Age of Mythology Retold' -SnapshotPath ../../game_current -OutputRoot '<new package directory>'
@@ -136,24 +138,86 @@ and 73 base recast cost for Restoration to player 1. It displays a HUD
 counter once those changes are applied. The production package contains
 neither the fixture nor the test mutations.
 
+The catalog is generated from the `.godpowers` files included by
+`powers.xml`. It includes 137 records with a stock icon, title, and rollover
+in the English string table on this build. This covers the seven pantheons
+and visible shared, campaign and Arena of the Gods definitions. Internal
+records without a stock tooltip, including the Vibrant Land passive, are
+outside the display catalog.
+
 The live rule examines the four slots of each human player in ascending
-player order, polls Restoration's active flag with a 100 ms sampler and
-checks the displayed values once per game second. It publishes only changed
-text. The English `[Live]` titles replace the runtime descriptions and
-select reduced UI templates. The other rows remain labeled as basis values.
-Without an active hook, the package uses the same full basis templates as
-SerpUI. The runtime name also appears in cast notifications. Use only one
-SerpUI edition, since both editions replace some of the same UI files.
+player order. It reads first-recast base favor cost, authored effect radius
+where an appropriate field exists, and damage per hit on referenced
+HandAttack actions with a verified damage type. It samples runtime active
+flags every 100 ms for powers with a configured active time above the shared
+three-second default. The last observed active interval appears after the
+power deactivates. Configured time is a snapshot value and can differ from
+the lifetime of a created unit or the duration of a separate effect.
+
+The rule checks the tooltip values once per game second and publishes only
+changed text. The English `[Live]` title selects a template that retains the
+localized stock rollover and adds the runtime values and remaining basis
+rows. Snapshot fallbacks are labeled as basis values. Without an active
+hook the package uses the same full basis templates as SerpUI. Definitions
+that share a stock title and icon can also share a static template, whose
+heading identifies standard values when a standard version can be resolved.
+The runtime name appears in cast notifications. Use one SerpUI edition per
+profile because the editions replace some of the same UI files.
 
 The map library round trip, decoded trigger lines, fixture isolation, and
 XAML template references were checked statically against 19.17020. A mock
 run of the live rule checked separate player values, repeated updates,
-duration sampling, invalid data and slot replacement. These checks do not
-run the retail compiler or UI.
+duration sampling, invalid data and slot replacement.
 
-#### Acceptance sessions
+#### Automated single-player acceptance
 
-1. Enable only **SerpUI Live Test** and start a standard single-player
+With Retold closed and Steam signed in, run the following from the
+repository root. The test builds the bridge from a staged registry with
+SerpUI Live Test and XS Bridge Example, temporarily isolates the three
+packages in the selected Steam profile, and restores the original mod
+directory.
+
+```powershell
+pwsh -NoProfile -File ./Tools/Invoke-SerpUILiveAcceptance.ps1 -GameDirectory '<Steam game directory>' -SnapshotPath ../../game_current -StatusPath '<Steam profile>/mods/myth-mod-status.json' -RunDirectory '<new run directory>'
+```
+
+The test uses the standard `ghost_lake.xs` map and seed 12345. The
+`-Acceptance -Automation` package grants the test powers and invokes
+Restoration at player 1's starting position after capturing the pre-cast
+values. The test runner archives `MythLog.txt`, a replay, and a quicksave.
+[The save verifier](../Tools/Test-SerpUILiveSave.ps1) checks the XS report
+and verifies the updated titles and line breaks in the serialized god
+power rollover fields. It also checks the independent example module's
+runtime marker in the same save.
+
+Pass `-CatalogCoverage` to grant each catalog entry in batches of four and
+compare the published entries with the snapshot manifest. This suite
+verifies ownership, publication and native serialized rollover text.
+On Ghost Lake, all 137 displayable powers passed this check. The focused
+run exercises casting and numeric changes for selected powers.
+
+Pass `-ReloadQuickSave` for the focused run to verify persistence and
+updates after a real reload. On Ghost Lake, F9 and Enter loaded the exact
+archived quicksave. The second capture preserved Restoration's measured
+time and recorded Bolt damage changing from 4,321 to 6,789 after the reload.
+
+On Steam 23996698 / Retold 19.17020, Ghost Lake reported player 1's Bolt
+damage changing from 10,000 to 4,321 while player 2 retained 10,000.
+Restoration reported a 37 m radius, base recast cost of 73 favor, two
+charges before the scripted cast, and 9,000–9,100 ms observed active time.
+Pestilence reported a 50 m radius. The standalone production package
+also ran on standard Oasis (seed 12345). Its save contained the native
+Bolt rollover with 10,000 divine damage and a base recast cost of 55 favor.
+It loaded with the stock gameplay data CRC `0x8BE2B874`.
+
+The background desktop runs captured the rendered HUD with Retold's own
+screenshot command. A targeted pointer message did not open the hover
+tooltip. Private multiplayer has no game test for this catalog.
+
+#### Manual acceptance sessions
+
+1. Enable **Random Map XS Bridge** built for **SerpUI Live Test** and enable
+   **SerpUI Live Test**. Start a standard single-player
    **Ghost Lake** skirmish as Zeus. Check Bolt and choose Athena for
    Restoration. Verify the map and registration in `MythLog.txt` and
    `trigtemp.xs`. Verify 37 m, player 1 damage 4,321 and recast base cost 73
@@ -172,4 +236,97 @@ run the retail compiler or UI.
    needed, open that replay with the same build and mod order. Record
    replay playback separately from multiplayer itself.
 
-Standard-map, save/load, and private multiplayer results are pending.
+### Sharing a random-map trigger entry point between mods
+
+The original SerpUI Live builder replaced `game/random_maps/lib2/rm_core.xs`.
+Random Map XS Bridge now owns that override. A second full override of
+the resource competes with it in the mod
+priority order. An independently named map, script library, or additive
+gameplay change does not cause this particular path collision. A custom map
+participates if it uses the shared library or explicitly calls the same
+registration entry point. [Retold mod priority](https://support.ageofempires.com/hc/en-us/articles/29922620916756-What-does-the-mod-Priority-represent-Myth-Retold)
+
+#### Available loading mechanisms
+
+- The retail random-map reference documents `rmTriggerAddScriptLine()` and
+  `rmTriggerAddScriptInclude(file)`. Both require running RM code. The latter
+  resolves a named file relative to the trigger folder. A June 2026 report
+  for build 606137R found that mixing the two calls dropped inline lines.
+  The reporter used an include emitted through `rmTriggerAddScriptLine()`
+  as a workaround. Keep the existing inline path for the first shared
+  implementation and verify the include variant independently. [Original reproduction](https://forums.ageofempires.com/t/rmtriggeraddscriptinclude-is-incompatible-with-using-rmtriggeraddscriptline/287253)
+- The stock `data/trigger` archive contains named mode and campaign
+  libraries. The readable `trigger_data.xml` defines editor conditions and
+  effects. These are explicit trigger consumers. The exported retail
+  interfaces and stock files examined for 19.17020 did not establish a
+  general start-of-match trigger hook or enumeration of enabled mods and
+  their script files from XS.
+- Scenario authors can wire in a trigger script explicitly. AI scripts
+  belong to the AI execution context and are unsuitable as the general
+  entry point for a human player's trigger code. Noesis XAML can display
+  data exposed by the engine's view model. The checked stock God Power
+  tooltip bindings expose no generic XS loading path. The documented
+  `ActivePowerRolloverID` selects a string for an active power. [Retold 19.12998 patch notes](https://www.ageofempires.com/news/age-of-mythology-retold-update-19-12998/)
+
+#### Shared entry point
+
+A single-player probe on Ghost Lake, seed 12345, used Steam build
+23996698 / Retold 19.17020. The enabled packages were XS Bridge Probe,
+XS Module Alpha Probe, and XS Module Beta Probe. The bridge supplied one
+`rm_core.xs` override and an explicit registry. Each other package supplied
+only its own RM adapter at a unique path. Both rules wrote a runtime result
+at 3,005 ms in the same captured save. The gameplay data CRC matched the
+stock value `0x8BE2B874`. This verifies cross-package registration through
+one core override. It does not verify automatic discovery, removal of a
+registered package, or multiplayer.
+
+The implemented bridge subsequently discovered SerpUI Live Test and XS
+Bridge Example from a staged profile and ran both on Ghost Lake with the
+same build and seed. The example recorded its marker at 3,000 ms. The
+captured quicksaves verified SerpUI's Restoration active time of 9,100 ms
+and Bolt damage updating from 4,321 to 6,789 after reload. Static checks
+also covered local and subscribed entries, disabled-module removal,
+deterministic regeneration, and preservation of a compatible legacy core
+edit.
+
+The generated production pair ran on Oasis, seed 12345, with only Random
+Map XS Bridge and SerpUI Live enabled. The native Bolt rollover in the
+quicksave showed 10,000 damage and 55 base recast favor. The gameplay data
+CRC was `0x8BE2B874` and the save contained no acceptance or example rules.
+
+1. A separate bridge package owns the map-library override. Keep the stock
+   call order and register modules once between `generate()` and
+   `postGenerate()`. The bridge references a generated registry and has no
+   module names or gameplay behavior of its own.
+2. Each participating mod ships an RM adapter at its own namespaced path
+   and declares an API version, unique module ID, relative entry path and
+   registration function. The adapter emits the mod's trigger XS. Use
+   unique symbols in both XS runtimes. [XStoRM adapter example](https://github.com/CryShana/XStoRM)
+3. Before launch, the [bridge builder](<../Random Map XS Bridge/Build-XSBridge.ps1>)
+   reads the selected profile's enabled mods and generates the registry and
+   bridge package. It checks
+   that the entry files exist and that IDs, paths and exported registration
+   names are unique. One explicit order and an ordinal ID tie-break yield
+   reproducible output. An empty registry is a no-op. The packager must
+   regenerate after activation, priority, module, or game-build changes.
+   The manifest is the first-line comment in the module's `entry.xs`.
+   Publication through the mod portal still needs a test.
+4. For a legacy mod that already owns the same core file, compose the
+   bridge hook into that mod's selected core only when a validated anchor
+   exists. Otherwise request an adapter from its author or use the base
+   tooltip edition. File precedence alone cannot combine two cores.
+
+This design shares the trigger loading path. Independent edits to another
+shared resource, duplicate trigger symbols, and runtime writes to the same
+player's God Power definition still require coordination. Module order and
+effective files should match across multiplayer clients. Test private
+multiplayer separately from single-player compilation and save/load.
+
+Automatic in-game discovery remains a separate investigation. A wildcard
+include or a documented additive script registry would remove the external
+generation step if the engine supported it. An additive gameplay record
+used as a marker would still need a deterministic discovery API and a
+validated way to turn a marker into a trigger include. Keep such a
+mechanism experimental until it can discover and execute two independent
+modules without changing their gameplay data or losing existing map
+triggers.

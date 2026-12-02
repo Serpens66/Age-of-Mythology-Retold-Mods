@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
     [Parameter(Mandatory)]
     [string]$SnapshotPath,
@@ -9,7 +9,9 @@ param(
 
     [string]$OutputRoot = $PSScriptRoot,
 
-    [switch]$Live
+    [switch]$Live,
+
+    [System.Collections.IDictionary]$LiveCoveredRows
 )
 
 $ErrorActionPreference = 'Stop'
@@ -74,6 +76,11 @@ function Add-Identity($Owners, [string]$Key, [string]$Owner) {
     $null = $Owners[$Key].Add($Owner)
 }
 
+function Sort-Ordinal([string[]]$Values) {
+    [Array]::Sort($Values, [StringComparer]::Ordinal)
+    return $Values
+}
+
 function ConvertTo-XamlAttribute([string]$Value) {
     if ($Value.StartsWith('{')) {
         $Value = '{}' + $Value
@@ -81,8 +88,6 @@ function ConvertTo-XamlAttribute([string]$Value) {
     return [Security.SecurityElement]::Escape($Value)
 }
 
-$powerFile = 'god_powers/greek.godpowers'
-$greek = (Read-Xml (Join-Path $gameplay $powerFile)).DocumentElement
 $proto = Read-Xml (Join-Path $gameplay 'proto.xml')
 $ages = (Read-Xml (Join-Path $gameplay 'ages.xml')).SelectNodes('/ages/age')
 $entries = [ordered]@{
@@ -170,6 +175,28 @@ $entries = [ordered]@{
         New-Stat DURATION (Get-Number $power 'activetime') ' s'
         New-Stat RADIUS (Get-Number $power 'radius') ' m'
     }
+    Rain = {
+        New-Stat FARM_GATHER_RATE (Get-Number $power "effect[@type='WorkRate'][@unittype='AbstractFarm']/@amount") '×'
+        New-Stat FISH_GATHER_RATE (Get-Number $power "effect[@type='WorkRate'][@unittype='FishResource']/@amount") '×'
+    }
+    Prosperity = {
+        New-Stat GOLD_GATHER_RATE (Get-Number $power "effect[@type='WorkRate'][@unittype='GoldResource']/@amount") '×'
+        New-Stat TRADE_RATE (Get-Number $power "effect[@type='WorkRate'][@action='Trade']/@amount") '×'
+    }
+    SolarShield = {
+        foreach ($age in $ages) {
+            $ageName = (Get-RequiredNode $age 'name').InnerText
+            $label = (Get-RequiredNode $age 'displaynameid').InnerText
+            New-Stat $label (Get-Number $power "unitmodify[.='MaxShieldPoints'][@age='$ageName'][@apply='Add']/@amount")
+        }
+        New-Stat SHIELD_REGEN (Get-Number $power "unitmodify[.='ShieldRegenRate'][@apply='Add']/@amount")
+    }
+    GreatHunt = {
+        foreach ($age in 1..$ages.Count) {
+            $label = (Get-RequiredNode $ages[$age - 1] 'displaynameid').InnerText
+            New-Stat $label (Get-Number $power "maxfood[@age='$age']")
+        }
+    }
     CommunalHearth = {
         $aura = Get-Action 'createunit' 'GatherBonus'
         New-Stat GATHER_BONUS (100 * ((Get-Number $aura 'modifymultiplier') - 1)) '%'
@@ -213,28 +240,47 @@ $labels = [ordered]@{
     WITHER_DAMAGE = 'Damage to eligible targets (% of max HP)', 'Schaden an betroffenen Zielen (% der maximalen TP)'
     GATHER_BONUS = 'Gather rate bonus', 'Sammelbonus'
     GATHER_RADIUS = 'Gather bonus radius', 'Radius des Sammelbonus'
+    ACTIVE_TIME = 'Configured active time', 'Konfigurierte Aktivzeit'
+    COST_BASE = 'First recast cost (favor)', 'Erste erneute Nutzung (Gunst)'
+    COST_INCREMENT = 'Cost increase per recast (favor)', 'Mehrkosten je erneuter Nutzung (Gunst)'
+    HACK_HIT = 'Hack damage per hit', 'Nahkampfschaden je Treffer'
+    PIERCE_HIT = 'Pierce damage per hit', 'Fernkampfschaden je Treffer'
+    SPAWN_COUNT = 'Configured spawn count', 'Konfigurierte Spawn-Anzahl'
+    WAVE_COUNT = 'Wave count', 'Wellenanzahl'
+    WAVE_RADIUS = 'Wave radius', 'Wellenradius'
+    STRIKE_COUNT = 'Strike count', 'Anzahl der Einschläge'
+    FREEZE_HOLD = 'Freeze hold time', 'Dauer der Erstarrung'
+    STUN_TIME = 'Stun duration', 'Betäubungsdauer'
+    DAMAGE_RADIUS = 'Damage radius', 'Schadensradius'
+    DAMAGE_WIDTH = 'Damage area width', 'Breite des Schadensbereichs'
+    DAMAGE_DEPTH = 'Damage area length', 'Länge des Schadensbereichs'
+    PULL_RADIUS = 'Pull radius', 'Sogradius'
+    BLAST_RADIUS = 'Explosion radius', 'Explosionsradius'
+    WALL_SEGMENTS = 'Wall segments', 'Mauersegmente'
+    FREE_RESEARCHES = 'Maximum free researches', 'Maximale kostenlose Forschungen'
+    RECRUIT_COUNT = 'Cocoons created', 'Erschaffene Kokons'
+    TREE_COUNT = 'Trees created', 'Erschaffene Bäume'
+    DECONSTRUCTION_FACTOR = 'Deconstruction time factor', 'Zeitfaktor der Dekonstruktion'
+    FARM_GATHER_RATE = 'Farm gather rate', 'Sammelrate auf Feldern'
+    FISH_GATHER_RATE = 'Fishing rate', 'Fischfangrate'
+    GOLD_GATHER_RATE = 'Gold gather rate', 'Sammelrate für Gold'
+    TRADE_RATE = 'Trade rate', 'Handelsrate'
+    SHIELD_BY_AGE = 'Shield points by age', 'Schildpunkte je Zeitalter'
+    SHIELD_REGEN = 'Added shield regeneration', 'Zusätzliche Schildregeneration'
+    SPEED_MULTIPLIER = 'Movement speed', 'Bewegungsgeschwindigkeit'
+    BUILD_MULTIPLIER = 'Build rate', 'Baurate'
+    SLEEP_TIME = 'Sleep duration', 'Schlafdauer'
+    FAVOR_ON_DEATH = 'Favor on death', 'Gunst beim Tod'
 }
 
-$stats = [ordered]@{}
-foreach ($powerName in $entries.Keys) {
-    $power = Get-RequiredNode $greek "power[@name='$powerName']"
-    $stats[$powerName] = @(& $entries[$powerName])
-}
-foreach ($power in $greek.SelectNodes('power')) {
-    if (!$stats.Contains($power.GetAttribute('name'))) {
-        throw "No field mapping for Greek power '$($power.GetAttribute('name'))'."
+$englishIds = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+foreach ($line in [IO.File]::ReadLines((Join-Path $data 'strings/English/string_table.txt'))) {
+    if ($line -match '^\s*ID\s*=\s*"([^"]+)"') {
+        $null = $englishIds.Add($Matches[1])
     }
 }
-
-# A mode-specific version can share both the stock icon and title. Treat it as
-# the same display identity and label the values as those of the standard power.
-$greekByDisplay = @{}
-$hasVariants = @{}
-foreach ($power in $greek.SelectNodes('power')) {
-    $icon = Get-IconPath (Get-RequiredNode $power 'icon').InnerText
-    $displayId = (Get-RequiredNode $power 'displaynameid').InnerText
-    $greekByDisplay.Add("$displayId|$icon", $power.GetAttribute('name'))
-}
+$definitions = [ordered]@{}
+$byPresentation = @{}
 $iconOwners = @{}
 $titleIds = @{}
 $powerIndex = Read-Xml (Join-Path $gameplay 'powers.xml')
@@ -243,27 +289,131 @@ foreach ($include in $powerIndex.SelectNodes('/powers/include')) {
     if ($relative -notlike '*.godpowers') {
         continue
     }
-    foreach ($definition in (Read-Xml (Join-Path $gameplay $relative)).SelectNodes('/powers/power')) {
-        $name = $definition.GetAttribute('name')
-        $owner = if ($relative -eq $powerFile) { $name } else { "$relative/$name" }
-        $icon = $definition.SelectSingleNode('icon')
-        $title = $definition.SelectSingleNode('displaynameid')
-        if ($icon -and $icon.InnerText) {
-            $uri = Get-IconPath $icon.InnerText
-            $displayKey = "$($title.InnerText)|$uri"
-            if ($relative -ne $powerFile -and $greekByDisplay.ContainsKey($displayKey)) {
-                $owner = $greekByDisplay[$displayKey]
-                $hasVariants[$owner] = $true
+    $isPantheon = $relative -notmatch '/(aotg|shared|spc)\.godpowers$'
+    foreach ($power in (Read-Xml (Join-Path $gameplay $relative)).SelectNodes('/powers/power[@godpower]')) {
+        $name = $power.GetAttribute('name')
+        $icon = $power.SelectSingleNode('icon')
+        $title = $power.SelectSingleNode('displaynameid')
+        $rollover = $power.SelectSingleNode('rolloverid')
+        if (!$icon.InnerText -or !$englishIds.Contains($title.InnerText) -or !$englishIds.Contains($rollover.InnerText)) {
+            # Hidden records can still reuse a visible power's icon. Keep them
+            # out of its standalone icon matcher.
+            if ($icon.InnerText) {
+                Add-Identity $iconOwners (Get-IconPath $icon.InnerText) $name
             }
-            Add-Identity $iconOwners $uri $owner
+            if ($title.InnerText) {
+                Add-Identity $titleIds $title.InnerText $name
+            }
+            continue
         }
-        if ($title -and $title.InnerText) {
-            Add-Identity $titleIds $title.InnerText $owner
+        $definition = [pscustomobject]@{
+            Name = $name
+            Node = $power
+            Icon = Get-IconPath $icon.InnerText
+            Title = $title.InnerText
+            Rollover = $rollover.InnerText
+            IsStandard = $isPantheon -and $name -notmatch '(?:SPC|HIDDEN)$'
         }
+        $definitions.Add($name, $definition)
+        $key = "$($definition.Title)|$($definition.Icon)"
+        if (!$byPresentation.ContainsKey($key)) {
+            $byPresentation[$key] = [Collections.Generic.List[object]]::new()
+        }
+        $byPresentation[$key].Add($definition)
     }
 }
 
+# Identical title and icon cannot distinguish mode variants in the stock UI.
+# Prefer the standard definition in such a group and label that footer.
+$hasVariants = @{}
+$staticPowers = [Collections.Generic.List[string]]::new()
+foreach ($group in $byPresentation.Values) {
+    $definition = $group | Where-Object IsStandard | Select-Object -First 1
+    if (!$definition -and $group.Count -eq 1) {
+        $definition = $group[0]
+    }
+    if ($definition) {
+        $owner = $definition.Name
+        $staticPowers.Add($owner)
+        $hasVariants[$owner] = $group.Count -gt 1
+    } else {
+        $owner = $group[0].Name + ':ambiguous'
+    }
+    Add-Identity $iconOwners $group[0].Icon $owner
+    Add-Identity $titleIds $group[0].Title $owner
+}
+
+# These fields retain their data meaning across power types. Configured
+# active time describes the power object, which can differ from effect
+# duration, especially when the power creates a permanent unit.
+$commonFields = @(
+    @{ Path = 'cost'; Label = 'COST_BASE'; Unit = '' }
+    @{ Path = 'repeatcost'; Label = 'COST_INCREMENT'; Unit = '' }
+    @{ Path = 'activetime'; Label = 'ACTIVE_TIME'; Unit = ' s' }
+    @{ Path = 'radius'; Label = 'RADIUS'; Unit = ' m' }
+    @{ Path = 'healspeed'; Label = 'HEALING'; Unit = '' }
+    @{ Path = 'slowhealmultiplier'; Label = 'NON_IDLE_HEALING'; Unit = '×' }
+    @{ Path = 'dualpowermindistance'; Label = 'PORTAL_DISTANCE'; Unit = ' m'; Type = 'Teleport' }
+    @{ Path = 'createunit[not(starts-with(., "VFX"))]/@quantity'; Label = 'SPAWN_COUNT'; Unit = '' }
+    @{ Path = 'wavecount'; Label = 'WAVE_COUNT'; Unit = '' }
+    @{ Path = 'waveradius'; Label = 'WAVE_RADIUS'; Unit = ' m' }
+    @{ Path = 'numberofstrikes'; Label = 'STRIKE_COUNT'; Unit = '' }
+    @{ Path = 'freezeholdtime'; Label = 'FREEZE_HOLD'; Unit = ' s' }
+    @{ Path = 'stunlength'; Label = 'STUN_TIME'; Unit = ' s' }
+    @{ Path = 'damageradius'; Label = 'DAMAGE_RADIUS'; Unit = ' m' }
+    @{ Path = 'damagewidth'; Label = 'DAMAGE_WIDTH'; Unit = ' m' }
+    @{ Path = 'damagedepth'; Label = 'DAMAGE_DEPTH'; Unit = ' m' }
+    @{ Path = 'pullradius'; Label = 'PULL_RADIUS'; Unit = ' m' }
+    @{ Path = 'exploderadius'; Label = 'BLAST_RADIUS'; Unit = ' m' }
+    @{ Path = 'wallsegmentcount'; Label = 'WALL_SEGMENTS'; Unit = '' }
+    @{ Path = 'maxfreeresearches'; Label = 'FREE_RESEARCHES'; Unit = '' }
+    @{ Path = 'numbertocreate'; Label = 'RECRUIT_COUNT'; Unit = ''; Type = 'Spiders' }
+    @{ Path = 'totalnumberoftrees'; Label = 'TREE_COUNT'; Unit = '' }
+    @{ Path = 'timefactor'; Label = 'DECONSTRUCTION_FACTOR'; Unit = '×'; Type = 'Deconstruction' }
+    @{ Path = "unitmodify[.='Speed'][@apply='Multiply'][not(@age)]/@amount"; Label = 'SPEED_MULTIPLIER'; Unit = '×' }
+    @{ Path = "unitmodify[.='BuildRate'][@apply='Multiply'][not(@age)]/@amount"; Label = 'BUILD_MULTIPLIER'; Unit = '×' }
+    @{ Path = "unitmodify[.='FavorDeathReward'][@apply='Set'][not(@age)]/@amount"; Label = 'FAVOR_ON_DEATH'; Unit = '' }
+    @{ Path = "onhiteffect[@type='Sleep']/@duration"; Label = 'SLEEP_TIME'; Unit = ' s' }
+)
+
+$stats = [ordered]@{}
+foreach ($powerName in $definitions.Keys) {
+    $power = $definitions[$powerName].Node
+    $rows = [Collections.Generic.List[object]]::new()
+    if ($entries.Contains($powerName)) {
+        $rows.AddRange([object[]]@(& $entries[$powerName]))
+    }
+    foreach ($field in $commonFields) {
+        if (($field.Type -and $field.Type -ne $power.GetAttribute('type')) -or
+            ($rows.Label -contains "STR_SERPUI_GP_$($field.Label)") -or
+            ($field.Label -eq 'ACTIVE_TIME' -and $rows.Label -contains 'STR_SERPUI_GP_DURATION') -or
+            ($field.Label -eq 'SPAWN_COUNT' -and $rows.Label -contains 'STR_SERPUI_GP_GUARDS') -or
+            $power.SelectNodes($field.Path).Count -ne 1) {
+            continue
+        }
+        $value = Get-Number $power $field.Path
+        if ($value -ge 0) {
+            $rows.Add((New-Stat $field.Label $value $field.Unit))
+        }
+    }
+    $attackProto = $power.SelectNodes('strikeproto | attackproto')
+    if ($attackProto.Count -eq 1) {
+        $action = $proto.SelectNodes("/proto/unit[@name='$($attackProto[0].InnerText)']/protoaction[name='HandAttack']")
+        if ($action.Count -eq 1) {
+            foreach ($damageType in 'Divine', 'Crush', 'Hack', 'Pierce') {
+                $label = "$($damageType.ToUpperInvariant())_HIT"
+                $field = "damage[@type='$damageType']"
+                if ($rows.Label -notcontains "STR_SERPUI_GP_$label" -and $action[0].SelectNodes($field).Count -eq 1) {
+                    $rows.Add((New-Stat $label (Get-Number $action[0] $field)))
+                }
+            }
+        }
+    }
+    $stats[$powerName] = $rows.ToArray()
+}
+
 $titleOwners = @{}
+$titlePairs = @{}
 $files = [ordered]@{}
 $languages = Get-ChildItem (Join-Path $data 'strings') -Directory | Sort-Object Name
 if ('English' -notin $languages.Name -or 'German' -notin $languages.Name) {
@@ -278,6 +428,9 @@ foreach ($language in $languages) {
             if ($titleIds.ContainsKey($id) -and $title) {
                 foreach ($owner in $titleIds[$id]) {
                     Add-Identity $titleOwners $title $owner
+                    if ($definitions.Contains($owner)) {
+                        Add-Identity $titlePairs "$title|$($definitions[$owner].Icon)" $owner
+                    }
                 }
             }
         }
@@ -314,18 +467,29 @@ $xaml.Add(@"
     </Style>
 "@)
 
+$staticPowerNames = Sort-Ordinal $staticPowers.ToArray()
 $templates = [ordered]@{}
-foreach ($powerName in $stats.Keys) {
+foreach ($powerName in $staticPowerNames) {
     $templates[$powerName] = $stats[$powerName]
 }
-$liveRows = [ordered]@{
-    Bolt = @('STR_SERPUI_GP_DIVINE_HIT')
-    Restoration = @('STR_SERPUI_GP_RADIUS', 'STR_SERPUI_GP_DURATION')
-    Pestilence = @('STR_SERPUI_GP_RADIUS')
+
+if ($null -eq $LiveCoveredRows) {
+    $LiveCoveredRows = [ordered]@{
+        Bolt = @('STR_SERPUI_GP_DIVINE_HIT')
+        Restoration = @('STR_SERPUI_GP_RADIUS', 'STR_SERPUI_GP_DURATION')
+        Pestilence = @('STR_SERPUI_GP_RADIUS')
+    }
 }
+$livePowerNames = Sort-Ordinal @($LiveCoveredRows.Keys)
+$liveTemplates = @{}
 if ($Live) {
-    foreach ($powerName in $liveRows.Keys) {
-        $templates["${powerName}Live"] = @($stats[$powerName] | Where-Object Label -notin $liveRows[$powerName])
+    foreach ($powerName in $livePowerNames) {
+        if (!$definitions.Contains($powerName)) {
+            throw "No display definition for live power '$powerName'."
+        }
+        $templateName = "${powerName}Live"
+        $templates[$templateName] = @($stats[$powerName] | Where-Object Label -notin $LiveCoveredRows[$powerName])
+        $liveTemplates[$templateName] = $definitions[$powerName]
     }
 }
 
@@ -336,10 +500,22 @@ foreach ($templateName in $templates.Keys) {
 
     <DataTemplate x:Key="SerpUIGodPower$templateName">
         <StackPanel Margin="12,0,12,10">
-            <TextBlock Margin="0,0,0,3" FontWeight="SemiBold" Text="{core:LocString STR_SERPUI_GP_$heading}" />
 "@)
-    if ($templateName -eq 'Lure') {
-        $xaml.Add('            <TextBlock Text="{core:LocString STR_SERPUI_GP_FOOD_LIMIT_HEADER}" />')
+    if ($liveTemplates.ContainsKey($templateName)) {
+        $rollover = $liveTemplates[$templateName].Rollover
+        $xaml.Add("            <TextBlock Margin=`"0,0,0,6`" TextWrapping=`"Wrap`" Text=`"{core:LocString $rollover}`" />")
+    }
+    if (!$rows.Count) {
+        $xaml.Add("        </StackPanel>`r`n    </DataTemplate>")
+        continue
+    }
+    $xaml.Add("            <TextBlock Margin=`"0,0,0,3`" FontWeight=`"SemiBold`" Text=`"{core:LocString STR_SERPUI_GP_$heading}`" />")
+    $ageHeading = switch -CaseSensitive ($templateName) {
+        { $_ -in 'Lure', 'GreatHunt', 'LureLive', 'GreatHuntLive' } { 'FOOD_LIMIT_HEADER' }
+        { $_ -in 'SolarShield', 'SolarShieldLive' } { 'SHIELD_BY_AGE' }
+    }
+    if ($ageHeading) {
+        $xaml.Add("            <TextBlock Text=`"{core:LocString STR_SERPUI_GP_$ageHeading}`" />")
     }
     $xaml.Add(@'
             <Grid HorizontalAlignment="Left">
@@ -377,15 +553,18 @@ $xaml.Add(@'
                     <Style.Triggers>
 '@)
 
-foreach ($powerName in $stats.Keys) {
+foreach ($powerName in $staticPowerNames) {
+    if (!$stats[$powerName].Count) {
+        continue
+    }
     $identityCount = 0
     foreach ($source in @(
         @{ Path = 'Title'; Owners = $titleOwners }
         @{ Path = 'GodAbilityIcon.UriSource'; Owners = $iconOwners }
     )) {
-        $keys = $source.Owners.Keys | Where-Object {
+        $keys = Sort-Ordinal @($source.Owners.Keys | Where-Object {
             $source.Owners[$_].Count -eq 1 -and $source.Owners[$_].Contains($powerName)
-        } | Sort-Object -CaseSensitive
+        })
         foreach ($key in $keys) {
             $identityCount++
             $matchValues = if ($source.Path -eq 'Title') { @($key) } else { @($key, $key.TrimStart('/')) }
@@ -401,12 +580,31 @@ foreach ($powerName in $stats.Keys) {
         }
     }
     if ($identityCount -eq 0) {
-        throw "No unique title or icon found for '$powerName'."
+        $icon = $definitions[$powerName].Icon
+        $pairs = Sort-Ordinal @($titlePairs.Keys | Where-Object {
+            $titlePairs[$_].Count -eq 1 -and $titlePairs[$_].Contains($powerName)
+        })
+        foreach ($pair in $pairs) {
+            $title = ConvertTo-XamlAttribute ($pair.Substring(0, $pair.Length - $icon.Length - 1))
+            foreach ($uri in $icon, $icon.TrimStart('/')) {
+                $literal = ConvertTo-XamlAttribute $uri
+                $xaml.Add(@"
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Title}" Value="$title" />
+                                <Condition Binding="{Binding GodAbilityIcon.UriSource}" Value="$literal" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="ContentTemplate" Value="{StaticResource SerpUIGodPower$powerName}" />
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+"@)
+            }
+        }
     }
 }
 
 if ($Live) {
-    foreach ($powerName in $liveRows.Keys) {
+    foreach ($powerName in $livePowerNames) {
         $xaml.Add(@"
                         <DataTrigger Binding="{Binding Title}" Value="$powerName [Live]">
                             <Setter Property="ContentTemplate" Value="{StaticResource SerpUIGodPower${powerName}Live}" />
@@ -451,4 +649,4 @@ foreach ($relative in $files.Keys) {
     }
 }
 
-Write-Output "Generated $($stats.Count) Greek power tooltips and labels for $($languages.Count) languages from build $Build."
+Write-Output "Generated $($stats.Count) god power tooltips and labels for $($languages.Count) languages from build $Build."

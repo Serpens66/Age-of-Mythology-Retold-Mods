@@ -2,7 +2,23 @@ bool serpUILiveInitialized = false;
 int serpUILiveNextSample = 0;
 int serpUILiveNextPublish = 0;
 int serpUILiveBoltStrike = -1;
+int serpUILiveMaxPowerID = -1;
+const int cSerpUILiveSlotCount = 4;
+const int cSerpUILiveDamageCount = 4;
+
+string[] serpUILivePowerNames = default;
 int[] serpUILivePowerIDs = default;
+int[] serpUILiveIndexByID = default;
+string[] serpUILiveIcons = default;
+float[] serpUILiveBaseRadius = default;
+float[] serpUILiveBaseDuration = default;
+float[] serpUILiveBaseCost = default;
+int[] serpUILiveDamageProto = default;
+float[] serpUILiveBaseDamage = default;
+int[] serpUILiveDamageTypes = default;
+string[] serpUILiveDamageNames = default;
+
+int[] serpUILiveSlotPowers = default;
 int[] serpUILiveStarted = default;
 int[] serpUILiveDuration = default;
 string[] serpUILivePublished = default;
@@ -10,16 +26,78 @@ string[] serpUILivePublished = default;
 void serpUILiveInit()
 {
    const int playerCount = cNumberPlayersPlusNature;
-   int cellCount = playerCount * 3;
-   serpUILivePowerIDs = new int(3, -1);
-   serpUILivePowerIDs[0] = kbGodPowerGetID("Bolt");
-   serpUILivePowerIDs[1] = kbGodPowerGetID("Restoration");
-   serpUILivePowerIDs[2] = kbGodPowerGetID("Pestilence");
+   int cellCount = playerCount * cSerpUILivePowerCount;
+   int damageCellCount = cSerpUILivePowerCount * cSerpUILiveDamageCount;
+   int slotCellCount = playerCount * cSerpUILiveSlotCount;
+   serpUILivePowerNames = new string(cSerpUILivePowerCount, "");
+   serpUILivePowerIDs = new int(cSerpUILivePowerCount, -1);
+   serpUILiveIcons = new string(cSerpUILivePowerCount, "");
+   serpUILiveBaseRadius = new float(cSerpUILivePowerCount, -1.0);
+   serpUILiveBaseDuration = new float(cSerpUILivePowerCount, -1.0);
+   serpUILiveBaseCost = new float(cSerpUILivePowerCount, -1.0);
+   serpUILiveDamageProto = new int(cSerpUILivePowerCount, -1);
+   serpUILiveBaseDamage = new float(damageCellCount, -1.0);
+   serpUILiveDamageTypes = new int(cSerpUILiveDamageCount, -1);
+   serpUILiveDamageTypes[0] = cXSDamageTypeHack;
+   serpUILiveDamageTypes[1] = cXSDamageTypePierce;
+   serpUILiveDamageTypes[2] = cXSDamageTypeCrush;
+   serpUILiveDamageTypes[3] = cXSDamageTypeDivine;
+   serpUILiveDamageNames = new string(cSerpUILiveDamageCount, "");
+   serpUILiveDamageNames[0] = "hack";
+   serpUILiveDamageNames[1] = "pierce";
+   serpUILiveDamageNames[2] = "crush";
+   serpUILiveDamageNames[3] = "divine";
+
+   // Catalog initialization is inserted by the builder.
+
+   for (int power = 0; power < cSerpUILivePowerCount; power++)
+   {
+      int powerID = kbGodPowerGetID(serpUILivePowerNames[power]);
+      if (powerID >= 0 && kbGodPowerGetIsIDValid(powerID))
+      {
+         serpUILivePowerIDs[power] = powerID;
+         if (powerID > serpUILiveMaxPowerID)
+         {
+            serpUILiveMaxPowerID = powerID;
+         }
+      }
+   }
+   int indexCount = serpUILiveMaxPowerID + 1;
+   serpUILiveIndexByID = new int(indexCount, -1);
+   for (int power = 0; power < cSerpUILivePowerCount; power++)
+   {
+      int powerID = serpUILivePowerIDs[power];
+      if (powerID >= 0)
+      {
+         serpUILiveIndexByID[powerID] = power;
+      }
+   }
+
    serpUILiveBoltStrike = kbProtoUnitGetID(cSerpUILiveBoltStrike);
-   serpUILiveStarted = new int(playerCount, -1);
-   serpUILiveDuration = new int(playerCount, -1);
+   serpUILiveSlotPowers = new int(slotCellCount, -1);
+   serpUILiveStarted = new int(cellCount, -1);
+   serpUILiveDuration = new int(cellCount, -1);
    serpUILivePublished = new string(cellCount, "");
    serpUILiveInitialized = true;
+}
+
+int serpUILiveIndex(int powerID = -1)
+{
+   if (powerID < 0 || powerID > serpUILiveMaxPowerID)
+   {
+      return(-1);
+   }
+   return(serpUILiveIndexByID[powerID]);
+}
+
+int serpUILiveCell(int player = -1, int powerID = -1)
+{
+   int power = serpUILiveIndex(powerID);
+   if (power < 0 || player < 1 || player > cNumberPlayers)
+   {
+      return(-1);
+   }
+   return(player * cSerpUILivePowerCount + power);
 }
 
 bool serpUILiveOwnsPower(int player = -1, int powerID = -1)
@@ -32,7 +110,7 @@ bool serpUILiveOwnsPower(int player = -1, int powerID = -1)
    {
       return(false);
    }
-   for (int slot = 0; slot < 4; slot++)
+   for (int slot = 0; slot < cSerpUILiveSlotCount; slot++)
    {
       if (kbGodPowerGetIDInSlot(slot, player) == powerID)
       {
@@ -69,101 +147,100 @@ string serpUILiveNumber(float value = 0.0)
    return(xsStringSubstring(formatted, 0, end));
 }
 
-void serpUILiveSampleDuration(int player = -1, int now = 0)
+string serpUILiveAppend(string tooltip = "", string line = "")
 {
-   int restorationID = serpUILivePowerIDs[1];
-   if (restorationID < 0)
+   if (tooltip == "")
    {
-      return;
+      return(line);
    }
-   if (kbGodPowerCheckActive(restorationID, player))
+   return(tooltip + "\n" + line);
+}
+
+void serpUILiveSampleDuration(int player = -1, int powerID = -1, int cell = -1, int now = 0)
+{
+   if (kbGodPowerCheckActive(powerID, player))
    {
-      if (serpUILiveStarted[player] < 0)
+      if (serpUILiveStarted[cell] < 0)
       {
-         serpUILiveStarted[player] = now;
+         serpUILiveStarted[cell] = now;
       }
       return;
    }
-   if (serpUILiveStarted[player] >= 0)
+   if (serpUILiveStarted[cell] >= 0)
    {
-      serpUILiveDuration[player] = now - serpUILiveStarted[player];
-      serpUILiveStarted[player] = -1;
+      serpUILiveDuration[cell] = now - serpUILiveStarted[cell];
+      serpUILiveStarted[cell] = -1;
    }
 }
 
-void serpUILivePublish(int player = -1, int power = -1)
+void serpUILivePublish(int player = -1, int powerID = -1, int power = -1, int cell = -1)
 {
-   int powerID = serpUILivePowerIDs[power];
-   int cell = player * 3 + power;
-   if (serpUILiveOwnsPower(player, powerID) == false)
+   string tooltip = "";
+   for (int damage = 0; damage < cSerpUILiveDamageCount; damage++)
    {
-      if (power == 1)
+      int damageCell = power * cSerpUILiveDamageCount + damage;
+      float amount = serpUILiveBaseDamage[damageCell];
+      if (amount < 0.0)
       {
-         serpUILiveDuration[player] = -1;
-         serpUILiveStarted[player] = -1;
+         continue;
       }
-      serpUILivePublished[cell] = "";
-      return;
+
+      string damageName = serpUILiveDamageNames[damage];
+      int protoID = serpUILiveDamageProto[power];
+      if (protoID >= 0)
+      {
+         int damageType = serpUILiveDamageTypes[damage];
+         float liveDamage = kbProtoUnitGetActionDamageForType(player, protoID, "HandAttack", damageType);
+         if (liveDamage >= 0.0)
+         {
+            tooltip = serpUILiveAppend(tooltip, "Live " + damageName + " damage per hit: " + serpUILiveNumber(liveDamage));
+            continue;
+         }
+      }
+      tooltip = serpUILiveAppend(tooltip, "Base " + damageName + " damage per hit: " + serpUILiveNumber(amount));
    }
 
-   string name = kbGodPowerGetName(powerID);
-   string icon = cSerpUILiveBoltIcon;
-   string label = "Live divine damage per hit: ";
-   string unit = "";
-   float value = -1.0;
-   if (power == 0)
+   float baseRadius = serpUILiveBaseRadius[power];
+   if (baseRadius > 0.0)
    {
-      if (serpUILiveBoltStrike >= 0)
+      float radius = kbGodPowerGetRadius(powerID, player);
+      if (radius > 0.0)
       {
-         value = kbProtoUnitGetActionDamageForType(player, serpUILiveBoltStrike, "HandAttack", cXSDamageTypeDivine);
-      }
-   }
-   else
-   {
-      icon = cSerpUILivePestilenceIcon;
-      if (power == 1)
-      {
-         icon = cSerpUILiveRestorationIcon;
-      }
-      value = kbGodPowerGetRadius(powerID, player);
-      label = "Live radius: ";
-      unit = " m";
-      if (value <= 0.0)
-      {
-         value = -1.0;
-      }
-   }
-
-   if (value < 0.0)
-   {
-      if (serpUILivePublished[cell] != "")
-      {
-         trGodPowerRedefine(player, name, icon, name, "Live values unavailable.");
-         serpUILivePublished[cell] = "";
-      }
-      return;
-   }
-
-   string tooltip = label + serpUILiveNumber(value) + unit;
-   if (power == 1)
-   {
-      if (serpUILiveDuration[player] > 0)
-      {
-         tooltip = tooltip + "\nLast observed active time: " + serpUILiveDuration[player] + " ms";
+         tooltip = serpUILiveAppend(tooltip, "Live radius: " + serpUILiveNumber(radius) + " m");
       }
       else
       {
-         tooltip = tooltip + "\nConfigured duration (base): " + cSerpUILiveRestorationSeconds + " s";
+         tooltip = serpUILiveAppend(tooltip, "Radius (base): " + serpUILiveNumber(baseRadius) + " m");
       }
    }
+
+   if (serpUILiveDuration[cell] > 0)
+   {
+      tooltip = serpUILiveAppend(tooltip, "Last observed active time: " + serpUILiveDuration[cell] + " ms");
+   }
+   else if (serpUILiveBaseDuration[power] > 0.0)
+   {
+      tooltip = serpUILiveAppend(tooltip, "Configured duration (base): " + serpUILiveNumber(serpUILiveBaseDuration[power]) + " s");
+   }
+
    float recastCost = kbGodPowerGetDataCost(powerID, player);
+   if (recastCost < 0.0)
+   {
+      recastCost = serpUILiveBaseCost[power];
+   }
    if (recastCost >= 0.0)
    {
-      tooltip = tooltip + "\nFirst recast cost (base): " + serpUILiveNumber(recastCost) + " favor";
+      tooltip = serpUILiveAppend(tooltip, "First recast cost (base): " + serpUILiveNumber(recastCost) + " favor");
    }
-   if (serpUILivePublished[cell] != tooltip)
+
+   if (tooltip == "" && serpUILivePublished[cell] != "")
    {
-      trGodPowerRedefine(player, name, icon, name + " [Live]", tooltip);
+      tooltip = "Live values unavailable.";
+   }
+   if (tooltip != "" && serpUILivePublished[cell] != tooltip)
+   {
+      string name = serpUILivePowerNames[power];
+      trGodPowerRedefine(player, name, serpUILiveIcons[power], name + " [Live]", tooltip);
       serpUILivePublished[cell] = tooltip;
    }
 }
@@ -182,6 +259,7 @@ highFrequency
       return;
    }
    serpUILiveNextSample = now + 100;
+
    bool publish = now >= serpUILiveNextPublish;
    if (publish)
    {
@@ -193,12 +271,40 @@ highFrequency
       {
          continue;
       }
-      serpUILiveSampleDuration(player, now);
-      if (publish)
+      for (int slot = 0; slot < cSerpUILiveSlotCount; slot++)
       {
-         for (int power = 0; power < 3; power++)
+         int powerID = kbGodPowerGetIDInSlot(slot, player);
+         int slotCell = player * cSerpUILiveSlotCount + slot;
+         int previous = serpUILiveSlotPowers[slotCell];
+         int cell = serpUILiveCell(player, powerID);
+         bool changed = previous != powerID;
+         if (changed)
          {
-            serpUILivePublish(player, power);
+            serpUILiveSlotPowers[slotCell] = powerID;
+            int previousCell = serpUILiveCell(player, previous);
+            if (previousCell >= 0 && serpUILiveOwnsPower(player, previous) == false)
+            {
+               serpUILiveStarted[previousCell] = -1;
+               serpUILiveDuration[previousCell] = -1;
+               serpUILivePublished[previousCell] = "";
+            }
+            if (cell >= 0)
+            {
+               serpUILivePublished[cell] = "";
+            }
+         }
+         if (cell < 0)
+         {
+            continue;
+         }
+         int power = serpUILiveIndexByID[powerID];
+         if (serpUILiveBaseDuration[power] > 0.0)
+         {
+            serpUILiveSampleDuration(player, powerID, cell, now);
+         }
+         if (publish || changed)
+         {
+            serpUILivePublish(player, powerID, power, cell);
          }
       }
    }

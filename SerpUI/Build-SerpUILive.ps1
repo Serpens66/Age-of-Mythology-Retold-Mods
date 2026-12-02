@@ -9,10 +9,20 @@ param(
     [Parameter(Mandatory)]
     [string]$OutputRoot,
 
-    [switch]$Acceptance
+    [switch]$Acceptance,
+
+    [switch]$Automation,
+
+    [switch]$CatalogCoverage
 )
 
 $ErrorActionPreference = 'Stop'
+if (($Automation -or $CatalogCoverage) -and !$Acceptance) {
+    throw 'Automated checks require the acceptance fixture.'
+}
+if ($Automation -and $CatalogCoverage) {
+    throw 'Select the mutation or catalog acceptance check separately.'
+}
 $encoding = [Text.UTF8Encoding]::new($false)
 $install = Get-Item -LiteralPath $InstallRoot
 $snapshot = (Resolve-Path -LiteralPath $SnapshotPath).Path
@@ -21,79 +31,156 @@ if (Test-Path -LiteralPath $output) {
     throw "Output folder already exists: $output"
 }
 
-$corePath = 'game/random_maps/lib2/rm_core.xs'
-$source = Join-Path $install.FullName $corePath
-$coreHash = (Get-FileHash -LiteralPath $source).Hash
 $manifest = Join-Path $install.Parent.Parent.FullName 'appmanifest_1934680.acf'
 $manifestText = Get-Content -LiteralPath $manifest -Raw
-if ($manifestText -notmatch '(?m)^\s*"buildid"\s+"23996698"\s*$' -or
-    $coreHash -ne '65ABC886982AAFE680BD5E008C1B9A36BAC47043F8329D5A6A77E3D65F0EC784') {
-    throw 'SerpUI Live needs the verified Steam 23996698 / Retold 19.17020 map library. Rebase and recheck the hook for this build.'
+$gameVersion = (Get-Item -LiteralPath (Join-Path $install.FullName 'AoMRT_s.exe')).VersionInfo.ProductVersion
+if ($manifestText -notmatch '(?m)^\s*"buildid"\s+"23996698"\s*$' -or $gameVersion -ne '100.19.17020.0') {
+    throw 'SerpUI Live needs Steam build 23996698 / Retold 19.17020 and its matching data snapshot.'
 }
 
 function Quote-Xs([string]$Value) {
-    return '"' + $Value.Replace('\', '\\').Replace('"', '\"') + '"'
+    return '"' + $Value.Replace('"', '\"') + '"'
 }
 
-$greek = [xml](Get-Content -LiteralPath (Join-Path $snapshot 'game/data/gameplay/god_powers/greek.godpowers') -Raw)
-$runtime = [Collections.Generic.List[string]]::new()
-foreach ($power in 'Bolt', 'Restoration', 'Pestilence') {
-    $nodes = $greek.SelectNodes("/powers/power[@name='$power']/icon")
-    if ($nodes.Count -ne 1 -or [string]::IsNullOrWhiteSpace($nodes[0].InnerText)) {
-        throw "Expected one stock icon for $power."
-    }
-    $runtime.Add("const string cSerpUILive${power}Icon = $(Quote-Xs $nodes[0].InnerText);")
+$gameplay = Join-Path $snapshot 'game/data/gameplay'
+$powers = [xml](Get-Content -LiteralPath (Join-Path $gameplay 'powers.xml') -Raw)
+$proto = [xml](Get-Content -LiteralPath (Join-Path $gameplay 'proto.xml') -Raw)
+$stringTable = Join-Path $snapshot 'game/data/strings/English/string_table.txt'
+$englishIDs = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+foreach ($match in [regex]::Matches([IO.File]::ReadAllText($stringTable), '(?m)^\s*ID\s*=\s*"(?<id>[^"]+)"')) {
+    [void]$englishIDs.Add($match.Groups['id'].Value)
 }
-$strike = $greek.SelectSingleNode('/powers/power[@name="Bolt"]/strikeproto').InnerText
-$proto = [xml](Get-Content -LiteralPath (Join-Path $snapshot 'game/data/gameplay/proto.xml') -Raw)
+
+$catalog = [ordered]@{}
+foreach ($include in $powers.SelectNodes('/powers/include')) {
+    if (!$include.InnerText.EndsWith('.godpowers', [StringComparison]::OrdinalIgnoreCase)) { continue }
+    $document = [xml](Get-Content -LiteralPath (Join-Path $gameplay $include.InnerText) -Raw)
+    foreach ($power in $document.SelectNodes('/powers/power[@godpower][icon][displaynameid]')) {
+        if (!$englishIDs.Contains($power.displaynameid) -or !$englishIDs.Contains($power.rolloverid)) {
+            continue
+        }
+        $powerName = $power.GetAttribute('name')
+        if ($powerName -notmatch '^[A-Za-z0-9_]+$' -or
+            [string]::IsNullOrWhiteSpace($power.icon) -or $catalog.Contains($powerName)) {
+            throw "Invalid or duplicate visible god power in $($include.InnerText): '$powerName'."
+        }
+        $catalog.Add($powerName, $power)
+    }
+}
+
+$strike = $catalog['Bolt'].SelectSingleNode('strikeproto').InnerText
 if ($proto.SelectNodes("/proto/unit[@name='$strike']/protoaction[name='HandAttack']/damage[@type='Divine']").Count -ne 1) {
     throw "The Bolt lookup needs an unambiguous divine HandAttack on '$strike'."
 }
-$duration = $greek.SelectSingleNode('/powers/power[@name="Restoration"]/activetime').InnerText
-if ($duration -notmatch '^\d+(?:\.\d+)?$') {
-    throw "Invalid Restoration base duration: $duration"
-}
-if ($Acceptance) {
-    $duration = '9'
-}
-$runtime.Add("const string cSerpUILiveRestorationSeconds = $(Quote-Xs $duration);")
-$runtime.Add("const string cSerpUILiveBoltStrike = $(Quote-Xs $strike);")
-$runtime.AddRange([string[]](Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Live/Tooltips.xs')))
-if ($Acceptance) {
-    $runtime.AddRange([string[]](Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Live/Acceptance.xs')))
+
+function Get-CatalogValue([Xml.XmlNode]$Node) {
+    if (!$Node) { return $null }
+    $value = $Node.InnerText.Trim()
+    if ($value -notmatch '^-?\d+(?:\.\d+)?$') {
+        throw "Invalid tooltip number '$value' at $($Node.Name) for '$powerName'."
+    }
+    return [decimal]::Parse($value, [Globalization.CultureInfo]::InvariantCulture)
 }
 
-$core = [IO.File]::ReadAllText($source)
-$eol = if ($core.Contains("`r`n")) { "`r`n" } else { "`n" }
-$stockMain = "mutable void main()$eol"
-$stockGenerate = "   generate();$eol"
-foreach ($anchor in $stockMain, $stockGenerate) {
-    if ([regex]::Matches($core, [regex]::Escape($anchor)).Count -ne 1) {
-        throw "Map library hook is ambiguous: $($anchor.Trim())"
-    }
+function Format-XsNumber([decimal]$Value) {
+    return $Value.ToString('0.0###########################', [Globalization.CultureInfo]::InvariantCulture)
 }
+
+$runtime = [Collections.Generic.List[string]]::new()
+$runtime.Add("const int cSerpUILivePowerCount = $($catalog.Count);")
+$runtime.Add("const string cSerpUILiveBoltStrike = $(Quote-Xs $strike);")
+$catalogLines = [Collections.Generic.List[string]]::new()
+$liveCoveredRows = @{}
+$damageTypes = @('Hack', 'Pierce', 'Crush', 'Divine')
+$index = 0
+foreach ($powerName in $catalog.Keys) {
+    $power = $catalog[$powerName]
+    $rows = [Collections.Generic.List[string]]::new()
+    $catalogLines.Add("   serpUILivePowerNames[$index] = $(Quote-Xs $powerName);")
+    $catalogLines.Add("   serpUILiveIcons[$index] = $(Quote-Xs $power.icon);")
+
+    $radius = Get-CatalogValue ($power.SelectSingleNode('radius'))
+    if ($radius -gt 0) {
+        if ($Acceptance -and $powerName -eq 'Restoration') { $radius = 37 }
+        $catalogLines.Add("   serpUILiveBaseRadius[$index] = $(Format-XsNumber $radius);")
+        $rows.Add('STR_SERPUI_GP_RADIUS')
+    }
+
+    $duration = Get-CatalogValue ($power.SelectSingleNode('activetime'))
+    # Three seconds is the common engine activation window, including instant
+    # effects such as Bolt. Display longer authored windows as configured values.
+    if ($duration -gt 3) {
+        if ($Acceptance -and $powerName -eq 'Restoration') { $duration = 9 }
+        $catalogLines.Add("   serpUILiveBaseDuration[$index] = $(Format-XsNumber $duration);")
+        $rows.Add('STR_SERPUI_GP_DURATION')
+        $rows.Add('STR_SERPUI_GP_ACTIVE_TIME')
+    }
+
+    $cost = Get-CatalogValue ($power.SelectSingleNode('cost'))
+    if ($null -ne $cost -and $cost -ge 0) {
+        $catalogLines.Add("   serpUILiveBaseCost[$index] = $(Format-XsNumber $cost);")
+        $rows.Add('STR_SERPUI_GP_COST_BASE')
+    }
+
+    $attackProto = $power.SelectSingleNode('strikeproto|attackproto')
+    if ($attackProto -and $attackProto.InnerText -match '^[A-Za-z0-9_]+$') {
+        $unitName = $attackProto.InnerText
+        $actions = $proto.SelectNodes("/proto/unit[@name='$unitName']/protoaction[name='HandAttack']")
+        if ($actions.Count -eq 1) {
+            $catalogLines.Add("   serpUILiveDamageProto[$index] = kbProtoUnitGetID($(Quote-Xs $unitName));")
+            for ($damage = 0; $damage -lt $damageTypes.Count; $damage++) {
+                $damageType = $damageTypes[$damage]
+                $nodes = $actions[0].SelectNodes("damage[@type='$damageType']")
+                if ($nodes.Count -ne 1) { continue }
+                $value = Get-CatalogValue $nodes[0]
+                $damageCell = $index * $damageTypes.Count + $damage
+                $catalogLines.Add("   serpUILiveBaseDamage[$damageCell] = $(Format-XsNumber $value);")
+                $rows.Add("STR_SERPUI_GP_$($damageType.ToUpperInvariant())_HIT")
+            }
+        }
+    }
+
+    $liveCoveredRows[$powerName] = $rows.ToArray()
+    $index++
+}
+
+$template = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Live/Tooltips.xs') -Raw
+$anchor = '   // Catalog initialization is inserted by the builder.'
+if ([regex]::Matches($template, [regex]::Escape($anchor)).Count -ne 1) {
+    throw 'The XS template needs exactly one catalog initialization anchor.'
+}
+$runtime.AddRange([string[]]($template.TrimEnd().Replace($anchor, ($catalogLines -join [Environment]::NewLine)) -split '\r?\n'))
+if ($Acceptance -and !$CatalogCoverage) {
+    $runtime.AddRange([string[]](Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Live/Acceptance.xs')))
+}
+if ($Automation) {
+    $runtime.AddRange([string[]](Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Live/Automation.xs')))
+}
+if ($CatalogCoverage) {
+    $runtime.AddRange([string[]](Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Live/CatalogCoverage.xs')))
+}
+
 $registration = foreach ($line in $runtime) {
     '   rmTriggerAddScriptLine(' + (Quote-Xs $line) + ');'
 }
-$function = @('void serpUILiveRegister()', '{') + $registration + @('}', '', '')
-$generatedCore = $core.Replace($stockGenerate, "$stockGenerate   serpUILiveRegister();$eol")
-$generatedCore = $generatedCore.Replace($stockMain, ($function -join $eol) + $stockMain)
+$module = @('// rm-xs-module: 1 serpui_live serpUILiveRegister', 'void serpUILiveRegister()', '{') +
+    $registration + @('}', '')
 
 # Build in a temporary directory first so a failed generation cannot leave a partial mod.
 $stage = Join-Path ([IO.Path]::GetTempPath()) ('SerpUI-Live-' + [guid]::NewGuid().ToString('N'))
 $null = New-Item -ItemType Directory -Path $stage
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'game') -Destination $stage -Recurse
-& (Join-Path $PSScriptRoot 'Update-GodPowerTooltips.ps1') -SnapshotPath $snapshot -Build '19.17020 / 23996698' -OutputRoot $stage -Live
+& (Join-Path $PSScriptRoot 'Update-GodPowerTooltips.ps1') -SnapshotPath $snapshot -Build '19.17020 / 23996698' -OutputRoot $stage -Live -LiveCoveredRows $liveCoveredRows
 
-$coreDestination = Join-Path $stage $corePath
-$null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($coreDestination))
-[IO.File]::WriteAllText($coreDestination, $generatedCore, $encoding)
+$moduleDestination = Join-Path $stage 'game/random_maps/lib2/rm_xs_modules/serpui_live/entry.xs'
+$null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($moduleDestination))
+[IO.File]::WriteAllText($moduleDestination, ($module -join [char]10), $encoding)
 
 $name = 'SerpUI Live'
-$notes = 'Adds player-specific live god power tooltips on compatible random maps. Use this edition by itself in place of SerpUI.'
+$notes = 'Adds player-specific live god power tooltips on compatible random maps. Enable Random Map XS Bridge and regenerate its registry with this module enabled. Use SerpUI Live in place of the standard SerpUI edition.'
 if ($Acceptance) {
     $name = 'SerpUI Live Test'
-    $notes = 'Acceptance build for Ghost Lake. The test changes Restoration data and applies a player 1 damage and cost override.'
+    $notes = 'Acceptance build for Ghost Lake. Requires Random Map XS Bridge with this module registered. The test changes Restoration data and can apply a player 1 damage and cost override.'
     $fixture = Join-Path $stage 'probe-source'
     $probeBuilder = Join-Path $PSScriptRoot '../WIP test/SerpUI Live Probe/Build-ProbePayload.ps1'
     & $probeBuilder -SnapshotPath $snapshot -StagePath $fixture

@@ -1,3 +1,6 @@
+Unreleased:
+- Expanded the generated base stats to god powers across all playable pantheons in both mouse HUDs. Values use Retold 19.17020 data. Standard balance is identified where variants share the same visible title and icon.
+
 1.03:
 - Added generated base stats for the 16 Greek god powers to both mouse HUDs. The tooltip keeps the game's own description and status. Statically checked on Retold 19.17020. In-game rendering still needs verification.
 

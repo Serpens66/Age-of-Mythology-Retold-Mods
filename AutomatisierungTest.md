@@ -231,6 +231,27 @@ observation. With resume, the runner observed a 7,699 ms increase and
 restored the original hotkey, graphics, user and mod settings. Use a
 scenario-specific assertion from the next section for mod acceptance.
 
+F8 can also invoke Retold's standard quicksave action. The runner backs up
+the existing saved games during match observation and verifies or restores
+them after exit. With `-CaptureQuickSave`, it posts F8 again after the
+observation window and archives the resulting `match-quicksave.mythsav` in
+the run directory. The [SerpUI Live check](Documentation/XS_and_Scenarios.md#automated-single-player-acceptance)
+uses this artifact to read the values stored by Retold.
+
+Add `-ReloadQuickSave` to exercise Retold's standard F9 quickload in
+SinglePlayer. The runner confirms with Enter, checks that the log names the
+captured quicksave and re-enters SinglePlayer, then archives a second
+capture as `match-reloaded.mythsav` after the simulation advances.
+
+Use `-CaptureScreenshot` to invoke Retold's own screenshot command with
+the temporary Num 8 binding. This capture path was verified on Steam
+build 23996698. Avoid F12 because it also triggers Steam's screenshot
+notification and sound. Greenshot is another option when it can capture
+the intended test window. Keep only screenshots needed as evidence.
+Delete redundant screenshots and failed captures after inspecting them.
+The runner preserves screenshots that predate the run and deletes its
+backup copies after verifying restoration.
+
 Posting F9 alone did not open a match within 24 seconds. Each key in the
 successful run was preceded by `WM_ACTIVATEAPP`, `WM_ACTIVATE` and
 `WM_SETFOCUS` to the same test window, followed by `WM_KEYDOWN` and

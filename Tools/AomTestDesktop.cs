@@ -195,11 +195,35 @@ public static class AomTestDesktop
     public static void ResumeBoundMatch(IntPtr window, int processId) =>
         PostBoundKey(window, processId, 0x77, 0x42); // F8
 
-    private static void PostBoundKey(IntPtr window, int processId, int virtualKey, int scanCode)
+    public static void ConfirmQuickLoad(IntPtr window, int processId) =>
+        PostBoundKey(window, processId, 0x0D, 0x1C); // Enter
+
+    public static void CaptureScreenshot(IntPtr window, int processId) =>
+        PostBoundKey(window, processId, 0x68, 0x48); // Numpad 8
+
+    public static void HoverClientPoint(IntPtr window, int processId, int x, int y)
+    {
+        VerifyWindowOwner(window, processId);
+        if (!GetClientRect(window, out Rect rect))
+            throw new Win32Exception();
+        if (x < 0 || y < 0 || x >= rect.Right || y >= rect.Bottom ||
+            x > short.MaxValue || y > short.MaxValue)
+            throw new ArgumentOutOfRangeException(nameof(x), $"Point ({x}, {y}) is outside the test window.");
+
+        const uint WmMouseMove = 0x0200;
+        if (!PostMessageW(window, WmMouseMove, IntPtr.Zero, new IntPtr((y << 16) | x)))
+            throw new Win32Exception();
+    }
+
+    private static void VerifyWindowOwner(IntPtr window, int processId)
     {
         if (GetWindowThreadProcessId(window, out uint owner) == 0 || owner != processId)
             throw new InvalidOperationException("The selected window does not belong to the test process.");
+    }
 
+    private static void PostBoundKey(IntPtr window, int processId, int virtualKey, int scanCode)
+    {
+        VerifyWindowOwner(window, processId);
         const uint WmActivateApp = 0x001C;
         const uint WmActivate = 0x0006;
         const uint WmSetFocus = 0x0007;
