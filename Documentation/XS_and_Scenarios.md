@@ -113,10 +113,9 @@ the test did not isolate its cause.
 
 ### SerpUI Live on standard random maps
 
-The [SerpUI Live builder](../SerpUI/Build-SerpUILive.ps1) creates a self-contained
-UI package with its module and the two shared
-[XSBridge files](../XSBridge/README.md). The hook for Retold 19.17020 /
-Steam 23996698 calls registered
+The [SerpUI Live builder](../SerpUI/Build-SerpUILive.ps1) creates a UI package
+with its trigger and registration. The separate [XSBridge mod](../XSBridge/README.md)
+supplies the map hook for Retold 19.17020 / Steam 23996698 and calls registered
 modules between `generate()` and `postGenerate()`. Registration uses
 `rmTriggerAddScriptLine()` so stock scripts can keep their generated trigger
 lines. Ghost Lake and 39 other installed map scripts
@@ -125,7 +124,7 @@ See [map coverage](#map-coverage-and-mode-selection) for additional probes.
 
 From the repository root, build a regular or acceptance package into a new
 directory. Both builds use the same live script and UI templates. Enable
-the resulting SerpUI Live package.
+the resulting SerpUI Live package alongside XSBridge.
 
 ```powershell
 pwsh -NoProfile -File ./SerpUI/Build-SerpUILive.ps1 -InstallRoot 'E:/ProgrammeE/Steam/steamapps/common/Age of Mythology Retold' -SnapshotPath ../../game_current -OutputRoot '<new package directory>'
@@ -175,11 +174,11 @@ For new runs, follow the
 [in-place mod test procedure](../AutomatisierungTest.md#prepare-a-test-without-moving-installed-mods)
 and use [Invoke-AomInGameTest.ps1](../Tools/Invoke-AomInGameTest.ps1)
 with the registered paths of the acceptance packages. Build SerpUI Live
-Test with `-Acceptance -Automation` and prepare a second consumer from
-the [example source and shared kit](../XSBridge/README.md#add-xsbridge-to-your-mod).
+Test with `-Acceptance -Automation`, install the separate XSBridge mod,
+and install the [example consumer](../XSBridge/PlugAndPlay/Example).
 Use `-CaptureQuickSave` and run the save verifier with
-`-AutoExample Present`. In a second run with only SerpUI Live Test
-enabled, use `-AutoExample Absent`. Keep both installed packages in place.
+`-AutoExample Present`. In a second run with XSBridge and SerpUI Live Test
+enabled, use `-AutoExample Absent`. Keep the installed packages in place.
 
 The test uses the standard `ghost_lake.xs` map and seed 12345. The
 `-Acceptance -Automation` package grants the test powers and invokes
@@ -299,7 +298,7 @@ registry and one RM adapter per consumer. File priority selected a single
 registry, so separately generated registries could hide one another.
 See the [historical load-order results](#duplicate-bridge-copies).
 
-The [current copy-in kit](../XSBridge/README.md#add-xsbridge-to-your-mod)
+The [current XSBridge mod](../XSBridge/README.md#add-xsbridge-to-your-mod)
 discovers modules through additive technology records instead of an
 externally generated registry. During map generation, the shared hook
 scans the merged tech names with `cNumberTechs` and `kbTechGetName()`,
@@ -307,6 +306,16 @@ sorts the recognized module IDs and emits include lines through
 `rmTriggerAddScriptLine()`. Trigger files resolve under
 `game/data/trigger/xsbridge_v1/`. The namespace and path are independent of
 the containing mod's folder name.
+
+The standalone package owns the two map files. In a Ghost Lake test on
+19.17020, it loaded both SerpUI Live Test and XSBridge Auto Example with
+neither consumer carrying a map-core override. An XS diagnostic read both
+registration techs as active and the example warning latch as unobtainable.
+The SerpUI save verifier confirmed its live tooltip updates, including the
+9,100 ms observed Restoration interval.
+In a second match with only XSBridge Auto Example enabled, the example
+displayed its missing-bridge warning twice in the HUD. That package
+contained no map-core override.
 
 On Steam 23996698 / Retold 19.17020, an initial two-consumer probe on Ghost
 Lake found both modules via separate additive tech records. Their trigger
@@ -323,11 +332,11 @@ effects. Private multiplayer and the mod portal remain unverified.
 
 #### Map coverage and mode selection
 
-XSBridge V1 currently targets random maps. Consumers reuse the same
-two shared files and add their own marker tech and trigger file. Players
-enable the consumer mods in the Mod Manager. No separate bridge
-installation, combined registry or per-consumer build is required.
-See [packaging a consumer](../XSBridge/README.md#package-a-consumer).
+XSBridge V1 currently targets random maps. XSBridge ships the map files.
+Consumers supply their own marker tech and trigger file. Players enable
+XSBridge and the consumer mods in the Mod Manager. The bridge discovers
+the active registrations when the map generates. See the
+[consumer example](../XSBridge/README.md#add-xsbridge-to-your-mod).
 
 | Launch path | Script loading |
 | --- | --- |
@@ -392,6 +401,43 @@ would need an engine-provided additive startup hook or adapters
 in the affected missions. Gauntlet, Daily Celestial Challenge, private
 multiplayer and ranked activation remain unverified.
 
+#### Detecting a missing bridge through gameplay data
+
+The consumer can own an unobtainable readiness tech. The live XS can
+mark that tech active once the consumer is running. Keeping the record
+in the consumer means its XML prerequisites can always resolve the
+tech, even with no bridge installed.
+
+On Steam 23996698 / Retold 19.17020, an isolated Ghost Lake probe
+returned `-1` for `kbTechGetID()` on a nonexistent tech name.
+An independent data-only probe that referenced a nonexistent tech in
+`prereqs/techstatus` did not reach the main menu within 65 seconds.
+The log did not identify a specific parser error for that reference.
+In the readiness probe, an obtainable timer with `Volatile` and
+`DelayedFirstActivation` enabled separate check techs after waiting.
+The checks used `techstatus` prerequisites with `active` and
+`unobtainable`. The unready branch set its result tech for player 1,
+whose readiness tech stayed unobtainable. The ready branch set its
+result tech for player 2, whose readiness tech the probe activated.
+The save and HUD diagnostic confirmed the two branches. An earlier
+probe with directly obtainable normal techs and a `delay` did not
+activate any of the test effects.
+
+With the invalid prerequisite removed, the data-only package reached
+Ghost Lake without a map-core override or any XS files. Its
+`TextOutput` effect displayed the test warning in the match HUD.
+The six-second capture showed the same warning twice. The test did
+not isolate the cause of the duplicate, and one notification per
+human player remains to be verified.
+
+Keep the delay on the timer, before it enables the conditional tech.
+The local [player-type helper](<../zHelper_Is_Human_AI_Nature/game/data/gameplay/techtree_mods.xml>)
+uses the same pattern and documents earlier prerequisite evaluation
+when the delay and prerequisite are on the same tech. The readiness
+signal indicates that the module started in the current match.
+The same missing signal can occur on a map without the hook or
+when another mod replaces the map core.
+
 #### Arena of the Gods story startup
 
 `game/data/trigger/aotg/aotg_main.xs` is a separate entry point for
@@ -452,10 +498,9 @@ quicksave.
 With split registries, the quicksave contained only the winning registry's
 rule. Retold selected the higher-priority file before compiling the
 trigger script. Separate registrations were never combined in that match.
-These runs describe the retired registry workflow. The current kit
-discovers consumers from the merged game data. Each consumer includes
-the same two shared files. The Mod Manager only needs to enable the
-consumer mods. [XSBridge guide](../XSBridge/README.md)
+These runs describe the retired registry workflow. The current XSBridge
+mod discovers consumers from the merged game data. Players enable the
+separate XSBridge mod and the consumer mods. [XSBridge installation](../XSBridge/README.md)
 
 The official Mod Manager guide documents explicit installation and
 activation. The tested registry exposed no automatic dependency field.

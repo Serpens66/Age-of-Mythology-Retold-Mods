@@ -98,6 +98,32 @@ void xsBridgeAutoRegisterV1()
       }
       previous = id;
    }
+
+   if (count == 0)
+   {
+      return;
+   }
+
+   // This rule only runs after the trigger script and its includes compile.
+   rmTriggerAddScriptLine("rule xsBridgeV1Acknowledge");
+   rmTriggerAddScriptLine("active");
+   rmTriggerAddScriptLine("highFrequency");
+   rmTriggerAddScriptLine("{");
+   rmTriggerAddScriptLine("   for (int player = 1; player < cNumberPlayersPlusNature; player++)");
+   rmTriggerAddScriptLine("   {");
+   previous = "";
+   for (int i = 0; i < count; i++)
+   {
+      string id = ids[i];
+      if (id != previous)
+      {
+         rmTriggerAddScriptLine("      trTechSetStatus(player, kbTechGetID(\"" + cXsBridgeAutoPrefix + id + "\"), cTechStatusActive);");
+         previous = id;
+      }
+   }
+   rmTriggerAddScriptLine("   }");
+   rmTriggerAddScriptLine("   xsDisableSelf();");
+   rmTriggerAddScriptLine("}");
 }
 
 #endif

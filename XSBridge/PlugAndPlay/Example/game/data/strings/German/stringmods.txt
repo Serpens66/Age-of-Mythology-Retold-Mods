@@ -1,0 +1,1 @@
+ID = "STR_XSBRIDGE_EXAMPLE_WARNING" ; Str = "XSBridge Auto Example konnte nicht starten. Prüfe im Mod Manager, ob XSBridge aktiviert ist."

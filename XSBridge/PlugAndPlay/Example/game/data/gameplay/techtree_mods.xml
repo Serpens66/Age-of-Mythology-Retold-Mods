@@ -1,6 +1,42 @@
 <techtreemods>
   <tech name="XSBridgeModuleV1_xsbridge_example">
     <status>UNOBTAINABLE</status>
+    <flag>HideFromDialogs</flag>
+    <flag>HideAllNotifications</flag>
     <effects/>
+  </tech>
+  <tech name="XSBridgeExampleWarnTimer">
+    <status>OBTAINABLE</status>
+    <flag>HideFromDialogs</flag>
+    <flag>HideAllNotifications</flag>
+    <flag>NeverAutoResearch</flag>
+    <flag>Volatile</flag>
+    <flag>DelayedFirstActivation</flag>
+    <delay>3.0000</delay>
+    <initialdelay>3.0000</initialdelay>
+    <effects>
+      <effect type="TechStatus" status="obtainable">XSBridgeExampleWarnCheck</effect>
+    </effects>
+  </tech>
+  <tech name="XSBridgeExampleWarnShown">
+    <status>UNOBTAINABLE</status>
+    <flag>HideFromDialogs</flag>
+    <flag>HideAllNotifications</flag>
+    <effects/>
+  </tech>
+  <tech name="XSBridgeExampleWarnCheck">
+    <status>UNOBTAINABLE</status>
+    <flag>HideFromDialogs</flag>
+    <flag>NeverAutoResearch</flag>
+    <flag>Volatile</flag>
+    <flag>Reversible</flag>
+    <prereqs>
+      <techstatus status="unobtainable">XSBridgeModuleV1_xsbridge_example</techstatus>
+      <techstatus status="unobtainable">XSBridgeExampleWarnShown</techstatus>
+    </prereqs>
+    <effects>
+      <effect type="TextOutput">STR_XSBRIDGE_EXAMPLE_WARNING</effect>
+      <effect type="TechStatus" status="active">XSBridgeExampleWarnShown</effect>
+    </effects>
   </tech>
 </techtreemods>

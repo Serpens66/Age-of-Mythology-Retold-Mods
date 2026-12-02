@@ -200,13 +200,11 @@ if (Test-Path -LiteralPath $techPath) {
     [IO.File]::WriteAllText($techPath, ($registration.OuterXml + [char]10), $encoding)
 }
 
-& (Join-Path $PSScriptRoot '../XSBridge/New-XSBridgeCore.ps1') -InstallRoot $install.FullName -OutputRoot $stage
-
 $name = 'SerpUI Live'
-$notes = 'Adds player-specific live god power tooltips on compatible random maps. Use SerpUI Live in place of the standard SerpUI edition.'
+$notes = 'Adds player-specific live god power tooltips on compatible random maps. Enable the separate XSBridge mod for live values. Use SerpUI Live in place of the standard SerpUI edition.'
 if ($Acceptance) {
     $name = 'SerpUI Live Test'
-    $notes = 'Acceptance build for Ghost Lake with automatic module discovery. The test changes Restoration data and can apply a player 1 damage and cost override.'
+    $notes = 'Acceptance build for Ghost Lake. Enable the separate XSBridge mod. The test changes Restoration data and can apply a player 1 damage and cost override.'
     $fixture = Join-Path $stage 'probe-source'
     $probeBuilder = Join-Path $PSScriptRoot '../WIP test/SerpUI Live Probe/Build-ProbePayload.ps1'
     & $probeBuilder -SnapshotPath $snapshot -StagePath $fixture

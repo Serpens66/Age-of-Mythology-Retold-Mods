@@ -35,7 +35,7 @@ if ((Test-Path -LiteralPath $coreTarget) -or (Test-Path -LiteralPath $loaderTarg
 }
 
 $loader = Join-Path $PSScriptRoot "PlugAndPlay/$library/xsbridge_auto.xs"
-$loaderText = [IO.File]::ReadAllText($loader)
+$loaderText = [IO.File]::ReadAllText($loader).ReplaceLineEndings("`n")
 $null = [IO.Directory]::CreateDirectory($destination)
 [IO.File]::WriteAllText($loaderTarget, $loaderText)
 [IO.File]::WriteAllText($coreTarget, $core)
