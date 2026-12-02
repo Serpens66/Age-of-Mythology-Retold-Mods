@@ -1,7 +1,7 @@
 Unreleased:
 - Refresh god power stats during the match in the mouse HUD. Values follow the actual power in each slot, alongside the game's localized description.
 - Reduced god power tooltip lookups to avoid a long stall when opening the tooltip.
-- Moved My Mods scrolling outside the mod list to address the jump when enabling or disabling a mod. Statically checked on Retold 19.17020.
+- Moved My Mods scrolling outside the mod list. In-game tests on Retold 19.17020 still reproduced the jump when enabling and disabling a mod.
 - Added live god power tooltip values to SerpUI on compatible random maps when XSBridge is enabled.
 - Expanded the generated base stats to god powers across all playable pantheons in both mouse HUDs. Values use Retold 19.17020 data. Standard balance is identified where variants share the same visible title and icon.
 

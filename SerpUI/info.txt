@@ -4,7 +4,7 @@ Interface improvements for Age of Mythology: Retold.
 
 - Aligns the tag filter and search field, with compact text and matching heights.
 - Shows the full mod title on hover when the list truncates it.
-- My Mods uses a separate scroll container to keep the scroll position when a mod is toggled. In-game verification is pending.
+- My Mods has experimental scroll adjustments. On Retold 19.17020 the list still jumps to the top when a mod is enabled or disabled.
 - Extends XAML hover tooltips to about 11.6 days, including the age button, command grid, and menus.
 - With XSBridge on supported random maps, mouse HUD god power tooltips show the game's description plus live readings and labelled base values for the power in each slot.
 
@@ -12,8 +12,6 @@ Compatibility
 - Based on Retold 19.17020 (Steam 23996698). Statically checked.
 - SerpUI and Mythic UI both replace Browse Mods, both mouse HUD resource dictionaries, and the game summary. Mod priority selects the entire layout at each shared path.
 - Search results come from the game's existing search. The COOP/CO-OP search report remains open.
-
-The My Mods change still needs a game test. Compare fresh sessions with and without SerpUI. Scroll below the first screen in My Mods and toggle a mod on and off. Check whether the same rows stay visible after each toggle and while the list loads. Also check keyboard and controller selection and mod toggling.
 
 Tooltip durations were checked in the XAML. Verify in a fresh session that the age, command, and menu tooltips stay visible for at least 60 seconds and close on mouse exit. World tooltips use a separate game-controlled popup, and their lifetime still needs a game test.
 

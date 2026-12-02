@@ -129,6 +129,19 @@ screenshots captured the before and after states on a separate desktop.
 The user also reported the reset in their test. The outer viewport
 change did not resolve the issue. The exact reset mechanism is open.
 
+Follow-up probes on the same build used temporary layout packages with
+distinct menu titles to confirm that their XAML loaded. A fixed
+`MinHeight` retained a scrollable extent, but disabling the mod from the
+bottom still returned to the top. The shipped
+`controls:AthensScrollViewer` with `AutoCorrectScrollOffset="True"` also
+reset on both toggles, as did a renamed list with
+`IsSynchronizedWithCurrentItem="False"`, a one-time `DisplayedItems`
+binding, and a `ListBox` wrapped in a `Border`. With list focus handling disabled
+for all input modes, the test mod was enabled in the post-run registry,
+but the screenshot hotkey produced no post-toggle image in either run.
+That test does not establish where the viewport ended up. The test
+variants were kept out of the SerpUI layout.
+
 **Additive UI changes and priority.** The installed `UI.bar` explicitly
 includes shared dictionaries such as `Content/Pregame/ModResources.xaml`.
 A dictionary can supply resources to the XAML that references it. A mod
