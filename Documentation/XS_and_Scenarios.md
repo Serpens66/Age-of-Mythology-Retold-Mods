@@ -127,8 +127,8 @@ Enable **SerpUI** and **XSBridge**. Close Retold and double-click
 [`updatefiles.bat`](../SerpUI/updatefiles.bat) in the SerpUI folder to regenerate
 the tooltip files from the installed Steam game. The updater discovers the
 Steam library, exports the Godpower definitions and all language tables
-from `Data.bar`, and updates the working copy. It uses CryBar CLI and can
-download a checksum-checked copy into the local tool cache on first use.
+from `Data.bar`, and updates the working copy. It can download a
+checksum-checked copy of CryBar CLI into the local tool cache on first use.
 To build a separate installable package, run:
 
 ```powershell
@@ -161,28 +161,35 @@ three-second default. The last observed active interval appears after the
 power deactivates. Configured time is a snapshot value and can differ from
 the lifetime of a created unit or the duration of a separate effect.
 
-The rule checks the tooltip values once per game second and publishes only
-changed text. Unplaceable ProtoUnit records reference each Power's stock title
-and rollover IDs. XS resolves those strings in the game's current language,
-adds the generated base values from `stringmods.txt`, and appends the live
-values for the actual Power ID in the slot. Stock text edits at those IDs
-are resolved by the game. Regenerate after balance updates or a change to the
-IDs used by a Power. Supplemental labels are German in the German table and
-English in the other tables.
-Retold displays up to 255 characters of an XS rollover. SerpUI keeps the
-original description and appends complete lines in the remaining space,
-with live values first and generated base values last.
-No XAML title or icon lookup is involved. Without an active map hook the
-stock tooltip is used. Use the original SerpUI package for normal play and
-enable acceptance packages only in isolated tests.
+The rule samples the values once per game second and publishes the local
+player's four slots as named entries in `WorldSpacePrompts.Prompts`. Each
+entry uses an off-map coordinate to identify its slot. Both mouse layouts
+append that entry's text to the stock tooltip. The normal world-prompt layout
+hides entries at the reserved Z coordinate. This leaves other prompts and
+HUD timers available. The source of the stock title and description is the
+game's own tooltip model. Unplaceable ProtoUnit records resolve the added
+labels and generated base values through `stringmods.txt`. Regenerate base
+values after balance updates. Custom labels are German in the German table
+and English in the other tables. Without an active map hook there are no
+supplemental entries. Use acceptance packages only in isolated tests.
 
-On Watering Hole (seed `29259`), a mouse-free HUD probe displayed both
-stock descriptions with the extra values for Bolt and Restoration. After
-the test changed Bolt's damage from 10,000 to 4,321, the saved native
-rollover contained 4,321. A timed popup bound to the HUD button's tooltip
-still displayed 10,000 when reopened. Reapplying the same use count and
-used-times values did not refresh that popup. HUD refresh after changes
-during play remains unverified for regular mouse hover.
+On Watering Hole (seed `29259`, Steam 23996698), the earlier
+`trGodPowerRedefine()` implementation saved the updated 4,321 Bolt damage.
+A newly opened popup reading the HUD button's `ToolTip.Description` still
+showed 10,000. Locking and flashing the slot failed to refresh the text.
+Replacing the slot with Pestilence and then putting Bolt back exposed 4,321.
+The new approach uses a separate observable collection and leaves the
+equipped power and its state alone.
+
+On the same map, a mouse-free fixture opened the production tooltip markup
+and left it open across two changes. Bolt displayed 10,000, then 4,321,
+then 6,789. Restoration displayed 125 and then 73 favor. Both stock
+descriptions, a separate world prompt, and a separate HUD timer were
+present in the fixture. The test read all four SerpUI prompt records
+before and after loading the quicksave. Two powers changed positions when
+the game rebuilt the slots, and their prompt records followed. The
+Restoration popup still showed 73 favor after loading. The fixture did not
+open the tooltip through physical mouse hover.
 
 In the previous implementation on Steam 23996698, a clean Ghost Lake run with SerpUI and
 XSBridge 2.0.0 confirmed the native Bolt rollover in the save. It contained
@@ -210,18 +217,17 @@ The test uses the standard `ghost_lake.xs` map and seed 12345. The
 `-Acceptance -Automation` package grants the test powers and invokes
 Restoration at player 1's starting position after capturing the pre-cast
 values. The test runner archives `MythLog.txt`, a replay, and a quicksave.
-[The save verifier](../Tools/Test-SerpUILiveSave.ps1) checks the XS report
-and verifies the updated titles and line breaks in the serialized god
-power rollover fields. It also checks the independent example module's
-runtime marker in the same save.
+[The save verifier](../Tools/Test-SerpUILiveSave.ps1) checks the XS report,
+the text of each persisted SerpUI HUD prompt, and the independent example
+module's runtime marker. A capture of the HUD is needed to verify rendering.
 
-The catalog coverage run granted each entry in batches of four and
+The earlier native-rollover catalog coverage run granted each entry in batches of four and
 compared the published entries with the snapshot manifest. On Ghost Lake,
 all 137 displayable powers passed the ownership, publication, and native
 serialized rollover text checks. The focused run exercised casting and
 numeric changes for selected powers.
 
-The focused reload run checked persistence and updates after a real reload.
+The earlier native-rollover focused run checked persistence and updates after a real reload.
 On Ghost Lake, F9 and Enter loaded the exact archived quicksave. The second
 capture preserved Restoration's measured time and recorded Bolt damage
 changing from 4,321 to 6,789 after the reload.

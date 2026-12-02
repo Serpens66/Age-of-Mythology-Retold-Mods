@@ -139,9 +139,6 @@ foreach ($powerName in $catalog.Keys) {
     $power = $definition.Node
     $rows = [Collections.Generic.List[string]]::new()
     $catalogLines.Add("   serpUILivePowerNames[$index] = $(Quote-Xs $powerName);")
-    $catalogLines.Add("   serpUILiveIcons[$index] = $(Quote-Xs ($power.icon.Replace('\', '/')));")
-
-
     $radius = Get-CatalogValue ($power.SelectSingleNode('radius'))
     if ($radius -gt 0) {
         if ($Acceptance -and $powerName -eq 'Restoration') { $radius = 37 }
@@ -185,16 +182,12 @@ foreach ($powerName in $catalog.Keys) {
 
     $carrierName = "SerpUICarrier_Power_$powerName"
     $stringId = "STR_SERPUI_RUNTIME_POWER_$($powerName.ToUpperInvariant())"
-    $carriers[$carrierName] = @{ TitleId = $definition.TitleId; RolloverId = $definition.DescriptionId; ShortId = $stringId }
+    $carriers[$carrierName] = @{ RolloverId = $stringId }
     $catalogLines.Add("   serpUILiveTextProto[$index] = kbProtoUnitGetID($(Quote-Xs $carrierName));")
     foreach ($language in $stringFiles.Keys) {
         $text = $source.Translations[$language][$powerName]
         $basis = @($text.BaseStats | Where-Object Key -notin $rows | ForEach-Object Text)
-        $description = ''
-        if ($basis.Count) {
-            $description = $basis -join ' | '
-        }
-        $stringFiles[$language][$stringId] = $description
+        $stringFiles[$language][$stringId] = $basis -join "`n"
     }
     $runtime.AddRange($catalogLines.ToArray())
     $index++
@@ -293,8 +286,6 @@ try {
         $unit = $protoMods.CreateElement('unit')
         $unit.SetAttribute('name', $name)
         $nodes = [ordered]@{ rollovertextid = $definition.RolloverId }
-        if ($definition.TitleId) { $nodes.displaynameid = $definition.TitleId }
-        if ($definition.ShortId) { $nodes.shortrollovertextid = $definition.ShortId }
         foreach ($field in $nodes.Keys) {
             $node = $protoMods.CreateElement($field)
             $node.InnerText = $nodes[$field]

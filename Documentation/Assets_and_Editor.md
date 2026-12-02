@@ -161,8 +161,9 @@ is built, and runtime behavior still needs to be verified.
 
 #### SerpUI god power tooltips
 
-Current SerpUI uses the [XS tooltip builder and runtime](XS_and_Scenarios.md#serpui-live-tooltips-on-standard-random-maps).
-The original XAML implementation and its follow-up probes are recorded below.
+Current SerpUI extends the mouse HUD's stock tooltip with per-slot data from
+the [XS tooltip builder and runtime](XS_and_Scenarios.md#serpui-live-tooltips-on-standard-random-maps).
+The following notes describe earlier implementations and their probes.
 
 On Steam 23996698 / Retold 19.17020 the four regular god power buttons in both
 mouse HUD files bind their tooltip to the button model's `ToolTip`. SerpUI

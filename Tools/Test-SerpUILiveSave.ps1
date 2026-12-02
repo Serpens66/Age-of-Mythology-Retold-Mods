@@ -3,7 +3,7 @@
 param(
     [Parameter(Mandatory)] [string] $SavePath,
     [string] $CatalogSnapshot,
-    [string] $GameSnapshot = (Join-Path $PSScriptRoot '../../../game_current'),
+    [hashtable] $ExpectedSlotText,
     [switch] $Reloaded,
     [switch] $BridgeExample,
     [ValidateSet('Present', 'Absent')] [string] $AutoExample
@@ -38,36 +38,30 @@ try {
 # Latin-1 maps one character to each byte, including offsets into UTF-16 fields.
 $payload = [Text.Encoding]::Latin1.GetString($expanded)
 
-function Test-NativeTooltip($Power, [string]$Details) {
-    $title = [Text.Encoding]::Latin1.GetString([Text.Encoding]::Unicode.GetBytes($Power.Title))
-    $prefix = $Power.Description + "`n`n"
-    if ($Details) {
-        $visible = [Collections.Generic.List[string]]::new()
-        $remaining = 255 - $prefix.Length
-        foreach ($line in $Details.Split("`n")) {
-            if ($line.Length -le $remaining) {
-                $visible.Add($line)
-                $remaining -= $line.Length + 1
-            }
-        }
-        if (!$visible.Count) { throw "No expected extra line fits the $($Power.Title) tooltip." }
-        $Details = $visible -join "`n"
-    }
+function Assert-SlotText([int]$Slot, [string]$Expected) {
+    if ($Slot -notin 0..3 -or !$Expected) { throw 'Expected a slot from 0 to 3 and a text prefix.' }
+    $name = [Text.Encoding]::Latin1.GetString([Text.Encoding]::Unicode.GetBytes("SerpUI.GodPowerSlot.$Slot"))
+    $matches = 0
     $index = 0
-    while (($index = $payload.IndexOf($title, $index, [StringComparison]::Ordinal)) -ge 0) {
-        $lengthOffset = $index + $title.Length
-        $index = $lengthOffset
-        if ($lengthOffset + 4 -gt $expanded.Length) { break }
-        $length = [BitConverter]::ToInt32($expanded, $lengthOffset)
-        if ($length -lt $prefix.Length -or $length -gt 255 -or $lengthOffset + 4 + 2 * $length -gt $expanded.Length) { continue }
-        $text = [Text.Encoding]::Unicode.GetString($expanded, $lengthOffset + 4, 2 * $length)
-        if (!$text.StartsWith($prefix, [StringComparison]::Ordinal)) { continue }
-        $extra = $text.Substring($prefix.Length)
-        if ($Details) {
-            if ($extra -ceq $Details -or $extra.StartsWith($Details + "`n`n", [StringComparison]::Ordinal)) { return $true }
-        } elseif ($extra -match '\d' -and !$extra.Contains([char]0)) { return $true }
+    while (($index = $payload.IndexOf($name, $index, [StringComparison]::Ordinal)) -ge 0) {
+        $position = $index + $name.Length + 13
+        $index += $name.Length
+        # Retold 19.17020 saves the prompt coordinates and then the UTF-16 text.
+        if ($position + 16 -gt $expanded.Length -or
+            [BitConverter]::ToSingle($expanded, $position) -ne (-19421 - $Slot) -or
+            [BitConverter]::ToSingle($expanded, $position + 8) -ne -19420) { continue }
+        $length = [BitConverter]::ToInt32($expanded, $position + 12)
+        if ($length -le 0 -or $length -gt 8192 -or $position + 16 + 2 * $length -gt $expanded.Length) { continue }
+        $text = [Text.Encoding]::Unicode.GetString($expanded, $position + 16, 2 * $length)
+        if (!$text.StartsWith($Expected, [StringComparison]::Ordinal)) { throw "Unexpected text in HUD slot $Slot." }
+        $matches++
     }
-    return $false
+    if ($matches -ne 1) { throw "Expected one HUD text record for slot $Slot. Found $matches." }
+}
+if ($ExpectedSlotText) {
+    foreach ($entry in $ExpectedSlotText.GetEnumerator()) { Assert-SlotText $entry.Key $entry.Value }
+    Write-Output "Verified persisted HUD text for $($ExpectedSlotText.Count) Godpower slots."
+    return
 }
 if ($BridgeExample) {
     $example = [regex]::Match($payload, '\[XS_BRIDGE_EXAMPLE_RAN\](?<time>\d+)')
@@ -106,15 +100,7 @@ if ($CatalogSnapshot) {
     if ($failed.Count -or $reported.Count -ne $expected.Count) {
         throw "Catalog reported $($reported.Count) of $($expected.Count) expected entries. Failures: $($failed -join ', ')."
     }
-    $missingNative = @(foreach ($name in $expected) {
-        $description = $source.Translations.English[$name].Description
-        # This build's Peach Blossom Spring has only a recast row and generated
-        # base rows. Its stock description leaves room for none of them.
-        if ($name -eq 'ThePeachBlossomSpring' -and 255 - $description.Length - 2 -lt 'First recast cost (base): 0 favor'.Length) { continue }
-        if (!(Test-NativeTooltip $source.Translations.English[$name])) { $name }
-    })
-    if ($missingNative.Count) { throw "Missing or invalid native rollover: $($missingNative -join ', ')." }
-    Write-Output "SerpUI Live catalog passed for all $($expected.Count) powers, with native rollover checks where extra text fits."
+    Write-Output "SerpUI Live catalog passed for all $($expected.Count) powers."
     return
 }
 
@@ -144,17 +130,13 @@ if (!$report.Groups['pestilence'].Value.StartsWith('Live radius: 50 m\n', [Strin
     throw 'Unexpected Pestilence radius.'
 }
 
-# Also require the title and rollover to appear together in the saved player data.
+# Also require each published result in the saved HUD prompt for the fixture's slot.
 $bolt = if ($Reloaded) { $report.Groups['currentBolt'].Value } else { $report.Groups['bolt'].Value }
 if ($Reloaded -and $bolt -cne 'Live divine damage per hit: 6789\nFirst recast cost (base): 55 favor') {
     throw 'The post-reload save is missing the newly updated Bolt damage.'
 }
-$rollovers = @{ Bolt = $bolt; Restoration = $report.Groups['after'].Value; Pestilence = $report.Groups['pestilence'].Value }
-$source = & (Join-Path $PSScriptRoot '../SerpUI/Update-GodPowerTooltips.ps1') -SnapshotPath $GameSnapshot -Language English
-foreach ($power in $rollovers.GetEnumerator()) {
-    $rollover = $power.Value.Replace('\n', [string][char]10)
-    if (!(Test-NativeTooltip $source.Translations.English[$power.Key] $rollover)) {
-        throw "The saved player data is missing the live $($power.Key) tooltip."
-    }
+$slots = @{ 0 = $report.Groups['after'].Value; 1 = $bolt; 2 = $report.Groups['pestilence'].Value }
+foreach ($slot in $slots.GetEnumerator()) {
+    Assert-SlotText $slot.Key $slot.Value.Replace('\n', [string][char]10)
 }
 Write-Output "SerpUI Live passed. Restoration active for $duration ms."
