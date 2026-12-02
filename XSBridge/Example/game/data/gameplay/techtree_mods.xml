@@ -29,7 +29,6 @@
     <flag>HideFromDialogs</flag>
     <flag>NeverAutoResearch</flag>
     <flag>Volatile</flag>
-    <flag>Reversible</flag>
     <prereqs>
       <techstatus status="unobtainable">XSBridgeModuleV1_xsbridge_example</techstatus>
       <techstatus status="unobtainable">XSBridgeExampleWarnShown</techstatus>

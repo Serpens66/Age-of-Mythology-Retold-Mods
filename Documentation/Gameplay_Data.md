@@ -151,15 +151,52 @@ power or culture names require regenerating their combined titles. The 92
 original description references and all 27 title files were checked statically.
 In-game rendering was not tested.
 
+## Automatic technology effects
+
+The local [Gameplay Tweaks notes](<../WIP test/Gameplay Tweaks Serp/game/data/gameplay/techtree_mods.xml>)
+report that an `OBTAINABLE` and `Volatile` startup tech can run for every
+player, including the Nature player. Prerequisites such as `typecount` and
+effects use the player for whom that instance runs. The notes report that
+the map can assign Nature a different civilization, including Hades on
+Underworld, so a civilization test alone cannot identify Nature. The
+[player-type helper](<../zHelper_Is_Human_AI_Nature/game/data/gameplay/techtree_mods.xml>)
+uses separate techs for human, AI and Nature detection. Its Nature check
+looks for a helper unit that the prototype assigns to Nature. These
+are local observations. The latest XSBridge diagnostic distinguishes
+human and AI execution and does not independently retest Nature.
+
+Use an unconditional startup tech to arm separate conditional techs.
+[Passive Favor](<../Passive Favor (up to 60 per minute)/game/data/gameplay/techtree_mods.xml>)
+uses a delayed `OBTAINABLE` and `Volatile` timer. Its effects make initially
+`UNOBTAINABLE` techs obtainable. Those techs check `specificage`, which
+acts as a minimum age in the mod's notes. The four favor increments
+therefore accumulate as ages become eligible. The notes report that this
+worked when enabling the mod for a save, unlike attaching the increments
+only to the ordinary age-up techs.
+
+Keep the delay on the arming tech when the condition needs to be sampled
+after a wait. The local notes place prerequisite evaluation before the
+delay on the same tech. They use `DelayedFirstActivation` and
+`initialdelay` for the first wait and `delay` for later activations.
+They also report that a directly obtainable tech can check `typecount`
+during save loading and crash even with a delay. Keep such checks in the
+downstream tech and test fresh games, save loads and advanced-age starts
+separately. [Gameplay Tweaks notes](<../WIP test/Gameplay Tweaks Serp/game/data/gameplay/techtree_mods.xml>) ·
+[Player-type helper](<../zHelper_Is_Human_AI_Nature/game/data/gameplay/techtree_mods.xml>)
+
+The helper notes report that an active tech can also match a
+`<techstatus status="obtainable">` check. The helper uses a separate status tech
+that starts unobtainable and is set directly to active when an exact
+two-state condition is needed. The Gameplay Tweaks notes also discuss
+repeated execution with `MultipleActivation` and cleanup with
+`Reversible` or `YPForceUnapply`. The latter two flags affect how a tech
+is unapplied. The notes report that reversing a tech does not necessarily
+undo a `TechStatus` effect it already sent to a different tech. Check the
+actual gameplay effect count before using these flags for one-time actions.
+[XSBridge counting probe](XS_and_Scenarios.md#detecting-a-missing-bridge-through-gameplay-data)
+
 ## Local experiments to revisit
 
-- **Tech lifecycle.** Gameplay Tweaks and Passive Favor explore `Volatile`
-  techs with `OBTAINABLE` status as startup logic. Their comments report
-  differences between new matches, campaign starts at an advanced age and
-  loading saves, including an early `TypeCount` prerequisite failure. Re-test
-  all intended entry points before adopting the pattern. A delayed effect may
-  still have its prerequisite evaluated earlier.
-  [Gameplay Tweaks tech experiments](<../WIP test/Gameplay Tweaks Serp/game/data/gameplay/techtree_mods.xml>)
 - **Placement and socket ownership.** The wall experiments distinguish leaving
   the underlying wall, replacing it, and reverting to a socket after
   destruction. Check the placement result, ownership and rebuilding with the

@@ -175,7 +175,7 @@ For new runs, follow the
 and use [Invoke-AomInGameTest.ps1](../Tools/Invoke-AomInGameTest.ps1)
 with the registered paths of the acceptance packages. Build SerpUI Live
 Test with `-Acceptance -Automation`, install the separate XSBridge mod,
-and install the [example consumer](../XSBridge/PlugAndPlay/Example).
+and install the [example consumer](../XSBridge/Example).
 Use `-CaptureQuickSave` and run the save verifier with
 `-AutoExample Present`. In a second run with XSBridge and SerpUI Live Test
 enabled, use `-AutoExample Absent`. Keep the installed packages in place.
@@ -313,9 +313,10 @@ neither consumer carrying a map-core override. An XS diagnostic read both
 registration techs as active and the example warning latch as unobtainable.
 The SerpUI save verifier confirmed its live tooltip updates, including the
 9,100 ms observed Restoration interval.
-In a second match with only XSBridge Auto Example enabled, the example
-displayed its missing-bridge warning twice in the HUD. That package
-contained no map-core override.
+The first warning check displayed the missing-bridge warning twice.
+After removing `Reversible`, a new Ghost Lake run with only XSBridge Auto
+Example enabled displayed the warning once. A companion run with the
+bridge enabled loaded both consumers and left the warning latch unset.
 
 On Steam 23996698 / Retold 19.17020, an initial two-consumer probe on Ghost
 Lake found both modules via separate additive tech records. Their trigger
@@ -355,7 +356,7 @@ On Steam 23996698 / Retold 19.17020, 40 of the 61 installed top-level
 random-map scripts had a readable direct reference to the shared core.
 `land_unknown.xs` reached it via `the_unknown.xs`. The remaining 20
 scripts were opaque in the installed files and required runtime checks.
-The [plug-and-play example](../XSBridge/PlugAndPlay/Example) was the
+The [plug-and-play example](../XSBridge/Example) was the
 only enabled mod in each new single-player probe. The runner verified
 the map name and seed 12345 in `MythLog.txt`, then read the consumer's
 runtime marker and context from the quicksave. The context probe read
@@ -426,9 +427,37 @@ activate any of the test effects.
 With the invalid prerequisite removed, the data-only package reached
 Ghost Lake without a map-core override or any XS files. Its
 `TextOutput` effect displayed the test warning in the match HUD.
-The six-second capture showed the same warning twice. The test did
-not isolate the cause of the duplicate, and one notification per
-human player remains to be verified.
+The six-second capture showed the same warning twice. A follow-up
+on the same build gave three copies of the check different labels
+and added a one-unit spawn to each copy as a counter. The copy
+restricted to the human player showed its own label twice and
+spawned two units. The AI-only check spawned two units for the AI
+and showed no message in the human HUD. The duplicate therefore
+included real repeated gameplay effects on the same player.
+
+In a second Ghost Lake match on the same build, three copies of the check
+were armed by the same timer and restricted to player 1. Each copy had
+a different text label and spawned a different unit type. The eight-second
+HUD capture showed matching notification and unit counts.
+
+| Flags on the conditional check | Notifications | Units created |
+| --- | ---: | ---: |
+| `Volatile` and `Reversible` | 2 | 2 |
+| `Volatile` alone | 1 | 1 |
+| `Reversible` alone | 0 | 0 |
+
+Removing `Reversible` from the check kept automatic execution and avoided
+the second effect in this test. The timer kept `Volatile`. The test did
+not trace the engine's internal order or verify longer matches and save
+loads. The [gameplay data notes](Gameplay_Data.md#automatic-technology-effects)
+describe the separate issue of automatic effects also running for Nature.
+
+The current example leaves `Reversible` off the warning check. The
+player-type helper uses that flag where subsequent prerequisites
+must stop treating the now-active helper tech as obtainable. The
+warning checks only the unobtainable status of its separate readiness
+and warning-shown techs. Neither prerequisite reads the check's own
+status.
 
 Keep the delay on the timer, before it enables the conditional tech.
 The local [player-type helper](<../zHelper_Is_Human_AI_Nature/game/data/gameplay/techtree_mods.xml>)
