@@ -1,0 +1,3 @@
+ID = "STR_SERPUI_LIVE_PROBE_NAME" ; Str = "SerpUI Live Probe"
+ID = "STR_SERPUI_LIVE_PROBE_DESC" ; Str = "Two-player test of live radius, damage, cost and hover text. The map runs its own probes."
+ID = "STR_SERPUI_LIVE_PROBE_CONTROL" ; Str = "SERPUI TEST C: localized String ID resolved."

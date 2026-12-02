@@ -1,0 +1,4 @@
+SerpUI Live Probe
+
+Local test map for live god power values and tooltip payloads on Retold 19.17020.
+Use the custom map SerpUI Live Probe in a two-player standard skirmish.

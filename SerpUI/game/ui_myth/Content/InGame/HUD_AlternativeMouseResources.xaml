@@ -11,10 +11,6 @@
     xmlns:wpfextensions="clr-namespace:WPFExtensions"
     mc:Ignorable="d">
 
-    <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="/Content/InGame/SerpUI_GodPowerDetails.xaml" />
-    </ResourceDictionary.MergedDictionaries>
-
     <Style
         x:Key="GodAbilityButton"
         TargetType="{x:Type Button}">
@@ -468,13 +464,9 @@
                         IsEnabled="{Binding IsEnabled}"
                         Style="{StaticResource GodAbilityButton}"
                         ToolTipService.ShowDuration="999999999"
-                        ToolTipService.IsEnabled="{Binding ToolTip, Converter={StaticResource StringNotEmpty}}">
-                        <Button.ToolTip>
-                            <ToolTip
-                                Content="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}"
-                                ContentTemplate="{StaticResource SerpUIGodPowerTooltip}" />
-                        </Button.ToolTip>
-                    </Button>
+                        Tag="SerpUIGodPowerButton"
+                        ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
+                        ToolTip="{Binding ToolTip}" />
                     <Button
                         x:Name="GodPower2"
                         Width="68"
@@ -485,13 +477,9 @@
                         IsEnabled="{Binding IsEnabled}"
                         Style="{StaticResource GodAbilityButton}"
                         ToolTipService.ShowDuration="999999999"
-                        ToolTipService.IsEnabled="{Binding ToolTip, Converter={StaticResource StringNotEmpty}}">
-                        <Button.ToolTip>
-                            <ToolTip
-                                Content="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}"
-                                ContentTemplate="{StaticResource SerpUIGodPowerTooltip}" />
-                        </Button.ToolTip>
-                    </Button>
+                        Tag="SerpUIGodPowerButton"
+                        ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
+                        ToolTip="{Binding ToolTip}" />
                     <Grid
                         Margin="22,25,22,0">
                         <ProgressBar
@@ -539,13 +527,9 @@
                         IsEnabled="{Binding IsEnabled}"
                         Style="{StaticResource GodAbilityButton}"
                         ToolTipService.ShowDuration="999999999"
-                        ToolTipService.IsEnabled="{Binding ToolTip, Converter={StaticResource StringNotEmpty}}">
-                        <Button.ToolTip>
-                            <ToolTip
-                                Content="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}"
-                                ContentTemplate="{StaticResource SerpUIGodPowerTooltip}" />
-                        </Button.ToolTip>
-                    </Button>
+                        Tag="SerpUIGodPowerButton"
+                        ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
+                        ToolTip="{Binding ToolTip}" />
                     <Button
                         x:Name="GodPower4"
                         Margin="6,0"
@@ -557,13 +541,9 @@
                         IsEnabled="{Binding IsEnabled}"
                         Style="{StaticResource GodAbilityButton}"
                         ToolTipService.ShowDuration="999999999"
-                        ToolTipService.IsEnabled="{Binding ToolTip, Converter={StaticResource StringNotEmpty}}">
-                        <Button.ToolTip>
-                            <ToolTip
-                                Content="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}"
-                                ContentTemplate="{StaticResource SerpUIGodPowerTooltip}" />
-                        </Button.ToolTip>
-                    </Button>
+                        Tag="SerpUIGodPowerButton"
+                        ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
+                        ToolTip="{Binding ToolTip}" />
                 </StackPanel>
             </Grid>
 

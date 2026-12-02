@@ -151,9 +151,11 @@ is built, and runtime behavior still needs to be verified.
 #### SerpUI god power tooltips
 
 On Steam 23996698 / Retold 19.17020 the four regular god power buttons in both
-mouse HUD files bind their tooltip to the button model's `ToolTip`. SerpUI's
-overrides render that value through a `ContentPresenter` and add a block of
-base stats for the 16 powers in `god_powers/greek.godpowers`. The generated
+mouse HUD files bind their tooltip to the button model's `ToolTip`. SerpUI
+keeps that binding and marks the four buttons in each mouse layout. Its
+`SystemResources/Tooltips.xaml` override retains the stock content presenter
+and attaches a base-stats block through the marked button's placement target.
+The block covers the 16 powers in `god_powers/greek.godpowers`. The generated
 resource matches icon URIs and localized power titles that identify a Greek
 power in the stock data. When variants share a title ID and icon, the block
 explicitly identifies the figures as the standard power's base values. The
@@ -173,7 +175,7 @@ the power definitions, referenced actions from `proto.xml`, age IDs and
 localization titles. Its output uses mod-specific string IDs for the labels.
 German uses translated labels and the other shipped languages use English.
 Regeneration updates the numeric values and title matches. After a UI update,
-rebase both HUD overrides separately against their new stock XAML. Other
+rebase the mouse HUD and shared tooltip overrides against their stock XAML. Other
 gameplay mods can change the live game values independently of the snapshot.
 
 The archive bindings, generated files and override wiring were checked
@@ -191,6 +193,24 @@ The startup and match logs listed SerpUI as enabled. The local profile's SerpUI
 junction pointed to the current workspace package, and the logged startup
 followed the last write to the generated dictionary. These observations confirm
 mod registration. Whether the mouse HUD used SerpUI's XAML is still open.
+
+In a subsequent 19.17020 skirmish, the user saw the age-button text
+`SerpUI HUD Load Test` from a physical profile copy. The log listed both
+packages as enabled. The physical copy had priority 65 and the original
+junction package had priority 66. Both copied mouse HUD files differed from
+the originals only by the age-button marker, and the generated stats
+dictionary had the same hash. This confirms that the physical copy supplied
+the mouse HUD in that session. Junction behavior, hover duration and the
+display of god power stats require separate checks.
+
+With the physical copy loaded, Bolt and Restoration showed no tooltip in the
+user's next check. That version replaced the button's tooltip binding with an
+explicit `ToolTip` and an enablement filter. The revised version restores the
+stock binding and adds the optional block to the shared template. The user
+subsequently confirmed that Restoration kept its stock description and showed
+the four generated values in the physical copy. A second screenshot of
+Restoration confirmed the follow-up layout's left-aligned grid and shared
+value column in game.
 
 ## Sound
 

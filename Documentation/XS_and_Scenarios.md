@@ -59,3 +59,42 @@ that scenario's behavior only. The 19.16313 notes document improvements to
 large map transfer and editable human/AI slot states in custom lobbies.
 The local note about very deep terrain deleting projectiles remains open for
 the current build. [Official scenario and editor notes](https://www.ageofempires.com/?p=136228)
+
+## Live god power values
+
+[SerpUI Live Probe](<../WIP test/SerpUI Live Probe/info.txt>) packages an isolated
+two-player skirmish map for Retold 19.17020 / Steam 23996698. Its build script
+stages a verified Greek power XMB override that sets Restoration's radius to
+37 m and active time to 9 s. The map uses the shipped
+`rmTriggerAddScriptLine()` pattern to add trigger code. The trigger displays
+the radius, reads BoltStrike damage and Restoration costs before and after
+player-specific changes, and times Restoration after a cast using
+`kbGodPowerCheckActive()`. It sends the measurements to both HUD counters
+and chat.
+
+The same session tests three `trGodPowerRedefine()` payloads. Restoration
+receives generated text containing the queried radius, Bolt receives fixed
+plain text and Pestilence receives a localized string ID. Cease Fire keeps
+its stock tooltip as a comparison. The map XML and XMB edits were checked
+statically. The game log records the custom map entering single-player
+skirmish, and the generated `trigtemp.xs` contains all three payloads.
+
+The 19.17020 skirmish screenshots show Restoration's modified **37 m** in
+both the counter and the ordinary hover tooltip. Pestilence stayed at **50 m**
+in the radius query. BoltStrike's divine action damage changed from **10,000**
+to **4,321** after the trigger changed that action for player 1. The queried
+base recast cost was **73** after the change, while the current-cost query
+returned **0** before and after it. This setup did not confirm a change in
+the current cost of a paid cast.
+
+`trGodPowerRedefine()` displayed both the generated radius text and the
+fixed text. It displayed the supplied stock name IDs and the custom rollover
+ID literally. Cease Fire retained its original text. This confirms runtime
+text replacement in a skirmish whose map supplies the trigger. A supported
+entry point independent of the selected map remains unverified. The first
+probe set Restoration's charges to zero, which prevented casting in the
+user's session. The revised probe keeps the two initial charges and tries a
+scripted cast if no manual cast was detected. It reports either the measured
+active time or a timeout. The scripted-cast path also reports charges after
+the grant, before the tooltip update and at the cast attempt, plus the
+cooldown status. The revised cast test still needs a game result.

@@ -296,14 +296,18 @@ $xaml.Add(@"
     xmlns:core="clr-namespace:CoreUI">
 
     <Style x:Key="SerpUIGodPowerStatLabel" TargetType="TextBlock">
-        <Setter Property="Margin" Value="0,1,16,1" />
-        <Setter Property="MaxWidth" Value="420" />
+        <Setter Property="Margin" Value="0,1,18,1" />
+        <Setter Property="MaxWidth" Value="320" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="TextAlignment" Value="Left" />
         <Setter Property="TextWrapping" Value="Wrap" />
     </Style>
 
     <Style x:Key="SerpUIGodPowerStatValue" TargetType="TextBlock">
         <Setter Property="Margin" Value="0,1" />
         <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="VerticalAlignment" Value="Top" />
         <Setter Property="TextAlignment" Value="Right" />
     </Style>
 "@)
@@ -313,36 +317,46 @@ foreach ($powerName in $stats.Keys) {
     $xaml.Add(@"
 
     <DataTemplate x:Key="SerpUIGodPower$powerName">
-        <StackPanel Margin="0,8,0,0">
+        <StackPanel Margin="12,0,12,10">
             <TextBlock Margin="0,0,0,3" FontWeight="SemiBold" Text="{core:LocString STR_SERPUI_GP_$heading}" />
 "@)
     if ($powerName -eq 'Lure') {
         $xaml.Add('            <TextBlock Text="{core:LocString STR_SERPUI_GP_FOOD_LIMIT_HEADER}" />')
     }
+    $xaml.Add(@'
+            <Grid HorizontalAlignment="Left">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+'@)
+    foreach ($stat in $stats[$powerName]) {
+        $xaml.Add('                    <RowDefinition Height="Auto" />')
+    }
+    $xaml.Add('                </Grid.RowDefinitions>')
+    $row = 0
     foreach ($stat in $stats[$powerName]) {
         if ($stat.Label -like 'STR_SERPUI_GP_*' -and !$labels.Contains($stat.Label.Substring('STR_SERPUI_GP_'.Length))) {
             throw "Missing localization for $($stat.Label)."
         }
         $xaml.Add(@"
-            <DockPanel LastChildFill="True">
-                <TextBlock DockPanel.Dock="Right" Style="{StaticResource SerpUIGodPowerStatValue}" Text="$($stat.Value)" />
-                <TextBlock Style="{StaticResource SerpUIGodPowerStatLabel}" Text="{core:LocString $($stat.Label)}" />
-            </DockPanel>
+                <TextBlock Grid.Row="$row" Style="{StaticResource SerpUIGodPowerStatLabel}" Text="{core:LocString $($stat.Label)}" />
+                <TextBlock Grid.Row="$row" Grid.Column="1" Style="{StaticResource SerpUIGodPowerStatValue}" Text="$($stat.Value)" />
 "@)
+        $row++
     }
-    $xaml.Add("        </StackPanel>`r`n    </DataTemplate>")
+    $xaml.Add("            </Grid>`r`n        </StackPanel>`r`n    </DataTemplate>")
 }
 
 $xaml.Add(@'
 
-    <DataTemplate x:Key="SerpUIGodPowerTooltip">
-        <StackPanel>
-            <ContentPresenter Content="{Binding ToolTip}" />
-            <ContentControl Content="{Binding}" Focusable="False">
-                <ContentControl.Style>
-                    <Style TargetType="ContentControl">
-                        <Setter Property="Visibility" Value="Collapsed" />
-                        <Style.Triggers>
+    <DataTemplate x:Key="SerpUIGodPowerDetails">
+        <ContentControl Content="{Binding}" Focusable="False">
+            <ContentControl.Style>
+                <Style TargetType="ContentControl">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
 '@)
 
 foreach ($powerName in $stats.Keys) {
@@ -360,10 +374,10 @@ foreach ($powerName in $stats.Keys) {
             foreach ($matchValue in $matchValues) {
                 $literal = ConvertTo-XamlAttribute $matchValue
                 $xaml.Add(@"
-                            <DataTrigger Binding="{Binding $($source.Path)}" Value="$literal">
-                                <Setter Property="ContentTemplate" Value="{StaticResource SerpUIGodPower$powerName}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
+                        <DataTrigger Binding="{Binding $($source.Path)}" Value="$literal">
+                            <Setter Property="ContentTemplate" Value="{StaticResource SerpUIGodPower$powerName}" />
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
 "@)
             }
         }
@@ -374,11 +388,10 @@ foreach ($powerName in $stats.Keys) {
 }
 
 $xaml.Add(@'
-                        </Style.Triggers>
-                    </Style>
-                </ContentControl.Style>
-            </ContentControl>
-        </StackPanel>
+                    </Style.Triggers>
+                </Style>
+            </ContentControl.Style>
+        </ContentControl>
     </DataTemplate>
 </ResourceDictionary>
 '@)
