@@ -400,27 +400,48 @@ module during compilation. The retail trigger reference provides
 no equivalent to the random-map functions that add script lines
 before that compilation. A universal scenario or campaign loader
 would need an engine-provided additive startup hook or adapters
-in the affected missions. Arena of the Gods, Gauntlet, Daily Celestial
-Challenge, private multiplayer and ranked activation remain unverified.
+in the affected missions. Gauntlet, Daily Celestial Challenge, private
+multiplayer and ranked activation remain unverified.
 
-`game/data/trigger/aotg/aotg_main.xs` is a separate candidate for
+#### Arena of the Gods story startup
+
+`game/data/trigger/aotg/aotg_main.xs` is a separate entry point for
 trigger code that can run outside the map-generation hook.
 The installed data snapshot's `aotg_effects.xml` names rules such as
 `aotgMeteorHit` using `<xsrule>`, and `aotg_main.xs` declares that
 rule and includes the World Twist scripts. The same include tree
 also defines Skirmish Plus rules such as `skirmishPlusRemnants_d0`.
-This is evidence of an effect-to-rule reference and a shared
-script, with the exact startup conditions still unverified.
+The exact startup conditions outside the tested story mission remain open.
 
 On Steam 23996698 / Retold 19.17020, a one-mod probe replaced
 `aotg_main.xs` with the stock snapshot plus one active marker rule.
 It did not replace `rm_core.xs`. A regular Ghost Lake match with
 seed 12345 advanced normally and its quicksave had no runtime
-marker. This test covered a normal skirmish only. A positive marker
-from an actual Arena launch is required before using this entry.
-Even if the entry works, automatic discovery of arbitrary consumer
-scripts would require a way to include the active files before
-trigger compilation. The `<xsrule>` records reference named rules.
+marker.
+
+On the same build, the Arena menu's Story Mode → Watering Hole
+(Tutorial) → Play Solo loaded `AotG/S0L0P0C2M1.mythscn` via
+`ScenarioGame` in both a no-mod control and a run with exactly two
+test mods. The log also printed a `watering_hole.xs` map code.
+The generated trigger file included `aotg/aotg_main.xs`, and
+the trigger constants reported `cGameTypeCurrent = 0` (Scenario).
+
+In the modded run, one package supplied a marked `rm_core.xs` and
+`aotg_main.xs`. A separate consumer supplied its marker tech and its
+XSBridge V1 trigger. The HUD showed the Arena startup marker and the
+marker indicating that the Arena trigger read the consumer's tech via
+`kbTechGetName()`. The generated trigger file had no include from
+the RM probe or the dynamic loader, and neither of those rules
+displayed its marker. Arena could see the consumer registration,
+but the consumer's XS file was never added by XSBridge V1. This
+observation comes from the live HUD and the generated trigger file.
+
+A literal include in the Arena entry can load a known trigger file.
+Automatic loading needs a supported way to use the discovered names
+as includes before compiling the scenario triggers. The RM append
+functions require the RM context, and `<xsrule>` selects an already
+compiled rule by name. No equivalent scenario loader was found in the
+retail trigger reference. The result applies to solo Watering Hole.
 
 #### Duplicate bridge copies
 

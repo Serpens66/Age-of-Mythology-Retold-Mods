@@ -81,9 +81,10 @@ highFrequency
 Use `cGameTypeScenario` for scenarios or `cGameTypeCampaign` for campaigns
 when the scenario or campaign already includes your module. The shared
 random-map hook does not automatically load it there. Arena of the Gods
-is a menu mode. No dedicated trigger value or startup hook for that mode
-has been verified. A random-map type check alone cannot exclude special
-menu modes that also start a random map. Saved games and recorded games
+is a menu mode. The tested solo story gateway uses `cGameTypeScenario`
+and loads `aotg_main.xs`. That entry can read the module marker, and
+the random-map loader does not add the module's script there. The
+test covers the Watering Hole story gateway. Saved games and recorded games
 have their own type constants. Use the original match type for a filter
 that needs to survive loading an existing game.
 
