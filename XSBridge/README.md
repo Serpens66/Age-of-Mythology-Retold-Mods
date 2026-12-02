@@ -9,10 +9,9 @@ XSBridge contains the vanilla code from `rm_core.xs` and therefore this file nee
 
 ## Install
 
-Download `XSBridge-1.0.0.zip` from the [GitHub release](https://github.com/Serpens66/Age-of-Mythology-Retold-Mods/releases/tag/xsbridge-v1.0.0).
-Extract the `XSBridge` folder into your local mod folder (eg. `C:\Users\USER\Games\Age of Mythology Retold\76561198102311542\mods\local`). Enable XSBridge and your consumer mods in the Mod Manager, then start a new match.
-If another active mod also replaces `rm_core.xs`, the higher-priority
-copy wins.
+Download `XSBridge-1.0.0.zip` from the [GitHub release](https://github.com/Serpens66/Age-of-Mythology-Retold-Mods/releases/tag/xsbridge-v1.0.0) or subscribe it ingame in Mod Browser.
+Extract the `XSBridge` folder into your local mod folder (eg. `C:\Users\USER\Games\Age of Mythology Retold\76561198102311542\mods\local`) and enable it ingame.  
+If another active mod also replaces `rm_core.xs`, the higher-priority copy wins.
 
 ## Add XSBridge to your mod
 
