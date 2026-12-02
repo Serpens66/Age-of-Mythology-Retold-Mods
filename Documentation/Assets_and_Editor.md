@@ -161,6 +161,9 @@ is built, and runtime behavior still needs to be verified.
 
 #### SerpUI god power tooltips
 
+Current SerpUI uses the [XS tooltip builder and runtime](XS_and_Scenarios.md#serpui-live-tooltips-on-standard-random-maps).
+The original XAML implementation and its follow-up probes are recorded below.
+
 On Steam 23996698 / Retold 19.17020 the four regular god power buttons in both
 mouse HUD files bind their tooltip to the button model's `ToolTip`. SerpUI
 keeps that binding and marks the four buttons in each mouse layout. Its
@@ -316,6 +319,18 @@ transport counters and the first foreign timer remained in the list. This
 confirms ID-based selection where a counter is available and rules out one
 counter per slot as a reliable replacement in this tested HUD. The test
 packages were removed and the production mods were not modified.
+
+**Invisible title marker, game tested on 19.17020.** A temporary Greek
+`.godpowers.XMB` override changed only `Bolt` to use a private `displaynameid`.
+Its English test string was the stock title plus U+200B. `AOTGBolt` remained
+the control with the original title ID. Both displayed as `Bolt` in the UI.
+The marked button stopped matching the plain title in the lookup. It also
+failed to select the marked template with an XML character reference, a
+literal U+200B, or a key obtained through `core:LocString` from the same
+private string ID. The raw title encoding was not verified. These trials
+did not establish a reliable XAML key. Attempts with a Unicode name passed
+to XS did not complete visual capture. The earlier ASCII XS probe proved
+replacement in the tooltip description with the button title unchanged.
 
 ## Sound
 

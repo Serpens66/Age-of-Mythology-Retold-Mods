@@ -3,6 +3,7 @@
 param(
     [Parameter(Mandatory)] [string] $SavePath,
     [string] $CatalogSnapshot,
+    [string] $GameSnapshot = (Join-Path $PSScriptRoot '../../../game_current'),
     [switch] $Reloaded,
     [switch] $BridgeExample,
     [ValidateSet('Present', 'Absent')] [string] $AutoExample
@@ -36,6 +37,38 @@ try {
 
 # Latin-1 maps one character to each byte, including offsets into UTF-16 fields.
 $payload = [Text.Encoding]::Latin1.GetString($expanded)
+
+function Test-NativeTooltip($Power, [string]$Details) {
+    $title = [Text.Encoding]::Latin1.GetString([Text.Encoding]::Unicode.GetBytes($Power.Title))
+    $prefix = $Power.Description + "`n`n"
+    if ($Details) {
+        $visible = [Collections.Generic.List[string]]::new()
+        $remaining = 255 - $prefix.Length
+        foreach ($line in $Details.Split("`n")) {
+            if ($line.Length -le $remaining) {
+                $visible.Add($line)
+                $remaining -= $line.Length + 1
+            }
+        }
+        if (!$visible.Count) { throw "No expected extra line fits the $($Power.Title) tooltip." }
+        $Details = $visible -join "`n"
+    }
+    $index = 0
+    while (($index = $payload.IndexOf($title, $index, [StringComparison]::Ordinal)) -ge 0) {
+        $lengthOffset = $index + $title.Length
+        $index = $lengthOffset
+        if ($lengthOffset + 4 -gt $expanded.Length) { break }
+        $length = [BitConverter]::ToInt32($expanded, $lengthOffset)
+        if ($length -lt $prefix.Length -or $length -gt 255 -or $lengthOffset + 4 + 2 * $length -gt $expanded.Length) { continue }
+        $text = [Text.Encoding]::Unicode.GetString($expanded, $lengthOffset + 4, 2 * $length)
+        if (!$text.StartsWith($prefix, [StringComparison]::Ordinal)) { continue }
+        $extra = $text.Substring($prefix.Length)
+        if ($Details) {
+            if ($extra -ceq $Details -or $extra.StartsWith($Details + "`n`n", [StringComparison]::Ordinal)) { return $true }
+        } elseif ($extra -match '\d' -and !$extra.Contains([char]0)) { return $true }
+    }
+    return $false
+}
 if ($BridgeExample) {
     $example = [regex]::Match($payload, '\[XS_BRIDGE_EXAMPLE_RAN\](?<time>\d+)')
     if (!$example.Success -or [int]$example.Groups['time'].Value -lt 3000) {
@@ -54,24 +87,8 @@ if ($AutoExample) {
     Write-Output "Automatic example $AutoExample verified."
 }
 if ($CatalogSnapshot) {
-    $data = Join-Path (Resolve-Path -LiteralPath $CatalogSnapshot).Path 'game/data'
-    $gameplay = Join-Path $data 'gameplay'
-    $manifest = [xml](Get-Content -LiteralPath (Join-Path $gameplay 'powers.xml') -Raw)
-    $strings = Get-Content -LiteralPath (Join-Path $data 'strings/English/string_table.txt') -Raw
-    $stringIds = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
-    foreach ($entry in [regex]::Matches($strings, '(?m)^\s*ID\s*=\s*"(?<id>[^"]+)"')) {
-        $null = $stringIds.Add($entry.Groups['id'].Value)
-    }
-    $expected = foreach ($include in $manifest.SelectNodes('/powers/include')) {
-        if ($include.InnerText -notlike '*.godpowers') { continue }
-        $definitions = [xml](Get-Content -LiteralPath (Join-Path $gameplay $include.InnerText) -Raw)
-        foreach ($power in $definitions.SelectNodes('/powers/power[@godpower][normalize-space(icon) and normalize-space(displaynameid)]')) {
-            if ($stringIds.Contains($power.SelectSingleNode('displaynameid')?.InnerText) -and
-                $stringIds.Contains($power.SelectSingleNode('rolloverid')?.InnerText)) {
-                $power.GetAttribute('name')
-            }
-        }
-    }
+    $source = & (Join-Path $PSScriptRoot '../SerpUI/Update-GodPowerTooltips.ps1') -SnapshotPath $CatalogSnapshot -Language English
+    $expected = $source.Powers.Keys
 
     $catalog = '\[SERPUI_CATALOG\](?<results>(?:[^\[\]|=\x00]+=(?:OK|invalid|slot|empty)\|)+)\[SERPUI_DONE\]'
     $records = @([regex]::Matches($payload, $catalog).Value | Sort-Object -Unique)
@@ -90,21 +107,14 @@ if ($CatalogSnapshot) {
         throw "Catalog reported $($reported.Count) of $($expected.Count) expected entries. Failures: $($failed -join ', ')."
     }
     $missingNative = @(foreach ($name in $expected) {
-        $title = [Text.Encoding]::Latin1.GetString([Text.Encoding]::Unicode.GetBytes($name + ' [Live]'))
-        $offset = $payload.IndexOf($title, [StringComparison]::Ordinal)
-        if ($offset -lt 0) { $name; continue }
-        $lengthOffset = $offset + $title.Length
-        if ($lengthOffset + 4 -gt $expanded.Length) { $name; continue }
-        $length = [BitConverter]::ToInt32($expanded, $lengthOffset)
-        if ($length -le 0 -or $length -gt 4096 -or $lengthOffset + 4 + 2 * $length -gt $expanded.Length) {
-            $name
-            continue
-        }
-        $text = [Text.Encoding]::Unicode.GetString($expanded, $lengthOffset + 4, 2 * $length)
-        if ($text -notmatch '\d' -or $text -match '[\x00\\]') { $name }
+        $description = $source.Translations.English[$name].Description
+        # This build's Peach Blossom Spring has only a recast row and generated
+        # base rows. Its stock description leaves room for none of them.
+        if ($name -eq 'ThePeachBlossomSpring' -and 255 - $description.Length - 2 -lt 'First recast cost (base): 0 favor'.Length) { continue }
+        if (!(Test-NativeTooltip $source.Translations.English[$name])) { $name }
     })
     if ($missingNative.Count) { throw "Missing or invalid native rollover: $($missingNative -join ', ')." }
-    Write-Output "SerpUI Live catalog passed for all $($expected.Count) display-ready powers and native rollovers."
+    Write-Output "SerpUI Live catalog passed for all $($expected.Count) powers, with native rollover checks where extra text fits."
     return
 }
 
@@ -140,13 +150,10 @@ if ($Reloaded -and $bolt -cne 'Live divine damage per hit: 6789\nFirst recast co
     throw 'The post-reload save is missing the newly updated Bolt damage.'
 }
 $rollovers = @{ Bolt = $bolt; Restoration = $report.Groups['after'].Value; Pestilence = $report.Groups['pestilence'].Value }
+$source = & (Join-Path $PSScriptRoot '../SerpUI/Update-GodPowerTooltips.ps1') -SnapshotPath $GameSnapshot -Language English
 foreach ($power in $rollovers.GetEnumerator()) {
-    $name = $power.Key + ' [Live]'
     $rollover = $power.Value.Replace('\n', [string][char]10)
-    $native = [Text.Encoding]::Latin1.GetString([Text.Encoding]::Unicode.GetBytes($name)) +
-        [Text.Encoding]::Latin1.GetString([BitConverter]::GetBytes($rollover.Length)) +
-        [Text.Encoding]::Latin1.GetString([Text.Encoding]::Unicode.GetBytes($rollover))
-    if (!$payload.Contains($native, [StringComparison]::Ordinal)) {
+    if (!(Test-NativeTooltip $source.Translations.English[$power.Key] $rollover)) {
         throw "The saved player data is missing the live $($power.Key) tooltip."
     }
 }

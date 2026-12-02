@@ -1,4 +1,5 @@
 Unreleased:
+- Generate Godpower descriptions from the installed language table and add variant-specific stats in XS on supported random maps. Replaces the XAML-based lookup.
 - Reduced god power tooltip lookups to avoid a long stall when opening the tooltip.
 - Moved My Mods scrolling outside the mod list to address the jump when enabling or disabling a mod. Statically checked on Retold 19.17020.
 - Added live god power tooltip values to SerpUI on compatible random maps when XSBridge is enabled.

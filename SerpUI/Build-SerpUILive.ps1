@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory)]
     [string]$InstallRoot,
@@ -48,41 +48,19 @@ if ($InPlace) {
 $manifest = Join-Path $install.Parent.Parent.FullName 'appmanifest_1934680.acf'
 $manifestText = Get-Content -LiteralPath $manifest -Raw
 $gameVersion = (Get-Item -LiteralPath (Join-Path $install.FullName 'AoMRT_s.exe')).VersionInfo.ProductVersion
-if ($manifestText -notmatch '(?m)^\s*"buildid"\s+"23996698"\s*$' -or $gameVersion -ne '100.19.17020.0') {
-    throw 'SerpUI Live needs Steam build 23996698 / Retold 19.17020 and its matching data snapshot.'
-}
+$buildId = [regex]::Match($manifestText, '(?m)^\s*"buildid"\s+"([0-9]+)"').Groups[1].Value
+if (!$buildId -or !$gameVersion) { throw 'Could not identify the installed Steam build.' }
 
 function Quote-Xs([string]$Value) {
-    return '"' + $Value.Replace('"', '\"') + '"'
+    $escaped = $Value.Replace('\', '\\').Replace('"', '\"').Replace([string][char]13, '').Replace([string][char]10, '\n').Replace([string][char]9, '\t')
+    return '"' + $escaped + '"'
 }
 
-$gameplay = Join-Path $snapshot 'game/data/gameplay'
-$powers = [xml](Get-Content -LiteralPath (Join-Path $gameplay 'powers.xml') -Raw)
-$proto = [xml](Get-Content -LiteralPath (Join-Path $gameplay 'proto.xml') -Raw)
-$stringTable = Join-Path $snapshot 'game/data/strings/English/string_table.txt'
-$englishIDs = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
-foreach ($match in [regex]::Matches([IO.File]::ReadAllText($stringTable), '(?m)^\s*ID\s*=\s*"(?<id>[^"]+)"')) {
-    [void]$englishIDs.Add($match.Groups['id'].Value)
-}
+$source = & (Join-Path $PSScriptRoot 'Update-GodPowerTooltips.ps1') -SnapshotPath $snapshot -AllLanguages
+$catalog = $source.Powers
+$proto = $source.Proto
 
-$catalog = [ordered]@{}
-foreach ($include in $powers.SelectNodes('/powers/include')) {
-    if (!$include.InnerText.EndsWith('.godpowers', [StringComparison]::OrdinalIgnoreCase)) { continue }
-    $document = [xml](Get-Content -LiteralPath (Join-Path $gameplay $include.InnerText) -Raw)
-    foreach ($power in $document.SelectNodes('/powers/power[@godpower][icon][displaynameid]')) {
-        if (!$englishIDs.Contains($power.displaynameid) -or !$englishIDs.Contains($power.rolloverid)) {
-            continue
-        }
-        $powerName = $power.GetAttribute('name')
-        if ($powerName -notmatch '^[A-Za-z0-9_]+$' -or
-            [string]::IsNullOrWhiteSpace($power.icon) -or $catalog.Contains($powerName)) {
-            throw "Invalid or duplicate visible god power in $($include.InnerText): '$powerName'."
-        }
-        $catalog.Add($powerName, $power)
-    }
-}
-
-$strike = $catalog['Bolt'].SelectSingleNode('strikeproto').InnerText
+$strike = $catalog['Bolt'].Node.SelectSingleNode('strikeproto').InnerText
 if ($proto.SelectNodes("/proto/unit[@name='$strike']/protoaction[name='HandAttack']/damage[@type='Divine']").Count -ne 1) {
     throw "The Bolt lookup needs an unambiguous divine HandAttack on '$strike'."
 }
@@ -101,17 +79,68 @@ function Format-XsNumber([decimal]$Value) {
 }
 
 $runtime = [Collections.Generic.List[string]]::new()
+$runtime.Add("// Retold $gameVersion, Steam $buildId.")
 $runtime.Add("const int cSerpUILivePowerCount = $($catalog.Count);")
 $runtime.Add("const string cSerpUILiveBoltStrike = $(Quote-Xs $strike);")
+$labels = [ordered]@{
+    BaseHeader = 'Base values', 'Basiswerte'
+    RadiusLive = 'Live radius', 'Live-Radius'
+    RadiusBase = 'Radius (base)', 'Radius (Basiswert)'
+    Observed = 'Last observed active time', 'Zuletzt gemessene Aktivzeit'
+    Configured = 'Configured duration (base)', 'Konfigurierte Aktivzeit (Basiswert)'
+    Recast = 'First recast cost (base)', 'Erste erneute Nutzung (Basiswert)'
+    Favor = ' favor', ' Gunst'
+    DamageLiveHack = 'Live hack damage per hit', 'Live-Nahkampfschaden je Treffer'
+    DamageLivePierce = 'Live pierce damage per hit', 'Live-Fernkampfschaden je Treffer'
+    DamageLiveCrush = 'Live crush damage per hit', 'Live-Belagerungsschaden je Treffer'
+    DamageLiveDivine = 'Live divine damage per hit', 'Live-göttlicher Schaden je Treffer'
+    DamageBaseHack = 'Base hack damage per hit', 'Basis-Nahkampfschaden je Treffer'
+    DamageBasePierce = 'Base pierce damage per hit', 'Basis-Fernkampfschaden je Treffer'
+    DamageBaseCrush = 'Base crush damage per hit', 'Basis-Belagerungsschaden je Treffer'
+    DamageBaseDivine = 'Base divine damage per hit', 'Basis-göttlicher Schaden je Treffer'
+}
+$carriers = [ordered]@{}
+$stringFiles = [ordered]@{}
+foreach ($language in $source.Translations.Keys) {
+    $stringFiles[$language] = [ordered]@{}
+}
+$labelAssignments = [Collections.Generic.List[string]]::new()
+foreach ($label in $labels.Keys) {
+    $carrierName = "SerpUICarrier_Label_$label"
+    $stringId = "STR_SERPUI_RUNTIME_LABEL_$($label.ToUpperInvariant())"
+    $carriers[$carrierName] = @{ RolloverId = $stringId }
+    foreach ($language in $stringFiles.Keys) {
+        $stringFiles[$language][$stringId] = $labels[$label][[int]($language -eq 'German')]
+    }
+    $runtime.Add("string serpUIText$label = $(Quote-Xs $labels[$label][0]);")
+    $labelAssignments.Add("   serpUIText$label = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID($(Quote-Xs $carrierName)));")
+}
+$runtime.Add('void serpUILiveLoadLabels()')
+$runtime.Add('{')
+$runtime.AddRange($labelAssignments.ToArray())
+$runtime.Add('}')
+
+$catalogStart = $runtime.Count
 $catalogLines = [Collections.Generic.List[string]]::new()
-$liveCoveredRows = @{}
+$catalogCalls = [Collections.Generic.List[string]]::new()
+
 $damageTypes = @('Hack', 'Pierce', 'Crush', 'Divine')
 $index = 0
 foreach ($powerName in $catalog.Keys) {
-    $power = $catalog[$powerName]
+    if ($index % 16 -eq 0) {
+        if ($index -gt 0) { $runtime.Add('}') }
+        $function = "serpUILiveLoadCatalog$index"
+        $catalogCalls.Add("   $function();")
+        $runtime.Add("void $function()")
+        $runtime.Add('{')
+    }
+    $catalogLines.Clear()
+    $definition = $catalog[$powerName]
+    $power = $definition.Node
     $rows = [Collections.Generic.List[string]]::new()
     $catalogLines.Add("   serpUILivePowerNames[$index] = $(Quote-Xs $powerName);")
-    $catalogLines.Add("   serpUILiveIcons[$index] = $(Quote-Xs $power.icon);")
+    $catalogLines.Add("   serpUILiveIcons[$index] = $(Quote-Xs ($power.icon.Replace('\', '/')));")
+
 
     $radius = Get-CatalogValue ($power.SelectSingleNode('radius'))
     if ($radius -gt 0) {
@@ -154,16 +183,33 @@ foreach ($powerName in $catalog.Keys) {
         }
     }
 
-    $liveCoveredRows[$powerName] = $rows.ToArray()
+    $carrierName = "SerpUICarrier_Power_$powerName"
+    $stringId = "STR_SERPUI_RUNTIME_POWER_$($powerName.ToUpperInvariant())"
+    $carriers[$carrierName] = @{ TitleId = $definition.TitleId; RolloverId = $definition.DescriptionId; ShortId = $stringId }
+    $catalogLines.Add("   serpUILiveTextProto[$index] = kbProtoUnitGetID($(Quote-Xs $carrierName));")
+    foreach ($language in $stringFiles.Keys) {
+        $text = $source.Translations[$language][$powerName]
+        $basis = @($text.BaseStats | Where-Object Key -notin $rows | ForEach-Object Text)
+        $description = ''
+        if ($basis.Count) {
+            $description = $basis -join ' | '
+        }
+        $stringFiles[$language][$stringId] = $description
+    }
+    $runtime.AddRange($catalogLines.ToArray())
     $index++
 }
 
+$runtime.Add('}')
 $template = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Live/Tooltips.xs') -Raw
 $anchor = '   // Catalog initialization is inserted by the builder.'
 if ([regex]::Matches($template, [regex]::Escape($anchor)).Count -ne 1) {
     throw 'The XS template needs exactly one catalog initialization anchor.'
 }
-$runtime.AddRange([string[]]($template.TrimEnd().Replace($anchor, ($catalogLines -join [Environment]::NewLine)) -split '\r?\n'))
+$templateParts = $template.TrimEnd().Replace($anchor, ($catalogCalls -join [Environment]::NewLine)) -split '(?m)(?=^void serpUILiveInit\(\))', 2
+if ($templateParts.Count -ne 2) { throw 'Expected the SerpUI runtime declarations and initialization.' }
+$runtime.Insert($catalogStart, $templateParts[0])
+$runtime.Add($templateParts[1])
 if ($Acceptance -and !$CatalogCoverage) {
     $runtime.AddRange([string[]](Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Live/Acceptance.xs')))
 }
@@ -180,17 +226,18 @@ $stage = Join-Path ([IO.Path]::GetTempPath()) ('SerpUI-Live-' + [guid]::NewGuid(
 $null = New-Item -ItemType Directory -Path $stage
 try {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'game') -Destination $stage -Recurse
-    & (Join-Path $PSScriptRoot 'Update-GodPowerTooltips.ps1') -SnapshotPath $snapshot -Build '19.17020 / 23996698' -OutputRoot $stage -Live -LiveCoveredRows $liveCoveredRows
 
     $moduleID = 'serpui_live'
     $triggerPath = Join-Path $stage "game/data/trigger/xsbridge/$moduleID.xs"
 
     $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($triggerPath))
-    [IO.File]::WriteAllText($triggerPath, (($runtime -join [char]10) + [char]10), $encoding)
+    $compiledSource = ($runtime -join [char]10) + [char]10
+    if ($compiledSource -match '[^\u0000-\u007f]') { throw 'Generated XS contains Unicode outside the supported ASCII range.' }
+    [IO.File]::WriteAllText($triggerPath, $compiledSource, $encoding)
 
     $techPath = Join-Path $stage 'game/data/gameplay/techtree_mods.xml'
-    $techName = "XSBridgeModule_$moduleID"
-    $registration = [xml]"<techtreemods><tech name='$techName'><status>UNOBTAINABLE</status><flag>HideFromDialogs</flag><flag>HideAllNotifications</flag><effects/></tech></techtreemods>"
+    $carrierName = "XSBridgeModule_$moduleID"
+    $registration = [xml]"<techtreemods><tech name='$carrierName'><status>UNOBTAINABLE</status><flag>HideFromDialogs</flag><flag>HideAllNotifications</flag><effects/></tech></techtreemods>"
     if (Test-Path -LiteralPath $techPath) {
         $techtree = [xml]::new()
         $techtree.PreserveWhitespace = $true
@@ -198,30 +245,77 @@ try {
         if ($techtree.DocumentElement.Name -cne 'techtreemods') {
             throw "Unexpected additive technology root: $techPath"
         }
-        $existing = @($techtree.SelectNodes('/techtreemods/tech') | Where-Object { $_.GetAttribute('name') -eq $techName })
+        $existing = @($techtree.SelectNodes('/techtreemods/tech') | Where-Object { $_.GetAttribute('name') -eq $carrierName })
         if ($existing.Count -eq 0) {
             $record = $techtree.ImportNode($registration.SelectSingleNode('/techtreemods/tech'), $true)
             $null = $techtree.DocumentElement.AppendChild($record)
             $techtree.Save($techPath)
-        } elseif ($existing.Count -ne 1 -or $existing[0].GetAttribute('name') -cne $techName -or
+        } elseif ($existing.Count -ne 1 -or $existing[0].GetAttribute('name') -cne $carrierName -or
             $existing[0].status -cne 'UNOBTAINABLE' -or $existing[0].SelectNodes('effects/*').Count -ne 0) {
-            throw "Conflicting XSBridge registration: $techName"
+            throw "Conflicting XSBridge registration: $carrierName"
         }
     } else {
         $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($techPath))
         [IO.File]::WriteAllText($techPath, ($registration.OuterXml + [char]10), $encoding)
     }
 
+    $generatedStrings = @()
+    foreach ($language in $stringFiles.Keys) {
+        $relative = "game/data/strings/$language/stringmods.txt"
+        $stringPath = Join-Path $stage $relative
+        $null = [IO.Directory]::CreateDirectory((Split-Path -Parent $stringPath))
+        $retained = @(if (Test-Path -LiteralPath $stringPath) {
+            Get-Content -LiteralPath $stringPath | Where-Object { $_ -notmatch '^\s*ID\s*=\s*"STR_SERPUI_RUNTIME_' }
+        })
+        $lines = foreach ($key in $stringFiles[$language].Keys) {
+            $value = $stringFiles[$language][$key].Replace('\', '\\').Replace('"', '\"').Replace([string][char]13, '').Replace([string][char]10, '\n').Replace([string][char]9, '\t')
+            'ID = "{0}" ; Str = "{1}"' -f $key, $value
+        }
+        [IO.File]::WriteAllLines($stringPath, [string[]]($retained + $lines), [Text.UTF8Encoding]::new($true))
+        $generatedStrings += $relative
+    }
+
+    # Unreferenced, unplaceable proto units let XS resolve stock and generated
+    # strings in the actual game language without embedding Unicode in XS.
+    $protoRelative = 'game/data/gameplay/proto_mods.xml'
+    $protoPath = Join-Path $stage $protoRelative
+    $protoMods = if (Test-Path -LiteralPath $protoPath) {
+        [xml](Get-Content -LiteralPath $protoPath -Raw)
+    } else {
+        [xml]'<protomods/>'
+    }
+    if ($protoMods.DocumentElement.Name -cne 'protomods') { throw "Unexpected proto root: $protoPath" }
+    foreach ($old in @($protoMods.SelectNodes('/protomods/unit[starts-with(@name, "SerpUICarrier_")]'))) {
+        $null = $old.ParentNode.RemoveChild($old)
+    }
+    foreach ($name in $carriers.Keys) {
+        $definition = $carriers[$name]
+        $unit = $protoMods.CreateElement('unit')
+        $unit.SetAttribute('name', $name)
+        $nodes = [ordered]@{ rollovertextid = $definition.RolloverId }
+        if ($definition.TitleId) { $nodes.displaynameid = $definition.TitleId }
+        if ($definition.ShortId) { $nodes.shortrollovertextid = $definition.ShortId }
+        foreach ($field in $nodes.Keys) {
+            $node = $protoMods.CreateElement($field)
+            $node.InnerText = $nodes[$field]
+            $null = $unit.AppendChild($node)
+        }
+        foreach ($flag in 'HideFromDialogs', 'NotManuallyPlaceable', 'NotPlayerPlaceable', 'NotSelectable') {
+            $node = $protoMods.CreateElement('flag')
+            $node.InnerText = $flag
+            $null = $unit.AppendChild($node)
+        }
+        $null = $protoMods.DocumentElement.AppendChild($unit)
+    }
+    $protoMods.Save($protoPath)
+
     if ($InPlace) {
         $generated = @(
-            'game/ui_myth/Content/InGame/SerpUI_GodPowerDetails.xaml'
+            $protoRelative
             'game/data/gameplay/techtree_mods.xml'
             "game/data/trigger/xsbridge/$moduleID.xs"
         )
-        $generated += @(Get-ChildItem -LiteralPath (Join-Path $snapshot 'game/data/strings') -Directory | ForEach-Object {
-            "game/data/strings/$($_.Name)/stringmods.txt"
-        })
-        foreach ($relative in $generated) {
+        foreach ($relative in $generatedStrings + $generated) {
             $source = Join-Path $stage $relative
             $destination = Join-Path $output $relative
             $null = [IO.Directory]::CreateDirectory((Split-Path -Parent $destination))
@@ -230,7 +324,7 @@ try {
                 Copy-Item -LiteralPath $source -Destination $destination -Force
             }
         }
-        Write-Output "Updated XSBridge tooltips in SerpUI at $output"
+        Write-Output "Updated SerpUI from Retold $gameVersion (Steam $buildId) at $output"
         return
     }
 
@@ -244,10 +338,10 @@ try {
 
         [IO.File]::WriteAllLines((Join-Path $stage 'info.txt'), @($name, '', $notes), $encoding)
     } else {
-        Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'info.txt') -Destination $stage
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'info.txt'), (Join-Path $PSScriptRoot 'changelog.txt') -Destination $stage
     }
     Copy-Item -LiteralPath $stage -Destination $output -Recurse
-    Write-Output "Built $name at $output"
+    Write-Output "Built $name at $output with $($catalog.Count) powers and $($stringFiles.Count) languages."
 } finally {
     $stageDirectory = Get-Item -LiteralPath $stage
     $tempDirectory = Get-Item -LiteralPath ([IO.Path]::GetTempPath())

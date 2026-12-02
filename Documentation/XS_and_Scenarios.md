@@ -123,16 +123,22 @@ lines. Ghost Lake and 39 other installed map scripts
 include the library directly. `land_unknown.xs` includes it indirectly.
 See [map coverage](#map-coverage-and-mode-selection) for additional probes.
 
-Enable **SerpUI** and **XSBridge**. To refresh the generated tooltip files
-in the existing SerpUI package, run the builder from the repository root
-with Retold closed.
+Enable **SerpUI** and **XSBridge**. Close Retold and double-click
+[`updatefiles.bat`](../SerpUI/updatefiles.bat) in the SerpUI folder to regenerate
+the tooltip files from the installed Steam game. The updater discovers the
+Steam library, exports the Godpower definitions and all language tables
+from `Data.bar`, and updates the working copy. It uses CryBar CLI and can
+download a checksum-checked copy into the local tool cache on first use.
+To build a separate installable package, run:
 
 ```powershell
-pwsh -NoProfile -File ./SerpUI/Build-SerpUILive.ps1 -InstallRoot 'E:/ProgrammeE/Steam/steamapps/common/Age of Mythology Retold' -SnapshotPath ../../game_current -InPlace
+./SerpUI/updatefiles.bat -OutputRoot 'D:/path/to/SerpUI-Package'
 ```
 
-Use `-OutputRoot '<new package directory>' -Acceptance` instead of
-`-InPlace` for **SerpUI Live Test**. That build carries the reviewed
+The separate package contains the game payload and metadata. The batch
+file and build scripts stay in the source checkout. For **SerpUI Live Test**,
+invoke `Build-SerpUILive.ps1` with the matching snapshot and
+`-OutputRoot '<new package directory>' -Acceptance`. That build carries the reviewed
 37 m / 9 s Restoration fixture. About eight game seconds after player 1
 has Bolt and Restoration, its trigger assigns 4,321 divine Bolt damage
 and 73 base recast cost for Restoration to player 1. It displays a HUD
@@ -156,16 +162,29 @@ power deactivates. Configured time is a snapshot value and can differ from
 the lifetime of a created unit or the duration of a separate effect.
 
 The rule checks the tooltip values once per game second and publishes only
-changed text. The English `[Live]` title selects a template that retains the
-localized stock rollover and adds the runtime values and remaining basis
-rows. Snapshot fallbacks are labeled as basis values. Without an active
-hook the package uses the same full basis templates as SerpUI. Definitions
-that share a stock title and icon can also share a static template, whose
-heading identifies standard values when a standard version can be resolved.
-The runtime name appears in cast notifications. Use the original SerpUI
-package for normal play and enable acceptance packages only in isolated tests.
+changed text. Unplaceable ProtoUnit records reference each Power's stock title
+and rollover IDs. XS resolves those strings in the game's current language,
+adds the generated base values from `stringmods.txt`, and appends the live
+values for the actual Power ID in the slot. Stock text edits at those IDs
+are resolved by the game. Regenerate after balance updates or a change to the
+IDs used by a Power. Supplemental labels are German in the German table and
+English in the other tables.
+Retold displays up to 255 characters of an XS rollover. SerpUI keeps the
+original description and appends complete lines in the remaining space,
+with live values first and generated base values last.
+No XAML title or icon lookup is involved. Without an active map hook the
+stock tooltip is used. Use the original SerpUI package for normal play and
+enable acceptance packages only in isolated tests.
 
-On Steam 23996698, a clean Ghost Lake run with the original SerpUI and
+On Watering Hole (seed `29259`), a mouse-free HUD probe displayed both
+stock descriptions with the extra values for Bolt and Restoration. After
+the test changed Bolt's damage from 10,000 to 4,321, the saved native
+rollover contained 4,321. A timed popup bound to the HUD button's tooltip
+still displayed 10,000 when reopened. Reapplying the same use count and
+used-times values did not refresh that popup. HUD refresh after changes
+during play remains unverified for regular mouse hover.
+
+In the previous implementation on Steam 23996698, a clean Ghost Lake run with SerpUI and
 XSBridge 2.0.0 confirmed the native Bolt rollover in the save. It contained
 10,000 live divine damage and a 55-favor base recast cost. No diagnostic
 package or test mutations were loaded.

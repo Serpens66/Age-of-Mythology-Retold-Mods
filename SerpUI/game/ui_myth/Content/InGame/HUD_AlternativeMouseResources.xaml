@@ -1,4 +1,4 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:aotg="clr-namespace:athenswpf.Content.Pregame.AOTG"
@@ -464,7 +464,6 @@
                         IsEnabled="{Binding IsEnabled}"
                         Style="{StaticResource GodAbilityButton}"
                         ToolTipService.ShowDuration="999999999"
-                        Tag="SerpUIGodPowerButton"
                         ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                         ToolTip="{Binding ToolTip}" />
                     <Button
@@ -477,7 +476,6 @@
                         IsEnabled="{Binding IsEnabled}"
                         Style="{StaticResource GodAbilityButton}"
                         ToolTipService.ShowDuration="999999999"
-                        Tag="SerpUIGodPowerButton"
                         ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                         ToolTip="{Binding ToolTip}" />
                     <Grid
@@ -527,7 +525,6 @@
                         IsEnabled="{Binding IsEnabled}"
                         Style="{StaticResource GodAbilityButton}"
                         ToolTipService.ShowDuration="999999999"
-                        Tag="SerpUIGodPowerButton"
                         ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                         ToolTip="{Binding ToolTip}" />
                     <Button
@@ -541,7 +538,6 @@
                         IsEnabled="{Binding IsEnabled}"
                         Style="{StaticResource GodAbilityButton}"
                         ToolTipService.ShowDuration="999999999"
-                        Tag="SerpUIGodPowerButton"
                         ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                         ToolTip="{Binding ToolTip}" />
                 </StackPanel>

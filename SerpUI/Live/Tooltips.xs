@@ -10,18 +10,21 @@ string[] serpUILivePowerNames = default;
 int[] serpUILivePowerIDs = default;
 int[] serpUILiveIndexByID = default;
 string[] serpUILiveIcons = default;
+int[] serpUILiveTextProto = default;
 float[] serpUILiveBaseRadius = default;
 float[] serpUILiveBaseDuration = default;
 float[] serpUILiveBaseCost = default;
 int[] serpUILiveDamageProto = default;
 float[] serpUILiveBaseDamage = default;
 int[] serpUILiveDamageTypes = default;
-string[] serpUILiveDamageNames = default;
+string[] serpUILiveDamageLiveLabels = default;
+string[] serpUILiveDamageBaseLabels = default;
 
 int[] serpUILiveSlotPowers = default;
 int[] serpUILiveStarted = default;
 int[] serpUILiveDuration = default;
 string[] serpUILivePublished = default;
+bool[] serpUILiveHasPublished = default;
 
 void serpUILiveInit()
 {
@@ -32,6 +35,7 @@ void serpUILiveInit()
    serpUILivePowerNames = new string(cSerpUILivePowerCount, "");
    serpUILivePowerIDs = new int(cSerpUILivePowerCount, -1);
    serpUILiveIcons = new string(cSerpUILivePowerCount, "");
+   serpUILiveTextProto = new int(cSerpUILivePowerCount, -1);
    serpUILiveBaseRadius = new float(cSerpUILivePowerCount, -1.0);
    serpUILiveBaseDuration = new float(cSerpUILivePowerCount, -1.0);
    serpUILiveBaseCost = new float(cSerpUILivePowerCount, -1.0);
@@ -42,12 +46,18 @@ void serpUILiveInit()
    serpUILiveDamageTypes[1] = cXSDamageTypePierce;
    serpUILiveDamageTypes[2] = cXSDamageTypeCrush;
    serpUILiveDamageTypes[3] = cXSDamageTypeDivine;
-   serpUILiveDamageNames = new string(cSerpUILiveDamageCount, "");
-   serpUILiveDamageNames[0] = "hack";
-   serpUILiveDamageNames[1] = "pierce";
-   serpUILiveDamageNames[2] = "crush";
-   serpUILiveDamageNames[3] = "divine";
+   serpUILiveDamageLiveLabels = new string(cSerpUILiveDamageCount, "");
+   serpUILiveDamageBaseLabels = new string(cSerpUILiveDamageCount, "");
+   serpUILiveDamageLiveLabels[0] = serpUITextDamageLiveHack;
+   serpUILiveDamageLiveLabels[1] = serpUITextDamageLivePierce;
+   serpUILiveDamageLiveLabels[2] = serpUITextDamageLiveCrush;
+   serpUILiveDamageLiveLabels[3] = serpUITextDamageLiveDivine;
+   serpUILiveDamageBaseLabels[0] = serpUITextDamageBaseHack;
+   serpUILiveDamageBaseLabels[1] = serpUITextDamageBasePierce;
+   serpUILiveDamageBaseLabels[2] = serpUITextDamageBaseCrush;
+   serpUILiveDamageBaseLabels[3] = serpUITextDamageBaseDivine;
 
+   serpUILiveLoadLabels();
    // Catalog initialization is inserted by the builder.
 
    for (int power = 0; power < cSerpUILivePowerCount; power++)
@@ -78,6 +88,7 @@ void serpUILiveInit()
    serpUILiveStarted = new int(cellCount, -1);
    serpUILiveDuration = new int(cellCount, -1);
    serpUILivePublished = new string(cellCount, "");
+   serpUILiveHasPublished = new bool(cellCount, false);
    serpUILiveInitialized = true;
 }
 
@@ -156,6 +167,40 @@ string serpUILiveAppend(string tooltip = "", string line = "")
    return(tooltip + "\n" + line);
 }
 
+const int cSerpUIVisibleRolloverLimit = 255;
+
+string serpUILiveFitLines(string description = "", string lines = "", string separator = "", string header = "")
+{
+   int length = xsStringLength(lines);
+   int delimiterLength = xsStringLength(separator);
+   int start = 0;
+   string gap = "\n\n";
+   while (start < length)
+   {
+      int end = xsStringFindFirst(lines, separator, start, true);
+      if (end < 0)
+      {
+         end = length;
+      }
+      int lineEnd = end - 1;
+      string line = xsStringSubstring(lines, start, lineEnd);
+      string addition = gap + line;
+      if (header != "")
+      {
+         addition = gap + header + "\n" + line;
+      }
+      int combinedLength = xsStringLength(description) + xsStringLength(addition);
+      if (combinedLength <= cSerpUIVisibleRolloverLimit)
+      {
+         description = description + addition;
+         gap = "\n";
+         header = "";
+      }
+      start = end + delimiterLength;
+   }
+   return(description);
+}
+
 void serpUILiveSampleDuration(int player = -1, int powerID = -1, int cell = -1, int now = 0)
 {
    if (kbGodPowerCheckActive(powerID, player))
@@ -185,7 +230,6 @@ void serpUILivePublish(int player = -1, int powerID = -1, int power = -1, int ce
          continue;
       }
 
-      string damageName = serpUILiveDamageNames[damage];
       int protoID = serpUILiveDamageProto[power];
       if (protoID >= 0)
       {
@@ -193,11 +237,11 @@ void serpUILivePublish(int player = -1, int powerID = -1, int power = -1, int ce
          float liveDamage = kbProtoUnitGetActionDamageForType(player, protoID, "HandAttack", damageType);
          if (liveDamage >= 0.0)
          {
-            tooltip = serpUILiveAppend(tooltip, "Live " + damageName + " damage per hit: " + serpUILiveNumber(liveDamage));
+            tooltip = serpUILiveAppend(tooltip, serpUILiveDamageLiveLabels[damage] + ": " + serpUILiveNumber(liveDamage));
             continue;
          }
       }
-      tooltip = serpUILiveAppend(tooltip, "Base " + damageName + " damage per hit: " + serpUILiveNumber(amount));
+      tooltip = serpUILiveAppend(tooltip, serpUILiveDamageBaseLabels[damage] + ": " + serpUILiveNumber(amount));
    }
 
    float baseRadius = serpUILiveBaseRadius[power];
@@ -206,21 +250,21 @@ void serpUILivePublish(int player = -1, int powerID = -1, int power = -1, int ce
       float radius = kbGodPowerGetRadius(powerID, player);
       if (radius > 0.0)
       {
-         tooltip = serpUILiveAppend(tooltip, "Live radius: " + serpUILiveNumber(radius) + " m");
+         tooltip = serpUILiveAppend(tooltip, serpUITextRadiusLive + ": " + serpUILiveNumber(radius) + " m");
       }
       else
       {
-         tooltip = serpUILiveAppend(tooltip, "Radius (base): " + serpUILiveNumber(baseRadius) + " m");
+         tooltip = serpUILiveAppend(tooltip, serpUITextRadiusBase + ": " + serpUILiveNumber(baseRadius) + " m");
       }
    }
 
    if (serpUILiveDuration[cell] > 0)
    {
-      tooltip = serpUILiveAppend(tooltip, "Last observed active time: " + serpUILiveDuration[cell] + " ms");
+      tooltip = serpUILiveAppend(tooltip, serpUITextObserved + ": " + serpUILiveDuration[cell] + " ms");
    }
    else if (serpUILiveBaseDuration[power] > 0.0)
    {
-      tooltip = serpUILiveAppend(tooltip, "Configured duration (base): " + serpUILiveNumber(serpUILiveBaseDuration[power]) + " s");
+      tooltip = serpUILiveAppend(tooltip, serpUITextConfigured + ": " + serpUILiveNumber(serpUILiveBaseDuration[power]) + " s");
    }
 
    float recastCost = kbGodPowerGetDataCost(powerID, player);
@@ -230,17 +274,27 @@ void serpUILivePublish(int player = -1, int powerID = -1, int power = -1, int ce
    }
    if (recastCost >= 0.0)
    {
-      tooltip = serpUILiveAppend(tooltip, "First recast cost (base): " + serpUILiveNumber(recastCost) + " favor");
+      tooltip = serpUILiveAppend(tooltip, serpUITextRecast + ": " + serpUILiveNumber(recastCost) + serpUITextFavor);
    }
 
-   if (tooltip == "" && serpUILivePublished[cell] != "")
-   {
-      tooltip = "Live values unavailable.";
-   }
-   if (tooltip != "" && serpUILivePublished[cell] != tooltip)
+   int textProto = serpUILiveTextProto[power];
+   if (textProto >= 0 && (serpUILiveHasPublished[cell] == false || serpUILivePublished[cell] != tooltip))
    {
       string name = serpUILivePowerNames[power];
-      trGodPowerRedefine(player, name, serpUILiveIcons[power], name + " [Live]", tooltip);
+      string title = kbProtoUnitGetDisplayName(player, textProto);
+      string description = kbProtoUnitGetLongRollover(player, textProto);
+      if (title == "" || description == "")
+      {
+         return;
+      }
+      string rendered = serpUILiveFitLines(description, tooltip, "\n");
+      string baseDetails = kbProtoUnitGetShortRollover(player, textProto);
+      rendered = serpUILiveFitLines(rendered, baseDetails, " | ", serpUITextBaseHeader);
+      if (rendered != description || serpUILiveHasPublished[cell])
+      {
+         trGodPowerRedefine(player, name, serpUILiveIcons[power], title, rendered);
+      }
+      serpUILiveHasPublished[cell] = true;
       serpUILivePublished[cell] = tooltip;
    }
 }
@@ -287,10 +341,12 @@ highFrequency
                serpUILiveStarted[previousCell] = -1;
                serpUILiveDuration[previousCell] = -1;
                serpUILivePublished[previousCell] = "";
+               serpUILiveHasPublished[previousCell] = false;
             }
             if (cell >= 0)
             {
                serpUILivePublished[cell] = "";
+               serpUILiveHasPublished[cell] = false;
             }
          }
          if (cell < 0)

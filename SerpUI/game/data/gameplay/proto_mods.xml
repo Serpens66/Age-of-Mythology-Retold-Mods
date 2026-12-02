@@ -1,0 +1,1340 @@
+<protomods>
+  <unit name="SerpUICarrier_Label_BaseHeader">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_BASEHEADER</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Label_RadiusLive">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_RADIUSLIVE</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Label_RadiusBase">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_RADIUSBASE</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Label_Observed">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_OBSERVED</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Label_Configured">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_CONFIGURED</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Label_Recast">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_RECAST</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Label_Favor">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_FAVOR</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Label_DamageLiveHack">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_DAMAGELIVEHACK</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Label_DamageLivePierce">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_DAMAGELIVEPIERCE</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Label_DamageLiveCrush">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_DAMAGELIVECRUSH</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Label_DamageLiveDivine">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_DAMAGELIVEDIVINE</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Label_DamageBaseHack">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_DAMAGEBASEHACK</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Label_DamageBasePierce">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_DAMAGEBASEPIERCE</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Label_DamageBaseCrush">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_DAMAGEBASECRUSH</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Label_DamageBaseDivine">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_DAMAGEBASEDIVINE</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Bolt">
+    <rollovertextid>STR_POWER_BOLT_LR</rollovertextid>
+    <displaynameid>STR_POWER_BOLT</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_BOLT</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Sentinel">
+    <rollovertextid>STR_POWER_SENTINEL_LR</rollovertextid>
+    <displaynameid>STR_POWER_SENTINEL</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_SENTINEL</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Lure">
+    <rollovertextid>STR_POWER_LURE_LR</rollovertextid>
+    <displaynameid>STR_POWER_LURE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_LURE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Restoration">
+    <rollovertextid>STR_POWER_RESTORATION_LR</rollovertextid>
+    <displaynameid>STR_POWER_RESTORATION</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_RESTORATION</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_CeaseFire">
+    <rollovertextid>STR_POWER_CEASE_FIRE_LR</rollovertextid>
+    <displaynameid>STR_POWER_CEASE_FIRE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_CEASEFIRE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Pestilence">
+    <rollovertextid>STR_POWER_PESTILENCE_LR</rollovertextid>
+    <displaynameid>STR_POWER_PESTILENCE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_PESTILENCE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_UnderworldInvasion">
+    <rollovertextid>STR_POWER_UNDERWORLD_INVASION_ALT_LR</rollovertextid>
+    <displaynameid>STR_POWER_UNDERWORLD_INVASION</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_UNDERWORLDINVASION</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Bronze">
+    <rollovertextid>STR_POWER_BRONZE_LR</rollovertextid>
+    <displaynameid>STR_POWER_BRONZE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_BRONZE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Curse">
+    <rollovertextid>STR_POWER_CURSE_LR</rollovertextid>
+    <displaynameid>STR_POWER_CURSE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_CURSE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_UnderworldPassage">
+    <rollovertextid>STR_POWER_UNDERWORLD_PASSAGE_LR</rollovertextid>
+    <displaynameid>STR_POWER_UNDERWORLD_PASSAGE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_UNDERWORLDPASSAGE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_PlentyVault">
+    <rollovertextid>STR_POWER_PLENTY_LR</rollovertextid>
+    <displaynameid>STR_POWER_PLENTY</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_PLENTYVAULT</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_LightningStorm">
+    <rollovertextid>STR_POWER_LIGHTNING_STORM_LR</rollovertextid>
+    <displaynameid>STR_POWER_LIGHTNING_STORM</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_LIGHTNINGSTORM</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Earthquake">
+    <rollovertextid>STR_POWER_EARTHQUAKE_LR</rollovertextid>
+    <displaynameid>STR_POWER_EARTHQUAKE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_EARTHQUAKE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Wither">
+    <rollovertextid>STR_POWER_WITHER_LR</rollovertextid>
+    <displaynameid>STR_POWER_WITHER</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_WITHER</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_ArcadianMeadow">
+    <rollovertextid>STR_POWER_ARCADIAN_MEADOW_LR</rollovertextid>
+    <displaynameid>STR_POWER_ARCADIAN_MEADOW</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_ARCADIANMEADOW</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_CommunalHearth">
+    <rollovertextid>STR_POWER_COMMUNAL_HEARTH_LR</rollovertextid>
+    <displaynameid>STR_POWER_COMMUNAL_HEARTH</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_COMMUNALHEARTH</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Rain">
+    <rollovertextid>STR_POWER_RAIN_LR</rollovertextid>
+    <displaynameid>STR_POWER_RAIN</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_RAIN</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Prosperity">
+    <rollovertextid>STR_POWER_PROSPERITY_LR</rollovertextid>
+    <displaynameid>STR_POWER_PROSPERITY</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_PROSPERITY</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Vision">
+    <rollovertextid>STR_POWER_VISION_LR</rollovertextid>
+    <displaynameid>STR_POWER_VISION</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_VISION</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Eclipse">
+    <rollovertextid>STR_POWER_ECLIPSE_LR</rollovertextid>
+    <displaynameid>STR_POWER_ECLIPSE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_ECLIPSE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_ShiftingSands">
+    <rollovertextid>STR_POWER_SHIFTING_SANDS_LR</rollovertextid>
+    <displaynameid>STR_POWER_SHIFTING_SANDS</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_SHIFTINGSANDS</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_PlagueOfSerpents">
+    <rollovertextid>STR_POWER_PLAGUE_OF_SERPENTS_LR</rollovertextid>
+    <displaynameid>STR_POWER_PLAGUE_OF_SERPENTS</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_PLAGUEOFSERPENTS</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_LocustSwarm">
+    <rollovertextid>STR_POWER_LOCUST_SWARM_LR</rollovertextid>
+    <displaynameid>STR_POWER_LOCUST_SWARM</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_LOCUSTSWARM</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Ancestors">
+    <rollovertextid>STR_POWER_ANCESTORS_LR</rollovertextid>
+    <displaynameid>STR_POWER_ANCESTORS</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_ANCESTORS</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Citadel">
+    <rollovertextid>STR_POWER_CITADEL_LR</rollovertextid>
+    <displaynameid>STR_POWER_CITADEL</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_CITADEL</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_SonOfOsiris">
+    <rollovertextid>STR_POWER_SON_OSIRIS_LR</rollovertextid>
+    <displaynameid>STR_POWER_SON_OSIRIS</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_SONOFOSIRIS</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Meteor">
+    <rollovertextid>STR_POWER_METEOR_LR</rollovertextid>
+    <displaynameid>STR_POWER_METEOR</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_METEOR</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Tornado">
+    <rollovertextid>STR_POWER_TORNADO_LR</rollovertextid>
+    <displaynameid>STR_POWER_TORNADO</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_TORNADO</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_DwarvenMine">
+    <rollovertextid>STR_POWER_DWARVEN_MINE_LR</rollovertextid>
+    <displaynameid>STR_POWER_DWARVEN_MINE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_DWARVENMINE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Spy">
+    <rollovertextid>STR_POWER_SPY_LR</rollovertextid>
+    <displaynameid>STR_POWER_SPY</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_SPY</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_GreatHunt">
+    <rollovertextid>STR_POWER_GREAT_HUNT_LR</rollovertextid>
+    <displaynameid>STR_POWER_GREAT_HUNT</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_GREATHUNT</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Gullinbursti">
+    <rollovertextid>STR_POWER_GULLINBURSTI_LR</rollovertextid>
+    <displaynameid>STR_POWER_GULLINBURSTI</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_GULLINBURSTI</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_ForestFire">
+    <rollovertextid>STR_POWER_FOREST_FIRE_LR</rollovertextid>
+    <displaynameid>STR_POWER_FOREST_FIRE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_FORESTFIRE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_HealingSpring">
+    <rollovertextid>STR_POWER_HEALING_SPRING_LR</rollovertextid>
+    <displaynameid>STR_POWER_HEALING_SPRING</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_HEALINGSPRING</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Undermine">
+    <rollovertextid>STR_POWER_UNDERMINE_LR</rollovertextid>
+    <displaynameid>STR_POWER_UNDERMINE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_UNDERMINE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_AsgardianBastion">
+    <rollovertextid>STR_POWER_ASGARDIAN_BASTION_LR</rollovertextid>
+    <displaynameid>STR_POWER_ASGARDIAN_BASTION</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_ASGARDIANBASTION</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Frost">
+    <rollovertextid>STR_POWER_FROST_LR</rollovertextid>
+    <displaynameid>STR_POWER_FROST</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_FROST</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_FlamingWeapons">
+    <rollovertextid>STR_POWER_FLAMING_WEAPONS_LR</rollovertextid>
+    <displaynameid>STR_POWER_FLAMING_WEAPONS</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_FLAMINGWEAPONS</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_WalkingWoods">
+    <rollovertextid>STR_POWER_WALKING_WOODS_LR</rollovertextid>
+    <displaynameid>STR_POWER_WALKING_WOODS</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_WALKINGWOODS</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Tempest">
+    <rollovertextid>STR_POWER_TEMPEST_LR</rollovertextid>
+    <displaynameid>STR_POWER_TEMPEST</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_TEMPEST</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Ragnarok">
+    <rollovertextid>STR_POWER_RAGNAROK_LR</rollovertextid>
+    <displaynameid>STR_POWER_RAGNAROK</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_RAGNAROK</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Fimbulwinter">
+    <rollovertextid>STR_POWER_FIMBULWINTER_LR</rollovertextid>
+    <displaynameid>STR_POWER_FIMBULWINTER</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_FIMBULWINTER</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Nidhogg">
+    <rollovertextid>STR_POWER_NIDHOGG_LR</rollovertextid>
+    <displaynameid>STR_POWER_NIDHOGG</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_NIDHOGG</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Inferno">
+    <rollovertextid>STR_POWER_INFERNO_LR</rollovertextid>
+    <displaynameid>STR_POWER_INFERNO</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_INFERNO</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Deconstruction">
+    <rollovertextid>STR_POWER_DECONSTRUCTION_LR</rollovertextid>
+    <displaynameid>STR_POWER_DECONSTRUCTION</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_DECONSTRUCTION</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Shockwave">
+    <rollovertextid>STR_POWER_SHOCKWAVE_LR</rollovertextid>
+    <displaynameid>STR_POWER_SHOCKWAVE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_SHOCKWAVE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_GaiaForest">
+    <rollovertextid>STR_POWER_GAIA_FOREST_LR</rollovertextid>
+    <displaynameid>STR_POWER_GAIA_FOREST</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_GAIAFOREST</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Carnivora">
+    <rollovertextid>STR_POWER_CARNIVORA_LR</rollovertextid>
+    <displaynameid>STR_POWER_CARNIVORA</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_CARNIVORA</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Valor">
+    <rollovertextid>STR_POWER_VALOR_LR</rollovertextid>
+    <displaynameid>STR_POWER_VALOR</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_VALOR</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_SpiderLair">
+    <rollovertextid>STR_POWER_SPIDER_LAIR_LR</rollovertextid>
+    <displaynameid>STR_POWER_SPIDER_LAIR</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_SPIDERLAIR</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Traitor">
+    <rollovertextid>STR_POWER_TRAITOR_LR</rollovertextid>
+    <displaynameid>STR_POWER_TRAITOR</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_TRAITOR</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Chaos">
+    <rollovertextid>STR_POWER_CHAOS_LR</rollovertextid>
+    <displaynameid>STR_POWER_CHAOS</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_CHAOS</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_HesperidesTree">
+    <rollovertextid>STR_POWER_HESPERIDES_TREE_LR</rollovertextid>
+    <displaynameid>STR_POWER_HESPERIDES_TREE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_HESPERIDESTREE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Vortex">
+    <rollovertextid>STR_POWER_VORTEX_LR</rollovertextid>
+    <displaynameid>STR_POWER_VORTEX</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_VORTEX</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_TartarianGate">
+    <rollovertextid>STR_POWER_TARTARIAN_GATE_LR</rollovertextid>
+    <displaynameid>STR_POWER_TARTARIAN_GATE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_TARTARIANGATE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Implode">
+    <rollovertextid>STR_POWER_IMPLODE_LR</rollovertextid>
+    <displaynameid>STR_POWER_IMPLODE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_IMPLODE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_TitanGate">
+    <rollovertextid>STR_POWER_TITAN_GATE_LR</rollovertextid>
+    <displaynameid>STR_POWER_TITAN_GATE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_TITANGATE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_WalkingBerryBushes">
+    <rollovertextid>STR_POWER_WALKING_WOODS_LR</rollovertextid>
+    <displaynameid>STR_POWER_WALKING_WOODS</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_WALKINGBERRYBUSHES</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Goatunheim">
+    <rollovertextid>STR_POWER_GOATUNHEIM_LR</rollovertextid>
+    <displaynameid>STR_POWER_GOATUNHEIM</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_GOATUNHEIM</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_CeaseFire3Minutes">
+    <rollovertextid>STR_POWER_CEASE_FIRE_LR</rollovertextid>
+    <displaynameid>STR_POWER_CEASE_FIRE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_CEASEFIRE3MINUTES</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_WalkingWoodsSingleTarget">
+    <rollovertextid>STR_POWER_WALKING_WOODS_LR</rollovertextid>
+    <displaynameid>STR_POWER_WALKING_WOODS</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_WALKINGWOODSSINGLETARGET</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_CheatMeteor">
+    <rollovertextid>STR_POWER_METEOR_LR</rollovertextid>
+    <displaynameid>STR_POWER_METEOR</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_CHEATMETEOR</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_BlessingOfZeus">
+    <rollovertextid>STR_POWER_ZEUS_BLESS_LR</rollovertextid>
+    <displaynameid>STR_POWER_ZEUS_BLESS</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_BLESSINGOFZEUS</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_LightningStormSPC">
+    <rollovertextid>STR_POWER_LIGHTNING_STORM_LR</rollovertextid>
+    <displaynameid>STR_POWER_LIGHTNING_STORM</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_LIGHTNINGSTORMSPC</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_DeconstructWonder">
+    <rollovertextid>STR_POWER_DECONSTRUCT_WONDER_LR</rollovertextid>
+    <displaynameid>STR_POWER_DECONSTRUCT_WONDER</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_DECONSTRUCTWONDER</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_SeedofGaia">
+    <rollovertextid>STR_POWER_SEED_OF_GAIA_LR</rollovertextid>
+    <displaynameid>STR_POWER_SEED_OF_GAIA</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_SEEDOFGAIA</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_TempestSPC">
+    <rollovertextid>STR_POWER_TEMPEST_LR</rollovertextid>
+    <displaynameid>STR_POWER_TEMPEST</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_TEMPESTSPC</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_WolfPack">
+    <rollovertextid>STR_POWER_WOLF_PACK_LR</rollovertextid>
+    <displaynameid>STR_POWER_WOLF_PACK</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_WOLFPACK</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_ShockwaveAbility">
+    <rollovertextid>STR_POWER_SHOCKWAVE_LR</rollovertextid>
+    <displaynameid>STR_POWER_SHOCKWAVE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_SHOCKWAVEABILITY</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_ExplosionWeakerSPC">
+    <rollovertextid>STR_POWER_SHOCKWAVE_LR</rollovertextid>
+    <displaynameid>STR_POWER_SHOCKWAVE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_EXPLOSIONWEAKERSPC</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_FrostSPC">
+    <rollovertextid>STR_POWER_FROST_LR</rollovertextid>
+    <displaynameid>STR_POWER_FROST</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_FROSTSPC</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_InfestationSPC">
+    <rollovertextid>STR_POWER_INFESTATION_LR</rollovertextid>
+    <displaynameid>STR_POWER_INFESTATION</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_INFESTATIONSPC</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_WalkingWoodsSingleTargetHIDDEN">
+    <rollovertextid>STR_POWER_WALKING_WOODS_LR</rollovertextid>
+    <displaynameid>STR_POWER_WALKING_WOODS</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_WALKINGWOODSSINGLETARGETHIDDEN</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_ForestFireHIDDEN">
+    <rollovertextid>STR_POWER_FOREST_FIRE_LR</rollovertextid>
+    <displaynameid>STR_POWER_FOREST_FIRE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_FORESTFIREHIDDEN</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_ImplodeSPC">
+    <rollovertextid>STR_POWER_IMPLODE_LR</rollovertextid>
+    <displaynameid>STR_POWER_IMPLODE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_IMPLODESPC</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_ImplodeSPCShorter">
+    <rollovertextid>STR_POWER_IMPLODE_LR</rollovertextid>
+    <displaynameid>STR_POWER_IMPLODE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_IMPLODESPCSHORTER</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_BlazingPrairieSPC">
+    <rollovertextid>STR_POWER_VOLCANO_LR</rollovertextid>
+    <displaynameid>STR_POWER_VOLCANO</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_BLAZINGPRAIRIESPC</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_CurseOfRaCheat">
+    <rollovertextid>STR_POWER_CURSEOFRA_LR</rollovertextid>
+    <displaynameid>STR_POWER_CURSEOFRA</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_CURSEOFRACHEAT</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_AOTGMeteor">
+    <rollovertextid>STR_POWER_METEOR_LR</rollovertextid>
+    <displaynameid>STR_POWER_METEOR</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_AOTGMETEOR</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_AOTGBolt">
+    <rollovertextid>STR_POWER_BOLT_LR</rollovertextid>
+    <displaynameid>STR_POWER_BOLT</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_AOTGBOLT</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_AOTGFrost">
+    <rollovertextid>STR_POWER_FROST_LR</rollovertextid>
+    <displaynameid>STR_POWER_FROST</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_AOTGFROST</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_AOTGFimbulwinter">
+    <rollovertextid>STR_POWER_FIMBULWINTER_LR</rollovertextid>
+    <displaynameid>STR_POWER_FIMBULWINTER</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_AOTGFIMBULWINTER</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_AOTGForestFire">
+    <rollovertextid>STR_POWER_FOREST_FIRE_LR</rollovertextid>
+    <displaynameid>STR_POWER_FOREST_FIRE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_AOTGFORESTFIRE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_AOTGGaiaForest">
+    <rollovertextid>STR_POWER_GAIA_FOREST_LR</rollovertextid>
+    <displaynameid>STR_POWER_GAIA_FOREST</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_AOTGGAIAFOREST</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_GauntletChaosMeteor">
+    <rollovertextid>STR_POWER_METEOR_LR</rollovertextid>
+    <displaynameid>STR_POWER_METEOR</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_GAUNTLETCHAOSMETEOR</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_GauntletChaosTornado">
+    <rollovertextid>STR_POWER_TORNADO_LR</rollovertextid>
+    <displaynameid>STR_POWER_TORNADO</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_GAUNTLETCHAOSTORNADO</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_GauntletChaosEarthquake">
+    <rollovertextid>STR_POWER_EARTHQUAKE_LR</rollovertextid>
+    <displaynameid>STR_POWER_EARTHQUAKE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_GAUNTLETCHAOSEARTHQUAKE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_GauntletChaosThunderBurst">
+    <rollovertextid>STR_POWER_THUNDER_BURST_LR</rollovertextid>
+    <displaynameid>STR_POWER_THUNDER_BURST</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_GAUNTLETCHAOSTHUNDERBURST</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_GauntletChaosNidhogg">
+    <rollovertextid>STR_POWER_NIDHOGG_LR</rollovertextid>
+    <displaynameid>STR_POWER_NIDHOGG</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_GAUNTLETCHAOSNIDHOGG</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_GauntletChaosLightningStorm">
+    <rollovertextid>STR_POWER_LIGHTNING_STORM_LR</rollovertextid>
+    <displaynameid>STR_POWER_LIGHTNING_STORM</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_GAUNTLETCHAOSLIGHTNINGSTORM</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_GauntletChaosSwampland">
+    <rollovertextid>STR_POWER_SWAMPLAND_LR</rollovertextid>
+    <displaynameid>STR_POWER_SWAMPLAND</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_GAUNTLETCHAOSSWAMPLAND</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_GauntletChaosPestilence">
+    <rollovertextid>STR_POWER_PESTILENCE_LR</rollovertextid>
+    <displaynameid>STR_POWER_PESTILENCE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_GAUNTLETCHAOSPESTILENCE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_FavorStashFortifiedPerimeter">
+    <rollovertextid>STR_POWER_SENTINEL_LR</rollovertextid>
+    <displaynameid>STR_POWER_SENTINEL</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_FAVORSTASHFORTIFIEDPERIMETER</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_GauntletChaosEclipse">
+    <rollovertextid>STR_POWER_ECLIPSE_LR</rollovertextid>
+    <displaynameid>STR_POWER_ECLIPSE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_GAUNTLETCHAOSECLIPSE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_GauntletChaosCeaseFire">
+    <rollovertextid>STR_POWER_CEASE_FIRE_LR</rollovertextid>
+    <displaynameid>STR_POWER_CEASE_FIRE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_GAUNTLETCHAOSCEASEFIRE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_ThePeachBlossomSpring">
+    <rollovertextid>STR_POWER_THE_PEACH_BLOSSOM_SPRING_LR</rollovertextid>
+    <displaynameid>STR_POWER_THE_PEACH_BLOSSOM_SPRING</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_THEPEACHBLOSSOMSPRING</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Creation">
+    <rollovertextid>STR_POWER_CREATION_LR</rollovertextid>
+    <displaynameid>STR_POWER_CREATION</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_CREATION</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_ProsperousSeeds">
+    <rollovertextid>STR_POWER_PROSPEROUS_SEEDS_LR</rollovertextid>
+    <displaynameid>STR_POWER_PROSPEROUS_SEEDS</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_PROSPEROUSSEEDS</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_LightningWeapons">
+    <rollovertextid>STR_POWER_LIGHTNING_WEAPONS_LR</rollovertextid>
+    <displaynameid>STR_POWER_LIGHTNING_WEAPONS</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_LIGHTNINGWEAPONS</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_EarthWall">
+    <rollovertextid>STR_POWER_EARTH_WALL_LR2</rollovertextid>
+    <displaynameid>STR_POWER_EARTH_WALL</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_EARTHWALL</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Vanish">
+    <rollovertextid>STR_POWER_VANISH_LR</rollovertextid>
+    <displaynameid>STR_POWER_VANISH</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_VANISH</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_ForestProtection">
+    <rollovertextid>STR_POWER_FOREST_PROTECTION_LR</rollovertextid>
+    <displaynameid>STR_POWER_FOREST_PROTECTION</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_FORESTPROTECTION</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_DroughtLand">
+    <rollovertextid>STR_POWER_DROUGHT_LAND_LR</rollovertextid>
+    <displaynameid>STR_POWER_DROUGHT_LAND</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_DROUGHTLAND</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_VenomBeast">
+    <rollovertextid>STR_POWER_VENOM_BEAST_LR</rollovertextid>
+    <displaynameid>STR_POWER_VENOM_BEAST</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_VENOMBEAST</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_GreatFlood">
+    <rollovertextid>STR_POWER_GREAT_FLOOD_LR</rollovertextid>
+    <displaynameid>STR_POWER_GREAT_FLOOD</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_GREATFLOOD</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_BlazingPrairie">
+    <rollovertextid>STR_POWER_BLAZING_PRAIRIE_LR</rollovertextid>
+    <displaynameid>STR_POWER_BLAZING_PRAIRIE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_BLAZINGPRAIRIE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_YinglongsWrath">
+    <rollovertextid>STR_POWER_YINGLONGS_WRATH_LR</rollovertextid>
+    <displaynameid>STR_POWER_YINGLONGS_WRATH</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_YINGLONGSWRATH</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_GreatFloodSPC">
+    <rollovertextid>STR_POWER_GREAT_FLOOD_LR</rollovertextid>
+    <displaynameid>STR_POWER_GREAT_FLOOD</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_GREATFLOODSPC</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_RepairPillarSPC">
+    <rollovertextid>STR_POWER_RESTORATION_LR</rollovertextid>
+    <displaynameid>STR_POWER_RESTORATION</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_REPAIRPILLARSPC</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Pandatopia">
+    <rollovertextid>STR_POWER_PANDATOPIA_LR</rollovertextid>
+    <displaynameid>STR_POWER_PANDATOPIA</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_PANDATOPIA</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_SolarShield">
+    <rollovertextid>STR_POWER_SOLAR_SHIELD_LR</rollovertextid>
+    <displaynameid>STR_POWER_SOLAR_SHIELD</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_SOLARSHIELD</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Kusanagi">
+    <rollovertextid>STR_POWER_KUSANAGI_LR</rollovertextid>
+    <displaynameid>STR_POWER_KUSANAGI</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_KUSANAGI</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_NewMoon">
+    <rollovertextid>STR_POWER_NEW_MOON_LR2</rollovertextid>
+    <displaynameid>STR_POWER_NEW_MOON</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_NEWMOON</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_ShrineOfTheHunt">
+    <rollovertextid>STR_POWER_SHRINE_OF_THE_HUNT_LR</rollovertextid>
+    <displaynameid>STR_POWER_SHRINE_OF_THE_HUNT</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_SHRINEOFTHEHUNT</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Goshinboku">
+    <rollovertextid>STR_POWER_GOSHINBOKU_LR</rollovertextid>
+    <displaynameid>STR_POWER_GOSHINBOKU</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_GOSHINBOKU</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Swampland">
+    <rollovertextid>STR_POWER_SWAMPLAND_LR</rollovertextid>
+    <displaynameid>STR_POWER_SWAMPLAND</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_SWAMPLAND</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Shogun">
+    <rollovertextid>STR_POWER_SHOGUN_LR</rollovertextid>
+    <displaynameid>STR_POWER_SHOGUN</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_SHOGUN</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_SmitingGust">
+    <rollovertextid>STR_POWER_SMITING_GUST_LR</rollovertextid>
+    <displaynameid>STR_POWER_SMITING_GUST</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_SMITINGGUST</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_ThunderBurst">
+    <rollovertextid>STR_POWER_THUNDER_BURST_LR</rollovertextid>
+    <displaynameid>STR_POWER_THUNDER_BURST</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_THUNDERBURST</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_SacredGate">
+    <rollovertextid>STR_POWER_SACRED_GATE_LR</rollovertextid>
+    <displaynameid>STR_POWER_SACRED_GATE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_SACREDGATE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_DragonTyphoon">
+    <rollovertextid>STR_POWER_DRAGON_TYPHOON_LR</rollovertextid>
+    <displaynameid>STR_POWER_DRAGON_TYPHOON</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_DRAGONTYPHOON</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_DivineSlash">
+    <rollovertextid>STR_POWER_DIVINE_SLASH_LR</rollovertextid>
+    <displaynameid>STR_POWER_DIVINE_SLASH</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_DIVINESLASH</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_AmeNoUkihashi">
+    <rollovertextid>STR_POWER_UNDERWORLD_PASSAGE_LR</rollovertextid>
+    <displaynameid>STR_BLD_AME_NO_UKIHASHI_NAME</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_AMENOUKIHASHI</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_HachimansBlessing">
+    <rollovertextid>STR_POWER_HACHIMANS_BLESSING_LR</rollovertextid>
+    <displaynameid>STR_POWER_HACHIMANS_BLESSING</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_HACHIMANSBLESSING</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_BloodPact">
+    <rollovertextid>STR_POWER_BLOOD_PACT_LR</rollovertextid>
+    <displaynameid>STR_POWER_BLOOD_PACT</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_BLOODPACT</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Tailwind">
+    <rollovertextid>STR_POWER_TAILWIND_LR</rollovertextid>
+    <displaynameid>STR_POWER_TAILWIND</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_TAILWIND</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_ObsidianMirror">
+    <rollovertextid>STR_POWER_OBSIDIAN_MIRROR_LR</rollovertextid>
+    <displaynameid>STR_POWER_OBSIDIAN_MIRROR</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_OBSIDIANMIRROR</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Lullaby">
+    <rollovertextid>STR_POWER_LULLABY_LR</rollovertextid>
+    <displaynameid>STR_POWER_LULLABY</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_LULLABY</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Infestation">
+    <rollovertextid>STR_POWER_INFESTATION_LR</rollovertextid>
+    <displaynameid>STR_POWER_INFESTATION</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_INFESTATION</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_AgaveBloom">
+    <rollovertextid>STR_POWER_AGAVE_BLOOM_LR</rollovertextid>
+    <displaynameid>STR_POWER_AGAVE_BLOOM</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_AGAVEBLOOM</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_EarthMonster">
+    <rollovertextid>STR_POWER_EARTH_MONSTER_LR</rollovertextid>
+    <displaynameid>STR_POWER_EARTH_MONSTER</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_EARTHMONSTER</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Starfall">
+    <rollovertextid>STR_POWER_STARFALL_LR</rollovertextid>
+    <displaynameid>STR_POWER_STARFALL</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_STARFALL</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Purge">
+    <rollovertextid>STR_POWER_PURGE_LR</rollovertextid>
+    <displaynameid>STR_POWER_PURGE</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_PURGE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_CorruptedGround">
+    <rollovertextid>STR_POWER_CORRUPTED_GROUND_LR</rollovertextid>
+    <displaynameid>STR_POWER_CORRUPTED_GROUND</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_CORRUPTEDGROUND</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_MonolithOfTlaloc">
+    <rollovertextid>STR_POWER_PILLAR_OF_TLALOCAN_LR</rollovertextid>
+    <displaynameid>STR_POWER_PILLAR_OF_TLALOCAN</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_MONOLITHOFTLALOC</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Volcano">
+    <rollovertextid>STR_POWER_VOLCANO_LR</rollovertextid>
+    <displaynameid>STR_POWER_VOLCANO</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_VOLCANO</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_AnimalSacrifice">
+    <rollovertextid>STR_TECH_FEAST_OF_TLAXOCHIMACO_ACTIVE_LR</rollovertextid>
+    <displaynameid>STR_TECH_FEAST_OF_TLAXOCHIMACO_NAME</displaynameid>
+    <shortrollovertextid>STR_SERPUI_RUNTIME_POWER_ANIMALSACRIFICE</shortrollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+</protomods>
