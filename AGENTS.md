@@ -23,9 +23,23 @@
 - Modarbeit findet in ihrem eigenen Modordner statt. Bestehende lokale Änderungen,
   andere Mods und die Steam-Installation bei Analyse und Tests erhalten. Die
   Spieldatenextrakte und mitgelieferten Handbücher bleiben lokale Referenzen.
+- Neue lokale Mods als echte Paketordner unter
+  `%USERPROFILE%\Games\Age of Mythology Retold\<SteamID>\mods\local\<Modname>`
+  anlegen. Im Git-Workspace eine gleichnamige Windows-Junction auf diesen
+  Ordner erstellen (`<Workspace>\<Modname>` → `mods\local\<Modname>`). Retold
+  soll unter `mods\local` den echten Paketordner vorfinden. Im Spielprofil
+  keine Junction zum Workspace anlegen. Retold hat so eingebundene Pakete
+  beim Start trotz `Enabled: false` reaktiviert.
+  [Kontrolltest](AutomatisierungTest.md#if-retold-re-enables-an-excluded-local-package)
 
 ## Prüfen und dokumentieren
 
+- Für automatisierte Spieltests und das Setzen aktiver Mods zuerst
+  [AutomatisierungTest.md](AutomatisierungTest.md) lesen. Für isolierte Läufe
+  die wirksame Modliste im frischen `MythLog.txt` prüfen und Profiländerungen
+  nach dem Spielende bytegenau zurücksetzen. Das lokale Steam-Profil während
+  eines Laufs exklusiv verwenden. Für globale Maus- oder Tastatureingaben
+  vorher die ausdrückliche Freigabe des Nutzers einholen.
 - Nach Datenänderungen XML und Referenzen statisch prüfen. Für einen Spieltest
   zunächst im lokalen Profil isoliert testen, relevante Logs und bei additiven
   Änderungen die zusammengeführten Daten prüfen. Mehrspieler, Editor, DLC und

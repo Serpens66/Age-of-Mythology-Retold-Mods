@@ -9,7 +9,7 @@ void addProbeTriggers()
    rmTriggerAddScriptLine("int serpProbeActiveAt = -1;");
    rmTriggerAddScriptLine("int serpProbeReportAt = -1;");
    rmTriggerAddScriptLine("int serpProbeInvokeAt = -1;");
-   rmTriggerAddScriptLine("int serpProbeInvokedAt = -1;");
+   rmTriggerAddScriptLine("int serpProbeTimeoutAt = -1;");
    rmTriggerAddScriptLine("");
    rmTriggerAddScriptLine("rule serpProbeSetup");
    rmTriggerAddScriptLine("active");
@@ -82,9 +82,9 @@ void addProbeTriggers()
    rmTriggerAddScriptLine("      xsDisableSelf();");
    rmTriggerAddScriptLine("      return;");
    rmTriggerAddScriptLine("   }");
-   rmTriggerAddScriptLine("   if (serpProbeInvokedAt < 0 && now >= serpProbeInvokeAt)");
+   rmTriggerAddScriptLine("   if (serpProbeTimeoutAt < 0 && now >= serpProbeInvokeAt)");
    rmTriggerAddScriptLine("   {");
-   rmTriggerAddScriptLine("      serpProbeInvokedAt = now;");
+   rmTriggerAddScriptLine("      serpProbeTimeoutAt = now + 4000;");
    rmTriggerAddScriptLine("      int charges = kbGodPowerGetNumCharges(powerID, 1);");
    rmTriggerAddScriptLine("      string cooldown = \"no\";");
    rmTriggerAddScriptLine("      if (kbGodPowerIsOnCooldown(powerID, 1)) { cooldown = \"yes\"; }");
@@ -95,11 +95,11 @@ void addProbeTriggers()
    rmTriggerAddScriptLine("      trGodPowerInvoke(1, \"Restoration\", center, center, true, false);");
    rmTriggerAddScriptLine("      return;");
    rmTriggerAddScriptLine("   }");
-   rmTriggerAddScriptLine("   if (serpProbeInvokedAt >= 0 && now - serpProbeInvokedAt >= 4000)");
+   rmTriggerAddScriptLine("   if (serpProbeTimeoutAt >= 0 && now >= serpProbeTimeoutAt)");
    rmTriggerAddScriptLine("   {");
-   rmTriggerAddScriptLine("      string result = \"SERPUI: Restoration did not become active after the scripted cast.\";");
-   rmTriggerAddScriptLine("      trSetUniqueCounterDisplay(\"serp_probe_duration\", result);");
-   rmTriggerAddScriptLine("      trChatSend(0, result);");
+   rmTriggerAddScriptLine("      string timeoutMessage = \"SERPUI: Restoration did not become active after the scripted cast.\";");
+   rmTriggerAddScriptLine("      trSetUniqueCounterDisplay(\"serp_probe_duration\", timeoutMessage);");
+   rmTriggerAddScriptLine("      trChatSend(0, timeoutMessage);");
    rmTriggerAddScriptLine("      xsDisableSelf();");
    rmTriggerAddScriptLine("   }");
    rmTriggerAddScriptLine("}");

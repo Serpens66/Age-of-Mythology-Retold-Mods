@@ -8,6 +8,7 @@ before relying on build-specific names or values.
 | Task | Start here |
 | --- | --- |
 | Install and activate a local mod, inspect merge results | [Mod workflow](Mod_Workflow.md) |
+| Set the active mod list or run an unattended single-player test | [In-game test automation](../AutomatisierungTest.md) |
 | Change a unit, tech, god, ability, command or gameplay asset reference | [Gameplay data](Gameplay_Data.md) |
 | Understand a merge edge case from Serp's CryBar contribution | [Merge evidence and open questions](Gameplay_Data.md#merge-matching-evidence) |
 | Write XS for triggers, maps or AI | [XS and scenarios](XS_and_Scenarios.md) |

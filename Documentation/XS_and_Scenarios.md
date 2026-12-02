@@ -97,4 +97,79 @@ user's session. The revised probe keeps the two initial charges and tries a
 scripted cast if no manual cast was detected. It reports either the measured
 active time or a timeout. The scripted-cast path also reports charges after
 the grant, before the tooltip update and at the cast attempt, plus the
-cooldown status. The revised cast test still needs a game result.
+cooldown status. The first scripted-cast revision failed XS compilation
+at `trigtemp.xs:103` on 19.17020. The timeout condition compared an inline
+subtraction inside a compound condition. The next revision computes the
+deadline at the cast attempt and compares the two timestamps directly.
+In the next skirmish, the corrected rule ran. The screenshot showed
+Restoration charges of **2 / 2 / 2** across grant, cost change and tooltip
+update, no cooldown at the scripted attempt, and the game's own cast
+notification. A subsequent screenshot showed an observed active interval
+of **9,100 ms** for the test definition's **9 s** active time. The rule
+measures the interval between samples of `kbGodPowerCheckActive()` using
+`xsGetTimeMS()`. The result establishes an after-cast measurement in this
+setup. The 100 ms difference is consistent with polling granularity, but
+the test did not isolate its cause.
+
+### SerpUI Live on standard random maps
+
+The [SerpUI Live builder](../SerpUI/Build-SerpUILive.ps1) creates a standalone
+package from the UI mod and the installed Retold 19.17020 / Steam 23996698
+`lib2/rm_core.xs`. The library override adds a trigger registration between
+`generate()` and `postGenerate()`. Registration uses
+`rmTriggerAddScriptLine()` so stock scripts using that function keep their
+own generated trigger lines. Ghost Lake and 39 other installed map scripts
+include the library directly. `land_unknown.xs` includes it indirectly.
+Coverage of the remaining map scripts has not been established.
+
+From the repository root, build a regular or acceptance package into a new
+directory. Both builds use the same live script and UI templates.
+
+```powershell
+pwsh -NoProfile -File ./SerpUI/Build-SerpUILive.ps1 -InstallRoot 'E:/ProgrammeE/Steam/steamapps/common/Age of Mythology Retold' -SnapshotPath ../../game_current -OutputRoot '<new package directory>'
+```
+
+Add `-Acceptance` for **SerpUI Live Test**. That build carries the reviewed
+37 m / 9 s Restoration fixture. About eight game seconds after player 1
+has Bolt and Restoration, its trigger assigns 4,321 divine Bolt damage
+and 73 base recast cost for Restoration to player 1. It displays a HUD
+counter once those changes are applied. The production package contains
+neither the fixture nor the test mutations.
+
+The live rule examines the four slots of each human player in ascending
+player order, polls Restoration's active flag with a 100 ms sampler and
+checks the displayed values once per game second. It publishes only changed
+text. The English `[Live]` titles replace the runtime descriptions and
+select reduced UI templates. The other rows remain labeled as basis values.
+Without an active hook, the package uses the same full basis templates as
+SerpUI. The runtime name also appears in cast notifications. Use only one
+SerpUI edition, since both editions replace some of the same UI files.
+
+The map library round trip, decoded trigger lines, fixture isolation, and
+XAML template references were checked statically against 19.17020. A mock
+run of the live rule checked separate player values, repeated updates,
+duration sampling, invalid data and slot replacement. These checks do not
+run the retail compiler or UI.
+
+#### Acceptance sessions
+
+1. Enable only **SerpUI Live Test** and start a standard single-player
+   **Ghost Lake** skirmish as Zeus. Check Bolt and choose Athena for
+   Restoration. Verify the map and registration in `MythLog.txt` and
+   `trigtemp.xs`. Verify 37 m, player 1 damage 4,321 and recast base cost 73
+   after the acceptance counter appears. The original corresponding basis
+   rows should be absent from the live templates. The heal rate and idle
+   multiplier remain visible as basis values.
+2. Save before the first Restoration cast, cast it and check the measured
+   duration. Reload the save during the same game session, hover immediately,
+   then cast and check that the measured value updates again. Check a
+   different power such as Bronze after a later age-up for the basis template.
+3. Use the same build and mod order on two clients in a private Ghost Lake
+   game. Both play Zeus and choose Athena. Check player 1's 4,321 Bolt
+   damage and 73 recast base cost against player 2's unaffected values,
+   then cast on both clients and continue play. Record game logs and any
+   synchronization or missing-mod messages. If replay compatibility is
+   needed, open that replay with the same build and mod order. Record
+   replay playback separately from multiplayer itself.
+
+Standard-map, save/load, and private multiplayer results are pending.

@@ -7,7 +7,9 @@ param(
     [ValidatePattern('^[0-9]+(?:\.[0-9]+)*(?: / [0-9]+)?$')]
     [string]$Build,
 
-    [string]$OutputRoot = $PSScriptRoot
+    [string]$OutputRoot = $PSScriptRoot,
+
+    [switch]$Live
 )
 
 $ErrorActionPreference = 'Stop'
@@ -312,15 +314,31 @@ $xaml.Add(@"
     </Style>
 "@)
 
+$templates = [ordered]@{}
 foreach ($powerName in $stats.Keys) {
-    $heading = if ($hasVariants[$powerName]) { 'STANDARD_VALUES' } else { 'BASE_VALUES' }
+    $templates[$powerName] = $stats[$powerName]
+}
+$liveRows = [ordered]@{
+    Bolt = @('STR_SERPUI_GP_DIVINE_HIT')
+    Restoration = @('STR_SERPUI_GP_RADIUS', 'STR_SERPUI_GP_DURATION')
+    Pestilence = @('STR_SERPUI_GP_RADIUS')
+}
+if ($Live) {
+    foreach ($powerName in $liveRows.Keys) {
+        $templates["${powerName}Live"] = @($stats[$powerName] | Where-Object Label -notin $liveRows[$powerName])
+    }
+}
+
+foreach ($templateName in $templates.Keys) {
+    $rows = $templates[$templateName]
+    $heading = if ($hasVariants[$templateName]) { 'STANDARD_VALUES' } else { 'BASE_VALUES' }
     $xaml.Add(@"
 
-    <DataTemplate x:Key="SerpUIGodPower$powerName">
+    <DataTemplate x:Key="SerpUIGodPower$templateName">
         <StackPanel Margin="12,0,12,10">
             <TextBlock Margin="0,0,0,3" FontWeight="SemiBold" Text="{core:LocString STR_SERPUI_GP_$heading}" />
 "@)
-    if ($powerName -eq 'Lure') {
+    if ($templateName -eq 'Lure') {
         $xaml.Add('            <TextBlock Text="{core:LocString STR_SERPUI_GP_FOOD_LIMIT_HEADER}" />')
     }
     $xaml.Add(@'
@@ -331,12 +349,12 @@ foreach ($powerName in $stats.Keys) {
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
 '@)
-    foreach ($stat in $stats[$powerName]) {
+    foreach ($stat in $rows) {
         $xaml.Add('                    <RowDefinition Height="Auto" />')
     }
     $xaml.Add('                </Grid.RowDefinitions>')
     $row = 0
-    foreach ($stat in $stats[$powerName]) {
+    foreach ($stat in $rows) {
         if ($stat.Label -like 'STR_SERPUI_GP_*' -and !$labels.Contains($stat.Label.Substring('STR_SERPUI_GP_'.Length))) {
             throw "Missing localization for $($stat.Label)."
         }
@@ -384,6 +402,17 @@ foreach ($powerName in $stats.Keys) {
     }
     if ($identityCount -eq 0) {
         throw "No unique title or icon found for '$powerName'."
+    }
+}
+
+if ($Live) {
+    foreach ($powerName in $liveRows.Keys) {
+        $xaml.Add(@"
+                        <DataTrigger Binding="{Binding Title}" Value="$powerName [Live]">
+                            <Setter Property="ContentTemplate" Value="{StaticResource SerpUIGodPower${powerName}Live}" />
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+"@)
     }
 }
 
