@@ -346,6 +346,18 @@ switch. Private multiplayer and the mod portal remain unverified.
 
 #### Map coverage and mode selection
 
+XSBridge V1 currently targets random maps. Consumers reuse the same
+two shared files and add their own marker tech and trigger file. Players
+enable the consumer mods in the Mod Manager. No separate bridge
+installation, combined registry or per-consumer build is required.
+See [packaging a consumer](../XSBridge/README.md#package-a-consumer).
+
+| Launch path | Script loading |
+| --- | --- |
+| Random maps that reach the shared hook | Automatically includes active V1 consumer scripts during generation. |
+| Arena of the Gods solo story | Watering Hole ran the Arena trigger entry and found the consumer marker. The V1 consumer script did not load. The Arena entry can explicitly include a known script. |
+| Authored scenarios and campaigns | The author can include a script in the mission's trigger setup. No common automatic discovery route was verified. |
+
 The plug-and-play hook runs when a map generates triggers through the
 shared random-map core. A custom random map with its own entry point
 can include `lib2/xsbridge_auto.xs` and call

@@ -10,6 +10,10 @@ that include this core directly or indirectly use the bridge automatically.
 Custom maps can call the registry themselves. Scenario and campaign startup
 use their own entry points.
 
+The current integration targets random maps. See the
+[coverage and test results](../Documentation/XS_and_Scenarios.md#map-coverage-and-mode-selection)
+for the Arena story, scenario and campaign load paths.
+
 ## Plug-and-play packages
 
 Install the ready-made consumer packages and enable them in Retold. The
@@ -17,19 +21,23 @@ shared hook is already included. Activating and disabling consumers takes
 effect the next time a compatible map is generated. Players use the Mod
 Manager for this workflow.
 
-The ready-made **XSBridge Auto Example** is a consumer package. Enable it,
-start Ghost Lake and look for **XSBridge Auto Example is running.** after
-three game seconds. Enable the plug-and-play **SerpUI Live** package in
-the same profile to use both. When migrating from the registry-based
+To try **XSBridge Auto Example** from this repository, copy
+[`PlugAndPlay/Example`](PlugAndPlay/Example) to a fresh local package and
+copy the two shared files into it. Enable the package, start Ghost Lake
+and look for **XSBridge Auto Example is running.** after three game
+seconds. Enable the plug-and-play **SerpUI Live** package in the same
+profile to use both. When migrating from the registry-based
 setup, disable the old bridge package and replace the old consumer
 folders with clean copies of the plug-and-play packages.
 
 ### Package a consumer
 
-Copy the `game/` folder from the ready-made **XSBridge Shared Files** kit
-into your release package. Keep its two files byte-identical across
-consumers. Add a trigger script and a marker tech with the same module
-ID. The [example source](PlugAndPlay/Example) shows both:
+1. Copy the two files from the **XSBridge Shared Files** kit into your mod
+   at the paths below. Keep both files byte-identical across consumers.
+2. Choose a unique module ID. Add an unobtainable, effect-free tech
+   named `XSBridgeModuleV1_<id>` to your mod's `techtree_mods.xml`.
+3. Put your trigger script in `game/data/trigger/xsbridge_v1/<id>.xs`.
+   The [example source](PlugAndPlay/Example) shows the tech and trigger.
 
 ```text
 game/random_maps/lib2/rm_core.xs                         shared
@@ -48,15 +56,32 @@ Use a unique prefix for your XS globals, rules and functions.
 
 The hook reads tech names from the merged game data, sorts the module IDs
 and includes their trigger files. Retold loads one copy of each shared
-file according to mod priority. All consumers' marker techs are merged
-additively. A marker changes Retold's gameplay data checksum even when
-its effects are empty. Packs that modify the same stock map core with
-different code require coordination.
+file according to mod priority, so identical copies have the same behavior
+regardless of which copy wins. All enabled consumers' marker techs are
+merged additively. The bridge discovers them each time the map is
+generated. Players enable the consumer packages in the Mod Manager.
+Each package carries its own copy of the hook.
 
-The two shared files are reusable by new consumers for this build.
-`New-XSBridgeCore.ps1` is the release-maintenance tool for the shared
-files and verifies the stock Steam core. The published package format
-and multiplayer behavior still need separate tests.
+Coexistence requires unique module IDs and unique XS symbols. Packs that
+replace the same map core with different code require coordination.
+A marker changes Retold's gameplay data checksum even when its effects
+are empty. Private multiplayer and Mod Manager publication remain
+unverified.
+
+### Prepare the shared files for release
+
+The repository tracks the loader and the vanilla-core generator. To
+make the copy-ready kit, a maintainer runs this command once from the
+repository root using the verified Steam build and a fresh output folder.
+Share the resulting kit with consumer authors. Neither consumer authors
+who receive the kit nor players need to run the generator.
+
+```powershell
+./XSBridge/New-XSBridgeCore.ps1 -InstallRoot '<Retold installation>' -OutputRoot '<new kit folder>'
+```
+
+The generator verifies the Steam build and the stock `rm_core.xs` hash.
+An update that changes the stock core can require a refreshed kit.
 
 ### Choose where a module runs
 
