@@ -51,7 +51,4 @@ folder. Edit the mod copy in a text editor.
    xsBridgeAutoRegisterV1();
    ```
 
-Keep `xsbridge_auto.xs` next to the patched file. It is XSBridge code and
-only needs changes if a patch breaks the XS interfaces it uses. Test
-XSBridge and the [example mod](Example) on Ghost Lake. The release ZIP
-contains the XSBridge folder with `info.txt` and `game/`.
+`xsbridge_auto.xs` is XSBridge code and only needs changes if a patch breaks the XS interfaces it uses.  
