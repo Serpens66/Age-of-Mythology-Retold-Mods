@@ -286,6 +286,37 @@ through the tested timer properties. Selecting by `Name` returned no timer.
 This establishes a text channel separate from the stock tooltip. The probe
 did not establish a stable slot-to-counter binding in a mixed timer list.
 
+**Stock title collisions, static check on 19.17020.** Grouping the localized
+display names of the god powers referenced by `powers.xml` found 24 duplicate
+groups in English and 24 in German, counting only records with a translated
+display name. Each duplicate group included powers that also shared the same
+icon. `Bolt` and `AOTGBolt` share the title ID, rollover ID, and icon. The AoTG
+variant targets villagers and has no recast cost configured in its record.
+`Restoration` and `RepairPillarSPC` share those same presentation fields for
+Restoration. Their configured radius and active time are 25 m and 6 s versus
+5 m and 20 s respectively. The fallback footer labels its figures as standard
+power values when the visible identity is shared.
+
+**Slot identity via HUD counters, game tested on 19.17020.** An isolated
+Watering Hole skirmish (seed `29259`) used XSBridge, a temporary SerpUI
+variant, a separate XSBridge consumer that created unrelated counters,
+Fast Mythic Age, and Choose Any GodPower. XS published an exact text key
+containing a SerpUI namespace, the slot and the runtime ID. A keyed
+XAML list displayed distinct templates for `Bolt` (132) and `AOTGBolt`
+(206) while a foreign timer was visible. The test left transport counters
+visible to the engine and hid only their matching rows in the normal timer
+layout. Using `trCounterSetVisibility(false)` cleared the bindable display
+text in a separate trial.
+
+`TimerPanel.Timers.Count` stayed at three entries after the test granted
+`Restoration` (135) and `RepairPillarSPC` (285) in the two remaining slots.
+Neither new counter was available in XAML, and `trCounterSetManualString()`
+returned false for both names after attempted creation. The original two
+transport counters and the first foreign timer remained in the list. This
+confirms ID-based selection where a counter is available and rules out one
+counter per slot as a reliable replacement in this tested HUD. The test
+packages were removed and the production mods were not modified.
+
 ## Sound
 
 Trace a ProtoUnit's `soundsetfile` to its action-to-soundset mapping. The
