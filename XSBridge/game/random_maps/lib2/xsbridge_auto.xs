@@ -1,10 +1,10 @@
-#if (defined(XSBRIDGE_AUTO_V1_INCLUDE) == false)
-#define XSBRIDGE_AUTO_V1_INCLUDE
+#if (defined(XSBRIDGE_AUTO_INCLUDE) == false)
+#define XSBRIDGE_AUTO_INCLUDE
 
-const string cXsBridgeAutoPrefix = "XSBridgeModuleV1_";
+const string cXsBridgeAutoPrefix = "XSBridgeModule_";
 const string cXsBridgeAutoLetters = "abcdefghijklmnopqrstuvwxyz";
 const string cXsBridgeAutoAlphabet = "0123456789_abcdefghijklmnopqrstuvwxyz";
-bool xsBridgeAutoRegisteredV1 = false;
+bool xsBridgeAutoRegistered = false;
 
 bool xsBridgeAutoValidID(string id = "")
 {
@@ -47,13 +47,13 @@ bool xsBridgeAutoBefore(string left = "", string right = "")
    return(leftLength < rightLength);
 }
 
-void xsBridgeAutoRegisterV1()
+void xsBridgeAutoRegister()
 {
-   if (xsBridgeAutoRegisteredV1)
+   if (xsBridgeAutoRegistered)
    {
       return;
    }
-   xsBridgeAutoRegisteredV1 = true;
+   xsBridgeAutoRegistered = true;
 
    string[] ids = new string(0, "");
    int prefixLength = xsStringLength(cXsBridgeAutoPrefix);
@@ -101,7 +101,7 @@ void xsBridgeAutoRegisterV1()
       string id = ids[i];
       if (id != previous)
       {
-         rmTriggerAddScriptLine("include \"xsbridge_v1/" + id + ".xs\";");
+         rmTriggerAddScriptLine("include \"xsbridge/" + id + ".xs\";");
       }
       previous = id;
    }
@@ -112,7 +112,7 @@ void xsBridgeAutoRegisterV1()
    }
 
    // This rule only runs after the trigger script and its includes compile.
-   rmTriggerAddScriptLine("rule xsBridgeV1Acknowledge");
+   rmTriggerAddScriptLine("rule xsBridgeAcknowledge");
    rmTriggerAddScriptLine("active");
    rmTriggerAddScriptLine("highFrequency");
    rmTriggerAddScriptLine("{");

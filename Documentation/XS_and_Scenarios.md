@@ -304,7 +304,7 @@ externally generated registry. During map generation, the shared hook
 scans the merged tech names with `cNumberTechs` and `kbTechGetName()`,
 sorts the recognized module IDs and emits include lines through
 `rmTriggerAddScriptLine()`. Trigger files resolve under
-`game/data/trigger/xsbridge_v1/`. The namespace and path are independent of
+`game/data/trigger/xsbridge/`. The namespace and path are independent of
 the containing mod's folder name.
 
 The standalone package owns the two map files. In a Ghost Lake test on
@@ -333,7 +333,7 @@ effects. Private multiplayer and the mod portal remain unverified.
 
 #### Map coverage and mode selection
 
-XSBridge V1 currently targets random maps. XSBridge ships the map files.
+XSBridge currently targets random maps. XSBridge ships the map files.
 Consumers supply their own marker tech and trigger file. Players enable
 XSBridge and the consumer mods in the Mod Manager. The bridge discovers
 the active registrations when the map generates. See the
@@ -348,7 +348,7 @@ the active registrations when the map generates. See the
 The plug-and-play hook runs when a map generates triggers through the
 shared random-map core. A custom random map with its own entry point
 can include `lib2/xsbridge_auto.xs` and call
-`xsBridgeAutoRegisterV1()` after generation, before finalizing its
+`xsBridgeAutoRegister()` after generation, before finalizing its
 triggers. A different mod that replaces the same map core needs to
 preserve the hook for this route to work.
 
@@ -492,12 +492,12 @@ the trigger constants reported `cGameTypeCurrent = 0` (Scenario).
 
 In the modded run, one package supplied a marked `rm_core.xs` and
 `aotg_main.xs`. A separate consumer supplied its marker tech and its
-XSBridge V1 trigger. The HUD showed the Arena startup marker and the
+XSBridge trigger. The HUD showed the Arena startup marker and the
 marker indicating that the Arena trigger read the consumer's tech via
 `kbTechGetName()`. The generated trigger file had no include from
 the RM probe or the dynamic loader, and neither of those rules
 displayed its marker. Arena could see the consumer registration,
-but the consumer's XS file was never added by XSBridge V1. This
+but the consumer's XS file was never added by XSBridge. This
 observation comes from the live HUD and the generated trigger file.
 
 A literal include in the Arena entry can load a known trigger file.

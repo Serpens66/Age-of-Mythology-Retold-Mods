@@ -1,5 +1,5 @@
 <techtreemods>
-  <tech name="XSBridgeModuleV1_xsbridge_example">
+  <tech name="XSBridgeModule_xsbridge_example">
     <status>UNOBTAINABLE</status>
     <flag>HideFromDialogs</flag>
     <flag>HideAllNotifications</flag>
@@ -30,7 +30,7 @@
     <flag>NeverAutoResearch</flag>
     <flag>Volatile</flag>
     <prereqs>
-      <techstatus status="unobtainable">XSBridgeModuleV1_xsbridge_example</techstatus>
+      <techstatus status="unobtainable">XSBridgeModule_xsbridge_example</techstatus>
       <techstatus status="unobtainable">XSBridgeExampleWarnShown</techstatus>
     </prereqs>
     <effects>

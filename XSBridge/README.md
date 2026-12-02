@@ -9,20 +9,23 @@ XSBridge contains the vanilla code from `rm_core.xs` and therefore this file nee
 
 ## Install
 
-Download `XSBridge-1.0.0.zip` from the [GitHub release](https://github.com/Serpens66/Age-of-Mythology-Retold-Mods/releases/tag/xsbridge-v1.0.0) or subscribe it ingame in Mod Browser.  
+Download `XSBridge-2.0.0.zip` from the [GitHub release](https://github.com/Serpens66/Age-of-Mythology-Retold-Mods/releases/tag/xsbridge-v2.0.0) or subscribe in the in-game Mod Browser if it offers the same version.
 Extract the `XSBridge` folder into your local mod folder (eg. `C:\Users\USER\Games\Age of Mythology Retold\76561198102311542\mods\local`) and enable it ingame.  
 If another active mod also replaces `rm_core.xs`, the higher-priority copy wins.
+
+When upgrading from 1.0.0, update your consumer mods and any custom maps
+that call XSBridge directly to use the names below.
 
 ## Add XSBridge to your mod
 
 1. Add this entry inside your mods `game/data/gameplay/techtree_mods.xml`'s
    `techtreemods` root. Replace `author_mymod` with your own unique ID.
    Use lowercase letters, digits and underscores, starting with a letter.
-2. Put your script at `game/data/trigger/xsbridge_v1/author_mymod.xs`.
+2. Put your script at `game/data/trigger/xsbridge/author_mymod.xs`.
 3. List XSBridge as a required mod in your mod description.
 
 ```xml
-<tech name="XSBridgeModuleV1_author_mymod">
+<tech name="XSBridgeModule_author_mymod">
   <status>UNOBTAINABLE</status>
   <flag>HideFromDialogs</flag>
   <flag>HideAllNotifications</flag>
@@ -30,7 +33,7 @@ If another active mod also replaces `rm_core.xs`, the higher-priority copy wins.
 </tech>
 ```
 
-For a minimal test, create `game/data/trigger/xsbridge_v1/author_mymod.xs`
+For a minimal test, create `game/data/trigger/xsbridge/author_mymod.xs`
 inside your mod folder and paste this rule. The filename matches the
 `author_mymod` part of the registration above.
 
@@ -69,7 +72,7 @@ folder. Edit the mod copy in a text editor.
    and before `postGenerate();`.
 
    ```xs
-   xsBridgeAutoRegisterV1();
+   xsBridgeAutoRegister();
    ```
 
 `xsbridge_auto.xs` is XSBridge code and only needs changes if a patch breaks the XS interfaces it uses.  

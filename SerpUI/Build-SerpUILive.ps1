@@ -170,7 +170,7 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'game') -Destination $stage -Rec
 & (Join-Path $PSScriptRoot 'Update-GodPowerTooltips.ps1') -SnapshotPath $snapshot -Build '19.17020 / 23996698' -OutputRoot $stage -Live -LiveCoveredRows $liveCoveredRows
 
 $moduleID = 'serpui_live'
-$triggerPath = Join-Path $stage "game/data/trigger/xsbridge_v1/$moduleID.xs"
+$triggerPath = Join-Path $stage "game/data/trigger/xsbridge/$moduleID.xs"
 if (Test-Path -LiteralPath $triggerPath) {
     throw "The generated trigger path already exists: $triggerPath"
 }
@@ -178,7 +178,7 @@ $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($triggerPath
 [IO.File]::WriteAllText($triggerPath, (($runtime -join [char]10) + [char]10), $encoding)
 
 $techPath = Join-Path $stage 'game/data/gameplay/techtree_mods.xml'
-$techName = "XSBridgeModuleV1_$moduleID"
+$techName = "XSBridgeModule_$moduleID"
 $registration = [xml]"<techtreemods><tech name='$techName'><status>UNOBTAINABLE</status><effects/></tech></techtreemods>"
 if (Test-Path -LiteralPath $techPath) {
     $techtree = [xml]::new()
