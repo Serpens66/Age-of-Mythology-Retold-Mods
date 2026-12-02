@@ -169,55 +169,44 @@ $null = New-Item -ItemType Directory -Path $stage
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'game') -Destination $stage -Recurse
 & (Join-Path $PSScriptRoot 'Update-GodPowerTooltips.ps1') -SnapshotPath $snapshot -Build '19.17020 / 23996698' -OutputRoot $stage -Live -LiveCoveredRows $liveCoveredRows
 
-if ($PlugAndPlay) {
-    $moduleID = 'serpui_live'
-    $triggerPath = Join-Path $stage "game/data/trigger/xsbridge_v1/$moduleID.xs"
-    if (Test-Path -LiteralPath $triggerPath) {
-        throw "The generated trigger path already exists: $triggerPath"
-    }
-    $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($triggerPath))
-    [IO.File]::WriteAllText($triggerPath, (($runtime -join [char]10) + [char]10), $encoding)
+$moduleID = 'serpui_live'
+$triggerPath = Join-Path $stage "game/data/trigger/xsbridge_v1/$moduleID.xs"
+if (Test-Path -LiteralPath $triggerPath) {
+    throw "The generated trigger path already exists: $triggerPath"
+}
+$null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($triggerPath))
+[IO.File]::WriteAllText($triggerPath, (($runtime -join [char]10) + [char]10), $encoding)
 
-    $techPath = Join-Path $stage 'game/data/gameplay/techtree_mods.xml'
-    $techName = "XSBridgeModuleV1_$moduleID"
-    $registration = [xml]"<techtreemods><tech name='$techName'><status>UNOBTAINABLE</status><effects/></tech></techtreemods>"
-    if (Test-Path -LiteralPath $techPath) {
-        $techtree = [xml]::new()
-        $techtree.PreserveWhitespace = $true
-        $techtree.Load($techPath)
-        if ($techtree.DocumentElement.Name -cne 'techtreemods') {
-            throw "Unexpected additive technology root: $techPath"
-        }
-        foreach ($tech in $techtree.SelectNodes('/techtreemods/tech')) {
-            if ($tech.GetAttribute('name') -eq $techName) {
-                throw "Technology registration already exists: $techName"
-            }
-        }
-        $record = $techtree.ImportNode($registration.SelectSingleNode('/techtreemods/tech'), $true)
-        $null = $techtree.DocumentElement.AppendChild($record)
-        $techtree.Save($techPath)
-    } else {
-        $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($techPath))
-        [IO.File]::WriteAllText($techPath, ($registration.OuterXml + [char]10), $encoding)
+$techPath = Join-Path $stage 'game/data/gameplay/techtree_mods.xml'
+$techName = "XSBridgeModuleV1_$moduleID"
+$registration = [xml]"<techtreemods><tech name='$techName'><status>UNOBTAINABLE</status><effects/></tech></techtreemods>"
+if (Test-Path -LiteralPath $techPath) {
+    $techtree = [xml]::new()
+    $techtree.PreserveWhitespace = $true
+    $techtree.Load($techPath)
+    if ($techtree.DocumentElement.Name -cne 'techtreemods') {
+        throw "Unexpected additive technology root: $techPath"
     }
-
-    & (Join-Path $PSScriptRoot '../XSBridge/New-XSBridgeCore.ps1') -InstallRoot $install.FullName -OutputRoot $stage
+    foreach ($tech in $techtree.SelectNodes('/techtreemods/tech')) {
+        if ($tech.GetAttribute('name') -eq $techName) {
+            throw "Technology registration already exists: $techName"
+        }
+    }
+    $record = $techtree.ImportNode($registration.SelectSingleNode('/techtreemods/tech'), $true)
+    $null = $techtree.DocumentElement.AppendChild($record)
+    $techtree.Save($techPath)
 } else {
-    $registration = foreach ($line in $runtime) {
-        '   rmTriggerAddScriptLine(' + (Quote-Xs $line) + ');'
-    }
-    $module = @('// rm-xs-module: 1 serpui_live serpUILiveRegister', 'void serpUILiveRegister()', '{') +
-        $registration + @('}', '')
-    $moduleDestination = Join-Path $stage 'game/random_maps/lib2/rm_xs_modules/serpui_live/entry.xs'
-    $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($moduleDestination))
-    [IO.File]::WriteAllText($moduleDestination, ($module -join [char]10), $encoding)
+    $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($techPath))
+    [IO.File]::WriteAllText($techPath, ($registration.OuterXml + [char]10), $encoding)
 }
 
+& (Join-Path $PSScriptRoot '../XSBridge/New-XSBridgeCore.ps1') -InstallRoot $install.FullName -OutputRoot $stage
+
 $name = 'SerpUI Live'
-$notes = 'Adds player-specific live god power tooltips on compatible random maps. Enable XSBridge and regenerate its registry with this module enabled. Use SerpUI Live in place of the standard SerpUI edition.'
+$notes = 'Adds player-specific live god power tooltips on compatible random maps. Use SerpUI Live in place of the standard SerpUI edition.'
 if ($Acceptance) {
     $name = 'SerpUI Live Test'
-    $notes = 'Acceptance build for Ghost Lake. Requires XSBridge with this module registered. The test changes Restoration data and can apply a player 1 damage and cost override.'
+    $notes = 'Acceptance build for Ghost Lake with automatic module discovery. The test changes Restoration data and can apply a player 1 damage and cost override.'
     $fixture = Join-Path $stage 'probe-source'
     $probeBuilder = Join-Path $PSScriptRoot '../WIP test/SerpUI Live Probe/Build-ProbePayload.ps1'
     & $probeBuilder -SnapshotPath $snapshot -StagePath $fixture
@@ -230,12 +219,6 @@ if ($Acceptance) {
         throw 'Unexpected probe staging directory.'
     }
     Remove-Item -LiteralPath $resolvedFixture -Recurse
-}
-if ($PlugAndPlay) {
-    $notes = 'Adds player-specific live god power tooltips on compatible random maps. The bundled XSBridge runtime discovers modules at map generation. Use SerpUI Live in place of the standard SerpUI edition.'
-    if ($Acceptance) {
-        $notes = 'Acceptance build for Ghost Lake with automatic module discovery. The test changes Restoration data and can apply a player 1 damage and cost override.'
-    }
 }
 [IO.File]::WriteAllLines((Join-Path $stage 'info.txt'), @($name, '', $notes), $encoding)
 Copy-Item -LiteralPath $stage -Destination $output -Recurse

@@ -113,19 +113,19 @@ the test did not isolate its cause.
 
 ### SerpUI Live on standard random maps
 
-The [SerpUI Live builder](../SerpUI/Build-SerpUILive.ps1) creates a UI package
-with an XSBridge module. The separate
-[XSBridge](<../XSBridge/README.md>) supplies the
-library override for Retold 19.17020 / Steam 23996698. It calls registered
+The [SerpUI Live builder](../SerpUI/Build-SerpUILive.ps1) creates a self-contained
+UI package with its module and the two shared
+[XSBridge files](../XSBridge/README.md). The hook for Retold 19.17020 /
+Steam 23996698 calls registered
 modules between `generate()` and `postGenerate()`. Registration uses
 `rmTriggerAddScriptLine()` so stock scripts can keep their generated trigger
 lines. Ghost Lake and 39 other installed map scripts
 include the library directly. `land_unknown.xs` includes it indirectly.
-Coverage of the remaining map scripts has not been established.
+See [map coverage](#map-coverage-and-mode-selection) for additional probes.
 
 From the repository root, build a regular or acceptance package into a new
-directory. Both builds use the same live script and UI templates. Generate
-the bridge package with the SerpUI Live module before enabling the pair.
+directory. Both builds use the same live script and UI templates. Enable
+the resulting SerpUI Live package.
 
 ```powershell
 pwsh -NoProfile -File ./SerpUI/Build-SerpUILive.ps1 -InstallRoot 'E:/ProgrammeE/Steam/steamapps/common/Age of Mythology Retold' -SnapshotPath ../../game_current -OutputRoot '<new package directory>'
@@ -174,11 +174,12 @@ duration sampling, invalid data and slot replacement.
 For new runs, follow the
 [in-place mod test procedure](../AutomatisierungTest.md#prepare-a-test-without-moving-installed-mods)
 and use [Invoke-AomInGameTest.ps1](../Tools/Invoke-AomInGameTest.ps1)
-with the registered paths of the acceptance packages. The legacy
-[SerpUI acceptance runner](../Tools/Invoke-SerpUILiveAcceptance.ps1) wrote
-entries before launch for XSBridge, SerpUI Live Test, and XS Bridge Example.
-It also swaps the entire `mods` directory, which temporarily breaks the
-workspace junctions. Keep it as a reference for the recorded test.
+with the registered paths of the acceptance packages. Build SerpUI Live
+Test with `-Acceptance -Automation` and prepare a second consumer from
+the [example source and shared kit](../XSBridge/README.md#add-xsbridge-to-your-mod).
+Use `-CaptureQuickSave` and run the save verifier with
+`-AutoExample Present`. In a second run with only SerpUI Live Test
+enabled, use `-AutoExample Absent`. Keep both installed packages in place.
 
 The test uses the standard `ghost_lake.xs` map and seed 12345. The
 `-Acceptance -Automation` package grants the test powers and invokes
@@ -293,35 +294,12 @@ and the bridge under its former name. The native Bolt rollover in the
 quicksave showed 10,000 damage and 55 base recast favor. The gameplay data
 CRC was `0x8BE2B874` and the save contained no acceptance or example rules.
 
-1. A separate bridge package owns the map-library override. Keep the stock
-   call order and register modules once between `generate()` and
-   `postGenerate()`. The bridge references a generated registry and has no
-   module names or gameplay behavior of its own.
-2. Each participating mod ships an RM adapter at its own namespaced path
-   and declares an API version, unique module ID, relative entry path and
-   registration function. The adapter emits the mod's trigger XS. Use
-   unique symbols in both XS runtimes. [XStoRM adapter example](https://github.com/CryShana/XStoRM)
-3. Before launch, the [bridge builder](<../XSBridge/Build-XSBridge.ps1>)
-   reads the selected profile's enabled mods and generates the registry and
-   bridge package. It checks
-   that the entry files exist and that IDs, paths and exported registration
-   names are unique. One explicit order and an ordinal ID tie-break yield
-   reproducible output. An empty registry is a no-op. The packager must
-   regenerate after activation, priority, module, or game-build changes.
-   The manifest is the first-line comment in the module's `entry.xs`.
-   Publication through the mod portal still needs a test.
-4. For a legacy mod that already owns the same core file, compose the
-   bridge hook into that mod's selected core only when a validated anchor
-   exists. Otherwise request an adapter from its author or use the base
-   tooltip edition. File precedence alone cannot combine two cores.
+The historical approach used a separate core override with a generated
+registry and one RM adapter per consumer. File priority selected a single
+registry, so separately generated registries could hide one another.
+See the [historical load-order results](#duplicate-bridge-copies).
 
-This design shares the trigger loading path. Independent edits to another
-shared resource, duplicate trigger symbols, and runtime writes to the same
-player's God Power definition still require coordination. Module order and
-effective files should match across multiplayer clients. Test private
-multiplayer separately from single-player compilation and save/load.
-
-The [plug-and-play workflow](../XSBridge/README.md#plug-and-play-packages)
+The [current copy-in kit](../XSBridge/README.md#add-xsbridge-to-your-mod)
 discovers modules through additive technology records instead of an
 externally generated registry. During map generation, the shared hook
 scans the merged tech names with `cNumberTechs` and `kbTechGetName()`,
@@ -341,8 +319,7 @@ Restoration time and SerpUI subsequently updated Bolt damage from 4,321 to
 SerpUI and contained neither the example rule nor its runtime marker. The
 shared hook files were byte-identical across the two packages. The
 additive marker changes the gameplay checksum even though it has no
-effects. Both matches used the legacy acceptance runner's `-PlugAndPlay`
-switch. Private multiplayer and the mod portal remain unverified.
+effects. Private multiplayer and the mod portal remain unverified.
 
 #### Map coverage and mode selection
 
@@ -475,12 +452,12 @@ quicksave.
 With split registries, the quicksave contained only the winning registry's
 rule. Retold selected the higher-priority file before compiling the
 trigger script. Separate registrations were never combined in that match.
-The [load-order harness](../Tools/Test-XSBridgeLoadOrder.ps1) reproduces
-the cases. The shipped consumer example and setup are in the
-[XSBridge README](../XSBridge/README.md#try-the-example).
+These runs describe the retired registry workflow. The current kit
+discovers consumers from the merged game data. Each consumer includes
+the same two shared files. The Mod Manager only needs to enable the
+consumer mods. [XSBridge guide](../XSBridge/README.md)
 
 The official Mod Manager guide documents explicit installation and
-activation. The tested local registry exposed no dependency field. The
-consumer-only match also showed that API 1 declarations do not install
-or activate XSBridge. Use a single generated package with all active
-consumers listed in the same registry. [Official Retold mod installation guide](https://support.ageofempires.com/hc/en-us/articles/29922012212244-Scenario-Mods-Download-and-Installation-Instructions-Myth-Retold) · [Official mod priority guide](https://support.ageofempires.com/hc/en-us/articles/29922620916756-What-does-the-mod-Priority-represent-Myth-Retold)
+activation. The tested registry exposed no automatic dependency field.
+[Official installation guide](https://support.ageofempires.com/hc/en-us/articles/29922012212244-Scenario-Mods-Download-and-Installation-Instructions-Myth-Retold) ·
+[Official mod priority guide](https://support.ageofempires.com/hc/en-us/articles/29922620916756-What-does-the-mod-Priority-represent-Myth-Retold)
