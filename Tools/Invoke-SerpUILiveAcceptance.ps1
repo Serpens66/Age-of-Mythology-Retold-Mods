@@ -33,7 +33,7 @@ if ($mods.FullName -ne (Join-Path $profile 'mods') -or
 
 $registry = Get-Content -LiteralPath $status.FullName -Raw | ConvertFrom-Json -AsHashtable -Depth 100
 $registry.Actions = @()
-$bridgeTitle = 'Random Map XS Bridge'
+$bridgeTitle = 'XSBridge'
 $moduleTitles = @('SerpUI Live Test', 'XS Bridge Example')
 $titles = @($bridgeTitle) + $moduleTitles
 $entries = @(for ($i = 0; $i -lt $titles.Count; $i++) {
@@ -60,7 +60,7 @@ $buildOptions = @{
 }
 if ($CatalogCoverage) { $buildOptions.CatalogCoverage = $true }
 & (Join-Path $PSScriptRoot '../SerpUI/Build-SerpUILive.ps1') @buildOptions
-$bridgeSource = Join-Path $PSScriptRoot '../Random Map XS Bridge'
+$bridgeSource = Join-Path $PSScriptRoot '../XSBridge'
 Copy-Item -LiteralPath (Join-Path $bridgeSource 'Example') -Destination (Join-Path $stage 'local/XS Bridge Example') -Recurse
 $stagedStatus = Join-Path $stage $status.Name
 $bridgeOutput = Join-Path $stage "local/$bridgeTitle"

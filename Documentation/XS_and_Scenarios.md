@@ -114,8 +114,8 @@ the test did not isolate its cause.
 ### SerpUI Live on standard random maps
 
 The [SerpUI Live builder](../SerpUI/Build-SerpUILive.ps1) creates a UI package
-with a Random Map XS Bridge module. The separate
-[Random Map XS Bridge](<../Random Map XS Bridge/README.md>) supplies the
+with an XSBridge module. The separate
+[XSBridge](<../XSBridge/README.md>) supplies the
 library override for Retold 19.17020 / Steam 23996698. It calls registered
 modules between `generate()` and `postGenerate()`. Registration uses
 `rmTriggerAddScriptLine()` so stock scripts can keep their generated trigger
@@ -216,7 +216,7 @@ tooltip. Private multiplayer has no game test for this catalog.
 
 #### Manual acceptance sessions
 
-1. Enable **Random Map XS Bridge** built for **SerpUI Live Test** and enable
+1. Enable **XSBridge** built for **SerpUI Live Test** and enable
    **SerpUI Live Test**. Start a standard single-player
    **Ghost Lake** skirmish as Zeus. Check Bolt and choose Athena for
    Restoration. Verify the map and registration in `MythLog.txt` and
@@ -239,7 +239,7 @@ tooltip. Private multiplayer has no game test for this catalog.
 ### Sharing a random-map trigger entry point between mods
 
 The original SerpUI Live builder replaced `game/random_maps/lib2/rm_core.xs`.
-Random Map XS Bridge now owns that override. A second full override of
+XSBridge now owns that override. A second full override of
 the resource competes with it in the mod
 priority order. An independently named map, script library, or additive
 gameplay change does not cause this particular path collision. A custom map
@@ -289,8 +289,8 @@ also covered local and subscribed entries, disabled-module removal,
 deterministic regeneration, and preservation of a compatible legacy core
 edit.
 
-The generated production pair ran on Oasis, seed 12345, with only Random
-Map XS Bridge and SerpUI Live enabled. The native Bolt rollover in the
+The generated production pair ran on Oasis, seed 12345, with SerpUI Live
+and the bridge under its former name. The native Bolt rollover in the
 quicksave showed 10,000 damage and 55 base recast favor. The gameplay data
 CRC was `0x8BE2B874` and the save contained no acceptance or example rules.
 
@@ -302,7 +302,7 @@ CRC was `0x8BE2B874` and the save contained no acceptance or example rules.
    and declares an API version, unique module ID, relative entry path and
    registration function. The adapter emits the mod's trigger XS. Use
    unique symbols in both XS runtimes. [XStoRM adapter example](https://github.com/CryShana/XStoRM)
-3. Before launch, the [bridge builder](<../Random Map XS Bridge/Build-XSBridge.ps1>)
+3. Before launch, the [bridge builder](<../XSBridge/Build-XSBridge.ps1>)
    reads the selected profile's enabled mods and generates the registry and
    bridge package. It checks
    that the entry files exist and that IDs, paths and exported registration
@@ -330,3 +330,33 @@ validated way to turn a marker into a trigger include. Keep such a
 mechanism experimental until it can discover and execute two independent
 modules without changing their gameplay data or losing existing map
 triggers.
+
+#### Duplicate bridge copies
+
+On Steam 23996698 / Retold 19.17020, five Ghost Lake single-player matches
+used seed 12345. Both consumer packages stayed enabled throughout. The
+providers carried byte-identical copies of `rm_core.xs`. Their
+`registry.xs` files varied as shown below. The runner verified the enabled
+mod order in `MythLog.txt` and checked each consumer's runtime marker in the
+quicksave.
+
+| Enabled bridge copies | Higher priority | Consumer scripts that ran |
+| --- | --- | --- |
+| Both registries list A and B | A | A and B |
+| Both registries list A and B | B | A and B |
+| Each registry lists its own consumer | A | A only |
+| Each registry lists its own consumer | B | B only |
+| Both disabled | — | None. The match started normally. |
+
+With split registries, the quicksave contained only the winning registry's
+rule. Retold selected the higher-priority file before compiling the
+trigger script. Separate registrations were never combined in that match.
+The [load-order harness](../Tools/Test-XSBridgeLoadOrder.ps1) reproduces
+the cases. The shipped consumer example and setup are in the
+[XSBridge README](../XSBridge/README.md#try-the-example).
+
+The official Mod Manager guide documents explicit installation and
+activation. The tested local registry exposed no dependency field. The
+consumer-only match also showed that API 1 declarations do not install
+or activate XSBridge. Use a single generated package with all active
+consumers listed in the same registry. [Official Retold mod installation guide](https://support.ageofempires.com/hc/en-us/articles/29922012212244-Scenario-Mods-Download-and-Installation-Instructions-Myth-Retold) · [Official mod priority guide](https://support.ageofempires.com/hc/en-us/articles/29922620916756-What-does-the-mod-Priority-represent-Myth-Retold)

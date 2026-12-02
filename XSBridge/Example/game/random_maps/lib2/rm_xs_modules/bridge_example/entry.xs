@@ -1,5 +1,7 @@
 // rm-xs-module: 1 bridge_example xsBridgeExampleRegister
 
+// The bridge calls this function during map generation.
+// The rule it emits starts with the match and runs once after three seconds.
 void xsBridgeExampleRegister()
 {
    rmTriggerAddScriptLine("string xsBridgeExampleResult = \"\";");

@@ -177,10 +177,10 @@ $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($moduleDesti
 [IO.File]::WriteAllText($moduleDestination, ($module -join [char]10), $encoding)
 
 $name = 'SerpUI Live'
-$notes = 'Adds player-specific live god power tooltips on compatible random maps. Enable Random Map XS Bridge and regenerate its registry with this module enabled. Use SerpUI Live in place of the standard SerpUI edition.'
+$notes = 'Adds player-specific live god power tooltips on compatible random maps. Enable XSBridge and regenerate its registry with this module enabled. Use SerpUI Live in place of the standard SerpUI edition.'
 if ($Acceptance) {
     $name = 'SerpUI Live Test'
-    $notes = 'Acceptance build for Ghost Lake. Requires Random Map XS Bridge with this module registered. The test changes Restoration data and can apply a player 1 damage and cost override.'
+    $notes = 'Acceptance build for Ghost Lake. Requires XSBridge with this module registered. The test changes Restoration data and can apply a player 1 damage and cost override.'
     $fixture = Join-Path $stage 'probe-source'
     $probeBuilder = Join-Path $PSScriptRoot '../WIP test/SerpUI Live Probe/Build-ProbePayload.ps1'
     & $probeBuilder -SnapshotPath $snapshot -StagePath $fixture

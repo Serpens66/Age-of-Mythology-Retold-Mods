@@ -1,0 +1,3 @@
+XS Bridge Example
+
+Registers a trigger through XSBridge. It shows a confirmation three game seconds into a supported random map.
