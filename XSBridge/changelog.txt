@@ -1,0 +1,5 @@
+1.0.0 (2026-12-02)
+
+- Initial release for Retold 19.17020 (Steam build 23996698).
+- Loads scripts from active XSBridge consumer mods on supported random maps.
+- Marks each loaded module ready for optional consumer warnings.

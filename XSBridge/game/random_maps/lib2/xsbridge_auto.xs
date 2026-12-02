@@ -4,6 +4,7 @@
 const string cXsBridgeAutoPrefix = "XSBridgeModuleV1_";
 const string cXsBridgeAutoLetters = "abcdefghijklmnopqrstuvwxyz";
 const string cXsBridgeAutoAlphabet = "0123456789_abcdefghijklmnopqrstuvwxyz";
+bool xsBridgeAutoRegisteredV1 = false;
 
 bool xsBridgeAutoValidID(string id = "")
 {
@@ -48,6 +49,12 @@ bool xsBridgeAutoBefore(string left = "", string right = "")
 
 void xsBridgeAutoRegisterV1()
 {
+   if (xsBridgeAutoRegisteredV1)
+   {
+      return;
+   }
+   xsBridgeAutoRegisteredV1 = true;
+
    string[] ids = new string(0, "");
    int prefixLength = xsStringLength(cXsBridgeAutoPrefix);
    for (int techID = 0; techID < cNumberTechs; techID++)
