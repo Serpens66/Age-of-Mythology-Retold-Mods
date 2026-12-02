@@ -171,15 +171,14 @@ duration sampling, invalid data and slot replacement.
 
 #### Automated single-player acceptance
 
-With Retold closed and Steam signed in, run the following from the
-repository root. The test builds the bridge from a staged registry with
-SerpUI Live Test and XS Bridge Example, temporarily isolates the three
-packages in the selected Steam profile, and restores the original mod
-directory.
-
-```powershell
-pwsh -NoProfile -File ./Tools/Invoke-SerpUILiveAcceptance.ps1 -GameDirectory '<Steam game directory>' -SnapshotPath ../../game_current -StatusPath '<Steam profile>/mods/myth-mod-status.json' -RunDirectory '<new run directory>'
-```
+For new runs, follow the
+[in-place mod test procedure](../AutomatisierungTest.md#prepare-a-test-without-moving-installed-mods)
+and use [Invoke-AomInGameTest.ps1](../Tools/Invoke-AomInGameTest.ps1)
+with the registered paths of the acceptance packages. The legacy
+[SerpUI acceptance runner](../Tools/Invoke-SerpUILiveAcceptance.ps1) wrote
+entries before launch for XSBridge, SerpUI Live Test, and XS Bridge Example.
+It also swaps the entire `mods` directory, which temporarily breaks the
+workspace junctions. Keep it as a reference for the recorded test.
 
 The test uses the standard `ghost_lake.xs` map and seed 12345. The
 `-Acceptance -Automation` package grants the test powers and invokes
@@ -190,16 +189,16 @@ and verifies the updated titles and line breaks in the serialized god
 power rollover fields. It also checks the independent example module's
 runtime marker in the same save.
 
-Pass `-CatalogCoverage` to grant each catalog entry in batches of four and
-compare the published entries with the snapshot manifest. This suite
-verifies ownership, publication and native serialized rollover text.
-On Ghost Lake, all 137 displayable powers passed this check. The focused
-run exercises casting and numeric changes for selected powers.
+The catalog coverage run granted each entry in batches of four and
+compared the published entries with the snapshot manifest. On Ghost Lake,
+all 137 displayable powers passed the ownership, publication, and native
+serialized rollover text checks. The focused run exercised casting and
+numeric changes for selected powers.
 
-Pass `-ReloadQuickSave` for the focused run to verify persistence and
-updates after a real reload. On Ghost Lake, F9 and Enter loaded the exact
-archived quicksave. The second capture preserved Restoration's measured
-time and recorded Bolt damage changing from 4,321 to 6,789 after the reload.
+The focused reload run checked persistence and updates after a real reload.
+On Ghost Lake, F9 and Enter loaded the exact archived quicksave. The second
+capture preserved Restoration's measured time and recorded Bolt damage
+changing from 4,321 to 6,789 after the reload.
 
 On Steam 23996698 / Retold 19.17020, Ghost Lake reported player 1's Bolt
 damage changing from 10,000 to 4,321 while player 2 retained 10,000.
@@ -322,14 +321,106 @@ player's God Power definition still require coordination. Module order and
 effective files should match across multiplayer clients. Test private
 multiplayer separately from single-player compilation and save/load.
 
-Automatic in-game discovery remains a separate investigation. A wildcard
-include or a documented additive script registry would remove the external
-generation step if the engine supported it. An additive gameplay record
-used as a marker would still need a deterministic discovery API and a
-validated way to turn a marker into a trigger include. Keep such a
-mechanism experimental until it can discover and execute two independent
-modules without changing their gameplay data or losing existing map
-triggers.
+The [plug-and-play workflow](../XSBridge/README.md#plug-and-play-packages)
+discovers modules through additive technology records instead of an
+externally generated registry. During map generation, the shared hook
+scans the merged tech names with `cNumberTechs` and `kbTechGetName()`,
+sorts the recognized module IDs and emits include lines through
+`rmTriggerAddScriptLine()`. Trigger files resolve under
+`game/data/trigger/xsbridge_v1/`. The namespace and path are independent of
+the containing mod's folder name.
+
+On Steam 23996698 / Retold 19.17020, an initial two-consumer probe on Ghost
+Lake found both modules via separate additive tech records. Their trigger
+files and an additional inline rule all ran in the same match. No external
+registry was present. A follow-up with the real SerpUI Live Test and XSBridge
+Auto Example packages used identical copies of the shared hook. Both ran
+with the example package at higher priority. Reload preserved the measured
+Restoration time and SerpUI subsequently updated Bolt damage from 4,321 to
+6,789. A fresh match with the example installed and disabled still ran
+SerpUI and contained neither the example rule nor its runtime marker. The
+shared hook files were byte-identical across the two packages. The
+additive marker changes the gameplay checksum even though it has no
+effects. Both matches used the legacy acceptance runner's `-PlugAndPlay`
+switch. Private multiplayer and the mod portal remain unverified.
+
+#### Map coverage and mode selection
+
+The plug-and-play hook runs when a map generates triggers through the
+shared random-map core. A custom random map with its own entry point
+can include `lib2/xsbridge_auto.xs` and call
+`xsBridgeAutoRegisterV1()` after generation, before finalizing its
+triggers. A different mod that replaces the same map core needs to
+preserve the hook for this route to work.
+
+On Steam 23996698 / Retold 19.17020, 40 of the 61 installed top-level
+random-map scripts had a readable direct reference to the shared core.
+`land_unknown.xs` reached it via `the_unknown.xs`. The remaining 20
+scripts were opaque in the installed files and required runtime checks.
+The [plug-and-play example](../XSBridge/PlugAndPlay/Example) was the
+only enabled mod in each new single-player probe. The runner verified
+the map name and seed 12345 in `MythLog.txt`, then read the consumer's
+runtime marker and context from the quicksave. The context probe read
+`cGameTypeCurrent`, `cGameModeCurrent`, `cVictoryTypesCurrent` and
+`cMapSizeCurrent` inside the trigger. Land Unknown, Land Nomad, Bamboo
+Grove, Kii and Blood River all ran the consumer. Each reported Random Map,
+Supremacy, victory mask 0 and standard size. This samples the
+generation paths under one lobby ruleset.
+
+The generated `MythRMConstants.txt` and `MythTRConstants.txt` expose
+the ruleset, victory flags and map size. Trigger constants also
+distinguish random maps, scenarios, campaigns, saved games and recorded
+games. A module can check the settings in its startup rule before
+enabling its other rules. The Blood River quicksave contained the
+runtime marker of a Supremacy-only rule, while the Deathmatch-only
+rule stayed inactive. Use the same match settings across clients
+for simulation logic. The victory field is a bit mask, as shown by
+the helpers in the stock `rm_util.xs`. Treat the original match
+category separately from the format used when opening a save or replay.
+
+An engine ruleset value does not identify a named menu mode or a map.
+The random-map constants dump omitted `cFilename` and the trigger
+dump reported `trigtemp`. The Land Nomad probe had the same values
+as Land Unknown for all four fields read. Use explicit map tags
+provided by a cooperating map entry point for exact map or terrain
+categories. No generic source of those tags was verified in this build.
+
+Prebuilt scenarios have their own trigger startup. For example, the
+shipped `dem01.mythscn` references the mission script
+`campaign/mythical_battles/dem01/dem01_achievement_age_of_the_goat.xs`.
+All nine loose Arena of the Gods scenarios contain a map code with a
+random-map script name, including Arena and Highland. A scan of 207
+loose scenario containers found no common external XS path. The scan
+looked for text references in the decompressed bytes, so it cannot
+detect references added by the engine at runtime. The map codes alone
+do not establish that launching from the Arena menu runs the shared
+hook or allows gameplay mods.
+Campaign and scenario authors can explicitly include a cooperating
+module during compilation. The retail trigger reference provides
+no equivalent to the random-map functions that add script lines
+before that compilation. A universal scenario or campaign loader
+would need an engine-provided additive startup hook or adapters
+in the affected missions. Arena of the Gods, Gauntlet, Daily Celestial
+Challenge, private multiplayer and ranked activation remain unverified.
+
+`game/data/trigger/aotg/aotg_main.xs` is a separate candidate for
+trigger code that can run outside the map-generation hook.
+The installed data snapshot's `aotg_effects.xml` names rules such as
+`aotgMeteorHit` using `<xsrule>`, and `aotg_main.xs` declares that
+rule and includes the World Twist scripts. The same include tree
+also defines Skirmish Plus rules such as `skirmishPlusRemnants_d0`.
+This is evidence of an effect-to-rule reference and a shared
+script, with the exact startup conditions still unverified.
+
+On Steam 23996698 / Retold 19.17020, a one-mod probe replaced
+`aotg_main.xs` with the stock snapshot plus one active marker rule.
+It did not replace `rm_core.xs`. A regular Ghost Lake match with
+seed 12345 advanced normally and its quicksave had no runtime
+marker. This test covered a normal skirmish only. A positive marker
+from an actual Arena launch is required before using this entry.
+Even if the entry works, automatic discovery of arbitrary consumer
+scripts would require a way to include the active files before
+trigger compilation. The `<xsrule>` records reference named rules.
 
 #### Duplicate bridge copies
 

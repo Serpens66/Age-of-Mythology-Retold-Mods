@@ -25,8 +25,8 @@
   Spieldatenextrakte und mitgelieferten Handbücher bleiben lokale Referenzen.
 - Neue lokale Mods als echte Paketordner unter
   `%USERPROFILE%\Games\Age of Mythology Retold\<SteamID>\mods\local\<Modname>`
-  anlegen. Im Git-Workspace eine gleichnamige Windows-Junction auf diesen
-  Ordner erstellen (`<Workspace>\<Modname>` → `mods\local\<Modname>`). Retold
+  anlegen. Für Git-verwaltete Mods im Workspace eine gleichnamige Windows-Junction
+  auf diesen Ordner erstellen (`<Workspace>\<Modname>` → `mods\local\<Modname>`). Retold
   soll unter `mods\local` den echten Paketordner vorfinden. Im Spielprofil
   keine Junction zum Workspace anlegen. Retold hat so eingebundene Pakete
   beim Start trotz `Enabled: false` reaktiviert.
@@ -35,10 +35,17 @@
 ## Prüfen und dokumentieren
 
 - Für automatisierte Spieltests und das Setzen aktiver Mods zuerst
-  [AutomatisierungTest.md](AutomatisierungTest.md) lesen. Für isolierte Läufe
-  die wirksame Modliste im frischen `MythLog.txt` prüfen und Profiländerungen
-  nach dem Spielende bytegenau zurücksetzen. Das lokale Steam-Profil während
-  eines Laufs exklusiv verwenden. Für globale Maus- oder Tastatureingaben
+  [AutomatisierungTest.md](AutomatisierungTest.md#prepare-a-test-without-moving-installed-mods)
+  lesen. `mods`, `mods\local` und vorhandene Paketordner bei Tests an ihrem
+  Platz lassen. Für neue Testpakete eigene physische Ordner mit eindeutigen
+  Namen daneben anlegen. Für die Modauswahl nur `myth-mod-status.json` sichern.
+  Bei geschlossenem Retold fehlende Testpaket-Einträge vorab anlegen und
+  die aktive Auswahl vor dem Start setzen. Im frischen `MythLog.txt` die
+  wirksame Liste prüfen, nach Spielende die Statusdatei bytegenau wiederherstellen
+  und nur die eigens für den Lauf angelegten temporären Testpakete entfernen.
+  Das lokale Steam-Profil während eines Laufs exklusiv verwenden und weitere
+  temporäre Profiländerungen nach Spielende bytegenau zurücksetzen.
+  Für globale Maus- oder Tastatureingaben
   vorher die ausdrückliche Freigabe des Nutzers einholen.
 - Nach Datenänderungen XML und Referenzen statisch prüfen. Für einen Spieltest
   zunächst im lokalen Profil isoliert testen, relevante Logs und bei additiven

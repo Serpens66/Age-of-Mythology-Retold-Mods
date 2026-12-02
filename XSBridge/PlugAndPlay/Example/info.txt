@@ -1,0 +1,3 @@
+XSBridge Auto Example
+
+Shows a HUD message after three seconds on compatible random maps. The release package includes the common XSBridge hook.

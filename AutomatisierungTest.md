@@ -9,8 +9,8 @@ Doxygen archive matched the hashes in [Local Snapshot](Documentation/Local_Snaps
 | Check | Result on this build |
 | --- | --- |
 | Change enabled mods before launch | Verified in fresh game logs. `Buildings Hitpoints x2 (compatible)` appeared when enabled and was absent when disabled. |
-| Populate a fresh mod folder for a test series | Retold registered and enabled both staged local packages on the first launch, with no pre-existing `myth-mod-status.json`. |
-| Request an exact active set | Retold can change that set during discovery. A completely empty set was confirmed after temporarily holding the rediscovered SerpUI junction outside `mods/local`. |
+| Select new test packages for their first launch | The SerpUI acceptance test used entries written before launch to run with the intended packages. |
+| Request an exact active set | Retold can change that set during discovery. Verify the actual set in the fresh log. |
 | Start Retold without using the input desktop | The game window appeared on a separate Win32 desktop. The windowed run with audio disabled in the user profile reached the main menu. |
 | Start a single-player match | Ghost Lake opened with seed `12345` through a temporary `user.con` binding and targeted Win32 window messages. See the run procedure below. |
 | Advance the hidden simulation | After the bound resume command, Ghost Lake's `SinglePlayer` log timestamp moved from `2381` to `10080` ms. Retold exited with code 0. |
@@ -56,18 +56,44 @@ $otherBackup = Join-Path (Get-Location) ('mod-status-' + [guid]::NewGuid().ToStr
 ```
 
 `-Only` without `-Enable` requests an empty active set. Add `-WhatIf` to
-preview a write. The tool rejects unknown or ambiguous mod paths, and an
-edit takes a byte-for-byte backup before replacing the file. If you staged
-a new mod, let Retold discover it first, exit, and list the registered paths
-again. Keep exclusive access to the profile during package staging and profile edits.
-Other chats and the user share these files.
+preview a write. The tool edits existing entries only and rejects unknown
+or ambiguous mod paths. An edit takes a byte-for-byte backup of the file
+as it exists when the tool runs.
 
-Make changes with Retold closed. Always check the live process list in the
-interactive Windows session before writing the profile. A sandboxed process
-list on this machine hid the logged-in Steam client and can hide the game.
-Codex may require an escalated shell call for the process check, profile
-write and test run. Preserve the original file for temporary changes. After
-the game exits, copy the backup back and compare the SHA-256 hashes.
+### Prepare a test without moving installed mods
+
+1. Keep exclusive access to the profile through cleanup. Confirm Retold
+   has exited using the live process list in the interactive Windows
+   session before editing the profile. A sandboxed process list can hide
+   the game. Keep `mods`, `mods/local`, and all previously installed packages
+   in place. Put each new test package in its own uniquely named physical
+   directory under `mods/local`. Record the directories created for this run.
+2. Before editing the registry, save a byte-for-byte copy of the original
+   `myth-mod-status.json` outside the scanned mod directories and record its
+   SHA-256 hash. This is the only mod-related file to back up.
+3. Check that the registry covers the installed packages so discovery does
+   not enable an unlisted package. Add a `Mods` entry for each unregistered
+   local test package before launch. The
+   [SerpUI acceptance test](Documentation/XS_and_Scenarios.md#automated-single-player-acceptance)
+   used entries with `Title`, `Author`, `Description`, `Path`
+   (`local\<package>\`), `WorkshopID` (0), `LastUpdate` and `InstallTime`
+   (both strings set to `'0'`), `Priority`, and boolean `Enabled`. Use the
+   package's title and path, assign unused priorities, and preserve the
+   existing entries and `Actions` array. The earlier test verified these
+   entries with a prepared registry. Adding them to the live registry is the
+   procedure for new runs. If an installed package is missing from the
+   registry and cannot be accounted for, resolve that before an exact-set test.
+4. With Retold still closed, pass the exact package paths to
+   `Set-AomModState.ps1 -Only -Enable ...`, or supply them to
+   `Invoke-AomInGameTest.ps1 -Enable ...`, which calls the mod-state tool
+   before launching. Use a separate path for the tool's automatic backup,
+   which may already contain the new entries. After this single launch,
+   compare the full active list in the fresh `MythLog.txt` with the
+   requested set. Treat extra or missing packages as a failed setup.
+5. After Retold exits, restore the original registry byte for byte and
+   verify its SHA-256 hash. Remove only the temporary package directories
+   created for this run. Perform this cleanup in `finally` so it also runs
+   when a test fails.
 
 At startup Retold logs `Mod Status File Path:`, `Enabled Mods:`, each active
 title with priority and CRC, and later the data CRC. Use the fresh log to
@@ -81,12 +107,12 @@ also check the changed record in a fresh merged data dump and in a new
 match. Use [Mod workflow](Documentation/Mod_Workflow.md#verify-a-change) for
 dump settings and coverage.
 
-### Stage a fresh mod folder for a test series
+### Historical package discovery test
 
 On Steam build **23996698**, two physical test packages were staged under the
-Steam profile's new `mods/local` directory. Each contained an `info.txt` and an
-additive `game/data/gameplay/proto_mods.xml`. The new layout started without
-`myth-mod-status.json` or a `subscribed` directory. Retold created the
+Steam profile's temporary replacement `mods/local` directory. Each contained
+an `info.txt` and an additive `game/data/gameplay/proto_mods.xml`. The layout
+started without `myth-mod-status.json` or a `subscribed` directory. Retold created the
 registry on the first launch and enabled both packages. The first
 `MythLog.txt` listed only `Serp Automation Layout Probe A` and
 `Serp Automation Layout Probe B`, at priorities 1 and 2, respectively.
@@ -104,27 +130,6 @@ fresh merged `proto.xml` with the stock House limit of 16 and Storehouse
 maximum HP of 400. A data-only edit to this physical package left it
 disabled. Set the desired activation explicitly for later runs with an
 existing registry.
-
-1. With Retold closed, inventory the original `<SteamID>/mods` directory.
-   Record file hashes and preserve junctions as entries with their targets.
-   Prepare a fresh sibling directory containing only the packages for the
-   series, under `local/<package>/`. Use unique package titles and physical
-   copies for this workflow.
-2. Move the original `mods` directory to a unique sibling on the same volume,
-   then move the fresh directory into its place. Check the exact source
-   paths and ensure each destination is free before moving. Keep the
-   original aside for the duration of the series.
-3. Give the first launch a discovery step. The standard runner below expects
-   an existing registry and sets `Enabled` before launch. The test used a
-   temporary copy of that runner that skipped the registry edit and accepted
-   a missing status file. It reused the same background desktop, temporary
-   graphics and audio settings, and shutdown and replay cleanup. Check the
-   fresh log against the expected titles, record the assigned priorities,
-   and confirm the registered paths and `Enabled` values after exit.
-4. For later runs, use the generated registry with the standard runner.
-   After the series, wait for Retold to exit, move the staged directory out,
-   and move the original back in `finally`. Compare the restored inventory,
-   file hashes and junction targets to the original.
 
 All three runs reached the main menu and completed account login. No
 subscribed packages appeared in the staged layout during this series.
@@ -171,21 +176,15 @@ The package registry needs to include the installed content before an
 post-scan registry let Retold keep `SerpUI Live Test` disabled, but Retold
 still enabled the `mods/local/SerpUI` junction on the next scan.
 
-The tested Vanilla procedure used the discovered registry temporarily and
+An earlier vanilla startup check used the discovered registry temporarily and
 held just that junction in a unique sibling directory under `mods`, outside
 the scanned `local` and `subscribed` folders. The startup runner received no
 `-Enable` argument and reached the menu with `Enabled Mods: None` and data
 CRC `0x8BE2B874`. The process exited with code 0.
 
-For this procedure, save the original profile status and confirm the exact
-local entry and the junction target before moving it. Move the junction
-entry on the same volume with `[IO.Directory]::Move($source, $held)`.
-Keep the target directory in place. Run the exact-set test and, after
-Retold exits, move the junction back in `finally` and restore the original
-status. Verify the destination is free before each move. In the trial, the
-restored junction pointed to the same workspace folder and all 123 file
-hashes matched. The runner itself manages enabled flags and leaves package
-staging to the test setup.
+After the trial, the restored junction pointed to the same workspace
+folder and all 123 file hashes matched. For new runs, follow the
+[in-place procedure](#prepare-a-test-without-moving-installed-mods).
 
 ## Run a background startup or match check
 

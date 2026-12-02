@@ -1,17 +1,102 @@
 # XSBridge
 
 XSBridge lets independent Retold mods add trigger code to the same
-random map. The generated bridge owns the override of
-`game/random_maps/lib2/rm_core.xs`. Module packages add uniquely named files
-under `lib2/rm_xs_modules/`. The bridge calls their registration functions
-once, after the map's `generate()` and before `postGenerate()`.
+random map. The plug-and-play release bundles the same map hook in each
+consumer. The hook discovers active modules and adds their trigger scripts
+after the map's `generate()` and before `postGenerate()`.
 
 The verified stock source is Steam build 23996698 / Retold 19.17020. Maps
 that include this core directly or indirectly use the bridge automatically.
 Custom maps can call the registry themselves. Scenario and campaign startup
 use their own entry points.
 
-## Try the example
+## Plug-and-play packages
+
+Install the ready-made consumer packages and enable them in Retold. The
+shared hook is already included. Activating and disabling consumers takes
+effect the next time a compatible map is generated. Players use the Mod
+Manager for this workflow.
+
+The ready-made **XSBridge Auto Example** is a consumer package. Enable it,
+start Ghost Lake and look for **XSBridge Auto Example is running.** after
+three game seconds. Enable the plug-and-play **SerpUI Live** package in
+the same profile to use both. When migrating from the registry-based
+setup, disable the old bridge package and replace the old consumer
+folders with clean copies of the plug-and-play packages.
+
+### Package a consumer
+
+Copy the `game/` folder from the ready-made **XSBridge Shared Files** kit
+into your release package. Keep its two files byte-identical across
+consumers. Add a trigger script and a marker tech with the same module
+ID. The [example source](PlugAndPlay/Example) shows both:
+
+```text
+game/random_maps/lib2/rm_core.xs                         shared
+game/random_maps/lib2/xsbridge_auto.xs                  shared
+game/data/gameplay/techtree_mods.xml                    your marker
+game/data/trigger/xsbridge_v1/xsbridge_example.xs        your trigger
+```
+
+In the example, `XSBridgeModuleV1_xsbridge_example` is the tech name and
+`xsbridge_example` is the module ID. Choose a unique ID starting with a
+lower-case ASCII letter, with lower-case letters, digits and underscores
+thereafter. Use it as the suffix in the tech name and the filename.
+Keep the tech unobtainable and its effects empty. If your mod already has
+`techtree_mods.xml`, add the `tech` to its existing `techtreemods` root.
+Use a unique prefix for your XS globals, rules and functions.
+
+The hook reads tech names from the merged game data, sorts the module IDs
+and includes their trigger files. Retold loads one copy of each shared
+file according to mod priority. All consumers' marker techs are merged
+additively. A marker changes Retold's gameplay data checksum even when
+its effects are empty. Packs that modify the same stock map core with
+different code require coordination.
+
+The two shared files are reusable by new consumers for this build.
+`New-XSBridgeCore.ps1` is the release-maintenance tool for the shared
+files and verifies the stock Steam core. The published package format
+and multiplayer behavior still need separate tests.
+
+### Choose where a module runs
+
+Put the selection in your own trigger script. Keep the module's actual
+rules inactive until its startup rule has checked the game type.
+For example, a module restricted to random maps can use this startup rule
+and declare `myModRun` as an inactive rule in the same file.
+
+```xs
+rule myModStart
+active
+highFrequency
+{
+   if (cGameTypeCurrent == cGameTypeRandomMap)
+   {
+      xsEnableRule("myModRun");
+   }
+   xsDisableSelf();
+}
+```
+
+Use `cGameTypeScenario` for scenarios or `cGameTypeCampaign` for campaigns
+when the scenario or campaign already includes your module. The shared
+random-map hook does not automatically load it there. Arena of the Gods
+is a menu mode. No dedicated trigger value or startup hook for that mode
+has been verified. A random-map type check alone cannot exclude special
+menu modes that also start a random map. Saved games and recorded games
+have their own type constants. Use the original match type for a filter
+that needs to survive loading an existing game.
+
+The shared files and module marker stay the same. See
+[verified map coverage and context limits](../Documentation/XS_and_Scenarios.md#map-coverage-and-mode-selection).
+
+## Registry-based packages
+
+The rest of this guide applies to the older, generated registry workflow.
+Its separate bridge owns the core override and uses module declarations
+under `lib2/rm_xs_modules/`.
+
+### Try the registry example
 
 The [complete example mod](Example) displays **XS Bridge Example is
 running.** after three game seconds on Ghost Lake. Its only gameplay file
@@ -38,7 +123,7 @@ include them in the same registry. The command above generates a registry
 for the example alone. The setup below shows how to rebuild from the
 enabled mods in your profile.
 
-## Set up SerpUI Live
+### Set up registry-based SerpUI Live
 
 Use PowerShell 7.3 or later from the repository root with Retold closed.
 
@@ -76,7 +161,7 @@ is enabled, disabled, reprioritized, or moved. The bridge builder reads the
 profile's selection and writes its generated package. For packaging or
 testing, `-ModulePath` accepts explicit mod folders in the desired order.
 
-## Publishing and updates
+### Publishing and updates
 
 Module authors can target API 1 independently. The bridge code needs no
 per-module update. Each player generates a local bridge package for their
@@ -95,7 +180,7 @@ The builder checks the Steam build and stock `rm_core.xs` hash. Supporting
 a new Retold build requires checking the hook against its map library
 before updating those checks.
 
-## Bundled copies
+### Bundled copies in the registry workflow
 
 Two bundles can contain the same bridge code. Retold takes the
 `registry.xs` from the highest-priority bundle with that file. If both
@@ -107,7 +192,7 @@ one generated XSBridge package with all enabled consumers. This keeps
 module selection independent of which mod happens to appear higher in
 the list. [Load-order test results](../Documentation/XS_and_Scenarios.md#duplicate-bridge-copies)
 
-## Legacy core overrides
+### Legacy core overrides
 
 If an enabled legacy mod supplies an alternative `rm_core.xs`, check the
 reported path. An explicit `-BaseCorePath` composes the bridge with the
@@ -115,7 +200,7 @@ selected source if its `main()` still has the expected stock call sequence.
 Put the composed bridge above that source mod in Retold. A legacy mod with a
 different entry point can provide a module adapter.
 
-## Ship a module
+### Ship a registry-based module
 
 Start with the example's directory layout. Add a file at
 `game/random_maps/lib2/rm_xs_modules/<module_id>/entry.xs` inside your mod.

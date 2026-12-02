@@ -4,7 +4,8 @@ param(
     [Parameter(Mandatory)] [string] $SavePath,
     [string] $CatalogSnapshot,
     [switch] $Reloaded,
-    [switch] $BridgeExample
+    [switch] $BridgeExample,
+    [ValidateSet('Present', 'Absent')] [string] $AutoExample
 )
 
 $ErrorActionPreference = 'Stop'
@@ -41,6 +42,16 @@ if ($BridgeExample) {
         throw 'The independent XS Bridge Example module did not write its runtime result.'
     }
     Write-Output "XS Bridge Example ran at $($example.Groups['time'].Value) ms."
+}
+if ($AutoExample) {
+    $example = [regex]::Match($payload, '\[XSBRIDGE_AUTO_EXAMPLE_RAN\](?<time>\d+)')
+    if ($AutoExample -eq 'Present' -and (!$example.Success -or [int]$example.Groups['time'].Value -lt 3000)) {
+        throw 'The automatically discovered example did not write its runtime result.'
+    }
+    if ($AutoExample -eq 'Absent' -and ($example.Success -or $payload.Contains('xsBridgeAutoExampleStart'))) {
+        throw 'The disabled example was still registered.'
+    }
+    Write-Output "Automatic example $AutoExample verified."
 }
 if ($CatalogSnapshot) {
     $data = Join-Path (Resolve-Path -LiteralPath $CatalogSnapshot).Path 'game/data'
