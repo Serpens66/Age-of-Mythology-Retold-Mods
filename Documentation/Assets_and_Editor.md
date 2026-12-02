@@ -116,8 +116,18 @@ Manager retains its `DisplayedItems`, `HighlightedMod` and two-way
 outer viewer. This keeps the viewport independent of the list template,
 but a temporary reduction in content height can still clamp the offset.
 Statically checked against `UI.bar/Content/Pregame/Mods_ModManager.xaml`
-and the shipped styles on Steam 23996698 / Retold 19.17020. The effect of
-toggling below the first screen needs a game test.
+and the shipped styles on Steam 23996698 / Retold 19.17020.
+
+On 2026-12-03 an isolated test on the same build reproduced the reset.
+The startup log listed only SerpUI as active. In Mod Manager's Installed
+view, the temporary test mod was selected at the bottom of the list.
+Pressing the shipped `X` shortcut to enable it moved the viewport to the
+top. After returning to the bottom, pressing `X` to disable it did the
+same. In both cases the detail pane retained the test mod and the action
+prompt flipped between Enable Mod and Disable Mod. Retold's own
+screenshots captured the before and after states on a separate desktop.
+The user also reported the reset in their test. The outer viewport
+change did not resolve the issue. The exact reset mechanism is open.
 
 **Additive UI changes and priority.** The installed `UI.bar` explicitly
 includes shared dictionaries such as `Content/Pregame/ModResources.xaml`.
