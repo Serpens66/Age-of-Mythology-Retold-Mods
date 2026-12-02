@@ -1,12 +1,23 @@
 # XSBridge
 
-XSBridge is a copy-in kit for mods that add trigger XS to Retold random maps.
-Each consumer mod carries the same two shared files. Players enable the
-consumer mods in Retold's Mod Manager and start a new match.
+XSBridge lets your mod run its own XS script when a Retold random map
+starts. Your mod ships with two XSBridge files. Players enable your mod
+in the Mod Manager and start a new match.
+
+## Find the two XSBridge files
+
+Open [SharedFiles/game/random_maps/lib2](SharedFiles/game/random_maps/lib2)
+next to this README. It contains `rm_core.xs` and `xsbridge_auto.xs` for
+Retold 19.17020.
+
+`SharedFiles` is generated locally and is absent from a fresh checkout.
+If you don't have the folder, use a copy of the two files from the
+maintainer or [create the folder from your Steam installation](#create-the-sharedfiles-folder).
 
 ## Add XSBridge to your mod
 
-**1. Copy the shared kit.** Merge its `game/` folder into your mod unchanged.
+**1. Copy both files into your mod.** In your mod's folder, create
+`game/random_maps/lib2/` if needed. Put both files there as they are.
 
 ```text
 game/random_maps/lib2/rm_core.xs
@@ -43,9 +54,9 @@ highFrequency
 }
 ```
 
-Enable your mod and start Ghost Lake to see the message. The
-[complete example source](PlugAndPlay/Example) can also be combined
-with the shared kit as a test package.
+Enable your mod and start Ghost Lake to see the message. To try the
+[example mod](PlugAndPlay/Example), copy its folder into your local mods
+and add the same two files as in step 1.
 
 ## Compatibility
 
@@ -66,17 +77,18 @@ see the [map and mode test results](../Documentation/XS_and_Scenarios.md#map-cov
 If you used the old registry workflow, disable the standalone XSBridge
 package and use a fresh self-contained build of each consumer.
 
-## Prepare the shared kit
+## Create the SharedFiles folder
 
-This step is for the kit maintainer. Prepare it once for the verified
-Steam build 23996698 / Retold 19.17020. The repository tracks the loader
-and generator. Generate the kit from a local Steam installation.
+Use PowerShell 7.3 or later from the repository root. Replace the
+placeholder with your Steam game folder, the one containing
+`AoMRT_s.exe`. The command creates the `SharedFiles` folder next to
+this README. Run it once for Steam build 23996698 / Retold 19.17020.
 
 ```powershell
-./XSBridge/New-XSBridgeCore.ps1 -InstallRoot '<Retold installation>' -OutputRoot '<new kit folder>'
+./XSBridge/New-XSBridgeCore.ps1 -InstallRoot '<path to your Retold installation>' -OutputRoot './XSBridge/SharedFiles'
 ```
 
-Share the output `game/` folder with mod authors. Authors who receive the
-kit copy the same two files, and players install the finished consumer
-mod. The generator verifies the stock core hash. If a game update changes
-the core, prepare a refreshed kit and keep the module registration format.
+The generator verifies the stock core hash. Share the generated files
+with other mod authors so they can start directly at step 1. If a game
+update changes the stock core, the maintainer can prepare an updated
+copy of the two files.
