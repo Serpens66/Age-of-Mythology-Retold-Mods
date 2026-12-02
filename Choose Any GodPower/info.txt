@@ -57,6 +57,8 @@ v1.01:
 1.09:
 - Grouped the Greek powers in a four-slot column on the first statue page and the Aztec powers in the first column of the second page.
 - Added culture names to all 92 statue power tooltips in all 27 languages using mod-specific string IDs.
+1.10:
+- Moved culture names into the statue power titles and restored the original description IDs so game text updates appear automatically.
 
 
 If you want to report bugs, write to User "serp66" in the official "Age of Empires" discord channel.

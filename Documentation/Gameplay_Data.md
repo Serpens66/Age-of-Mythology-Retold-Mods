@@ -143,11 +143,13 @@ Source records are `god_powers/greek.godpowers` and
 uses the same AI-only grant path for both records.
 
 The statue's selection technologies use mod-specific
-`STR_SERP_ANYPOWER_TOOLTIP_*` rollover IDs. Each of the 27 shipped languages
-has a `stringmods.txt` that combines the localized `STR_CULTURE_*` name and
-the original localized power description from that build. The power
-definitions still reference their original tooltip IDs. The 92 mod-specific
-IDs were checked against all 27 files. In-game rendering was not tested.
+`STR_SERP_ANYPOWER_TITLE_*` display-name IDs. Each of the 27 shipped languages
+has a `stringmods.txt` that combines the localized power name and its culture
+name in the title. The original `rollovertextid` still supplies the description
+from the game, including description changes under the same ID. Changes to
+power or culture names require regenerating their combined titles. The 92
+original description references and all 27 title files were checked statically.
+In-game rendering was not tested.
 
 ## Local experiments to revisit
 
