@@ -6,8 +6,9 @@ param(
     [Parameter(Mandatory)]
     [string]$SnapshotPath,
 
-    [Parameter(Mandatory)]
     [string]$OutputRoot,
+
+    [switch]$InPlace,
 
     [switch]$Acceptance,
 
@@ -28,9 +29,20 @@ if ($Automation -and $CatalogCoverage) {
 $encoding = [Text.UTF8Encoding]::new($false)
 $install = Get-Item -LiteralPath $InstallRoot
 $snapshot = (Resolve-Path -LiteralPath $SnapshotPath).Path
-$output = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputRoot)
-if (Test-Path -LiteralPath $output) {
-    throw "Output folder already exists: $output"
+if ($InPlace) {
+    if ($OutputRoot -or $Acceptance) {
+        throw 'Use -InPlace by itself for the production package.'
+    }
+    if (Get-Process AoMRT_s,AoMRT -ErrorAction SilentlyContinue) {
+        throw 'Close Retold before updating SerpUI.'
+    }
+    $output = $PSScriptRoot
+} else {
+    if (!$OutputRoot) { throw 'Pass -OutputRoot for a separate package or -InPlace for SerpUI.' }
+    $output = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputRoot)
+    if (Test-Path -LiteralPath $output) {
+        throw "Output folder already exists: $output"
+    }
 }
 
 $manifest = Join-Path $install.Parent.Parent.FullName 'appmanifest_1934680.acf'
@@ -166,58 +178,82 @@ if ($CatalogCoverage) {
 # Build in a temporary directory first so a failed generation cannot leave a partial mod.
 $stage = Join-Path ([IO.Path]::GetTempPath()) ('SerpUI-Live-' + [guid]::NewGuid().ToString('N'))
 $null = New-Item -ItemType Directory -Path $stage
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'game') -Destination $stage -Recurse
-& (Join-Path $PSScriptRoot 'Update-GodPowerTooltips.ps1') -SnapshotPath $snapshot -Build '19.17020 / 23996698' -OutputRoot $stage -Live -LiveCoveredRows $liveCoveredRows
+try {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'game') -Destination $stage -Recurse
+    & (Join-Path $PSScriptRoot 'Update-GodPowerTooltips.ps1') -SnapshotPath $snapshot -Build '19.17020 / 23996698' -OutputRoot $stage -Live -LiveCoveredRows $liveCoveredRows
 
-$moduleID = 'serpui_live'
-$triggerPath = Join-Path $stage "game/data/trigger/xsbridge/$moduleID.xs"
-if (Test-Path -LiteralPath $triggerPath) {
-    throw "The generated trigger path already exists: $triggerPath"
-}
-$null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($triggerPath))
-[IO.File]::WriteAllText($triggerPath, (($runtime -join [char]10) + [char]10), $encoding)
+    $moduleID = 'serpui_live'
+    $triggerPath = Join-Path $stage "game/data/trigger/xsbridge/$moduleID.xs"
 
-$techPath = Join-Path $stage 'game/data/gameplay/techtree_mods.xml'
-$techName = "XSBridgeModule_$moduleID"
-$registration = [xml]"<techtreemods><tech name='$techName'><status>UNOBTAINABLE</status><effects/></tech></techtreemods>"
-if (Test-Path -LiteralPath $techPath) {
-    $techtree = [xml]::new()
-    $techtree.PreserveWhitespace = $true
-    $techtree.Load($techPath)
-    if ($techtree.DocumentElement.Name -cne 'techtreemods') {
-        throw "Unexpected additive technology root: $techPath"
-    }
-    foreach ($tech in $techtree.SelectNodes('/techtreemods/tech')) {
-        if ($tech.GetAttribute('name') -eq $techName) {
-            throw "Technology registration already exists: $techName"
+    $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($triggerPath))
+    [IO.File]::WriteAllText($triggerPath, (($runtime -join [char]10) + [char]10), $encoding)
+
+    $techPath = Join-Path $stage 'game/data/gameplay/techtree_mods.xml'
+    $techName = "XSBridgeModule_$moduleID"
+    $registration = [xml]"<techtreemods><tech name='$techName'><status>UNOBTAINABLE</status><flag>HideFromDialogs</flag><flag>HideAllNotifications</flag><effects/></tech></techtreemods>"
+    if (Test-Path -LiteralPath $techPath) {
+        $techtree = [xml]::new()
+        $techtree.PreserveWhitespace = $true
+        $techtree.Load($techPath)
+        if ($techtree.DocumentElement.Name -cne 'techtreemods') {
+            throw "Unexpected additive technology root: $techPath"
         }
+        $existing = @($techtree.SelectNodes('/techtreemods/tech') | Where-Object { $_.GetAttribute('name') -eq $techName })
+        if ($existing.Count -eq 0) {
+            $record = $techtree.ImportNode($registration.SelectSingleNode('/techtreemods/tech'), $true)
+            $null = $techtree.DocumentElement.AppendChild($record)
+            $techtree.Save($techPath)
+        } elseif ($existing.Count -ne 1 -or $existing[0].GetAttribute('name') -cne $techName -or
+            $existing[0].status -cne 'UNOBTAINABLE' -or $existing[0].SelectNodes('effects/*').Count -ne 0) {
+            throw "Conflicting XSBridge registration: $techName"
+        }
+    } else {
+        $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($techPath))
+        [IO.File]::WriteAllText($techPath, ($registration.OuterXml + [char]10), $encoding)
     }
-    $record = $techtree.ImportNode($registration.SelectSingleNode('/techtreemods/tech'), $true)
-    $null = $techtree.DocumentElement.AppendChild($record)
-    $techtree.Save($techPath)
-} else {
-    $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($techPath))
-    [IO.File]::WriteAllText($techPath, ($registration.OuterXml + [char]10), $encoding)
-}
 
-$name = 'SerpUI Live'
-$notes = 'Adds player-specific live god power tooltips on compatible random maps. Enable the separate XSBridge mod for live values. Use SerpUI Live in place of the standard SerpUI edition.'
-if ($Acceptance) {
-    $name = 'SerpUI Live Test'
-    $notes = 'Acceptance build for Ghost Lake. Enable the separate XSBridge mod. The test changes Restoration data and can apply a player 1 damage and cost override.'
-    $fixture = Join-Path $stage 'probe-source'
-    $probeBuilder = Join-Path $PSScriptRoot '../WIP test/SerpUI Live Probe/Build-ProbePayload.ps1'
-    & $probeBuilder -SnapshotPath $snapshot -StagePath $fixture
-    $powerFile = 'game/data/gameplay/god_powers/greek.godpowers.XMB'
-    $powerDestination = Join-Path $stage $powerFile
-    $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($powerDestination))
-    Copy-Item -LiteralPath (Join-Path $fixture $powerFile) -Destination $powerDestination
-    $resolvedFixture = (Resolve-Path -LiteralPath $fixture).Path
-    if ($resolvedFixture -ne (Join-Path (Resolve-Path -LiteralPath $stage).Path 'probe-source')) {
-        throw 'Unexpected probe staging directory.'
+    if ($InPlace) {
+        $generated = @(
+            'game/ui_myth/Content/InGame/SerpUI_GodPowerDetails.xaml'
+            'game/data/gameplay/techtree_mods.xml'
+            "game/data/trigger/xsbridge/$moduleID.xs"
+        )
+        $generated += @(Get-ChildItem -LiteralPath (Join-Path $snapshot 'game/data/strings') -Directory | ForEach-Object {
+            "game/data/strings/$($_.Name)/stringmods.txt"
+        })
+        foreach ($relative in $generated) {
+            $source = Join-Path $stage $relative
+            $destination = Join-Path $output $relative
+            $null = [IO.Directory]::CreateDirectory((Split-Path -Parent $destination))
+            if (!(Test-Path -LiteralPath $destination) -or
+                (Get-FileHash -LiteralPath $source).Hash -ne (Get-FileHash -LiteralPath $destination).Hash) {
+                Copy-Item -LiteralPath $source -Destination $destination -Force
+            }
+        }
+        Write-Output "Updated XSBridge tooltips in SerpUI at $output"
+        return
     }
-    Remove-Item -LiteralPath $resolvedFixture -Recurse
+
+    $name = 'SerpUI'
+    if ($Acceptance) {
+        $name = 'SerpUI Live Test'
+        $notes = 'Acceptance build for Ghost Lake. Enable the separate XSBridge mod. The test changes Restoration data and can apply a player 1 damage and cost override.'
+        $fixtureBuilder = Join-Path $PSScriptRoot 'Live/Build-AcceptanceFixture.ps1'
+        $powerFile = 'game/data/gameplay/god_powers/greek.godpowers.XMB'
+        & $fixtureBuilder -SnapshotPath $snapshot -OutputPath (Join-Path $stage $powerFile)
+
+        [IO.File]::WriteAllLines((Join-Path $stage 'info.txt'), @($name, '', $notes), $encoding)
+    } else {
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'info.txt') -Destination $stage
+    }
+    Copy-Item -LiteralPath $stage -Destination $output -Recurse
+    Write-Output "Built $name at $output"
+} finally {
+    $stageDirectory = Get-Item -LiteralPath $stage
+    $tempDirectory = Get-Item -LiteralPath ([IO.Path]::GetTempPath())
+    if ($stageDirectory.Parent.FullName.TrimEnd([char[]]'\/') -ne $tempDirectory.FullName.TrimEnd([char[]]'\/') -or
+        $stageDirectory.Name -notmatch '^SerpUI-Live-[0-9a-f]{32}$' -or $stageDirectory.LinkType) {
+        throw 'Unexpected SerpUI staging directory.'
+    }
+    Remove-Item -LiteralPath $stageDirectory.FullName -Recurse -Force
 }
-[IO.File]::WriteAllLines((Join-Path $stage 'info.txt'), @($name, '', $notes), $encoding)
-Copy-Item -LiteralPath $stage -Destination $output -Recurse
-Write-Output "Built $name at $output"

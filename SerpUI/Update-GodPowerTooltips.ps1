@@ -414,18 +414,21 @@ foreach ($powerName in $definitions.Keys) {
 
 $titleOwners = @{}
 $titlePairs = @{}
+$titlesByLanguage = @{}
 $files = [ordered]@{}
 $languages = Get-ChildItem (Join-Path $data 'strings') -Directory | Sort-Object Name
 if ('English' -notin $languages.Name -or 'German' -notin $languages.Name) {
     throw 'The snapshot needs the English and German string tables.'
 }
 foreach ($language in $languages) {
+    $titlesByLanguage[$language.Name] = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
     $table = Join-Path $language.FullName 'string_table.txt'
     foreach ($line in [IO.File]::ReadLines($table)) {
         if ($line -match '^\s*ID\s*=\s*"([^"]+)"\s*;\s*Str\s*=\s*"((?:[^"\\]|\\.)*)"') {
             $id = $Matches[1]
             $title = $Matches[2].Replace('\"', '"').Replace('\\', '\')
             if ($titleIds.ContainsKey($id) -and $title) {
+                $null = $titlesByLanguage[$language.Name].Add($title)
                 foreach ($owner in $titleIds[$id]) {
                     Add-Identity $titleOwners $title $owner
                     if ($definitions.Contains($owner)) {
@@ -436,9 +439,9 @@ foreach ($language in $languages) {
         }
     }
     $column = [int]($language.Name -eq 'German')
-    $strings = foreach ($key in $labels.Keys) {
+    $strings = @('ID = "STR_SERPUI_GP_LOCALE" ; Str = "{0}"' -f $language.Name) + @(foreach ($key in $labels.Keys) {
         'ID = "STR_SERPUI_GP_{0}" ; Str = "{1}"' -f $key, $labels[$key][$column]
-    }
+    })
     $files["game/data/strings/$($language.Name)/stringmods.txt"] = ($strings -join "`r`n") + "`r`n"
 }
 
@@ -543,50 +546,68 @@ foreach ($templateName in $templates.Keys) {
     $xaml.Add("            </Grid>`r`n        </StackPanel>`r`n    </DataTemplate>")
 }
 
-$xaml.Add(@'
 
-    <DataTemplate x:Key="SerpUIGodPowerDetails">
+function Add-LookupTrigger([string]$Path, [string]$Value, [string]$Template, [switch]$Show) {
+    $literal = ConvertTo-XamlAttribute $Value
+    $xaml.Add(@"
+                        <DataTrigger Binding="{Binding $Path}" Value="$literal">
+                            <Setter Property="ContentTemplate" Value="{StaticResource $Template}" />
+"@)
+    if ($Show) {
+        $xaml.Add('                            <Setter Property="Visibility" Value="Visible" />')
+    }
+    $xaml.Add('                        </DataTrigger>')
+}
+
+$staticLookup = foreach ($powerName in $staticPowerNames) {
+    if (!$stats[$powerName].Count) {
+        continue
+    }
+    $icon = $definitions[$powerName].Icon
+    $titles = Sort-Ordinal @($titleOwners.Keys | Where-Object {
+        $titleOwners[$_].Count -eq 1 -and $titleOwners[$_].Contains($powerName)
+    })
+    $uniqueIcon = $iconOwners[$icon].Count -eq 1 -and $iconOwners[$icon].Contains($powerName)
+    $pairs = @()
+    if (!$uniqueIcon -and $titles.Count -eq 0) {
+        $pairs = Sort-Ordinal @($titlePairs.Keys | Where-Object {
+            $titlePairs[$_].Count -eq 1 -and $titlePairs[$_].Contains($powerName)
+        })
+    }
+    [pscustomobject]@{
+        Name = $powerName
+        Icon = $icon
+        UniqueIcon = $uniqueIcon
+        Titles = $titles
+        Pairs = $pairs
+    }
+}
+
+# The native tooltip instantiates all bindings in an applied style. Only
+# evaluate the localized aliases for the current locale and English fallback.
+foreach ($language in $languages.Name) {
+    $xaml.Add(@"
+
+    <DataTemplate x:Key="SerpUIGodPowerTitles$language">
         <ContentControl Content="{Binding}" Focusable="False">
             <ContentControl.Style>
                 <Style TargetType="ContentControl">
                     <Setter Property="Visibility" Value="Collapsed" />
                     <Style.Triggers>
-'@)
-
-foreach ($powerName in $staticPowerNames) {
-    if (!$stats[$powerName].Count) {
-        continue
-    }
-    $identityCount = 0
-    foreach ($source in @(
-        @{ Path = 'Title'; Owners = $titleOwners }
-        @{ Path = 'GodAbilityIcon.UriSource'; Owners = $iconOwners }
-    )) {
-        $keys = Sort-Ordinal @($source.Owners.Keys | Where-Object {
-            $source.Owners[$_].Count -eq 1 -and $source.Owners[$_].Contains($powerName)
-        })
-        foreach ($key in $keys) {
-            $identityCount++
-            $matchValues = if ($source.Path -eq 'Title') { @($key) } else { @($key, $key.TrimStart('/')) }
-            foreach ($matchValue in $matchValues) {
-                $literal = ConvertTo-XamlAttribute $matchValue
-                $xaml.Add(@"
-                        <DataTrigger Binding="{Binding $($source.Path)}" Value="$literal">
-                            <Setter Property="ContentTemplate" Value="{StaticResource SerpUIGodPower$powerName}" />
-                            <Setter Property="Visibility" Value="Visible" />
-                        </DataTrigger>
 "@)
+    foreach ($power in $staticLookup) {
+        foreach ($title in $power.Titles) {
+            if ($titlesByLanguage[$language].Contains($title) -or $titlesByLanguage.English.Contains($title)) {
+                Add-LookupTrigger 'Title' $title "SerpUIGodPower$($power.Name)" -Show
             }
         }
-    }
-    if ($identityCount -eq 0) {
-        $icon = $definitions[$powerName].Icon
-        $pairs = Sort-Ordinal @($titlePairs.Keys | Where-Object {
-            $titlePairs[$_].Count -eq 1 -and $titlePairs[$_].Contains($powerName)
-        })
-        foreach ($pair in $pairs) {
-            $title = ConvertTo-XamlAttribute ($pair.Substring(0, $pair.Length - $icon.Length - 1))
-            foreach ($uri in $icon, $icon.TrimStart('/')) {
+        foreach ($pair in $power.Pairs) {
+            $title = $pair.Substring(0, $pair.Length - $power.Icon.Length - 1)
+            if (!$titlesByLanguage[$language].Contains($title) -and !$titlesByLanguage.English.Contains($title)) {
+                continue
+            }
+            $title = ConvertTo-XamlAttribute $title
+            foreach ($uri in $power.Icon, $power.Icon.TrimStart('/')) {
                 $literal = ConvertTo-XamlAttribute $uri
                 $xaml.Add(@"
                         <MultiDataTrigger>
@@ -594,31 +615,53 @@ foreach ($powerName in $staticPowerNames) {
                                 <Condition Binding="{Binding Title}" Value="$title" />
                                 <Condition Binding="{Binding GodAbilityIcon.UriSource}" Value="$literal" />
                             </MultiDataTrigger.Conditions>
-                            <Setter Property="ContentTemplate" Value="{StaticResource SerpUIGodPower$powerName}" />
+                            <Setter Property="ContentTemplate" Value="{StaticResource SerpUIGodPower$($power.Name)}" />
                             <Setter Property="Visibility" Value="Visible" />
                         </MultiDataTrigger>
 "@)
             }
         }
     }
-}
-
-if ($Live) {
-    foreach ($powerName in $livePowerNames) {
-        $xaml.Add(@"
-                        <DataTrigger Binding="{Binding Title}" Value="$powerName [Live]">
-                            <Setter Property="ContentTemplate" Value="{StaticResource SerpUIGodPower${powerName}Live}" />
-                            <Setter Property="Visibility" Value="Visible" />
-                        </DataTrigger>
-"@)
-    }
-}
-
-$xaml.Add(@'
+    $xaml.Add(@'
                     </Style.Triggers>
                 </Style>
             </ContentControl.Style>
         </ContentControl>
+    </DataTemplate>
+'@)
+}
+
+$xaml.Add(@'
+
+    <DataTemplate x:Key="SerpUIGodPowerDetails">
+        <Grid>
+            <TextBlock x:Name="SerpUIGodPowerLocale" Text="{core:LocString STR_SERPUI_GP_LOCALE}" Visibility="Collapsed" />
+            <ContentControl Content="{Binding}" Focusable="False">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl">
+                        <Setter Property="ContentTemplate" Value="{StaticResource SerpUIGodPowerTitlesEnglish}" />
+                        <Style.Triggers>
+'@)
+foreach ($language in $languages.Name | Where-Object { $_ -ne 'English' }) {
+    Add-LookupTrigger 'Text, ElementName=SerpUIGodPowerLocale' $language "SerpUIGodPowerTitles$language"
+}
+foreach ($power in $staticLookup | Where-Object UniqueIcon) {
+    foreach ($uri in $power.Icon, $power.Icon.TrimStart('/')) {
+        Add-LookupTrigger 'GodAbilityIcon.UriSource' $uri "SerpUIGodPower$($power.Name)"
+    }
+}
+if ($Live) {
+    foreach ($powerName in $livePowerNames) {
+        Add-LookupTrigger 'Title' "$powerName [Live]" "SerpUIGodPower$($powerName)Live"
+    }
+}
+
+$xaml.Add(@'
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </Grid>
     </DataTemplate>
 </ResourceDictionary>
 '@)

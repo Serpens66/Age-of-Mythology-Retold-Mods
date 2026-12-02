@@ -346,52 +346,15 @@
                 ContentTemplate="{DynamicResource OrnateFrameCell}" />
 
             <!--  Displayed Items  -->
-            <ListView
-                x:Name="ModList"
+            <ScrollViewer
+                x:Name="SerpUIModListScroller"
                 Grid.Row="2"
                 Margin="3"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Top"
-                core:AthensInput.HandleFocusWithinList="{Binding IsInMouseMode, Source={x:Static core:AthensInput.Current}, Converter={StaticResource BoolInversion}, FallbackValue=True}"
-                ItemTemplate="{StaticResource ModInfoListItem}"
-                ItemsSource="{Binding DisplayedItems}"
-                KeyboardNavigation.DirectionalNavigation="Local"
-                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                ScrollViewer.VerticalScrollBarVisibility="Auto"
-                SelectedItem="{Binding HighlightedMod, Mode=TwoWay}"
-                Style="{StaticResource AlternatingList}">
-                <ListView.Resources>
-                    <Style TargetType="GridViewColumnHeader">
-                        <Setter Property="Visibility" Value="Collapsed" />
-                    </Style>
-                </ListView.Resources>
-                <ListView.ItemContainerStyle>
-                    <Style
-                        BasedOn="{StaticResource AlternatingListBoxItem}"
-                        TargetType="{x:Type ListViewItem}">
-                        <Setter Property="core:KeyCommands.AcceptKeyDownCommand" Value="{x:Static core:AthensHotkeyInput.CycleFocusForwardOnKey}" />
-                        <Setter Property="core:KeyCommands.ShouldHandleKeyDownCommand" Value="True" />
-                    </Style>
-                </ListView.ItemContainerStyle>
-                <core:AthensHotkeyInput.PagePrompts>
-                    <controls:ButtonPromptDataList>
-                        <controls:AthensPromptDataReference
-                            DataReference="{StaticResource SelectPrompt}"
-                            HotkeyDisplayNameOverride="{core:LocString STR_SW_VIEW}" />
-                        <controls:AthensKeyMappingData
-                            HotkeyDisplayNameOverride="{core:LocString STR_ENABLE_MOD}"
-                            InputCommand="uiFrontendModManagerToggleSelectedMod()"
-                            InputContext="modManagerList"
-                            IsEnabledOverride="{Binding HighlightedMod.NeedsRepair, Converter={StaticResource BoolInversion}}"
-                            ShouldDisplayOverride="{Binding HighlightedMod.IsEnabled, Converter={StaticResource BoolInversion}, FallbackValue=False}" />
-                        <controls:AthensKeyMappingData
-                            HotkeyDisplayNameOverride="{core:LocString STR_DISABLE_MOD}"
-                            InputCommand="uiFrontendModManagerToggleSelectedMod()"
-                            InputContext="modManagerList"
-                            IsEnabledOverride="{Binding HighlightedMod.NeedsRepair, Converter={StaticResource BoolInversion}}"
-                            ShouldDisplayOverride="{Binding HighlightedMod.IsEnabled, FallbackValue=False}" />
-                    </controls:ButtonPromptDataList>
-                </core:AthensHotkeyInput.PagePrompts>
+                CanContentScroll="False"
+                Focusable="False"
+                HorizontalScrollBarVisibility="Disabled"
+                Style="{StaticResource AthensDynamicScrollViewer}"
+                VerticalScrollBarVisibility="Auto">
                 <core:AthensHotkeyInput.VerticalScrollPrompts>
                     <controls:ButtonPromptDataList>
                         <!--  Gampad  -->
@@ -407,7 +370,56 @@
                             ShouldDisplayOverride="{Binding IsKeyboardFocusWithin, ElementName=ModList}" />
                     </controls:ButtonPromptDataList>
                 </core:AthensHotkeyInput.VerticalScrollPrompts>
-            </ListView>
+                <ListView
+                    x:Name="ModList"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Top"
+                    core:AthensInput.HandleFocusWithinList="{Binding IsInMouseMode, Source={x:Static core:AthensInput.Current}, Converter={StaticResource BoolInversion}, FallbackValue=True}"
+                    core:AthensHotkeyInput.VerticalScrollHotkey="{Binding ElementName=SerpUIModListScroller}"
+                    ItemTemplate="{StaticResource ModInfoListItem}"
+                    ItemsSource="{Binding DisplayedItems}"
+                    KeyboardNavigation.DirectionalNavigation="Local"
+                    SelectedItem="{Binding HighlightedMod, Mode=TwoWay}"
+                    Style="{StaticResource AlternatingList}">
+                    <ListView.Template>
+                        <ControlTemplate TargetType="{x:Type ListView}">
+                            <ItemsPresenter />
+                        </ControlTemplate>
+                    </ListView.Template>
+                    <ListView.Resources>
+                        <Style TargetType="GridViewColumnHeader">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </Style>
+                    </ListView.Resources>
+                    <ListView.ItemContainerStyle>
+                        <Style
+                            BasedOn="{StaticResource AlternatingListBoxItem}"
+                            TargetType="{x:Type ListViewItem}">
+                            <Setter Property="core:KeyCommands.AcceptKeyDownCommand" Value="{x:Static core:AthensHotkeyInput.CycleFocusForwardOnKey}" />
+                            <Setter Property="core:KeyCommands.ShouldHandleKeyDownCommand" Value="True" />
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <core:AthensHotkeyInput.PagePrompts>
+                        <controls:ButtonPromptDataList>
+                            <controls:AthensPromptDataReference
+                                DataReference="{StaticResource SelectPrompt}"
+                                HotkeyDisplayNameOverride="{core:LocString STR_SW_VIEW}" />
+                            <controls:AthensKeyMappingData
+                                HotkeyDisplayNameOverride="{core:LocString STR_ENABLE_MOD}"
+                                InputCommand="uiFrontendModManagerToggleSelectedMod()"
+                                InputContext="modManagerList"
+                                IsEnabledOverride="{Binding HighlightedMod.NeedsRepair, Converter={StaticResource BoolInversion}}"
+                                ShouldDisplayOverride="{Binding HighlightedMod.IsEnabled, Converter={StaticResource BoolInversion}, FallbackValue=False}" />
+                            <controls:AthensKeyMappingData
+                                HotkeyDisplayNameOverride="{core:LocString STR_DISABLE_MOD}"
+                                InputCommand="uiFrontendModManagerToggleSelectedMod()"
+                                InputContext="modManagerList"
+                                IsEnabledOverride="{Binding HighlightedMod.NeedsRepair, Converter={StaticResource BoolInversion}}"
+                                ShouldDisplayOverride="{Binding HighlightedMod.IsEnabled, FallbackValue=False}" />
+                        </controls:ButtonPromptDataList>
+                    </core:AthensHotkeyInput.PagePrompts>
+                </ListView>
+            </ScrollViewer>
 
             <Grid
                 Grid.Row="3"

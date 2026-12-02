@@ -4,7 +4,7 @@ param(
     [string]$SnapshotPath,
 
     [Parameter(Mandatory)]
-    [string]$StagePath
+    [string]$OutputPath
 )
 
 $ErrorActionPreference = 'Stop'
@@ -31,13 +31,6 @@ foreach ($change in @(
     [Array]::Copy($value, 0, $bytes, $change.Offset, $value.Length)
 }
 
-$stage = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($StagePath)
-if (Test-Path -LiteralPath $stage) {
-    throw "Expected a new staging folder: $stage"
-}
-$null = New-Item -ItemType Directory -Path $stage
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'game') -Destination $stage -Recurse
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'info.txt') -Destination $stage
-$destination = Join-Path $stage $relative
+$destination = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputPath)
 $null = [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($destination))
 [IO.File]::WriteAllBytes($destination, $bytes)

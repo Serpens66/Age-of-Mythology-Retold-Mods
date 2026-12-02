@@ -1,3 +1,0 @@
-ID = "STR_SERPUI_LIVE_PROBE_NAME" ; Str = "SerpUI Live Probe"
-ID = "STR_SERPUI_LIVE_PROBE_DESC" ; Str = "Zweispieler-Test für Radius, Schaden, Kosten und Hover-Text. Die Karte startet die Messungen automatisch."
-ID = "STR_SERPUI_LIVE_PROBE_CONTROL" ; Str = "SERPUI TEST C: Lokalisierte String-ID wurde aufgelöst."

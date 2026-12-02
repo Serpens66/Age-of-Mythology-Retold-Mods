@@ -304,9 +304,9 @@ offers no desktop isolation.
    For a match test with a live local profile, also isolate replay and
    autosave settings and preserve existing saves.
 2. Use scenario triggers or the random-map `rmTriggerAddScriptLine()` pattern.
-   The [SerpUI Live Probe map](<WIP test/SerpUI Live Probe/game/random_maps/serpui_live_probe.xs>)
-   shows a build-checked example that queries game values, casts a power and
-   measures its active interval using `xsGetTimeMS()`. The shipped RM guide
+   The [SerpUI acceptance script](SerpUI/Live/Automation.xs) queries game values,
+   casts a power and measures its active interval using `xsGetTimeMS()`.
+   The shipped RM guide
    documents a `user.con` binding for
    `startRandomGame2(script, players, teams, seed, size)` in the `world`
    context. Its documented example assumes an active in-game world.

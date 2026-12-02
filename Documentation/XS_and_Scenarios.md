@@ -62,10 +62,11 @@ the current build. [Official scenario and editor notes](https://www.ageofempires
 
 ## Live god power values
 
-[SerpUI Live Probe](<../WIP test/SerpUI Live Probe/info.txt>) packages an isolated
-two-player skirmish map for Retold 19.17020 / Steam 23996698. Its build script
-stages a verified Greek power XMB override that sets Restoration's radius to
-37 m and active time to 9 s. The map uses the shipped
+The retired SerpUI Live Probe was an isolated two-player skirmish map for
+Retold 19.17020 / Steam 23996698. Its Greek power XMB fixture set
+Restoration's radius to 37 m and active time to 9 s. The current
+[SerpUI acceptance build](#automated-single-player-acceptance) uses the
+same fixture on a stock random map. The original probe used the shipped
 `rmTriggerAddScriptLine()` pattern to add trigger code. The trigger displays
 the radius, reads BoltStrike damage and Restoration costs before and after
 player-specific changes, and times Restoration after a cast using
@@ -111,10 +112,10 @@ measures the interval between samples of `kbGodPowerCheckActive()` using
 setup. The 100 ms difference is consistent with polling granularity, but
 the test did not isolate its cause.
 
-### SerpUI Live on standard random maps
+### SerpUI live tooltips on standard random maps
 
-The [SerpUI Live builder](../SerpUI/Build-SerpUILive.ps1) creates a UI package
-with its trigger and registration. The separate [XSBridge mod](../XSBridge/README.md)
+The original **SerpUI** package ships the trigger and registration.
+The separate [XSBridge mod](../XSBridge/README.md)
 supplies the map hook for Retold 19.17020 / Steam 23996698 and calls registered
 modules between `generate()` and `postGenerate()`. Registration uses
 `rmTriggerAddScriptLine()` so stock scripts can keep their generated trigger
@@ -122,15 +123,16 @@ lines. Ghost Lake and 39 other installed map scripts
 include the library directly. `land_unknown.xs` includes it indirectly.
 See [map coverage](#map-coverage-and-mode-selection) for additional probes.
 
-From the repository root, build a regular or acceptance package into a new
-directory. Both builds use the same live script and UI templates. Enable
-the resulting SerpUI Live package alongside XSBridge.
+Enable **SerpUI** and **XSBridge**. To refresh the generated tooltip files
+in the existing SerpUI package, run the builder from the repository root
+with Retold closed.
 
 ```powershell
-pwsh -NoProfile -File ./SerpUI/Build-SerpUILive.ps1 -InstallRoot 'E:/ProgrammeE/Steam/steamapps/common/Age of Mythology Retold' -SnapshotPath ../../game_current -OutputRoot '<new package directory>'
+pwsh -NoProfile -File ./SerpUI/Build-SerpUILive.ps1 -InstallRoot 'E:/ProgrammeE/Steam/steamapps/common/Age of Mythology Retold' -SnapshotPath ../../game_current -InPlace
 ```
 
-Add `-Acceptance` for **SerpUI Live Test**. That build carries the reviewed
+Use `-OutputRoot '<new package directory>' -Acceptance` instead of
+`-InPlace` for **SerpUI Live Test**. That build carries the reviewed
 37 m / 9 s Restoration fixture. About eight game seconds after player 1
 has Bolt and Restoration, its trigger assigns 4,321 divine Bolt damage
 and 73 base recast cost for Restoration to player 1. It displays a HUD
@@ -160,8 +162,13 @@ rows. Snapshot fallbacks are labeled as basis values. Without an active
 hook the package uses the same full basis templates as SerpUI. Definitions
 that share a stock title and icon can also share a static template, whose
 heading identifies standard values when a standard version can be resolved.
-The runtime name appears in cast notifications. Use one SerpUI edition per
-profile because the editions replace some of the same UI files.
+The runtime name appears in cast notifications. Use the original SerpUI
+package for normal play and enable acceptance packages only in isolated tests.
+
+On Steam 23996698, a clean Ghost Lake run with the original SerpUI and
+XSBridge 2.0.0 confirmed the native Bolt rollover in the save. It contained
+10,000 live divine damage and a 55-favor base recast cost. No diagnostic
+package or test mutations were loaded.
 
 The map library round trip, decoded trigger lines, fixture isolation, and
 XAML template references were checked statically against 19.17020. A mock

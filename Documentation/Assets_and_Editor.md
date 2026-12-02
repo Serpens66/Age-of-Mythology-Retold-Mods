@@ -108,6 +108,17 @@ addresses a possible focus-driven scroll reset. The list still receives
 `DisplayedItems` from the game, so the effect of replacing or clearing that
 collection remains open. This override was checked statically.
 
+For the jump after toggling an installed mod, SerpUI moves the viewport
+from the Manager's `AlternatingList` control template to an outer
+`ScrollViewer` using the shipped `AthensDynamicScrollViewer` style. The
+Manager retains its `DisplayedItems`, `HighlightedMod` and two-way
+`IsEnabled` bindings. The scrollbar and scroll prompts now belong to the
+outer viewer. This keeps the viewport independent of the list template,
+but a temporary reduction in content height can still clamp the offset.
+Statically checked against `UI.bar/Content/Pregame/Mods_ModManager.xaml`
+and the shipped styles on Steam 23996698 / Retold 19.17020. The effect of
+toggling below the first screen needs a game test.
+
 **Additive UI changes and priority.** The installed `UI.bar` explicitly
 includes shared dictionaries such as `Content/Pregame/ModResources.xaml`.
 A dictionary can supply resources to the XAML that references it. A mod
@@ -155,20 +166,18 @@ mouse HUD files bind their tooltip to the button model's `ToolTip`. SerpUI
 keeps that binding and marks the four buttons in each mouse layout. Its
 `SystemResources/Tooltips.xaml` override retains the stock content presenter
 and attaches a base-stats block through the marked button's placement target.
-The block covers the 16 powers in `god_powers/greek.godpowers`. The generated
-resource matches icon URIs and localized power titles that identify a Greek
-power in the stock data. When variants share a title ID and icon, the block
-explicitly identifies the figures as the standard power's base values. The
-stock HUD also binds `Cost`, `HasCost` and `PowerCompletion` directly to the
+The block covers powers across all playable pantheons. The generated resource
+matches a unique stock icon directly and falls back to titles and icon/title
+pairs for the current language and English. The `[Live]` matches take
+precedence when the model exposes the XS-updated title. When variants share a
+title ID and icon, the block identifies the figures as the standard power's
+base values. The stock HUD also binds `Cost`, `HasCost` and `PowerCompletion` directly to the
 button model. Bindings for live effect stats such as duration or radius were
 not confirmed.
 
-From the repository root, regenerate the UI resource and its labels against a
-refreshed [snapshot](Local_Snapshot.md):
-
-```powershell
-pwsh -NoProfile -File ./SerpUI/Update-GodPowerTooltips.ps1 -SnapshotPath ../../game_current -Build '19.17020 / 23996698'
-```
+Regenerate the production UI resource, labels and XS registration together
+using the [SerpUI in-place build](XS_and_Scenarios.md#serpui-live-tooltips-on-standard-random-maps)
+with a matching [snapshot](Local_Snapshot.md).
 
 Use the version and Steam build of the refreshed source. The generator reads
 the power definitions, referenced actions from `proto.xml`, age IDs and
@@ -211,6 +220,44 @@ subsequently confirmed that Restoration kept its stock description and showed
 the four generated values in the physical copy. A second screenshot of
 Restoration confirmed the follow-up layout's left-aligned grid and shared
 value column in game.
+
+**Tooltip stall, 19.17020 / Steam 23996698.** A manual Watering Hole
+skirmish (seed `29259`) with XSBridge, Fast Mythic Age, Choose Any GodPower
+and SerpUI reproduced a stall when opening a god power tooltip. The
+window stopped responding for about 20 seconds and then recovered. A
+local minidump taken during the stall showed the main thread in the
+Retold executable. The retail image provided no function names for the
+relevant stack frames. The cause remains open.
+
+A background run on the same map and seed used a temporary copy of
+SerpUI with the same three companion mods. After a test rule granted
+Bolt and Restoration, a timed XAML storyboard opened a test `Popup`
+bound to the first power button's `ToolTip` and to the production
+`SerpUIGodPowerDetails` template. A game capture showed Bolt's stock
+description and the generated base values. Over 44 seconds of observation,
+the game window stayed responsive and the simulation advanced by 43,052 ms.
+This verifies rendering of the footer in that popup.
+
+A separate mouse-free test opened the native `ToolTip` with `IsOpen="True"`.
+A test-only style trigger forced the stock SerpUI footer into the tooltip.
+The explicit test binding did not display the power title or rollover in that
+window. Even with this empty content, the original 2,765-trigger footer caused
+about 20 seconds of unresponsiveness. The simulation advanced 8,072 ms in a
+33-second observation. Two controls used the same map, seed, mods and tooltip
+opening. Both stayed responsive: the compact 532-trigger dictionary advanced
+28,788 ms in 29 seconds, and the tooltip with no footer advanced 27,989 ms in
+29 seconds. An additional render check found that the icon-only lookup missed
+Bolt because its button model did not expose a URI in this test.
+
+The updated lookup evaluates 357 shared rules and at most 212 rules in the
+selected language template. It retains all 241 content templates and 137 live
+title matches without activating every language's title bindings together.
+The final background test opened the native tooltip and rendered both Bolt
+and Restoration through timed test popups using the same footer dictionary.
+The screenshot showed the stock descriptions and both sets of base values.
+The window stayed responsive and the simulation advanced 28,526 ms in 29
+seconds. The regular mouse-hover event and the other language layouts were
+outside this test.
 
 ## Sound
 

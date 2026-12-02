@@ -1,4 +1,7 @@
 Unreleased:
+- Reduced god power tooltip lookups to avoid a long stall when opening the tooltip.
+- Moved My Mods scrolling outside the mod list to address the jump when enabling or disabling a mod. Statically checked on Retold 19.17020.
+- Added live god power tooltip values to SerpUI on compatible random maps when XSBridge is enabled.
 - Expanded the generated base stats to god powers across all playable pantheons in both mouse HUDs. Values use Retold 19.17020 data. Standard balance is identified where variants share the same visible title and icon.
 
 1.03:

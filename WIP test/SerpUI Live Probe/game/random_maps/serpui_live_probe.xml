@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<mapinfo displayNameID="STR_SERPUI_LIVE_PROBE_NAME"
-         details="STR_SERPUI_LIVE_PROBE_DESC"
-         loadDetails="STR_SERPUI_LIVE_PROBE_DESC"
-         imagepath="resources\maps\map_picker\arena.png"
-         loadBackground="resources\maps\previews\arena.png"
-         landmap="">
-</mapinfo>

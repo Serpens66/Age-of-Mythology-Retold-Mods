@@ -4,7 +4,7 @@ Interface improvements for Age of Mythology: Retold.
 
 - Aligns the tag filter and search field, with compact text and matching heights.
 - Shows the full mod title on hover when the list truncates it.
-- My Mods has an experimental change for the list jumping to the top. It turns off automatic list focus handling in mouse mode.
+- My Mods uses a separate scroll container to keep the scroll position when a mod is toggled. In-game verification is pending.
 - Extends XAML hover tooltips to about 11.6 days, including the age button, command grid, and menus.
 - Adds data-derived details to god power tooltips across all playable pantheons in both mouse HUD layouts. The game's own tooltip supplies the description and status.
 
@@ -13,8 +13,8 @@ Compatibility
 - SerpUI and Mythic UI both replace Browse Mods, both mouse HUD resource dictionaries, and the game summary. Mod priority selects the entire layout at each shared path.
 - Search results come from the game's existing search. The COOP/CO-OP search report remains open.
 
-The My Mods change still needs a game test. Compare fresh sessions with and without SerpUI. Scroll down with the mouse wheel as soon as My Mods opens and watch for jumps and flicker while the list loads. Also check keyboard and controller selection and mod toggling.
+The My Mods change still needs a game test. Compare fresh sessions with and without SerpUI. Scroll below the first screen in My Mods and toggle a mod on and off. Check whether the same rows stay visible after each toggle and while the list loads. Also check keyboard and controller selection and mod toggling.
 
 Tooltip durations were checked in the XAML. Verify in a fresh session that the age, command, and menu tooltips stay visible for at least 60 seconds and close on mouse exit. World tooltips use a separate game-controlled popup, and their lifetime still needs a game test.
 
-God power base values come from the standard 19.17020 data. When variants share a title and icon, the footer identifies the numbers as standard power base values. SerpUI Live is a separate edition for compatible random maps.
+God power base values come from the standard 19.17020 data. When variants share a title and icon, the footer identifies the numbers as standard power base values. Enable XSBridge for live god power values on compatible random maps.

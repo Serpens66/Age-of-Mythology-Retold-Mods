@@ -1,4 +1,5 @@
-﻿ID = "STR_SERPUI_GP_BASE_VALUES" ; Str = "Base values"
+﻿ID = "STR_SERPUI_GP_LOCALE" ; Str = "Italian"
+ID = "STR_SERPUI_GP_BASE_VALUES" ; Str = "Base values"
 ID = "STR_SERPUI_GP_STANDARD_VALUES" ; Str = "Standard power base values"
 ID = "STR_SERPUI_GP_DURATION" ; Str = "Duration"
 ID = "STR_SERPUI_GP_RADIUS" ; Str = "Radius"
