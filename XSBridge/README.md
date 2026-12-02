@@ -1,6 +1,6 @@
 # XSBridge
 
-XSBridge loads scripts from other mods on supported Retold random maps.
+XSBridge loads scripts from other mods on supported Retold random maps (those which use `rm_core.xs`).
 This package targets **Retold 19.17020 (Steam build 23996698)**.
 
 ## Install and play
