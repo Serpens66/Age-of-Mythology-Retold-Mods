@@ -1,2 +1,2 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Normalize text in Git and check it out with CRLF line endings
+* text=auto eol=crlf

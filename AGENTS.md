@@ -2,6 +2,8 @@
 
 ## Einstieg und Arbeitsweise
 
+- Zeilenenden in Textdateien immer als CRLF speichern. LF nur verwenden,
+  wenn das Dateiformat oder ein Werkzeug es zwingend erfordert.
 - Unteragenten sind für Chats in diesem Projekt ausdrücklich erlaubt und sollen
   nach eigenem Ermessen eingesetzt werden, wenn dies für die Aufgabe sinnvoll ist.
 - Zuerst [Documentation/README.md](Documentation/README.md) lesen. Für Datenmods
