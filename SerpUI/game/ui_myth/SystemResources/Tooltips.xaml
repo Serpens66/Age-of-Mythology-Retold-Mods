@@ -8,6 +8,10 @@
     xmlns:sys="clr-namespace:System;assembly=mscorlib"
     xmlns:techTree="clr-namespace:athenswpf.Content.Pregame.TechTree">
 
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Content/InGame/SerpUI_GodPowerLive.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
     <DataTemplate x:Key="DividerLine">
         <Grid
             Height="3"
@@ -52,7 +56,43 @@
                             Fill="{DynamicResource TooltipBackground}"
                             Opacity="{Binding Path=OptionTooltipBackgroundAlpha}" />
 
-                        <ContentPresenter Margin="12,10" />
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <ContentPresenter Margin="12,10" />
+                            <!-- The button retains the native tooltip model. Its Tag supplies the optional live notes. -->
+                            <ItemsControl Grid.Row="1" Margin="12,0,12,0" Focusable="False">
+                                <ItemsControl.Style>
+                                    <Style TargetType="ItemsControl">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="GodPower1">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIGodPowerNotes1}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="GodPower2">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIGodPowerNotes2}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="GodPower3">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIGodPowerNotes3}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="GodPower4">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIGodPowerNotes4}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ItemsControl.Style>
+                            </ItemsControl>
+                        </Grid>
 
                         <Grid.Style>
                             <Style TargetType="{x:Type Grid}">

@@ -10,10 +10,6 @@
     xmlns:metagame="clr-namespace:CoreUI.Metagame"
     xmlns:wpfextensions="clr-namespace:WPFExtensions"
     mc:Ignorable="d">
-    <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="/Content/InGame/SerpUI_GodPowerLive.xaml" />
-    </ResourceDictionary.MergedDictionaries>
-
     <Style
         x:Key="GodAbilityButton"
         TargetType="{x:Type Button}">
@@ -470,19 +466,8 @@
                         Style="{StaticResource GodAbilityButton}"
                         ToolTipService.ShowDuration="999999999"
                         ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                        ToolTipService.IsEnabled="{Binding ToolTip, Converter={StaticResource NotNullToBool}}"
-                        Tag="{Binding ToolTip}">
-                        <Button.ToolTip>
-                            <ToolTip>
-                                <StackPanel>
-                                    <ContentPresenter Content="{Binding ElementName=GodPower1, Path=Tag}" />
-                                    <ItemsControl
-                                        ItemsSource="{Binding ElementName=SerpUIGodPowerPromptSource, Path=Tag}"
-                                        ItemTemplate="{StaticResource SerpUIGodPowerNotes1}" />
-                                </StackPanel>
-                            </ToolTip>
-                        </Button.ToolTip>
-                    </Button>
+                        Tag="{Binding ElementName=SerpUIGodPowerPromptSource, Path=Tag}"
+                        ToolTip="{Binding ToolTip}" />
                     <Button
                         x:Name="GodPower2"
                         Width="68"
@@ -494,19 +479,8 @@
                         Style="{StaticResource GodAbilityButton}"
                         ToolTipService.ShowDuration="999999999"
                         ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                        ToolTipService.IsEnabled="{Binding ToolTip, Converter={StaticResource NotNullToBool}}"
-                        Tag="{Binding ToolTip}">
-                        <Button.ToolTip>
-                            <ToolTip>
-                                <StackPanel>
-                                    <ContentPresenter Content="{Binding ElementName=GodPower2, Path=Tag}" />
-                                    <ItemsControl
-                                        ItemsSource="{Binding ElementName=SerpUIGodPowerPromptSource, Path=Tag}"
-                                        ItemTemplate="{StaticResource SerpUIGodPowerNotes2}" />
-                                </StackPanel>
-                            </ToolTip>
-                        </Button.ToolTip>
-                    </Button>
+                        Tag="{Binding ElementName=SerpUIGodPowerPromptSource, Path=Tag}"
+                        ToolTip="{Binding ToolTip}" />
                     <Grid
                         Margin="22,25,22,0">
                         <ProgressBar
@@ -555,19 +529,8 @@
                         Style="{StaticResource GodAbilityButton}"
                         ToolTipService.ShowDuration="999999999"
                         ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                        ToolTipService.IsEnabled="{Binding ToolTip, Converter={StaticResource NotNullToBool}}"
-                        Tag="{Binding ToolTip}">
-                        <Button.ToolTip>
-                            <ToolTip>
-                                <StackPanel>
-                                    <ContentPresenter Content="{Binding ElementName=GodPower3, Path=Tag}" />
-                                    <ItemsControl
-                                        ItemsSource="{Binding ElementName=SerpUIGodPowerPromptSource, Path=Tag}"
-                                        ItemTemplate="{StaticResource SerpUIGodPowerNotes3}" />
-                                </StackPanel>
-                            </ToolTip>
-                        </Button.ToolTip>
-                    </Button>
+                        Tag="{Binding ElementName=SerpUIGodPowerPromptSource, Path=Tag}"
+                        ToolTip="{Binding ToolTip}" />
                     <Button
                         x:Name="GodPower4"
                         Margin="6,0"
@@ -580,19 +543,8 @@
                         Style="{StaticResource GodAbilityButton}"
                         ToolTipService.ShowDuration="999999999"
                         ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                        ToolTipService.IsEnabled="{Binding ToolTip, Converter={StaticResource NotNullToBool}}"
-                        Tag="{Binding ToolTip}">
-                        <Button.ToolTip>
-                            <ToolTip>
-                                <StackPanel>
-                                    <ContentPresenter Content="{Binding ElementName=GodPower4, Path=Tag}" />
-                                    <ItemsControl
-                                        ItemsSource="{Binding ElementName=SerpUIGodPowerPromptSource, Path=Tag}"
-                                        ItemTemplate="{StaticResource SerpUIGodPowerNotes4}" />
-                                </StackPanel>
-                            </ToolTip>
-                        </Button.ToolTip>
-                    </Button>
+                        Tag="{Binding ElementName=SerpUIGodPowerPromptSource, Path=Tag}"
+                        ToolTip="{Binding ToolTip}" />
                 </StackPanel>
             </Grid>
 

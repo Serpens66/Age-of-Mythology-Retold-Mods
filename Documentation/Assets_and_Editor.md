@@ -291,6 +291,25 @@ is built, and runtime behavior still needs to be verified.
 Current SerpUI extends the mouse HUD's stock tooltip with per-slot data from
 the [XS tooltip builder and runtime](XS_and_Scenarios.md#serpui-live-tooltips-on-standard-random-maps).
 
+On Steam 26901076, a regular mouse hover over Bolt was reported to show an
+empty tooltip. An earlier test had rendered a separately opened copy of the
+custom tooltip, so it had missed the HUD button's opening path. Both mouse
+HUD files now bind `ToolTip` directly to the stock button model. The shared
+`SystemResources/Tooltips.xaml` template presents the game's content and
+reads the optional slot notes from the placement target. It selects among
+four slot templates from `Content/InGame/SerpUI_GodPowerLive.xaml`.
+
+In an isolated Watering Hole match (seed `29259`), a programmatically
+opened instance of the shared tooltip template used the actual HUD
+buttons as placement targets and read their `ToolTip` objects. It showed
+the native descriptions and updated Bolt and Restoration values while
+open. A run with SerpUI alone showed Bolt's native description without
+the extra values. A run with a local copy of the active Advanced Tooltips
+string file showed its replacement description together with SerpUI's
+updated readings. The targeted Win32 pointer message did not open a
+tooltip on the separate desktop. Regular physical mouse hover was outside
+this test.
+
 On Steam 26901076 / Retold 19.18883, 89 SerpUI XAML overrides were matched
 against the installed `game/ui/UI.bar`. Four overrides were rebased onto
 the current stock markup to retain the controller idle-banner visibility

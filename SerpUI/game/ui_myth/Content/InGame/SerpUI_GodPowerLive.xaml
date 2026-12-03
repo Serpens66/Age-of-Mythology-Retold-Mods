@@ -4,7 +4,7 @@
     <!-- Match SerpUI's off-map prompt markers in Live/Tooltips.xs. -->
     <Style x:Key="SerpUIGodPowerNotesText" TargetType="TextBlock">
         <Setter Property="Visibility" Value="Collapsed" />
-        <Setter Property="Margin" Value="0,4,0,0" />
+        <Setter Property="Margin" Value="0,4,0,10" />
         <Setter Property="TextAlignment" Value="Left" />
         <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="MaxWidth" Value="800" />
