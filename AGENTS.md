@@ -16,6 +16,13 @@
   aktuelle Daten oder Skripte sowie vorhandene Mods heranziehen. Community-Berichte
   und ältere Builds mit Herkunft und Gültigkeitsbereich einordnen. Native Analyse
   nur als gesonderte Untersuchung einer Frage, die damit offen bleibt.
+- Lokale Werkzeuge für statische native Analyse liegen unter
+  `D:\CDesktopLink\Portable\Native`. Ghidra 12.1.3 liegt in
+  `ghidra-12.1.3\ghidra_12.1.3_PUBLIC` und bietet
+  `ghidraRun.bat` und `support\analyzeHeadless.bat`. Das passende Java liegt
+  in `temurin-jdk-21.0.12.1+1\jdk-21.0.12.1+1`. Cutter 2.4.1 und seine
+  Rizin-CLI (`rizin.exe`, `rz-bin.exe`) liegen in
+  `Cutter-v2.4.1-Windows-x86_64\Cutter-v2.4.1-Windows-x86_64`.
 - Datendateien nur additiv ändern, wenn das jeweilige Format und der betroffene
   Knoten es unterstützen. Interne Namen für neue Inhalte eindeutig wählen und
   unnötige Überschneidungen mit anderen Mods vermeiden. Feste IDs aus älteren

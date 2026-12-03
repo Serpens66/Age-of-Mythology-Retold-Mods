@@ -142,6 +142,30 @@ but the screenshot hotkey produced no post-toggle image in either run.
 That test does not establish where the viewport ended up. The test
 variants were kept out of the SerpUI layout.
 
+#### Native Mod Manager investigation
+
+Static inspection with Ghidra 12.1.3 and Cutter's Rizin 0.8.1 used
+`AoMRT_s.exe` from Steam 23996698 / Retold 19.17020
+(SHA-256 `DD15D1D838E78FAA1BC9854BECC3994F4F3A4548EF30EFD24108ABEDC1B84FFF`).
+The addresses below are RVAs relative to the image base.
+
+- The leaf at `0xA248C0` returns the shipped `Mods_ModManager.xaml` path.
+  The type descriptor for `AthensModManagerPageViewModel` is at
+  `0x54818D0`. The string table lists `DisplayedItems` and
+  `HighlightedMod` at `0x4740788` and `0x47407A8`.
+- MSVC RTTI at `0x52A0DC0` names a lambda inside
+  `AthensModManagerPageViewModel::OnModEvent(BostonModManagerEvent const*)`.
+  This identifies a native mod-event handler associated with the view
+  model. It does not establish which notifications rebuild the list or
+  whether the handler writes a scroll offset.
+- The shipped `game/config/game.con` routes `X` in `modManagerList` to
+  `uiFrontendModManagerToggleSelectedMod()`. The executable contains that
+  command name at `0x4133F08`. Its target and the scroll reset were not
+  resolved statically. The view-model factory at `0xA298C0` calls
+  `0xA267D0`, where both tools encountered bytes they could not decode as
+  a valid function entry in the on-disk executable. No runtime tracing
+  was performed.
+
 **Additive UI changes and priority.** The installed `UI.bar` explicitly
 includes shared dictionaries such as `Content/Pregame/ModResources.xaml`.
 A dictionary can supply resources to the XAML that references it. A mod
@@ -167,12 +191,25 @@ command-grid buttons in the standard mouse HUD sets
 shipped world-twist tooltip in `Content/Pregame/LobbyResources.xaml` (line 1033).
 In-game hover and dismissal still need verification.
 
-The world tooltip instead uses a `Popup` bound to `ShowWorldTooltip`
-(`HUD_MouseResources.xaml`, lines 8806–8812).
-`Content/Pregame/Settings.xaml` binds `OptionTooltipWorldDispTime` to the
-entry for the world tooltip's delay (lines 2412–2425).
-Whether `tooltipUIHideTime` in `game/config/game.cfg` controls the world
-popup's lifetime remains open.
+**Coverage recheck, 2026-12-03, Steam 23996698.** A static comparison of the
+303 installed `UI.bar` XAML layouts with the effective SerpUI layouts found
+1,054 tooltip declarations with a duration of `999999999` milliseconds. This
+includes all four god power buttons in each mouse HUD with the live tooltip
+content. The sole zero-duration setter is the stock Gauntlet node trigger
+outside mouse mode in `Content/Pregame/AOTG/Gauntlet/GauntletLabyrinthNode.xaml`.
+
+The world popups in `HUD_MouseResources.xaml` and `HUD_GamepadResources.xaml`
+follow `ShowWorldTooltip`. The god power placement popup in the mouse HUD
+follows `ShowGodPowerTooltip`. Their dwell times are still open. In
+`Content/Pregame/Settings.xaml`, `OptionTooltipWorldDispTime` controls the
+world tooltip's opening delay. Whether `tooltipUIHideTime` in
+`game/config/game.cfg` controls either popup's lifetime remains open.
+
+The reward hints in `VictoryDefeatPopup.xaml`, `AotgMissionDetailsResources.xaml`
+and the stock `PunchCardRewardsPopup.xaml` fade out on hover exit. The stock
+`Content/InGame/AgeUpPopup.xaml` calls `OnHover` and `OnDismiss` on pointer
+entry and exit and binds the detail panel to `ShowToolTip`. Those files
+declare no hover timeout for these panels.
 
 **Verification.** Use a fresh game session with the local override enabled.
 A temporary, visible change on the target screen can establish that the game
