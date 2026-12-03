@@ -9,7 +9,7 @@ installed data for concrete names, values and resource paths.
 
 | Source | Use |
 | --- | --- |
-| `Data documentation/AoMRT_Comprehensive_Core_Data_Guide_Extended.pdf` and matching DOCX | Current bundled field reference. Credits Daniel Pereira, Eskiss and Tantalus and is dated 2026-06-25. The PDF's section starts are ProtoUnit p. 3, Tactics p. 28, ProtoUnitCommands p. 55, Major Gods p. 58, TechTree p. 68, God Powers p. 116 and Abilities p. 142. |
+| `Data documentation/AoMRT_Comprehensive_Core_Data_Guide_Extended.pdf` and matching DOCX | Current bundled field reference. The PDF shipped with Retold 19.18883 credits Daniel Pereira, Eskiss and Tantalus and is dated 2026-07-14. The section starts are ProtoUnit p. 3, Tactics p. 28, ProtoUnitCommands p. 55, Major Gods p. 58, TechTree p. 68, God Powers p. 116 and Abilities p. 143. PDF SHA-256 `a0c8041a2515d1a37d3419e992e324b936b2d5c79b76be03c4496e146523e830`. |
 | `Data documentation/AoMRT Comprehensive Core Data Guide.pdf` | Earlier field reference. Resolve differences using the extended guide, current data and a targeted test. |
 | `AoMRT_Placement_Rules_Documentation.txt` | Placement rule structure and examples. Preserve its distinction between parser-level findings and runtime questions. |
 | `XS documentation` | Language, rules, coding standards, debugger, Doxygen and VS Code setup. |
@@ -51,7 +51,7 @@ loose game files, Doxygen and the VS Code extension. [BAR inventory](BAR_Invento
 
 | Source | How it informs the baseline |
 | --- | --- |
-| [Official Retold release index](https://www.ageofempires.com/news/category/releases?game=aoem) and [19.17020](https://www.ageofempires.com/?p=136359) | Match the installed build and check cumulative changes, mod compatibility, replay constraints and diagnostics. |
+| [Official Retold release index](https://www.ageofempires.com/news/category/releases?game=aoem) and [19.18883](https://www.ageofempires.com/news/age-of-mythology-retold-update-19-18883/) | Current patch for Steam build 26901076. Covers mod and save dependencies, command hotkeys, UI, simulation behavior, the editor and changes to the BANG data reference. |
 | [19.16313](https://www.ageofempires.com/?p=136228), [19.16764](https://www.ageofempires.com/?p=136331), [19.14612](https://www.ageofempires.com/?p=136064) | Additive IDs, compendium, editor tools, grid hotkeys and DDS overrides. |
 | [18.49472](https://www.ageofempires.com/news/age-of-mythology-retold-update-18-49472/), [18.56738](https://www.ageofempires.com/news/age-of-mythology-retold-update-18-56738/) | Model conversion, model manifests, SimData and Model Viewer. |
 | [CryBar modding guide](https://github.com/CryShana/CryBarEditor/blob/main/Documentation/Modding.md) and [Serp's Oct 2024 contribution](https://github.com/CryShana/CryBarEditor/pull/10/changes/bda96850637c146a21bda611cb8a2c83fdc3ece7) | Author reports and examples for package paths, additive entry points, repeated records, XMB, asset overrides and diagnostics. Compare against the installed build before treating an example as current. |

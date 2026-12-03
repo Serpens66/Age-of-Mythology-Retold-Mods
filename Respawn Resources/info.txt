@@ -4,7 +4,7 @@
  - animals and trees and berrybushes respawn after 20 minutes if the stump/marker was not overbuilt.
  - You can prevent respawning by placing any construction site on top of the stumps/markers (animals have tiny animals as respawn marker)
 
-The mod uses explicit resource lists. They include the original supported resources plus four aztec trees and seven huntable animals from Retold 19.17020. New resource types added by game updates or other mods require additional entries.
+The mod uses explicit resource lists. They include trees created by Gaia Forest and Vibrant Land. New resource types added by game updates or other mods require additional entries.
 Also incompatible to mods/updates which add a tactics file to the goldmines (but can be made compatible to such udpates).
 
 If you want to report bugs, write to User "serp66" in the official "Age of Empires" discord channel.

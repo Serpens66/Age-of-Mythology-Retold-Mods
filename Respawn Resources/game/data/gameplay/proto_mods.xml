@@ -552,6 +552,81 @@
     <unittype mergeMode="add">AbstractRespawnMarkerTree_Serp</unittype>
   </unit>
   
+  <!-- Vibrant Land shares its stock stumps with map trees. Each variant needs its own respawn marker. -->
+  <unit name="TreeMetasequoiaVibrantLand">
+    <replacement mergeMode="remove" type="dead" />
+    <spawn mergeMode="add" type="dead" count="1" skipplacementcheck="">StumpMetasequoiaVibrantLand_RespawnSerp</spawn>
+    <decay delay="0.0000" duration="0.0000">
+    </decay>
+    <flag mergeMode="add">ForceNormalDeathAnim</flag>
+  </unit>
+  <unit name="StumpMetasequoiaVibrantLand_RespawnSerp" mergeMode="add">
+    <displaynameid>STR_EMB_STUMP_METASEQUOIA_NAME</displaynameid>
+    <animfile>chinese\nature\trees\metasequoia\metasequoia_tree_stump.xml</animfile>
+    <obstructionradiusx>0.5000</obstructionradiusx>
+    <obstructionradiusz>0.5000</obstructionradiusz>
+    <movementtype>land</movementtype>
+    <unittype>NatureClass</unittype>
+    <unittype>LogicalTypeWitherable</unittype>
+    <flag>NoHPBar</flag>
+    <flag>NonAutoFormedUnit</flag>
+    <flag>Immoveable</flag>
+    <flag>DontRotateObstruction</flag>
+    <flag>NoIdleActions</flag>
+    <flag>NonCollideable</flag>
+    <flag>NotSelectable</flag>
+    <flag>DoNotShowOnMiniMap</flag>
+    <flag>NotSearchable</flag>
+    <flag>DestroyUnderBuilding</flag>
+    <flag>NotKBTracked</flag>
+    <flag>NotDeathTracked</flag>
+    <unitregen>-1</unitregen>
+    <spawn mergeMode="add" type="dead" count="1" skipplacementcheck="">TreeMetasequoiaVibrantLand</spawn>
+    <initialhitpoints>1200.0000</initialhitpoints>
+    <maxhitpoints>1200.0000</maxhitpoints>
+    <flag mergeMode="add">ForceNormalDeathAnim</flag>
+    <decay delay="0.0000" duration="0.0000">
+    </decay>
+    <unittype mergeMode="add">AbstractRespawnMarkerTree_Serp</unittype>
+  </unit>
+
+  <unit name="TreeMetasequoiaAutumnVibrantLand">
+    <replacement mergeMode="remove" type="dead" />
+    <spawn mergeMode="add" type="dead" count="1" skipplacementcheck="">StumpMetasequoiaAutumnVibrantLand_RespawnSerp</spawn>
+    <decay delay="0.0000" duration="0.0000">
+    </decay>
+    <flag mergeMode="add">ForceNormalDeathAnim</flag>
+  </unit>
+  <unit name="StumpMetasequoiaAutumnVibrantLand_RespawnSerp" mergeMode="add">
+    <displaynameid>STR_EMB_STUMP_METASEQUOIA_AUTUMN_NAME</displaynameid>
+    <animfile>chinese\nature\trees\metasequoia_autumn\metasequoia_autumn_tree_stump.xml</animfile>
+    <obstructionradiusx>0.5000</obstructionradiusx>
+    <obstructionradiusz>0.5000</obstructionradiusz>
+    <movementtype>land</movementtype>
+    <unittype>NatureClass</unittype>
+    <unittype>LogicalTypeWitherable</unittype>
+    <flag>NoHPBar</flag>
+    <flag>NonAutoFormedUnit</flag>
+    <flag>Immoveable</flag>
+    <flag>DontRotateObstruction</flag>
+    <flag>NoIdleActions</flag>
+    <flag>NonCollideable</flag>
+    <flag>NotSelectable</flag>
+    <flag>DoNotShowOnMiniMap</flag>
+    <flag>NotSearchable</flag>
+    <flag>DestroyUnderBuilding</flag>
+    <flag>NotKBTracked</flag>
+    <flag>NotDeathTracked</flag>
+    <unitregen>-1</unitregen>
+    <spawn mergeMode="add" type="dead" count="1" skipplacementcheck="">TreeMetasequoiaAutumnVibrantLand</spawn>
+    <initialhitpoints>1200.0000</initialhitpoints>
+    <maxhitpoints>1200.0000</maxhitpoints>
+    <flag mergeMode="add">ForceNormalDeathAnim</flag>
+    <decay delay="0.0000" duration="0.0000">
+    </decay>
+    <unittype mergeMode="add">AbstractRespawnMarkerTree_Serp</unittype>
+  </unit>
+
   <unit name="TreePear">
     <replacement mergeMode="remove" type="dead" />
     <spawn mergeMode="add" type="dead" count="1" skipplacementcheck="">StumpPear</spawn>

@@ -1,3 +1,6 @@
+1.03:
+- Added 20-minute respawns for both metasequoia variants spawned by Vibrant Land in Retold 19.18883.
+
 1.02:
 - Added respawns for four aztec trees and seven huntable animals using the existing 20-minute timer.
 

@@ -42,14 +42,19 @@
 - Use `+DataValidation` and look in `mythlog.txt` for data/model warnings.
   Match the time and context of warnings to your test. Validation covers some
   lookups and parsing paths and can add load time. The public notes specifically
-  describe duplicate editor object names and AnimXML lookup diagnostics.
-  [Developer notes](https://www.ageofempires.com/?p=136228)
+  describe duplicate editor object names, AnimXML lookup diagnostics and
+  diagnostics for attribute usage.
+  [19.16313 notes](https://www.ageofempires.com/?p=136228) ·
+  [19.18883 notes](https://www.ageofempires.com/news/age-of-mythology-retold-update-19-18883/)
 - Capture the build, enabled mods and order, active culture/DLC, scenario or
   save used, and the expected versus actual result. For simulation-affecting
   work, verify a same-build multiplayer session if that is a target, including
   how each participant obtains the content. Re-test saved games when a mod
-  introduces IDs or dependencies. Replays have separate patch compatibility
-  constraints. [19.17020 release notes](https://www.ageofempires.com/?p=136359)
+  introduces IDs or dependencies. Before loading a save or scenario, enable
+  the Civilization and Major God mods it was created with. Missing
+  dependencies can still cause instability. Play a replay with the exact
+  patch that recorded it because replay playback depends on the original
+  simulation. [19.18883 release notes](https://www.ageofempires.com/news/age-of-mythology-retold-update-19-18883/)
 
 The workspace notes also mention `generateTRConstants` as a way to discover
 available symbolic values. The shipped Trigger guide places its output in

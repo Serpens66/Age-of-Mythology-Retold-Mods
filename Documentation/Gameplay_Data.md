@@ -60,11 +60,39 @@ the `.godpowers.XMB` override. A readable export is a reference copy.
 [Wandler power includes](<../WIP test/Unit - Wandler/game/data/gameplay/powers_mods.xml>) ·
 [Wandler ability assignments](<../WIP test/Unit - Wandler/game/data/gameplay/abilities/abilities_mods.xml>)
 
+## Action targeting and hit effects
+
+The official 19.18883 notes and shipped Extended Core Data Guide document
+these fields. Test the action and its manual cast separately when changing
+target eligibility.
+
+| Field | Current behavior | PDF page |
+| --- | --- | --- |
+| `WorkOnNeverMoveableUnits` | ProtoAction flag enabled by default. Clear it to exclude ProtoUnits with `Immoveable` unless they have `MoveableWhenTransformed`. | 44 |
+| `onlyIfEverMoveable` | Set on `Placement` with the `Unit` placement type to apply the same restriction to manual targeting. Pair it with clearing the action flag. | 117 |
+| `OnHitEffect` `proto` | Names a ProtoUnit for `Reincarnation`, `Mutate`, `MutateGaia`, `Attach`, `Spawn`, `Root` and `InstantKillablePercentChance`. | 35 |
+| `MutateGaia` | Transforms the target into the specified ProtoUnit and transfers it to Nature. Use this spelling for new content. `MutateNature` is still accepted as a compatibility alias in ProtoAction definitions. | 51 |
+| `ProgFreezeSpeed` | Progressively reduces movement speed by `rate` and applies `freezeDuration` at zero speed. `ProgFreeze` resolves to the same OnHitEffect type. | 35, 51 |
+| `ModifyRamp` | Interpolates a modifier from `init` to `final` over the effect's duration. Like `Modify`, it supports `stack` so multiple applications can coexist. | 36 |
+| `CameraShake` | Supports `duration`, `strength` and `range`. The `TempUnit` power type supports it at startup, as used by Volcano and Pillar of Tlalocan. | 119 and release notes |
+
+`DelayedTransform` can run on an immovable unit without trying to move
+it to a new location. `Pull` respects immovability. The stock Siren
+excludes permanently immovable targets, with a specific exception for
+Chaneque in Idol form, which is stunned during Lure. The manual cast in
+`abilities/greek.abilities` uses `<placement enemy="" onlyifevermoveable="">Unit</placement>`.
+The Siren's `Lure` action in `proto.xml` sets
+`<workonnevermoveableunits>0</workonnevermoveableunits>`. In the same file,
+Lampades' `TransfigurationAttack` uses `MutateGaia` with `proto="Chicken"`.
+When authoring an exception, verify both auto-targeting and a manual cast.
+[Extended Core Data Guide](Sources.md#shipped-sources) ·
+[Official 19.18883 notes](https://www.ageofempires.com/news/age-of-mythology-retold-update-19-18883/)
+
 ## Small first test
 
 To exercise the ProtoUnit loader, put this in
 `<ModName>/game/data/gameplay/proto_mods.xml` and enable the mod alone. On
-19.17020 the base `House` has a `buildlimit` value of 16. Check that the fresh
+19.18883 the base `House` has a `buildlimit` value of 16. Check that the fresh
 merged ProtoUnit has the changed limit and that the intended culture's in-game
 house placement reflects it. This patch is an authored test recipe.
 
@@ -83,11 +111,11 @@ matching behaviors. Treat the experiments as format-specific leads and
 inspect the merged records on the current build before relying on them.
 [Original PR change](https://github.com/CryShana/CryBarEditor/pull/10/changes/bda96850637c146a21bda611cb8a2c83fdc3ece7)
 
-| Case | Use and evidence for 19.17020 |
+| Case | Use and evidence |
 | --- | --- |
 | Appending a TechTree effect | Use explicit `mergeMode="add"` when adding an effect. A default modification can match an existing effect with identical outer attributes even if the nested target differs. In the installed tree, `MythicAgeHera` has an `Enable` effect for `Medusa`. Check that the original and added effects both survive. |
 | Removing a flag by value | The PR reports that `<flag mergeMode="remove">NotSelectable</flag>` matched the value of a repeated tag. Verify this for the target node and that its other flags are unchanged. |
-| Removing then adding a relic effect | `RelicAnkhofRa` currently has one `Data` / `ResourceTrickleRate` / `Favor` / `Absolute` effect, with amount **0.06**. A removal matching the PR's historical amount **0.05** is stale. Serp reported success omitting the numeric amount in a unique match. If using that approach, verify uniqueness in the current base and confirm that exactly one intended effect remains after the remove/add pair. |
+| Removing then adding a relic effect | `RelicAnkhofRa` has one `Data` / `ResourceTrickleRate` / `Favor` / `Absolute` effect, with amount **0.06** in 19.18883. Serp reported success omitting the numeric amount in a unique match. If using that approach, verify uniqueness in the current base and confirm that exactly one intended effect remains after the remove/add pair. |
 | Selecting a repeated `protoaction` | The installed `VillagerEgyptian` has multiple actions including `RangedAttack`. The PR reports that putting the target action's nested `name` in the patch selected it and let the mod change `maxrange`. Confirm the merged action and surrounding actions. |
 | Selecting a repeated `civ` | The PR observed an edit hitting the first `civ` instead of the intended sibling. Test a minimal patch against a non-first record before relying on nested matching. The official ability to add Major God IDs in newer builds addresses a different operation. |
 | Inferring support from debug output | The PR used the data dump as a discovery aid. Confirm an additive filename through documentation or a minimal game test. Missing dump output does not establish that the format is override-only. |
@@ -105,13 +133,13 @@ New Major God or Culture IDs can become save and scenario dependencies. Verify
 load with the original set of mods when testing that feature.
 [Official 19.16313 modding notes](https://www.ageofempires.com/?p=136228)
 
-## Choose Any GodPower targeting on 19.17020
+## Choose Any GodPower targeting
 
 Each age groups the four Greek powers, including the stock Demeter path, in
 one column on the first statue page. The three stock Aztec powers fill the
 first column on the second page above Delete.
-The installed data was checked on Steam build **23996698**. The target and
-effect sources below are under `game_current/game/data/gameplay/`. Grant costs
+The base target and effect records were checked on Steam build **26901076**.
+The sources below are under `game_current/game/data/gameplay/`. Grant costs
 and cooldowns come from the original age technologies in `techtree.xml` and
 the referenced power definitions. The menu routes and shared selection lock
 were checked statically. Casting and menu rendering still require a game test.
@@ -122,9 +150,9 @@ were checked statically. Casting and menu rendering still require a game test.
 | Wither | Directional ground placement. Withers eligible vegetation and farms, including regular farms and Shennong's farms through `LogicalTypeWitherable`. |
 | Arcadian Meadow | Land area. Units and buildings inside the meadow temporarily cannot attack. |
 | Communal Hearth | Land placement. The spawned hearth boosts `AbstractVillager` gather rates and can convert enemy units from `LogicalTypeValidTraitorTarget`. |
-| Underworld Invasion | A fully built own Town Center or Citadel Center. Sacrifices centers to resurrect eligible fallen soldiers. `LogicalTypeValidEidolon` covers units from all seven cultures. |
+| Underworld Invasion | A fully built own Town Center or Citadel Center. Sacrifices centers to resurrect eligible fallen soldiers. `LogicalTypeValidEidolon` covers units from all seven cultures, including the Naginata Rider. The stock placement tooltip estimates the number of Eidolons. |
 | Blood Pact | A valid friendly unit. Boosts the target and sacrifices it when the effect ends. `LogicalTypeValidBloodPactTarget` includes villagers from all seven cultures. |
-| Obsidian Mirror | An allied or enemy unit or building owned by another player. Copies that player's first power slot under the stock replacement rules. |
+| Obsidian Mirror | An allied or enemy unit or building owned by another player. Copies that player's first power slot under the stock replacement rules. A copied ground-targeted power such as Kusanagi can be cast while hovering a unit. |
 | Tailwind | Area around the cast location. Speeds up allied units. |
 | Lullaby | Area containing enemy military units. Puts eligible units to sleep with the stock divine immunity and resource exclusions. |
 | Agave Bloom | Ground placement. Creates a healing agave that villagers from all seven cultures can gather as `WildCrops`. |
@@ -150,6 +178,34 @@ from the game, including description changes under the same ID. Changes to
 power or culture names require regenerating their combined titles. The 92
 original description references and all 27 title files were checked statically.
 In-game rendering was not tested.
+
+## Current stock behavior for gameplay overrides
+
+These are authoring dependencies and test cases for 19.18883. The release
+notes describe the runtime behavior. The two tree prototypes were checked
+in `proto.xml` and `god_powers/chinese.godpowers`. For exact balance values
+and complete unit lists, use the installed records and the release notes.
+
+| Area | Behavior to preserve or verify |
+| --- | --- |
+| Trees and visibility | Vibrant Land creates `TreeMetasequoiaVibrantLand` and `TreeMetasequoiaAutumnVibrantLand`. Include both when patching Metasequoias by name. Opponents discover Vibrant Land and Gaia Forest trees through vision. Gaia Forest's terrain texture can still be visible through fog. Blood overlays on units with `DoppleOnlyWhenDead` require current visibility. Single-target Walking Woods supports Japanese and Aztec trees. |
+| Resources and unit commands | The Economic Guild accepts Food, Wood and Gold and offers the livestock and repair-call commands. Granary, Silo, Watermill, Shrine of the Hunt and Ox Cart also offer livestock routing. Villager Priority accounts for recent manual orders, farm capacity, distance and resource depletion. |
+| Attack orders | Attack Move searches up to the greater of 20 or the longest attack range in the group. When the original attack target dies as the order is issued, an attack with no subsequent queued action becomes Attack Move at that position. |
+| Powers and TechTree | Den Den Drums applies its cast discount to powers acquired after research. Forest Protection ends when the protected building is destroyed or the protected-area limit is exceeded. Sacred Gate and Plenty Vault use `LogicalTypeBuildingsNotWalls` and receive the Signal Fires and Carrier Pigeons LOS effects. Infestation is eligible for the cheat's random power selection through the standard minor-god technology. |
+| Unit types, abilities and relics | Nine Cauldrons covers the Amazon Archer and Onmyoji. Bow of Artemis affects Chaneque. Champion Warships affects Junkozosen's Lightning Attack range. Oni auto-use their attack boost against buildings. Kastor (Legend) has Gore and the Charisma passive, and the Gauntlet variants of Kastor, Yan Feifeng, ChiYou and Nuchou use `MajorHero`. ChiYou SPC exposes Fury Smash, and Daktyloi appears as a researched Dock passive. |
+| Balance records | Stock walls have 2 LOS. Walls and Sentry Towers have 55% hack armor, herdables have 5 LOS, and villager-form Lykaon costs 2 population. The stock `AmazonArcher` has speed 4.5, LOS 28 and 14 training points. Its `RangedAttack` has range 25, 13 pierce damage, 1.75 divine damage and a 2× multiplier against `Building`. |
+
+[Official 19.18883 notes](https://www.ageofempires.com/news/age-of-mythology-retold-update-19-18883/)
+
+On Steam **26901076**, each tree package was tested as the sole active
+mod in a Watering Hole single-player match (seed `12345`). The fresh
+merged `proto.xml` contained `NonCollideable` for both Vibrant Land
+variants with **Trees dont block anything** and `NonSolid` with
+**Trees dont block units**. With **Respawn Resources**, both merged
+trees pointed to distinct stump markers that spawn their original
+variant. The tests reached the match and verified the merged records.
+Pathing, placement, visibility and the full respawn cycle still require
+direct gameplay checks.
 
 ## Automatic technology effects
 

@@ -82,6 +82,12 @@
   <unit name="TreeMetasequoiaAutumn">
     <flag>NonCollideable</flag>
   </unit>
+  <unit name="TreeMetasequoiaVibrantLand">
+    <flag mergeMode="add">NonCollideable</flag>
+  </unit>
+  <unit name="TreeMetasequoiaAutumnVibrantLand">
+    <flag mergeMode="add">NonCollideable</flag>
+  </unit>
   <unit name="TreePear">
     <flag>NonCollideable</flag>
   </unit>

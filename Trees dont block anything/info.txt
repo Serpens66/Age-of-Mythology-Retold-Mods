@@ -1,6 +1,6 @@
 (Additive Mod)
 - Trees do not block units/buildings, so you can walk through them
 
-The mod uses an explicit tree list. It includes the original supported trees plus four aztec tree types from Retold 19.17020. Trees added by future updates or other mods require their own entries.
+The mod uses an explicit tree list. It includes the Vibrant Land variants of metasequoia and autumn metasequoia. Trees added by future updates or other mods require their own entries.
 
 If you want to report bugs, write to User "serp66" in the official "Age of Empires" discord channel.

@@ -82,6 +82,12 @@
   <unit name="TreeMetasequoiaAutumn">
     <flag>NonSolid</flag>
   </unit>
+  <unit name="TreeMetasequoiaVibrantLand">
+    <flag mergeMode="add">NonSolid</flag>
+  </unit>
+  <unit name="TreeMetasequoiaAutumnVibrantLand">
+    <flag mergeMode="add">NonSolid</flag>
+  </unit>
   <unit name="TreePear">
     <flag>NonSolid</flag>
   </unit>

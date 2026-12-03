@@ -2,7 +2,7 @@
 
 This repository documents the supported workflows for building Retold mods with
 the game's data loaders, XS runtimes, Scenario Editor and model tools. The local
-reference snapshot is Steam **23996698 / Retold 19.17020**. Read the snapshot page
+reference snapshot is Steam **26901076 / Retold 19.18883**. Read the snapshot page
 before relying on build-specific names or values.
 
 | Task | Start here |

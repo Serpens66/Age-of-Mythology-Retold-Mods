@@ -1,11 +1,13 @@
 # Installed BAR archive inventory
 
-Snapshot: Steam build 23996698 / Retold 19.17020, inventoried 2026-11-10.
+Snapshot verified on 2026-12-03 for Steam build 26901076 / Retold 19.18883.
 CryBar CLI 1.3.20 listed 64 archives. Entries below are archive-relative names.
-The internal root is stored in the BAR header and is prepended on extraction (Data.bar uses
-the root `game/data/`). The listed entries, folder counts and extensions are observed.
+The BAR stores its internal root in the file table. When using CryBar CLI to
+extract an archive, include that root in the output directory. The listed
+entries, folder counts and extensions are observed.
 Descriptions describe likely use based on the member paths and shipped documentation.
-Only Data.bar was extracted. The other 63 archives were listed without exporting members.
+Data.bar is the complete local extraction. The inventory uses archive listings
+for the other 63 archives.
 
 ## game/art
 
@@ -47,14 +49,14 @@ Only Data.bar was extracted. The other 63 archives were listed without exporting
 | `ArtTerrain.bar` | 11 | `game/art/` | `terrain` (11) | `.xmb` (11) | `terrain/grass/long_grass/long_grass_1.material.XMB` | Terrain art assets |
 | `ArtTerrainTextures.bar` | 1,572 | `game/art/` | `terrain` (1572) | `.ddt` (1572) | `terrain/atlantean/atlantean_beach_1_basecolor.ddt` | Terrain textures |
 | `ArtUI.bar` | 585 | `game/art/` | `ui` (585) | `.ddt` (369), `.tga` (121), `.cur` (90), `.xmb` (5) | `ui/campaign_map/campaign_map_disolve_noise.ddt` | Art assets for the UI |
-| `ArtVFX.bar` | 2,971 | `game/art/` | `vfx` (2971) | `.pkfx` (1709), `.composite` (649), `.xmb` (456), `.pkmm` (134), `.pkma` (14) | `vfx/blood/bleed.composite` | Visual effects assets |
+| `ArtVFX.bar` | 2,972 | `game/art/` | `vfx` (2972) | `.pkfx` (1709), `.composite` (650), `.xmb` (456), `.pkmm` (134), `.pkma` (14) | `vfx/blood/bleed.composite` | Visual effects assets |
 | `ArtVFXTextures.bar` | 852 | `game/art/` | `vfx` (852) | `.ddt` (852) | `vfx/caustics/caustics_0000.ddt` | Textures used by visual effects |
 
 ## game/data
 
 | Archive | Entries | Internal root | Main member folders | Common extensions | Representative members | Use |
 | --- | ---: | --- | --- | --- | --- | --- |
-| `Data.bar` | 1,837 | `game/data/` | `strings` (1493), `gameplay` (285), `map_definitions` (33), `trigger` (19) | `.txt` (1488), `.xmb` (327), `.xs` (18), `.blob` (3), `.cache` (1) | `gameplay/proto.xml.XMB`<br>`gameplay/techtree.xml.XMB`<br>`gameplay/simdata.xml.XMB`<br>`strings/English/string_table.txt` | Gameplay, localization and other data definitions |
+| `Data.bar` | 1,839 | `game/data/` | `strings` (1495), `gameplay` (285), `map_definitions` (33), `trigger` (19) | `.txt` (1490), `.xmb` (327), `.xs` (18), `.blob` (3), `.cache` (1) | `gameplay/proto.xml.XMB`<br>`gameplay/techtree.xml.XMB`<br>`gameplay/simdata.xml.XMB`<br>`strings/English/string_table.txt` | Gameplay, localization and other data definitions |
 | `fonts.bar` | 7 | `game/data/fonts/` | `(archive root)` (7) | `.ttf` (7) | `arialuni.ttf` | Font resources |
 | `gamepad.bar` | 5 | `game/data/gamepad/` | `(archive root)` (5) | `.xmb` (5) | `cameramagnetismfilters.xml.XMB` | Controller resources |
 
@@ -66,11 +68,11 @@ Only Data.bar was extracted. The other 63 archives were listed without exporting
 | `ArtModelCacheMeta.bar` | 6,025 | `intermediate/modelcache/` | `chinese` (842), `japanese` (747), `aztec` (692), `greek` (681) | `.tmm` (6024), `.xmb` (1) | `chinese/buildings/armory/armory_c_age2.tmm`<br>`japanese/buildings/ame_no_ukihashi/ame_no_ukihashi.tmm` | Cached model metadata |
 | `ArtModelCacheModelData.bar` | 1,203 | `intermediate/modelcache/` | `nature` (482), `spc` (328), `shared` (238), `bloodpack` (63) | `.data` (1203) | `nature/animals/flying/dove/dove.tmm.data`<br>`spc/buildings/atlantis_tile/atlantis_tile_pit_covered.tmm.data` | Cached model geometry (base) |
 | `ArtModelCacheModelDataAtlantean.bar` | 671 | `intermediate/modelcache/` | `atlantean` (671) | `.data` (671) | `atlantean/buildings/armory/armory_a_age2.tmm.data` | Cached model geometry Atlantean |
-| `ArtModelCacheModelDataAztec.bar` | 695 | `intermediate/modelcache/` | `aztec` (695) | `.data` (695) | `aztec/buildings/armory/armory_z_age2.tmm.data` | Cached model geometry Aztec |
+| `ArtModelCacheModelDataAztec.bar` | 692 | `intermediate/modelcache/` | `aztec` (692) | `.data` (692) | `aztec/buildings/armory/armory_z_age2.tmm.data` | Cached model geometry Aztec |
 | `ArtModelCacheModelDataChinese.bar` | 842 | `intermediate/modelcache/` | `chinese` (842) | `.data` (842) | `chinese/buildings/armory/armory_c_age2.tmm.data` | Cached model geometry Chinese |
 | `ArtModelCacheModelDataEgyptian.bar` | 601 | `intermediate/modelcache/` | `egyptian` (601) | `.data` (601) | `egyptian/buildings/armory/armory_e_age2.tmm.data` | Cached model geometry Egyptian |
 | `ArtModelCacheModelDataEvents.bar` | 6 | `intermediate/modelcache/` | `events` (6) | `.data` (6) | `events/thanksgiving/buildings/props/relic/relic_turkey.tmm.data` | Cached model geometry Events |
-| `ArtModelCacheModelDataGreek.bar` | 686 | `intermediate/modelcache/` | `greek` (686) | `.data` (686) | `greek/buildings/archery_range/archery_range_age2.tmm.data` | Cached model geometry Greek |
+| `ArtModelCacheModelDataGreek.bar` | 681 | `intermediate/modelcache/` | `greek` (681) | `.data` (681) | `greek/buildings/archery_range/archery_range_age2.tmm.data` | Cached model geometry Greek |
 | `ArtModelCacheModelDataJapanese.bar` | 747 | `intermediate/modelcache/` | `japanese` (747) | `.data` (747) | `japanese/buildings/ame_no_ukihashi/ame_no_ukihashi.tmm.data` | Cached model geometry Japanese |
 | `ArtModelCacheModelDataNorse.bar` | 581 | `intermediate/modelcache/` | `norse` (534), `norse_freyr` (47) | `.data` (581) | `norse/buildings/armory/armory_n_age2.tmm.data`<br>`norse_freyr/buildings/asgardian_hill_fort/asgardian_hill_fort_age3.tmm.data` | Cached model geometry Norse |
 | `ArtPhysCache.bar` | 986 | `intermediate/modelcache/` | `chinese` (155), `japanese` (145), `egyptian` (134), `greek` (126) | `.hkt` (986) | `chinese/buildings/armory/armory_c_age2_damaged.hkt`<br>`japanese/buildings/armory/armory_j_age2_damaged.hkt` | Cached physics model data |
@@ -98,7 +100,7 @@ Only Data.bar was extracted. The other 63 archives were listed without exporting
 
 | Archive | Entries | Internal root | Main member folders | Common extensions | Representative members | Use |
 | --- | ---: | --- | --- | --- | --- | --- |
-| `UI.bar` | 305 | `game/ui_myth/` | `Content` (223), `Skins` (32), `SystemResources` (24), `Controls` (13) | `.xaml` (303), `.xmb` (2) | `Content/InGame/AgeUpPopup.xaml`<br>`Skins/Atlantean.xaml` | Core UI definitions and resources |
+| `UI.bar` | 306 | `game/ui_myth/` | `Content` (224), `Skins` (32), `SystemResources` (24), `Controls` (13) | `.xaml` (304), `.xmb` (2) | `Content/InGame/AgeUpPopup.xaml`<br>`Skins/Atlantean.xaml` | Core UI definitions and resources |
 | `UI4K.bar` | 1 | `game/ui_myth_4k/` | `AppResources` (1) | `.xaml` (1) | `AppResources/4KBrushes.xaml` | High-resolution UI resources |
 | `UIDefaultEditor.bar` | 251 | `game/ui_editor_default/` | `textures` (222), `(archive root)` (29) | `.tga` (125), `.ddt` (97), `.xmb` (28), `.dtd` (1) | `textures/background/background_black.ddt`<br>`button_sets.xml.XMB` | Default scenario editor UI |
 | `UIEditor.bar` | 492 | `game/ui_editor/` | `textures` (463), `(archive root)` (29) | `.tga` (450), `.xmb` (28), `.ddt` (13), `.dtd` (1) | `textures/background/background_black.ddt`<br>`button_sets.xml.XMB` | Scenario editor UI |

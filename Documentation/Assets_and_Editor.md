@@ -36,6 +36,15 @@ CryBarEditor's DDT replacement workflow can retain source texture settings.
 Check the exact material and variant the model uses.
 [CryBar asset examples](https://github.com/CryShana/CryBarEditor/blob/main/Documentation/Modding.md#example-5-texture-changes)
 
+When replacing a stock visual, check its attachment and camera metadata on
+19.18883. The shipped Troll variants emit projectiles from the throwing
+hand. Taowu, Fenris Wolf Brood and Raiju use run thresholds of 7, 7 and
+6.05 respectively for their boosted movement. Check Perspective Camera
+and overhead VFX on the units listed in the graphics notes, and test
+destruction attachments on uneven terrain. Photo Mode permits a minimum
+camera height of -4.
+[Official 19.18883 notes](https://www.ageofempires.com/news/age-of-mythology-retold-update-19-18883/)
+
 ## UI, localization and hotkeys
 
 - See [UI layout overrides](#ui-layout-overrides) for a pregame screen and
@@ -62,6 +71,38 @@ Check the exact material and variant the model uses.
   actions. Test the relevant input and UI mode.
   [Official history support](https://www.ageofempires.com/?p=136228) ·
   [Grid hotkey fix](https://www.ageofempires.com/?p=136331)
+
+### Command hotkeys and affected layouts
+
+The Command Hotkeys list includes **Deliver Resources to Closest Dropsite**
+and **Deliver Resources to Closest Dropsite (No Return)**. Both start
+unbound. They send selected carriers of Food, Wood or Gold to the nearest
+valid dropsite. The first queues a return if the unit was gathering or
+hunting an eligible resource. The second leaves the unit at the dropsite.
+The release notes document the UI function
+`void uiGathererReturnResourcesToClosestDropsiteInSelected(bool queueContinueActiveResource)`.
+Use `true` for the return order and `false` for drop-off only.
+The installed `gameplay/hotkeys/default_keymap.xml` has the
+`Gatherer Dropoff` and `Gatherer Dropoff Then Stop` entries in the
+`game` context and Villager category. The UI function is absent from the
+bundled retail Doxygen. The keymap establishes its command context.
+
+When overriding stock layouts, preserve the UI setting **Reset Building
+Rotation on UI Mouseover**, which defaults to off, and the match setup
+option for defeated AI to become neutral. The controller HUD collapses
+inactive idle banners and shows idle fishing ships. A tap of D-Pad Up
+includes those ships in the idle worker cycle before falling back to
+active villagers, while holding it selects idle villagers on land.
+Controller radial menus use advanced technology tooltip overrides when
+defined. The Gauntlet roster exposes locked Legends through lock and
+unlock state, and major-god collection badges include portrait checklists.
+
+For in-game HUD changes, preserve Underworld Invasion's estimated Eidolon
+count during placement and the group-delete confirmation rules for
+commandable or force-deletable units. Keep the updated stock ability,
+tech-tree and Compendium bindings when extracting a layout. Check hover
+and controller tooltips separately.
+[Official 19.18883 notes](https://www.ageofempires.com/news/age-of-mythology-retold-update-19-18883/)
 
 ### UI layout overrides
 

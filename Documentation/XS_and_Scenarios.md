@@ -49,6 +49,22 @@ symbol index.
   and the 19.16313 notes describe its use in the editor's Box Formation trigger.
   [Official 19.16313 notes](https://www.ageofempires.com/?p=136228)
 
+### Trigger editor data selectors
+
+On 19.18883, the Trigger editor and the DataEffect and Trigger parsers
+recognize the ProtoAction flag names listed in the official modding notes,
+including the conditional transform flags, `WorkOnAbductedUnits` and
+`MaintainAllowOverPopCap`. `WorkOnAbductedUnits` resolves to its own flag
+when used in a DataEffect or Trigger. The OnHitEffect selector includes
+effects such as Throw, Push, Pull, Chaos, SelfModify, ProgShading, ShadingFade,
+TreeFlatten, AnimOverride, Shading, Exile, Root, Flee, Infect, SelfStealth,
+KillReward, Sleep and InstantKillablePercentChance. The freeze
+selector includes Acid and Sand. The Modify Types selector uses the
+`FavorDeathReward` spelling. These are documented editor and parser
+behaviors. Check the installed data and run the actual trigger when using
+one of these values in a scenario.
+[Official 19.18883 notes](https://www.ageofempires.com/news/age-of-mythology-retold-update-19-18883/)
+
 ## Scenario workflow
 
 Keep the scenario's dependencies with the local package, test its intended
@@ -59,6 +75,14 @@ that scenario's behavior only. The 19.16313 notes document improvements to
 large map transfer and editable human/AI slot states in custom lobbies.
 The local note about very deep terrain deleting projectiles remains open for
 the current build. [Official scenario and editor notes](https://www.ageofempires.com/?p=136228)
+
+The Scenario Editor previews walls in the color of their intended owner
+and displays the `Immoveable` state in Object Info. When designing an
+objective around relic transport, flying units that can garrison use
+the current relic-drop handling. The Living Poseidon campaign statue
+has Divine Immunity. Use the same Civilization and Major God mods that
+were active when creating a dependent scenario or save.
+[Official 19.18883 notes](https://www.ageofempires.com/news/age-of-mythology-retold-update-19-18883/)
 
 ## Live god power values
 

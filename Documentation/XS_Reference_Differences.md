@@ -1,6 +1,7 @@
 # XS and console reference comparison
 
-Retail is the Doxygen archive shipped with the installed 19.17020 snapshot.
+Retail is the Doxygen archive shipped with Retold 19.18883. Its SHA-256
+matches the 19.17020 archive, so this symbol comparison still applies.
 The local `doxygen_old_aber_mehr` snapshot has no verified build identifier.
 These are documentation differences. An old declaration is a lead for a test in
 the appropriate execution context. An absent declaration does not establish removal
