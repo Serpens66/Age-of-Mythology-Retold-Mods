@@ -33,21 +33,11 @@
                         </Style>
                     </Grid.Style>
                     <Border Background="Transparent" />
-                    <Grid Width="1140" MaxWidth="{Binding PlacementTarget.ActualWidth, ElementName=ResearchPopup}"
-                        Margin="0,0,0,290" HorizontalAlignment="Center" VerticalAlignment="Bottom">
-                        <Grid MaxWidth="624" HorizontalAlignment="Left" VerticalAlignment="Top"
-                            DataContext="{Binding DataContext, ElementName=ResearchPinRoot}">
-                            <Rectangle Margin="-1" Fill="{DynamicResource TooltipBackground}" />
-                            <StackPanel Margin="12,10">
-                                <ContentPresenter Content="{Binding ToolTip}">
-                                    <ContentPresenter.Resources>
-                                        <Style TargetType="TextBlock" BasedOn="{StaticResource SerpUIPinnableTooltipText}" />
-                                    </ContentPresenter.Resources>
-                                </ContentPresenter>
-                                <ItemsControl ItemsSource="{Binding Tag}" Tag="Bottom"
-                                    ItemTemplate="{DynamicResource SerpUIPinnablePromptRow}" />
-                            </StackPanel>
-                        </Grid>
+                    <Grid MaxWidth="1604" Margin="8,0,8,290"
+                        HorizontalAlignment="Stretch" VerticalAlignment="Bottom">
+                        <Control Focusable="False" VerticalAlignment="Top" Tag="Bottom"
+                            Template="{DynamicResource SerpUIPinnableTooltipLayout}"
+                            DataContext="{Binding DataContext, ElementName=ResearchPinRoot}" />
                     </Grid>
                 </Grid>
             </Popup>

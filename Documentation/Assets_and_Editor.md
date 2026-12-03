@@ -394,6 +394,11 @@ Serpents showed separate land and water rows. The land card rendered the
 Serpent portrait, stats to its right, and the stock description below.
 A 485-unit side card wrapped the attack text less than the 460-unit trial.
 
+The current shared layout takes the width of the right-hand grid column for
+the side card, up to 970 UI units. The column reserves a gap and an 8-unit
+viewport margin. Standard WPF layout checks covered widths from 640 to 2560;
+the wider layout has not yet been rendered in Retold.
+
 In the same setup, the pinned Choose Any Godpower research tooltip showed
 the unowned Sentinel changing from 250 to 1,234 maximum HP after the pointer
 signal ended. Bolt also pinned from a different research slot. The page arrow
