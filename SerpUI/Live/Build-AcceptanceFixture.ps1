@@ -12,7 +12,7 @@ $relative = 'game/data/gameplay/god_powers/greek.godpowers.XMB'
 $snapshotFile = Join-Path (Resolve-Path -LiteralPath $SnapshotPath).Path $relative
 $hash = (Get-FileHash -LiteralPath $snapshotFile).Hash
 if ($hash -ne '66744BA332CB7E2989465FBE055D009C20EE00A5041D620FF37E6C8915E56672') {
-    throw 'Expected the uncompressed Greek power XMB from Retold 19.17020 / Steam 23996698.'
+    throw 'Expected the uncompressed Greek power XMB shared by Retold 19.17020 and 19.18883.'
 }
 
 $bytes = [IO.File]::ReadAllBytes($snapshotFile)

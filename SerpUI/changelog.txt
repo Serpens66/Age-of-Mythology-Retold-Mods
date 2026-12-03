@@ -1,9 +1,10 @@
 Unreleased:
+- Updated affected UI overrides and verified live Godpower tooltips on Retold 19.18883 (Steam build 26901076).
 - Refresh god power stats during the match in the mouse HUD. Values follow the actual power in each slot, alongside the game's localized description.
 - Reduced god power tooltip lookups to avoid a long stall when opening the tooltip.
-- Moved My Mods scrolling outside the mod list. In-game tests on Retold 19.17020 still reproduced the jump when enabling and disabling a mod.
+- Fixed the My Mods scroll reset when enabling or disabling an installed mod. Verified with the X shortcut, manual scrolling, Home and End on Retold 19.17020.
 - Added live god power tooltip values to SerpUI on compatible random maps when XSBridge is enabled.
-- Expanded the generated base stats to god powers across all playable pantheons in both mouse HUDs. Values use Retold 19.17020 data. Standard balance is identified where variants share the same visible title and icon.
+- Expanded the generated base stats to god powers across all playable pantheons in both mouse HUDs. The catalog was regenerated from Retold 19.18883. Standard balance is identified where variants share the same visible title and icon.
 
 1.03:
 - Added generated base stats for the 16 Greek god powers to both mouse HUDs. The tooltip keeps the game's own description and status. Statically checked on Retold 19.17020. In-game rendering still needs verification.

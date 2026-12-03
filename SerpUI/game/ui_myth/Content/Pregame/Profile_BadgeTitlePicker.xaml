@@ -10,6 +10,7 @@
     xmlns:metagame="clr-namespace:CoreUI.Metagame"
     Title="{core:LocString STR_BADGES}"
     core:AthensHotkeyInput.DisplayPrompts="True"
+    core:AthensHotkeyInput.VerticalScrollHotkey="{Binding ElementName=BadgeDetailsScroller}"
     d:DesignHeight="1000"
     d:DesignWidth="1600"
     mc:Ignorable="d">
@@ -56,9 +57,27 @@
 
     <controls:AthensPanel
         Width="1460"
-        Height="800"
-        Focusable="False"
-        Style="{StaticResource AthensOrnatePanel}">
+        Focusable="False">
+        <!--  Reserve room for larger text without resizing the popup when switching badges.  -->
+        <controls:AthensPanel.Style>
+            <Style
+                BasedOn="{StaticResource AthensOrnatePanel}"
+                TargetType="{x:Type controls:AthensPanel}">
+                <Setter Property="Height" Value="800" />
+                <Style.Triggers>
+                    <DataTrigger
+                        Binding="{Binding Path=(core:AthensAccessibility.Configuration).UseLargeFontScale}"
+                        Value="True">
+                        <Setter Property="Height" Value="850" />
+                    </DataTrigger>
+                    <DataTrigger
+                        Binding="{Binding Path=(core:AthensAccessibility.Configuration).UseExtraLargeFontScale}"
+                        Value="True">
+                        <Setter Property="Height" Value="900" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </controls:AthensPanel.Style>
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="60" />
@@ -79,7 +98,7 @@
             <Grid Grid.Row="1">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="420" />
+                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
                 <!--  List of Badges  -->
@@ -92,7 +111,34 @@
                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                         ScrollViewer.VerticalScrollBarVisibility="Auto"
                         SelectedItem="{Binding CurrentlySelectedBadgeTitle, Mode=TwoWay}"
-                        Style="{StaticResource ListBoxInternalHotkeyScroll}">
+                        Style="{StaticResource AthensListBoxStyle}">
+
+                        <!--  Preserve overlay-scrollbar packing without intercepting the page's detail-scroll hotkeys.  -->
+                        <ListBox.Template>
+                            <ControlTemplate TargetType="ListBox">
+                                <Border
+                                    Name="Border"
+                                    Width="{TemplateBinding Width}"
+                                    Height="{TemplateBinding Height}"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}">
+                                    <ScrollViewer
+                                        Focusable="False"
+                                        Style="{StaticResource AthensScrollViewer}">
+                                        <ItemsPresenter />
+                                    </ScrollViewer>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsGrouping" Value="True">
+                                        <Setter Property="ScrollViewer.CanContentScroll" Value="False" />
+                                    </Trigger>
+                                    <Trigger Property="IsEnabled" Value="False">
+                                        <Setter TargetName="Border" Property="Background" Value="Transparent" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </ListBox.Template>
 
                         <ListBox.ItemContainerStyle>
                             <Style
@@ -103,7 +149,6 @@
                                 <Setter Property="core:KeyCommands.AcceptKeyDownCommand" Value="{Binding DataContext.OnApplyClick, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}" />
                                 <Setter Property="core:KeyCommands.CommandParameter" Value="{Binding DataContext.CurrentlySelectedBadgeTitle, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Page}}}" />
                                 <Setter Property="core:KeyCommands.ShouldHandleKeyDownCommand" Value="True" />
-                                <Setter Property="ToolTipService.ShowDuration" Value="999999999" />
                                 <Setter Property="ToolTip" Value="{Binding Description}" />
                                 <Setter Property="Template">
                                     <Setter.Value>
@@ -141,53 +186,31 @@
 
                                             <Grid
                                                 Name="buttoncontainer"
+                                                Margin="0,12"
                                                 RenderTransformOrigin="0.5, 0.5">
-
                                                 <Grid.RenderTransform>
                                                     <ScaleTransform ScaleX="1" ScaleY="1" />
                                                 </Grid.RenderTransform>
-
                                                 <ContentPresenter />
                                             </Grid>
 
                                             <ControlTemplate.Triggers>
-                                                <Trigger Property="Button.IsFocused" Value="True">
-                                                    <Trigger.EnterActions>
-                                                        <StopStoryboard BeginStoryboardName="FocusExit" />
-                                                        <StopStoryboard BeginStoryboardName="HoverExit" />
-                                                        <StopStoryboard BeginStoryboardName="HoverEnter" />
-                                                        <BeginStoryboard
-                                                            x:Name="FocusEnter"
-                                                            Storyboard="{StaticResource HighlightOn}" />
-                                                    </Trigger.EnterActions>
-                                                    <Trigger.ExitActions>
-                                                        <StopStoryboard BeginStoryboardName="FocusEnter" />
-                                                        <StopStoryboard BeginStoryboardName="HoverEnter" />
-                                                        <StopStoryboard BeginStoryboardName="HoverExit" />
-                                                        <BeginStoryboard
-                                                            x:Name="FocusExit"
-                                                            Storyboard="{StaticResource HighlightOff}" />
-                                                    </Trigger.ExitActions>
-                                                </Trigger>
-
-                                                <Trigger Property="IsMouseOver" Value="True">
-                                                    <Trigger.EnterActions>
-                                                        <StopStoryboard BeginStoryboardName="HoverExit" />
-                                                        <StopStoryboard BeginStoryboardName="FocusExit" />
-                                                        <StopStoryboard BeginStoryboardName="FocusEnter" />
-                                                        <BeginStoryboard
-                                                            x:Name="HoverEnter"
-                                                            Storyboard="{StaticResource HighlightOn}" />
-                                                    </Trigger.EnterActions>
-                                                    <Trigger.ExitActions>
-                                                        <StopStoryboard BeginStoryboardName="HoverEnter" />
-                                                        <StopStoryboard BeginStoryboardName="FocusEnter" />
-                                                        <StopStoryboard BeginStoryboardName="FocusExit" />
-                                                        <BeginStoryboard
-                                                            x:Name="HoverExit"
-                                                            Storyboard="{StaticResource HighlightOff}" />
-                                                    </Trigger.ExitActions>
-                                                </Trigger>
+                                                <!--  One animation state keeps hover exit from shrinking a selected/focused badge.  -->
+                                                <DataTrigger Value="True">
+                                                    <DataTrigger.Binding>
+                                                        <MultiBinding Converter="{StaticResource BooleanOrConverter}">
+                                                            <Binding Path="IsSelected" RelativeSource="{RelativeSource Self}" />
+                                                            <Binding Path="IsMouseOver" RelativeSource="{RelativeSource Self}" />
+                                                            <Binding Path="IsKeyboardFocusWithin" RelativeSource="{RelativeSource Self}" />
+                                                        </MultiBinding>
+                                                    </DataTrigger.Binding>
+                                                    <DataTrigger.EnterActions>
+                                                        <BeginStoryboard Storyboard="{StaticResource HighlightOn}" />
+                                                    </DataTrigger.EnterActions>
+                                                    <DataTrigger.ExitActions>
+                                                        <BeginStoryboard Storyboard="{StaticResource HighlightOff}" />
+                                                    </DataTrigger.ExitActions>
+                                                </DataTrigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>
                                     </Setter.Value>
@@ -196,7 +219,6 @@
                                     <DataTrigger
                                         Binding="{Binding IsLocked}"
                                         Value="True">
-                                        <Setter Property="ToolTipService.ShowDuration" Value="999999999" />
                                         <Setter Property="ToolTip" Value="{Binding LockedDescription}" />
                                     </DataTrigger>
                                 </Style.Triggers>
@@ -221,6 +243,39 @@
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
                                             IsHitTestVisible="False">
+
+                                            <!--  Highlight the badge silhouette rather than adding a square selection frame.  -->
+                                            <Rectangle
+                                                Margin="6"
+                                                Fill="White">
+                                                <Rectangle.OpacityMask>
+                                                    <ImageBrush
+                                                        ImageSource="{Binding Badge.ImageFile}"
+                                                        Stretch="UniformToFill" />
+                                                </Rectangle.OpacityMask>
+                                                <Rectangle.Style>
+                                                    <Style TargetType="Rectangle">
+                                                        <Setter Property="Opacity" Value="0" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger
+                                                                Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"
+                                                                Value="True">
+                                                                <Setter Property="Opacity" Value="0.425" />
+                                                            </DataTrigger>
+                                                            <DataTrigger
+                                                                Binding="{Binding IsKeyboardFocusWithin, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"
+                                                                Value="True">
+                                                                <Setter Property="Opacity" Value="1" />
+                                                            </DataTrigger>
+                                                            <DataTrigger
+                                                                Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"
+                                                                Value="True">
+                                                                <Setter Property="Opacity" Value="1" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Rectangle.Style>
+                                            </Rectangle>
 
                                             <Image
                                                 Margin="10"
@@ -260,77 +315,189 @@
                                     Orientation="Horizontal" />
                             </ItemsPanelTemplate>
                         </ListBox.ItemsPanel>
-
-                        <core:AthensHotkeyInput.VerticalScrollPrompts>
-                            <controls:ButtonPromptDataList>
-                                <!--  Gamepad  -->
-                                <controls:AthensPromptDataReference
-                                    DataReference="{StaticResource MedianPopupVerticalScrollGamepad}"
-                                    ShouldDisplayOverride="{Binding IsKeyboardFocusWithin, ElementName=BadgeList}" />
-                                <!--  Keyboard  -->
-                                <controls:AthensPromptDataReference
-                                    DataReference="{StaticResource MedianPopupVerticalScrollUp}"
-                                    ShouldDisplayOverride="{Binding IsKeyboardFocusWithin, ElementName=BadgeList}" />
-                                <controls:AthensPromptDataReference
-                                    DataReference="{StaticResource MedianPopupVerticalScrollDown}"
-                                    ShouldDisplayOverride="{Binding IsKeyboardFocusWithin, ElementName=BadgeList}" />
-                            </controls:ButtonPromptDataList>
-                        </core:AthensHotkeyInput.VerticalScrollPrompts>
                     </ListBox>
                 </Grid>
 
                 <!--  Selected Badge Info  -->
-                <Grid Grid.Column="1">
-                    <ContentPresenter ContentTemplate="{DynamicResource OrnateFrameCell}" />
+                <Grid
+                    Grid.Column="1"
+                    Width="{Binding BadgeDetailsWidth}">
+                    <!--  Pin portraits and progress outside text scrolling so wrapping cannot move the checklist.  -->
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <ContentPresenter
+                        Grid.RowSpan="3"
+                        ContentTemplate="{DynamicResource OrnateFrameCell}" />
+
+                    <ItemsControl
+                        Grid.Row="1"
+                        Width="384"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Bottom"
+                        Focusable="False"
+                        ItemsSource="{Binding GodProgress}"
+                        Visibility="{Binding HasGodProgress, Converter={StaticResource BoolToVisibility}}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid HorizontalAlignment="Center">
+                                    <UniformGrid.Style>
+                                        <Style TargetType="UniformGrid">
+                                            <Setter Property="Columns" Value="6" />
+                                            <Style.Triggers>
+                                                <DataTrigger
+                                                    Binding="{Binding GodProgress.Count}"
+                                                    Value="3">
+                                                    <Setter Property="Columns" Value="3" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </UniformGrid.Style>
+                                </UniformGrid>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid
+                                    Margin="4"
+                                    core:AthensAccessibility.NarrationText="{Binding NarrationText}"
+                                    ToolTipService.ShowDuration="999999999"
+                                    ToolTip="{Binding NarrationText}">
+                                    <!--  Both the larger 3x1 row and the 6x2 grid occupy a 128-unit-high band.  -->
+                                    <Grid.Style>
+                                        <Style TargetType="Grid">
+                                            <Setter Property="Width" Value="56" />
+                                            <Setter Property="Height" Value="56" />
+                                            <Style.Triggers>
+                                                <DataTrigger
+                                                    Binding="{Binding DataContext.GodProgress.Count, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}"
+                                                    Value="3">
+                                                    <Setter Property="Width" Value="120" />
+                                                    <Setter Property="Height" Value="120" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Grid.Style>
+                                    <Image
+                                        Margin="3"
+                                        Source="{Binding Civilization.Icon}"
+                                        Stretch="UniformToFill">
+                                        <Image.Style>
+                                            <Style TargetType="Image">
+                                                <Setter Property="Opacity" Value="0.45" />
+                                                <Style.Triggers>
+                                                    <DataTrigger
+                                                        Binding="{Binding IsComplete}"
+                                                        Value="True">
+                                                        <Setter Property="Opacity" Value="1" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Image.Style>
+                                    </Image>
+                                    <Rectangle Fill="{StaticResource GodsPageIconBorder}" />
+                                    <Border
+                                        Width="16"
+                                        Height="16"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Bottom"
+                                        Background="#E6000000"
+                                        BorderBrush="White"
+                                        BorderThickness="1" />
+                                    <Rectangle
+                                        Width="16"
+                                        Height="16"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Bottom"
+                                        Fill="{StaticResource ObjectiveCheckBox_Complete}">
+                                        <Rectangle.Style>
+                                            <Style TargetType="Rectangle">
+                                                <!--  Unresolved completion bindings must never display a checkmark.  -->
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                <Style.Triggers>
+                                                    <DataTrigger
+                                                        Binding="{Binding IsComplete}"
+                                                        Value="True">
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Rectangle.Style>
+                                    </Rectangle>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!--  Scrolling is an overflow-only fallback; portraits and progress stay visible.  -->
+                    <ScrollViewer
+                        x:Name="BadgeDetailsScroller"
+                        Grid.Row="0"
+                        core:AthensHotkeyInput.HotkeyScrollMaintainFocus="True"
+                        Focusable="False"
+                        HorizontalScrollBarVisibility="Disabled"
+                        Style="{StaticResource AthensDynamicScrollViewer}"
+                        VerticalScrollBarVisibility="Auto">
+                        <StackPanel
+                            Margin="5,15,5,15"
+                            VerticalAlignment="Top">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                core:TextFormatting.Casing="UpperCase"
+                                Style="{StaticResource SubHeaderTextBlockStyleLarge}"
+                                Text="{Binding CurrentlySelectedBadgeTitle.Title.Name}"
+                                TextAlignment="Center" />
+
+                            <Grid
+                                Width="150"
+                                Height="150"
+                                Margin="10">
+                                <Image
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Source="{Binding CurrentlySelectedBadgeTitle.Badge.ImageFile}"
+                                    Stretch="UniformToFill" />
+
+                                <Rectangle
+                                    Fill="Black"
+                                    Opacity="0.95"
+                                    Visibility="{Binding CurrentlySelectedBadgeTitle.Badge.IsLocked, Converter={StaticResource BoolToVisibility}}">
+                                    <Rectangle.OpacityMask>
+                                        <ImageBrush ImageSource="{Binding CurrentlySelectedBadgeTitle.Badge.ImageFile}" />
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+
+                                <Rectangle
+                                    Width="40"
+                                    Height="40"
+                                    Margin="2,4"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Fill="{StaticResource IconDLCLockedLarge}"
+                                    Visibility="{Binding CurrentlySelectedBadgeTitle.Badge.IsLocked, Converter={StaticResource BoolToVisibility}}" />
+                            </Grid>
+
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                Foreground="LightGray"
+                                Style="{StaticResource ConstantiaTextBlockStyle}"
+                                Text="{Binding CurrentlySelectedBadgeTitle.Title.UnlockRequirementsDescription}"
+                                TextAlignment="Center" />
+                        </StackPanel>
+                        <core:AthensHotkeyInput.VerticalScrollPrompts>
+                            <controls:ButtonPromptDataList>
+                                <controls:AthensPromptDataReference DataReference="{StaticResource MedianPopupVerticalScrollGamepad}" />
+                                <controls:AthensPromptDataReference DataReference="{StaticResource MedianPopupVerticalScrollUp}" />
+                                <controls:AthensPromptDataReference DataReference="{StaticResource MedianPopupVerticalScrollDown}" />
+                            </controls:ButtonPromptDataList>
+                        </core:AthensHotkeyInput.VerticalScrollPrompts>
+                    </ScrollViewer>
 
                     <StackPanel
-                        Margin="5,15,5,15"
-                        VerticalAlignment="Top">
-                        <TextBlock
-                            HorizontalAlignment="Center"
-                            core:TextFormatting.Casing="UpperCase"
-                            Style="{StaticResource SubHeaderTextBlockStyleLarge}"
-                            Text="{Binding CurrentlySelectedBadgeTitle.Title.Name}"
-                            TextAlignment="Center" />
-
-                        <Grid
-                            Width="150"
-                            Height="150"
-                            Margin="10">
-                            <Image
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                Source="{Binding CurrentlySelectedBadgeTitle.Badge.ImageFile}"
-                                Stretch="UniformToFill" />
-
-                            <Rectangle
-                                Fill="Black"
-                                Opacity="0.95"
-                                Visibility="{Binding CurrentlySelectedBadgeTitle.Badge.IsLocked, Converter={StaticResource BoolToVisibility}}">
-                                <Rectangle.OpacityMask>
-                                    <ImageBrush ImageSource="{Binding CurrentlySelectedBadgeTitle.Badge.ImageFile}" />
-                                </Rectangle.OpacityMask>
-                            </Rectangle>
-
-                            <Rectangle
-                                Width="40"
-                                Height="40"
-                                Margin="2,4"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                Fill="{StaticResource IconDLCLockedLarge}"
-                                Visibility="{Binding CurrentlySelectedBadgeTitle.Badge.IsLocked, Converter={StaticResource BoolToVisibility}}" />
-                        </Grid>
-
-                        <TextBlock
-                            HorizontalAlignment="Center"
-                            Foreground="LightGray"
-                            Style="{StaticResource ConstantiaTextBlockStyle}"
-                            Text="{Binding CurrentlySelectedBadgeTitle.Title.UnlockRequirementsDescription}"
-                            TextAlignment="Center" />
-                    </StackPanel>
-
-                    <StackPanel
+                        Grid.Row="2"
                         Margin="5,15,5,15"
                         VerticalAlignment="Bottom"
                         Visibility="{Binding CurrentlySelectedBadgeTitle.Badge.IsLocked, Converter={StaticResource BoolToVisibility}}">

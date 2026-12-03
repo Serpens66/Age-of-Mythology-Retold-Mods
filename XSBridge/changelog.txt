@@ -1,3 +1,7 @@
+Compatibility check (2026-12-03)
+
+- XSBridge 2.0.0 matches the random-map library in Retold 19.18883 (Steam build 26901076). The bridge scripts require no update.
+
 2.0.0 (2026-12-02)
 
 - Use `XSBridgeModule_<id>` and `game/data/trigger/xsbridge/<id>.xs` for consumer mods.

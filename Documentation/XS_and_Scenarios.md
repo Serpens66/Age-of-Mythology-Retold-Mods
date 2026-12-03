@@ -116,7 +116,7 @@ the test did not isolate its cause.
 
 The original **SerpUI** package ships the trigger and registration.
 The separate [XSBridge mod](../XSBridge/README.md)
-supplies the map hook for Retold 19.17020 / Steam 23996698 and calls registered
+supplies the map hook for Retold 19.18883 / Steam 26901076 and calls registered
 modules between `generate()` and `postGenerate()`. Registration uses
 `rmTriggerAddScriptLine()` so stock scripts can keep their generated trigger
 lines. Ghost Lake and 39 other installed map scripts
@@ -147,10 +147,19 @@ neither the fixture nor the test mutations.
 
 The catalog is generated from the `.godpowers` files included by
 `powers.xml`. It includes 137 records with a stock icon, title, and rollover
-in the English string table on this build. This covers the seven pantheons
+in the English string table on 19.18883. This covers the seven pantheons
 and visible shared, campaign and Arena of the Gods definitions. Internal
 records without a stock tooltip, including the Vibrant Land passive, are
 outside the display catalog.
+
+The 19.18883 build regenerated the same catalog, ProtoUnit carriers and
+additional strings across all 27 languages. The Greek power XMB used by
+the acceptance fixture retained the same SHA-256. A Watering Hole
+single-player smoke test (seed `29259`) on Steam 26901076 showed Bolt
+damage of 4,321 and Restoration's 73-favor base recast cost after the
+test consumer changed them. The tooltip markup was opened programmatically.
+The save contained both HUD prompt values and the independent XSBridge
+example's runtime marker.
 
 The live rule examines the four slots of each human player in ascending
 player order. It reads first-recast base favor cost, authored effect radius

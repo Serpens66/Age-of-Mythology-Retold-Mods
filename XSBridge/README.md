@@ -4,8 +4,9 @@ XSBridge loads xs-scripts from other mods on supported Retold random maps (those
 This way multiple mods can load their xs-script at once, without each of them needing to overwrite `rm_core.xs`.  
 
 ## Version and updates
-**Retold 19.17020 (Steam build 23996698)**.  
-XSBridge contains the vanilla code from `rm_core.xs` and therefore this file needs to update if the game had an update and changed this file.  
+**Compatible with Retold 19.18883 (Steam build 26901076).**
+XSBridge 2.0.0 still matches the game's `rm_core.xs` apart from its two
+hook lines. Update the bundled copy if a later patch changes the game's file.
 
 ## Install
 

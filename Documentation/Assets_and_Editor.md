@@ -108,7 +108,7 @@ addresses a possible focus-driven scroll reset. The list still receives
 `DisplayedItems` from the game, so the effect of replacing or clearing that
 collection remains open. This override was checked statically.
 
-For the jump after toggling an installed mod, SerpUI moves the viewport
+The first attempt at the jump after toggling an installed mod moved the viewport
 from the Manager's `AlternatingList` control template to an outer
 `ScrollViewer` using the shipped `AthensDynamicScrollViewer` style. The
 Manager retains its `DisplayedItems`, `HighlightedMod` and two-way
@@ -141,6 +141,32 @@ for all input modes, the test mod was enabled in the post-run registry,
 but the screenshot hotkey produced no post-toggle image in either run.
 That test does not establish where the viewport ended up. The test
 variants were kept out of the SerpUI layout.
+
+#### SerpUI scroll fix
+
+On Steam 23996698 / Retold 19.17020, assigning `VerticalOffset` in XAML
+logged `[WPFG] Read-only change is not allowed`. SerpUI instead uses a
+page-local `ScrollViewer` template. Its scrollable content is a spacer
+measured from `ModList.ActualHeight`. A separate clipped presenter renders
+the list at the negative of the viewer's offset. The list continues to
+use the game's `DisplayedItems`, `HighlightedMod` and row toggle bindings.
+
+For keyboard navigation, the row can route the shipped
+`ScrollBar.ScrollToVerticalOffsetCommand` using its index and the
+50-unit row height. The command runs for a different focused mod in
+non-mouse mode. It compares installed mod priorities with the previous
+`HighlightedMod`, so restoring focus to that mod leaves the viewport
+where the user scrolled. A variant that routed the command for every
+focused row moved the viewport back to the selected mod after toggling.
+
+A temporary package with a distinct title verified that the override
+loaded in the Installed view. The installed SerpUI package passed the
+same test as the only active mod at startup. Selecting the last row
+with End, scrolling away with U, and toggling the test package on and off
+with X kept the same visible rows in the before and after images. Home
+moved selection and view back to the first row. The window-directed mouse probe moved
+the pointer over the row toggle, but did not change the enabled flag.
+The click path and controller behavior still need direct game tests.
 
 #### Native Mod Manager investigation
 
@@ -223,6 +249,16 @@ is built, and runtime behavior still needs to be verified.
 
 Current SerpUI extends the mouse HUD's stock tooltip with per-slot data from
 the [XS tooltip builder and runtime](XS_and_Scenarios.md#serpui-live-tooltips-on-standard-random-maps).
+
+On Steam 26901076 / Retold 19.18883, 89 SerpUI XAML overrides were matched
+against the installed `game/ui/UI.bar`. Four overrides were rebased onto
+the current stock markup to retain the controller idle-banner visibility
+rules, the defeated AI diplomacy option, the building placement preview
+option, and the badge/title picker layout. A normalized XML comparison
+confirmed that these four files differ from stock only in tooltip duration
+settings and comments. The mouse Godpower footer and My Mods changes were
+preserved. The individual controls were checked statically.
+
 The following notes describe earlier implementations and their probes.
 
 On Steam 23996698 / Retold 19.17020 the four regular god power buttons in both

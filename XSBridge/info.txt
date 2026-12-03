@@ -1,6 +1,6 @@
 XSBridge
 
-Loads scripts from active XSBridge consumer mods on compatible random maps. Enable XSBridge and your consumer mods, then start a new match. For Retold 19.17020 (Steam build 23996698).
+Loads scripts from active XSBridge consumer mods on compatible random maps. Enable XSBridge and your consumer mods, then start a new match. Compatible with Retold 19.18883 (Steam build 26901076).
 
 Version 2.0.0
 Released 2026-12-02

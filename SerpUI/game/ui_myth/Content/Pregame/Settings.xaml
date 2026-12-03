@@ -2560,6 +2560,15 @@
                                     <Separator />
 
                                     <CheckBox
+                                        x:Name="EnableResetBuildingPreviewOnUIMouseOverCheckbox"
+                                        Content="{core:LocString STR_OPTION_RESET_BUILDING_PREVIEW_UI_MOUSEOVER}"
+                                        IsChecked="{Binding Options.OptionResetBuildingPreviewOnUIMouseOver}"
+                                        ToolTipService.ShowDuration="999999999"
+                                        ToolTip="{core:LocString STR_OPTION_RESET_BUILDING_PREVIEW_UI_MOUSEOVER_DESCRIPTION}" >
+                                    </CheckBox>
+                                    <Separator />
+
+                                    <CheckBox
                                         x:Name="DCCAlwaysNotificationCheckbox"
                                         Content="{core:LocString STR_SETTING_SKPLS_PLACEMENT_NOTIFICATION}"
                                         IsChecked="{Binding Options.OptionDCCAlwaysNotification}"

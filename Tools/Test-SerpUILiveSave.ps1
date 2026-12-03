@@ -46,7 +46,7 @@ function Assert-SlotText([int]$Slot, [string]$Expected) {
     while (($index = $payload.IndexOf($name, $index, [StringComparison]::Ordinal)) -ge 0) {
         $position = $index + $name.Length + 13
         $index += $name.Length
-        # Retold 19.17020 saves the prompt coordinates and then the UTF-16 text.
+        # Retold 19.17020 and 19.18883 save the prompt coordinates and then the UTF-16 text.
         if ($position + 16 -gt $expanded.Length -or
             [BitConverter]::ToSingle($expanded, $position) -ne (-19421 - $Slot) -or
             [BitConverter]::ToSingle($expanded, $position + 8) -ne -19420) { continue }

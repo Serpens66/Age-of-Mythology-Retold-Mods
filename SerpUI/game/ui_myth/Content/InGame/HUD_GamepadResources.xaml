@@ -4981,7 +4981,7 @@
                 VerticalAlignment="Top"
                 DataContext="{Binding IdleBannersPanel}"
                 Focusable="False"
-                Visibility="{Binding Path=DataContext.IsBenchmark, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Page}, Converter={StaticResource BoolToVisibility}}">
+                Visibility="{Binding Path=DataContext.IsBenchmark, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Page}, Converter={StaticResource FlippedBoolVisibility}}">
                 <ItemsControl
                     Margin="75,0,0,0"
                     Focusable="False"
@@ -4997,7 +4997,8 @@
                             <Button
                                 Command="{Binding OnClicked}"
                                 Content="{Binding KeyPrompt}"
-                                Focusable="False">
+                                Focusable="False"
+                                Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}">
                                 <Button.Style>
                                     <Style
                                         BasedOn="{StaticResource HUDIdleBannerButton}"

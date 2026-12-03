@@ -1,4 +1,4 @@
-// Retold 100.19.17020.0, Steam 23996698.
+// Retold 100.19.18883.0, Steam 26901076.
 const int cSerpUILivePowerCount = 137;
 const string cSerpUILiveBoltStrike = "BoltStrike";
 string serpUITextBaseHeader = "Base values";

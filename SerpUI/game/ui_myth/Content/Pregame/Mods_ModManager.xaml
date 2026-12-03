@@ -17,6 +17,107 @@
     mc:Ignorable="d">
 
     <local:MainMenuSubPage.Resources>
+        <!-- Keep the scroll state on a measured spacer. List layout and focus
+             requests then leave the ScrollContentPresenter's content alone. -->
+        <Style x:Key="SerpUIModListViewport" TargetType="{x:Type ScrollViewer}">
+            <Setter Property="KeyboardNavigation.IsTabStop" Value="False" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollViewer">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ScrollContentPresenter
+                                x:Name="PART_ScrollContentPresenter"
+                                CanContentScroll="False"
+                                ClipToBounds="True"
+                                Content="{TemplateBinding Content}" />
+                            <Canvas x:Name="SerpUIItemsViewport" ClipToBounds="True">
+                                <ContentPresenter
+                                    Width="{Binding ActualWidth, ElementName=SerpUIItemsViewport}"
+                                    Canvas.Top="{Binding VerticalOffset, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Multiply}, ConverterParameter=-1}"
+                                    Content="{TemplateBinding Tag}" />
+                            </Canvas>
+                            <ScrollBar
+                                x:Name="PART_VerticalScrollBar"
+                                Grid.Column="1"
+                                Margin="5"
+                                core:AthensHotkeyInput.VerticalScrollPrompts="{TemplateBinding core:AthensHotkeyInput.VerticalScrollPrompts}"
+                                Maximum="{TemplateBinding ScrollableHeight}"
+                                Minimum="0"
+                                Orientation="Vertical"
+                                ViewportSize="{TemplateBinding ViewportHeight}"
+                                Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"
+                                Value="{TemplateBinding VerticalOffset}" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style
+            x:Key="SerpUIModListRow"
+            BasedOn="{StaticResource ListBoxItemSounds}"
+            TargetType="{x:Type ListBoxItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                        <Grid Background="Transparent">
+                            <Rectangle
+                                x:Name="BackgroundAlternate"
+                                Margin="0,-2"
+                                Fill="{StaticResource Multiplayer_Divider_Mainlist}"
+                                Opacity="0.75" />
+                            <Rectangle
+                                x:Name="BackgroundHover"
+                                Margin="0,2"
+                                Opacity="0">
+                                <Rectangle.Fill>
+                                    <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                        <GradientStop Offset="0" Color="#00000000" />
+                                        <GradientStop Offset="0.2" Color="#FFFFFFFF" />
+                                        <GradientStop Offset="0.8" Color="#FFFFFFFF" />
+                                        <GradientStop Offset="1" Color="#00000000" />
+                                    </LinearGradientBrush>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                            <Rectangle
+                                x:Name="BackgroundSelected"
+                                Margin="0,2"
+                                Opacity="0">
+                                <Rectangle.Fill>
+                                    <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                        <GradientStop Offset="0" Color="#00000000" />
+                                        <GradientStop Offset="0.2" Color="#FDD27D" />
+                                        <GradientStop Offset="0.8" Color="#FDD27D" />
+                                        <GradientStop Offset="1" Color="#00000000" />
+                                    </LinearGradientBrush>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                            <ContentPresenter />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <DataTrigger Binding="{Binding Path=(ItemsControl.AlternationIndex), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NumberModulus}, ConverterParameter=2}" Value="0">
+                                <Setter TargetName="BackgroundAlternate" Property="Opacity" Value="0" />
+                            </DataTrigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BackgroundHover" Property="Opacity" Value="0.1" />
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="BackgroundHover" Property="Opacity" Value="0.4" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="BackgroundSelected" Property="Opacity" Value="0.4" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <DataTemplate x:Key="ModInfoListItem">
             <Grid
                 Height="50"
@@ -353,7 +454,7 @@
                 CanContentScroll="False"
                 Focusable="False"
                 HorizontalScrollBarVisibility="Disabled"
-                Style="{StaticResource AthensDynamicScrollViewer}"
+                Style="{StaticResource SerpUIModListViewport}"
                 VerticalScrollBarVisibility="Auto">
                 <core:AthensHotkeyInput.VerticalScrollPrompts>
                     <controls:ButtonPromptDataList>
@@ -370,55 +471,81 @@
                             ShouldDisplayOverride="{Binding IsKeyboardFocusWithin, ElementName=ModList}" />
                     </controls:ButtonPromptDataList>
                 </core:AthensHotkeyInput.VerticalScrollPrompts>
-                <ListView
-                    x:Name="ModList"
-                    HorizontalAlignment="Stretch"
-                    VerticalAlignment="Top"
-                    core:AthensInput.HandleFocusWithinList="{Binding IsInMouseMode, Source={x:Static core:AthensInput.Current}, Converter={StaticResource BoolInversion}, FallbackValue=True}"
-                    core:AthensHotkeyInput.VerticalScrollHotkey="{Binding ElementName=SerpUIModListScroller}"
-                    ItemTemplate="{StaticResource ModInfoListItem}"
-                    ItemsSource="{Binding DisplayedItems}"
-                    KeyboardNavigation.DirectionalNavigation="Local"
-                    SelectedItem="{Binding HighlightedMod, Mode=TwoWay}"
-                    Style="{StaticResource AlternatingList}">
-                    <ListView.Template>
-                        <ControlTemplate TargetType="{x:Type ListView}">
-                            <ItemsPresenter />
-                        </ControlTemplate>
-                    </ListView.Template>
-                    <ListView.Resources>
-                        <Style TargetType="GridViewColumnHeader">
-                            <Setter Property="Visibility" Value="Collapsed" />
-                        </Style>
-                    </ListView.Resources>
-                    <ListView.ItemContainerStyle>
-                        <Style
-                            BasedOn="{StaticResource AlternatingListBoxItem}"
-                            TargetType="{x:Type ListViewItem}">
-                            <Setter Property="core:KeyCommands.AcceptKeyDownCommand" Value="{x:Static core:AthensHotkeyInput.CycleFocusForwardOnKey}" />
-                            <Setter Property="core:KeyCommands.ShouldHandleKeyDownCommand" Value="True" />
-                        </Style>
-                    </ListView.ItemContainerStyle>
-                    <core:AthensHotkeyInput.PagePrompts>
-                        <controls:ButtonPromptDataList>
-                            <controls:AthensPromptDataReference
-                                DataReference="{StaticResource SelectPrompt}"
-                                HotkeyDisplayNameOverride="{core:LocString STR_SW_VIEW}" />
-                            <controls:AthensKeyMappingData
-                                HotkeyDisplayNameOverride="{core:LocString STR_ENABLE_MOD}"
-                                InputCommand="uiFrontendModManagerToggleSelectedMod()"
-                                InputContext="modManagerList"
-                                IsEnabledOverride="{Binding HighlightedMod.NeedsRepair, Converter={StaticResource BoolInversion}}"
-                                ShouldDisplayOverride="{Binding HighlightedMod.IsEnabled, Converter={StaticResource BoolInversion}, FallbackValue=False}" />
-                            <controls:AthensKeyMappingData
-                                HotkeyDisplayNameOverride="{core:LocString STR_DISABLE_MOD}"
-                                InputCommand="uiFrontendModManagerToggleSelectedMod()"
-                                InputContext="modManagerList"
-                                IsEnabledOverride="{Binding HighlightedMod.NeedsRepair, Converter={StaticResource BoolInversion}}"
-                                ShouldDisplayOverride="{Binding HighlightedMod.IsEnabled, FallbackValue=False}" />
-                        </controls:ButtonPromptDataList>
-                    </core:AthensHotkeyInput.PagePrompts>
-                </ListView>
+                <Border Height="{Binding ActualHeight, ElementName=ModList}" IsHitTestVisible="False" />
+                <ScrollViewer.Tag>
+                    <ListView
+                        x:Name="ModList"
+                        AlternationCount="{Binding Items.Count, RelativeSource={RelativeSource Self}}"
+                        DataContext="{Binding DataContext, ElementName=SerpUIModListScroller}"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Top"
+                        core:AthensInput.HandleFocusWithinList="{Binding IsInMouseMode, Source={x:Static core:AthensInput.Current}, Converter={StaticResource BoolInversion}, FallbackValue=True}"
+                        core:AthensHotkeyInput.VerticalScrollHotkey="{Binding ElementName=SerpUIModListScroller}"
+                        ItemTemplate="{StaticResource ModInfoListItem}"
+                        ItemsSource="{Binding DisplayedItems}"
+                        KeyboardNavigation.DirectionalNavigation="Local"
+                        SelectedItem="{Binding HighlightedMod, Mode=TwoWay}"
+                        Style="{StaticResource AlternatingList}">
+                        <ListView.Template>
+                            <ControlTemplate TargetType="{x:Type ListView}">
+                                <ItemsPresenter />
+                            </ControlTemplate>
+                        </ListView.Template>
+                        <ListView.Resources>
+                            <Style TargetType="GridViewColumnHeader">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </Style>
+                        </ListView.Resources>
+                        <ListView.ItemContainerStyle>
+                            <Style
+                                BasedOn="{StaticResource SerpUIModListRow}"
+                                TargetType="{x:Type ListViewItem}">
+                                <Setter Property="core:KeyCommands.AcceptKeyDownCommand" Value="{x:Static core:AthensHotkeyInput.CycleFocusForwardOnKey}" />
+                                <Setter Property="core:KeyCommands.ShouldHandleKeyDownCommand" Value="True" />
+                                <Setter
+                                    Property="core:MouseCommands.CommandParameter"
+                                    Value="{Binding Path=(ItemsControl.AlternationIndex), RelativeSource={RelativeSource Self}, Converter={StaticResource Multiply}, ConverterParameter=50}" />
+                                <Style.Triggers>
+
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding IsInMouseMode, Source={x:Static core:AthensInput.Current}}" Value="False" />
+                                            <Condition Binding="{Binding DataContext.HighlightedMod, ElementName=ModList, Converter={StaticResource NotNullToBool}}" Value="True" />
+                                            <Condition Value="False">
+                                                <Condition.Binding>
+                                                    <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                                                        <Binding Path="Priority" />
+                                                        <Binding Path="DataContext.HighlightedMod.Priority" ElementName="ModList" />
+                                                    </MultiBinding>
+                                                </Condition.Binding>
+                                            </Condition>
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="core:MouseCommands.GotFocusCommand" Value="{x:Static ScrollBar.ScrollToVerticalOffsetCommand}" />
+                                    </MultiDataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <core:AthensHotkeyInput.PagePrompts>
+                            <controls:ButtonPromptDataList>
+                                <controls:AthensPromptDataReference
+                                    DataReference="{StaticResource SelectPrompt}"
+                                    HotkeyDisplayNameOverride="{core:LocString STR_SW_VIEW}" />
+                                <controls:AthensKeyMappingData
+                                    HotkeyDisplayNameOverride="{core:LocString STR_ENABLE_MOD}"
+                                    InputCommand="uiFrontendModManagerToggleSelectedMod()"
+                                    InputContext="modManagerList"
+                                    IsEnabledOverride="{Binding HighlightedMod.NeedsRepair, Converter={StaticResource BoolInversion}}"
+                                    ShouldDisplayOverride="{Binding HighlightedMod.IsEnabled, Converter={StaticResource BoolInversion}, FallbackValue=False}" />
+                                <controls:AthensKeyMappingData
+                                    HotkeyDisplayNameOverride="{core:LocString STR_DISABLE_MOD}"
+                                    InputCommand="uiFrontendModManagerToggleSelectedMod()"
+                                    InputContext="modManagerList"
+                                    IsEnabledOverride="{Binding HighlightedMod.NeedsRepair, Converter={StaticResource BoolInversion}}"
+                                    ShouldDisplayOverride="{Binding HighlightedMod.IsEnabled, FallbackValue=False}" />
+                            </controls:ButtonPromptDataList>
+                        </core:AthensHotkeyInput.PagePrompts>
+                    </ListView>
+                </ScrollViewer.Tag>
             </ScrollViewer>
 
             <Grid

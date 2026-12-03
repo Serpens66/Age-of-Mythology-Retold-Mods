@@ -916,6 +916,7 @@
                         <RowDefinition
                             Height="*"
                             IsEnabled="{Binding IsControllerOnlyMutable}" />
+                        <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
 
                     <Rectangle
@@ -1080,6 +1081,17 @@
                         ToolTipService.ShowDuration="999999999"
                         ToolTip="{core:LocString STR_CROSS_INPUT_TOOLTIP_03}"
                         Visibility="{Binding IsControllerOnlyMutable, Converter={StaticResource BoolToVisibility}}" />
+
+                    <!--  Defeated Players Go Neutral (ADO 162208)  -->
+                    <CheckBox
+                        x:Name="DefeatedPlayersGoNeutralCheckbox"
+                        Grid.Row="10"
+                        Margin="10,0"
+                        core:AthensAccessibility.NarrateActualValue="True"
+                        Content="{core:LocString STR_DEFEATED_GO_NEUTRAL}"
+                        IsChecked="{Binding DefeatedPlayersGoNeutral, Mode=TwoWay}"
+                        ToolTipService.ShowDuration="999999999"
+                        ToolTip="{core:LocString STR_DEFEATED_GO_NEUTRAL_TOOLTIP}" />
                 </Grid>
             </Grid>
 

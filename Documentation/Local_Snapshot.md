@@ -27,6 +27,18 @@ The checked `game_current/game/data/` tree contains **1,837 archive entries +
 327 converted companions**. The Doxygen extract contains **51 files**, including
 `index.html`. The install and the two extracts are local sources outside Git.
 
+## Targeted check for Retold 19.18883
+
+On **2026-12-03**, the installed Steam build was **26901076**, with product
+version **100.19.18883.0**. Its `Data.bar` SHA-256 was
+`f623f8805aa0685fcdc5bb0994bdb84611c50e2dec94f0195cc69f326ff086d4`.
+The Doxygen archive matched the previous hash. SerpUI was rebuilt from
+selected current archive members. Its UI comparison used `game/ui/UI.bar`
+with SHA-256 `bc512cf7cc7a43708a6eaa8023cfa278f246c09c7eec68b6ac15776fa8b09d81`.
+XSBridge was checked against the installed map library. The full
+`game_current` extract above remains the
+19.17020 reference. [Official Retold 19.18883 notes](https://www.ageofempires.com/news/age-of-mythology-retold-update-19-18883/)
+
 ## Refresh after a Steam update
 
 1. Read the product version and the Steam build ID. Hash the installed Data.bar
