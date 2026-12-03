@@ -538,6 +538,25 @@ detail retained its portrait and description as live health changed from
 used simulated hover and window-targeted keys for dismissal. They did
 not reproduce physical mouse release.
 
+The user subsequently reported that the crashes stopped in regular play
+with this build. Preserve the following constraints in tooltip changes:
+
+- Keep the controller and its data view alive through dismissal and statue
+  selection changes. Close through a release-click and defer teardown until
+  the input handler returns. Keep preview and pin in the same popup.
+- Keep SerpUI transport IDs stable. Retire a record with inactive text and
+  an off-map position instead of calling `trWorldSpacePromptHide`. Limit
+  unchanged publications to save-recovery refreshes. The native collection
+  fault follows a Remove notification and can also appear on selection
+  changes with no tooltip visible.
+- Avoid shared layout triggers in the native `ToolTip` template that look up
+  a named child while the template is being constructed or retired. The
+  shared-preview experiment hit a separate
+  `BindingExpression → ElementObjectRef → TemplateNameScope` null read.
+- Test repeated open, pin and close in one match, plus actual deselection
+  and a detail card with live changes. Programmatic popup creation and
+  keyboard dismissal cover only part of the physical mouse path.
+
 On Steam 26901076, a regular mouse hover over Bolt was reported to show an
 empty tooltip. An earlier test had rendered a separately opened copy of the
 custom tooltip, so it had missed the HUD button's opening path. Both mouse
@@ -545,6 +564,35 @@ HUD files now bind `ToolTip` directly to the stock button model. The shared
 `SystemResources/Tooltips.xaml` template presents the game's content and
 reads the optional slot notes from the placement target. It selects among
 four slot templates from `Content/InGame/SerpUI_GodPowerLive.xaml`.
+
+**Equipped tooltip re-entry, Steam 26901076.** A Steppe fixture pinned
+Valor, dismissed it through the production click handler and drove a new
+hover signal 40 ms into the 120 ms close delay. The older XAML canceled the
+new hover clock even though the input stayed active. The popup did not
+reopen. The new hover trigger waits for the dismissal pulse to finish,
+then starts a fresh preview if the hover signal is still active. The
+rule applies to every equipped slot, including both Valor variants. The
+statue controller uses the same dismissal gate. Closing either popup
+ends its active pin while the hover trigger owns its own clock.
+
+**Cold statue preview.** The outcome row mounts its detail body on first
+hover and keeps the body for the lifetime of that row. Opening the main
+tooltip no longer creates the three detail lists for the portrait, stats
+and description before they are needed. XS still samples the selected
+statue page independently of button hover. In a matched private Steppe
+test with the side card closed, the longest blocking window capture during
+the first hover fell from about 235 ms to 41 ms. The first captures showing
+the popup started at nearly the same wall time. This comparison therefore
+shows a shorter capture stall, while the actual display latency was
+unresolved by frame sampling.
+
+The detail body places stats and the description beside the portrait. The
+card has a responsive minimum width of half the available side lane. A
+compact text column widens in stages only when its measured content uses
+more height than the portrait area. The side lane still caps the card.
+The equipped Communal Hearth test rendered the full description in two
+lines beside its portrait and stats, in a card about 525 pixels wide at
+the test resolution. The previous fixed-width card used about 717 pixels.
 
 Retold's inline icon tag accepts a size and image path. On 19.18883, changing
 the size alone did not align the top of the icon with the text. At font

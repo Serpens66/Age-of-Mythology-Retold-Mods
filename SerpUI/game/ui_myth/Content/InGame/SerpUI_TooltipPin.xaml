@@ -72,6 +72,7 @@
                 <MultiDataTrigger.Conditions>
                     <Condition Binding="{Binding IsEnabled, ElementName=PinRoot}" Value="True" />
                     <Condition Binding="{Binding DataContext.IsMouseOver, ElementName=PinRoot}" Value="True" />
+                    <Condition Binding="{Binding Opacity, ElementName=PinDismissPending, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="True" />
                     <Condition Binding="{Binding DataContext.ToolTip, ElementName=PinRoot, Converter={StaticResource NotNullToBool}}" Value="True" />
                 </MultiDataTrigger.Conditions>
                 <MultiDataTrigger.EnterActions>
@@ -134,7 +135,6 @@
             </DataTrigger>
             <DataTrigger Binding="{Binding Opacity, ElementName=PinDismissPending, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
                 <DataTrigger.EnterActions>
-                    <RemoveStoryboard BeginStoryboardName="TooltipHoverDelay" />
                     <RemoveStoryboard BeginStoryboardName="TooltipPinHold" />
                 </DataTrigger.EnterActions>
             </DataTrigger>

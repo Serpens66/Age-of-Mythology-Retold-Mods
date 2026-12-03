@@ -257,8 +257,81 @@
         <TextBlock Margin="0,1,0,3" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}" />
     </ControlTemplate>
 
+    <ControlTemplate x:Key="SerpUIDetailCardBody" TargetType="ContentControl">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border x:Name="DetailWidened" Opacity="0" Visibility="Collapsed" />
+            <Border x:Name="DetailMediumMeasured" Opacity="0" Visibility="Collapsed" />
+            <ItemsControl ItemsSource="{Binding Tag}"
+                Tag="{Binding Tag, RelativeSource={RelativeSource FindAncestor, AncestorType=Border}}"
+                ItemTemplate="{DynamicResource SerpUIDetailPortrait}" />
+            <StackPanel x:Name="DetailCopy" Grid.Column="1">
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+                        <Setter Property="MaxWidth"
+                            Value="{Binding Tag.ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=Canvas}, Converter={StaticResource Multiply}, ConverterParameter=0.4}" />
+                    </Style>
+                </StackPanel.Style>
+                <ItemsControl ItemsSource="{Binding Tag}"
+                    Tag="{Binding Tag, RelativeSource={RelativeSource FindAncestor, AncestorType=Border}}"
+                    ItemTemplate="{DynamicResource SerpUIDetailStats}" />
+                <ItemsControl ItemsSource="{Binding Tag}"
+                    Tag="{Binding Tag, RelativeSource={RelativeSource FindAncestor, AncestorType=Border}}"
+                    ItemTemplate="{DynamicResource SerpUIDetailDescription}" />
+            </StackPanel>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <!-- Step through widths so a long line does not stretch an otherwise short card. -->
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding Opacity, ElementName=DetailWidened, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="True" />
+                    <Condition Binding="{Binding ActualHeight, ElementName=DetailCopy, Converter={StaticResource NumberThreshold}, ConverterParameter=96}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <MultiDataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="DetailWidened" Storyboard.TargetProperty="Opacity">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0.5" />
+                            </DoubleAnimationUsingKeyFrames>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="DetailMediumMeasured" Storyboard.TargetProperty="Opacity">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0.06" Value="1" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
+            <DataTrigger Binding="{Binding Opacity, ElementName=DetailWidened, Converter={StaticResource NumberEquality}, ConverterParameter=0.5}" Value="True">
+                <Setter TargetName="DetailCopy" Property="MaxWidth"
+                    Value="{Binding Tag.ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=Canvas}, Converter={StaticResource Multiply}, ConverterParameter=0.62}" />
+            </DataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding Opacity, ElementName=DetailMediumMeasured, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                    <Condition Binding="{Binding ActualHeight, ElementName=DetailCopy, Converter={StaticResource NumberThreshold}, ConverterParameter=96}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <MultiDataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="DetailWidened" Storyboard.TargetProperty="Opacity">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="1" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
+            <DataTrigger Binding="{Binding Opacity, ElementName=DetailWidened, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                <Setter TargetName="DetailCopy" Property="MaxWidth"
+                    Value="{Binding Tag.ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=Canvas}, Converter={StaticResource Multiply}, ConverterParameter=0.82}" />
+            </DataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
     <ControlTemplate x:Key="SerpUIPinnableOutcome" TargetType="ContentControl">
         <Grid>
+            <Border x:Name="OutcomeDetailsMounted" Opacity="0" Visibility="Collapsed" />
             <Border x:Name="OutcomeRow" Margin="0,1" Padding="5,2" Background="#26394350"
                 BorderBrush="#5E4E38" BorderThickness="1">
                 <DockPanel LastChildFill="True">
@@ -270,11 +343,10 @@
             <!-- The card is in the same popup as its row and does not change the main card's size. -->
             <Canvas Width="0" Height="0" HorizontalAlignment="Right" VerticalAlignment="Top" IsHitTestVisible="False"
                 Tag="{Binding Tag, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}">
-                <Border Canvas.Left="22" MaxWidth="970" Padding="12,10" Background="{DynamicResource TooltipBackground}"
-                    Width="{Binding Tag.ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=Canvas}}"
+                <Border Canvas.Left="22"
+                    MaxWidth="{Binding Tag.ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=Canvas}}"
                     Visibility="{Binding IsMouseOver, ElementName=OutcomeRow, Converter={StaticResource BoolToVisibility}}"
-                    DataContext="{Binding DataContext, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}"
-                    Tag="{Binding DataContext, RelativeSource={RelativeSource TemplatedParent}}">
+                    DataContext="{Binding DataContext, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}">
                     <Border.Style>
                         <Style TargetType="Border">
                             <Style.Triggers>
@@ -284,23 +356,22 @@
                             </Style.Triggers>
                         </Style>
                     </Border.Style>
-                    <StackPanel>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <ItemsControl ItemsSource="{Binding Tag}"
-                                Tag="{Binding Tag, RelativeSource={RelativeSource FindAncestor, AncestorType=Border}}"
-                                ItemTemplate="{DynamicResource SerpUIDetailPortrait}" />
-                            <ItemsControl Grid.Column="1" ItemsSource="{Binding Tag}"
-                                Tag="{Binding Tag, RelativeSource={RelativeSource FindAncestor, AncestorType=Border}}"
-                                ItemTemplate="{DynamicResource SerpUIDetailStats}" />
-                        </Grid>
-                        <ItemsControl ItemsSource="{Binding Tag}"
-                            Tag="{Binding Tag, RelativeSource={RelativeSource FindAncestor, AncestorType=Border}}"
-                            ItemTemplate="{DynamicResource SerpUIDetailDescription}" />
-                    </StackPanel>
+                    <Border MaxWidth="970" Padding="12,10" Background="{DynamicResource TooltipBackground}"
+                        MinWidth="{Binding Tag.ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=Canvas}, Converter={StaticResource Multiply}, ConverterParameter=0.5}"
+                        Tag="{Binding DataContext, RelativeSource={RelativeSource TemplatedParent}}">
+                        <ContentControl Focusable="False">
+                            <ContentControl.Style>
+                                <Style TargetType="ContentControl">
+                                    <Setter Property="Template" Value="{x:Null}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Opacity, ElementName=OutcomeDetailsMounted, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                            <Setter Property="Template" Value="{StaticResource SerpUIDetailCardBody}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ContentControl.Style>
+                        </ContentControl>
+                    </Border>
                 </Border>
             </Canvas>
         </Grid>
@@ -308,6 +379,15 @@
             <DataTrigger Binding="{Binding IsMouseOver, ElementName=OutcomeRow}" Value="True">
                 <Setter TargetName="OutcomeRow" Property="Background" Value="#664A5660" />
                 <Setter TargetName="OutcomeRow" Property="BorderBrush" Value="#D6B77D" />
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="OutcomeDetailsMounted" Storyboard.TargetProperty="Opacity">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="1" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
             </DataTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>

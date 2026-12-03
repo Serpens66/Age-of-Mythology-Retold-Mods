@@ -54,6 +54,7 @@
             <MultiDataTrigger>
                 <MultiDataTrigger.Conditions>
                     <Condition Binding="{Binding Focusable, ElementName=ResearchHover}" Value="True" />
+                    <Condition Binding="{Binding Opacity, ElementName=ResearchDismissPending, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="True" />
                     <Condition Binding="{Binding Width, ElementName=ResearchAvailability, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
                     <Condition Binding="{Binding DataContext, ElementName=ResearchPinRoot, Converter={StaticResource NotNullToBool}}" Value="True" />
                 </MultiDataTrigger.Conditions>
@@ -101,7 +102,6 @@
             </DataTrigger>
             <DataTrigger Binding="{Binding Opacity, ElementName=ResearchDismissPending, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
                 <DataTrigger.EnterActions>
-                    <RemoveStoryboard BeginStoryboardName="ResearchHoverClock" />
                     <RemoveStoryboard BeginStoryboardName="ResearchHoldClock" />
                 </DataTrigger.EnterActions>
             </DataTrigger>
