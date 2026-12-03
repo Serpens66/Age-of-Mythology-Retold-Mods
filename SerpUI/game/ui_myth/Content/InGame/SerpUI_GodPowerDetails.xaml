@@ -683,8 +683,8 @@
         </Grid>
     </DataTemplate>
 
-    <!-- Both popup hosts supply the source button as data context, and the side-card direction as Tag. -->
-    <ControlTemplate x:Key="SerpUIPinnableTooltipLayout" TargetType="Control">
+    <!-- Both hosts supply the source button as data context and the stock tooltip model as Content. -->
+    <ControlTemplate x:Key="SerpUIPinnableTooltipLayout" TargetType="ContentControl">
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="3*" MaxWidth="624" />
@@ -694,7 +694,7 @@
                 <Rectangle Margin="-1" Fill="{DynamicResource TooltipBackground}"
                     Opacity="{Binding DataContext.OptionTooltipBackgroundAlpha, RelativeSource={RelativeSource FindAncestor, AncestorType=ContentControl}, FallbackValue=0.95}" />
                 <StackPanel Margin="12,10">
-                    <ContentPresenter Content="{Binding ToolTip}">
+                    <ContentPresenter Content="{TemplateBinding Content}">
                         <ContentPresenter.Resources>
                             <Style TargetType="TextBlock" BasedOn="{StaticResource SerpUIPinnableTooltipText}" />
                         </ContentPresenter.Resources>
@@ -710,7 +710,7 @@
     </ControlTemplate>
 
     <DataTemplate x:Key="SerpUIPinnableTooltipContent">
-        <Control Focusable="False" VerticalAlignment="Top"
+        <ContentControl Focusable="False" VerticalAlignment="Top" Content="{Binding ToolTip}"
             Tag="{Binding Tag, RelativeSource={RelativeSource FindAncestor, AncestorType=ContentPresenter}}"
             Template="{StaticResource SerpUIPinnableTooltipLayout}" />
     </DataTemplate>

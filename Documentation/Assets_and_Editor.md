@@ -373,13 +373,16 @@ and pins it three seconds after the preview opens. A click or Escape
 dismisses the pin. Both mouse HUDs use this controller for the four
 equipped slots. The Choose Any Godpower statue uses the same card layout
 through one dedicated controller in `Content/InGame/SerpUI_ResearchPin.xaml`.
-The native tooltip handles the research preview. When the pin timer elapses,
-SerpUI suppresses the source button's native tooltip and waits for
-`ToolTipService.IsOpen` to become false before opening its own popup. This one
-popup holds the release-click and Escape button; its dismissal completes on
-a later UI tick. The command panel latches the hovered slot. XS publishes an
-eligibility marker for each choice and a mode marker while the statue is
-selected. One reader checks the active choice.
+XS publishes a mode marker while the statue is selected. The mouse command
+panel uses it to disable the native tooltip and clear the button's
+`ToolTip` on the 20 grid cells reserved for power research. The cell set was
+checked against the Choose Any GodPower tech tree. Navigation cells retain
+their normal tooltip service. The command panel latches the hovered slot.
+The SerpUI popup uses the button model's `ToolTipText` and waits for the
+native per-button open state to clear. It previews after 350 ms and keeps
+the same open popup when the pin activates three seconds later. Pinning
+enables mouse hit testing for the outcome rows and dismiss surface.
+Release-click and Escape share a dismissal action on a later UI tick.
 
 `Content/InGame/SerpUI_GodPowerDetails.xaml` keeps the power values in the
 main panel and displays one hover row per spawned object or detailed effect.
@@ -430,6 +433,38 @@ and closed both panels using the shared Escape action. The statue stayed
 selected and the match continued. The directed window click caused no crash
 but did not invoke the release-click action. Physical hover and click were
 outside that run.
+
+**Shared preview layout experiment, Steam 26901076.** A Watering Hole
+fixture opened the built-in ToolTip programmatically and pinned the
+Sentinel research button. The shared note and outcome templates rendered two
+main panels of about 414 × 146 pixels. Escape dismissed the pin. A subsequent
+physical hover on Steppe crashed before the native preview became visible.
+The three layout overrides were restored to the native preview with plain
+stat rows and the separate pinned layout. The fixture had bypassed the
+native hover service.
+
+The Steppe minidump (`AoMRT_sCTQ959B5.dmp`) shows an access violation
+reading `0x1F8` at `AoMRT_s.exe+0x13C88D5`. The faulting instruction
+reads `[r8+0x1F8]` with R8 zero. This differs from the earlier dismissal
+fault at `+0x1312CBA`. Stack unwinding and AVUI reflection identify
+`BindingExpression`, `ElementObjectRef` and `TemplateNameScope` in the
+active call chain. These frames place the fault in named-element resolution
+within a UI template. The dump does not identify the referenced element.
+After restoring the layout, a private-desktop test sent `WM_MOUSEMOVE`
+and `WM_MOUSEHOVER` to the game window. The actual command button kept
+`IsMouseOver` and `ToolTipService.IsOpen` false. This run verified startup
+and clean exit. Physical hover still needs verification.
+
+**Single statue popup, Steam 26901076.** A Watering Hole test with SerpUI,
+XSBridge, Choose Any GodPower and Fast Mythic Age drove the production
+preview and pin clock with a scripted hover signal. A short hover opened
+and dismissed the Sentinel card. Its main panel kept the same bounds and
+pixel-identical interior across preview and pin. The native tooltip stayed
+disabled and empty on the choice button. The navigation button kept its
+native tooltip enabled. A simulated outcome hover displayed the unit
+detail card. Escape dismissed both cards and the statue stayed selected.
+The game continued and exited normally. Physical mouse entry and
+release-click dismissal remain open for verification.
 
 On Steam 26901076, a regular mouse hover over Bolt was reported to show an
 empty tooltip. An earlier test had rendered a separately opened copy of the

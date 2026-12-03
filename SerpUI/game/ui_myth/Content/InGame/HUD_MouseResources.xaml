@@ -7477,6 +7477,7 @@
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
+                <!-- Choose Any Godpower reserves rows 1–3 and slots 34/44 for power choices. -->
                 <Border x:Name="SerpUIStatuePromptSource" Visibility="Collapsed" Tag="{Binding WorldSpacePrompts.Prompts}" />
                 <Border x:Name="SerpUIResearchSlot" Width="0" Visibility="Collapsed" />
                 <Border x:Name="SerpUIResearchOwner" Visibility="Collapsed" />
@@ -7484,32 +7485,6 @@
                     HorizontalAlignment="Left" VerticalAlignment="Top"
                     ItemsSource="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ItemTemplate="{StaticResource SerpUIResearchModeMarker}" />
-                <ContentControl x:Name="SerpUIResearchGate" Width="1" Focusable="False" IsHitTestVisible="False"
-                    HorizontalAlignment="Left" VerticalAlignment="Top"
-                    DataContext="{Binding Tag, ElementName=SerpUIResearchOwner}">
-                    <ContentControl.Style>
-                        <Style TargetType="ContentControl">
-                            <Setter Property="Template" Value="{x:Null}" />
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
-                                    <Setter Property="Template" Value="{StaticResource SerpUIResearchMarkerScan}" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </ContentControl.Style>
-                </ContentControl>
-                <Border x:Name="SerpUIResearchMute" Visibility="Collapsed">
-                    <Border.Style>
-                        <Style TargetType="Border">
-                            <Setter Property="Width" Value="0" />
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding HorizontalContentAlignment, ElementName=SerpUIResearchPin}" Value="Right">
-                                    <Setter Property="Width" Value="{Binding Width, ElementName=SerpUIResearchSlot}" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Border.Style>
-                </Border>
                 <ContentControl x:Name="SerpUIResearchPin" Width="0" Height="0" Focusable="False"
                     DataContext="{Binding Tag, ElementName=SerpUIResearchOwner}" IsTabStop="{Binding IsMouseOver}"
                     Tag="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}">
@@ -7517,9 +7492,13 @@
                         <Style TargetType="ContentControl">
                             <Setter Property="Template" Value="{x:Null}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchGate, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                        <Condition Binding="{Binding Path=(ToolTipService.IsEnabled)}" Value="False" />
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="Template" Value="{StaticResource SerpUIResearchPinController}" />
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </ContentControl.Style>
@@ -7534,13 +7513,14 @@
                     IsEnabled="{Binding IsEnabled}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                    ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -7557,13 +7537,14 @@
                     IsEnabled="{Binding IsEnabled}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                    ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=2}" Value="True">
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -7580,13 +7561,14 @@
                     IsEnabled="{Binding IsEnabled}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                    ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=3}" Value="True">
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -7603,13 +7585,14 @@
                     IsEnabled="{Binding IsEnabled}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                    ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=4}" Value="True">
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -7626,13 +7609,14 @@
                     IsEnabled="{Binding IsEnabled}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                    ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=5}" Value="True">
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -7649,13 +7633,14 @@
                     IsEnabled="{Binding IsEnabled}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                    ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=6}" Value="True">
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -7672,13 +7657,14 @@
                     IsEnabled="{Binding IsEnabled}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                    ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=7}" Value="True">
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -7695,13 +7681,14 @@
                     IsEnabled="{Binding IsEnabled}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                    ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=8}" Value="True">
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -7718,13 +7705,14 @@
                     IsEnabled="{Binding IsEnabled}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                    ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=9}" Value="True">
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -7741,13 +7729,14 @@
                     IsEnabled="{Binding IsEnabled}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                    ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=10}" Value="True">
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -7764,13 +7753,14 @@
                     IsEnabled="{Binding IsEnabled}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                    ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=11}" Value="True">
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -7787,13 +7777,14 @@
                     IsEnabled="{Binding IsEnabled}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                    ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=12}" Value="True">
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -7810,13 +7801,14 @@
                     IsEnabled="{Binding IsEnabled}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                    ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=13}" Value="True">
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -7833,13 +7825,14 @@
                     IsEnabled="{Binding IsEnabled}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                    ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=14}" Value="True">
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -7856,13 +7849,14 @@
                     IsEnabled="{Binding IsEnabled}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                    ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=15}" Value="True">
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -7879,13 +7873,14 @@
                     IsEnabled="{Binding IsEnabled}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                    ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=16}" Value="True">
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -7902,13 +7897,14 @@
                     IsEnabled="{Binding IsEnabled}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                    ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=17}" Value="True">
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -7925,13 +7921,14 @@
                     IsEnabled="{Binding IsEnabled}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                    ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=18}" Value="True">
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -7940,6 +7937,7 @@
                 </Button>
                 <Button
                     x:Name="Grid14Button"
+                    Style="{StaticResource CommandButton}"
                     Grid.Row="4"
                     Grid.Column="1"
                     core:MouseCommands.RightClickCommand="{Binding OnCommandRightClick}"
@@ -7951,18 +7949,10 @@
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
-                    <Button.Style>
-                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=19}" Value="True">
-                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Button.Style>
                 </Button>
                 <Button
                     x:Name="Grid24Button"
+                    Style="{StaticResource CommandButton}"
                     Grid.Row="4"
                     Grid.Column="2"
                     core:MouseCommands.RightClickCommand="{Binding OnCommandRightClick}"
@@ -7974,15 +7964,6 @@
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
-                    <Button.Style>
-                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=20}" Value="True">
-                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Button.Style>
                 </Button>
                 <Button
                     x:Name="Grid34Button"
@@ -7994,13 +7975,14 @@
                     IsEnabled="{Binding IsEnabled}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                    ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=21}" Value="True">
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -8017,13 +7999,14 @@
                     IsEnabled="{Binding IsEnabled}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
-                    ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=22}" Value="True">
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
                                 </DataTrigger>
                             </Style.Triggers>
@@ -8032,6 +8015,7 @@
                 </Button>
                 <Button
                     x:Name="Grid54Button"
+                    Style="{StaticResource CommandButton}"
                     Grid.Row="4"
                     Grid.Column="5"
                     core:MouseCommands.RightClickCommand="{Binding OnCommandRightClick}"
@@ -8043,18 +8027,10 @@
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
-                    <Button.Style>
-                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=23}" Value="True">
-                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Button.Style>
                 </Button>
                 <Button
                     x:Name="Grid64Button"
+                    Style="{StaticResource CommandButton}"
                     Grid.Row="4"
                     Grid.Column="6"
                     core:MouseCommands.RightClickCommand="{Binding OnCommandRightClick}"
@@ -8066,15 +8042,6 @@
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
-                    <Button.Style>
-                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=24}" Value="True">
-                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </Button.Style>
                 </Button>
 
                 <Rectangle
