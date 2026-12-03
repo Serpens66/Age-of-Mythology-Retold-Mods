@@ -1,3 +1,6 @@
+Unreleased:
+- Expose the active statue page for optional SerpUI tooltips. The statue still works without SerpUI or XSBridge.
+
 1.01:
 - Added alternative Power for "Valor" (Heroes) for non-atlantean civs. It does not transform to hero, but increases the Stats of the selected unit (+25% MaxHP, +10% Damage, +1% GatherRate, +10% BuildRate, +1 Range, little bit bigger and glow ring. Unfortunately not possible to add damagebonus against MythUnit this way..).
 1.02:

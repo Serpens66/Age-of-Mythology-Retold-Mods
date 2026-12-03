@@ -222,9 +222,14 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
       }
    }
 
-   if (serpUILiveDuration[cell] > 0)
+   int observed = -1;
+   if (cell >= 0)
    {
-      tooltip = serpUILiveAppend(tooltip, serpUITextObserved + ": " + serpUILiveDuration[cell] + " ms");
+      observed = serpUILiveDuration[cell];
+   }
+   if (observed > 0)
+   {
+      tooltip = serpUILiveAppend(tooltip, serpUITextObserved + ": " + observed + " ms");
    }
    else if (serpUILiveBaseDuration[power] > 0.0)
    {
@@ -242,7 +247,10 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
    }
 
    // Keep the live readings separately for the save-based acceptance check.
-   serpUILivePublished[cell] = tooltip;
+   if (cell >= 0)
+   {
+      serpUILivePublished[cell] = tooltip;
+   }
    int textProto = serpUILiveTextProto[power];
    if (textProto >= 0)
    {

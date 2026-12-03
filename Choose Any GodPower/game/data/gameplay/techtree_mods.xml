@@ -17,6 +17,14 @@
     <flag>DelayedFirstActivation</flag>
     <flag>NeverAutoResearch</flag>
     <effects>
+      <effect type="TechStatus" status="obtainable">SerpAnyPowerPage_ArchaicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ArchaicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ClassicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ClassicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_HeroicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_HeroicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_MythicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_MythicMore</effect>
       
       <effect type="TechStatus" status="obtainable">ModBuilderRespawn_Serp</effect>
       
@@ -457,6 +465,14 @@
     <flag>HideAllNotifications</flag>
     <researchpoints>0.1000</researchpoints>
     <effects>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ArchaicMain</effect>
+      <effect type="TechStatus" status="obtainable">SerpAnyPowerPage_ArchaicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ClassicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ClassicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_HeroicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_HeroicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_MythicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_MythicMore</effect>
       <effect type="Data" amount="1.00" subtype="CommandRemove" tech="GrantLure_Serp" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
@@ -545,6 +561,14 @@
     <flag>HideAllNotifications</flag>
     <researchpoints>0.1000</researchpoints>
     <effects>
+      <effect type="TechStatus" status="obtainable">SerpAnyPowerPage_ArchaicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ArchaicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ClassicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ClassicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_HeroicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_HeroicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_MythicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_MythicMore</effect>
       <effect type="Data" amount="1.00" subtype="CommandRemove" tech="GrantWither_Serp" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
@@ -636,6 +660,14 @@
     <flag>HideAllNotifications</flag>
     <researchpoints>0.1000</researchpoints>
     <effects>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ArchaicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ArchaicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ClassicMain</effect>
+      <effect type="TechStatus" status="obtainable">SerpAnyPowerPage_ClassicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_HeroicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_HeroicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_MythicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_MythicMore</effect>
       <effect type="Data" amount="1.00" subtype="CommandRemove" tech="GrantRestoration_Serp" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
@@ -724,6 +756,14 @@
     <flag>HideAllNotifications</flag>
     <researchpoints>0.1000</researchpoints>
     <effects>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ArchaicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ArchaicMore</effect>
+      <effect type="TechStatus" status="obtainable">SerpAnyPowerPage_ClassicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ClassicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_HeroicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_HeroicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_MythicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_MythicMore</effect>
       <effect type="Data" amount="1.00" subtype="CommandRemove" tech="GrantArcadianMeadow_Serp" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
@@ -815,6 +855,14 @@
     <flag>HideAllNotifications</flag>
     <researchpoints>0.1000</researchpoints>
     <effects>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ArchaicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ArchaicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ClassicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ClassicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_HeroicMain</effect>
+      <effect type="TechStatus" status="obtainable">SerpAnyPowerPage_HeroicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_MythicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_MythicMore</effect>
       <effect type="Data" amount="1.00" subtype="CommandRemove" tech="GrantBronze_Serp" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
@@ -903,6 +951,14 @@
     <flag>HideAllNotifications</flag>
     <researchpoints>0.1000</researchpoints>
     <effects>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ArchaicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ArchaicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ClassicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ClassicMore</effect>
+      <effect type="TechStatus" status="obtainable">SerpAnyPowerPage_HeroicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_HeroicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_MythicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_MythicMore</effect>
       <effect type="Data" amount="1.00" subtype="CommandRemove" tech="GrantCommunalHearth_Serp" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
@@ -994,6 +1050,14 @@
     <flag>HideAllNotifications</flag>
     <researchpoints>0.1000</researchpoints>
     <effects>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ArchaicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ArchaicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ClassicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ClassicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_HeroicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_HeroicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_MythicMain</effect>
+      <effect type="TechStatus" status="obtainable">SerpAnyPowerPage_MythicMore</effect>
       <effect type="Data" amount="1.00" subtype="CommandRemove" tech="GrantPlentyVault_Serp" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
@@ -1082,6 +1146,14 @@
     <flag>HideAllNotifications</flag>
     <researchpoints>0.1000</researchpoints>
     <effects>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ArchaicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ArchaicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ClassicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_ClassicMore</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_HeroicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_HeroicMore</effect>
+      <effect type="TechStatus" status="obtainable">SerpAnyPowerPage_MythicMain</effect>
+      <effect type="TechStatus" status="unobtainable">SerpAnyPowerPage_MythicMore</effect>
       <effect type="Data" amount="1.00" subtype="CommandRemove" tech="GrantUnderworldInvasion_Serp" relativity="Assign">
         <target type="ProtoUnit">StatueAnyPower_Archaic_Serp</target>
       </effect>
@@ -5044,4 +5116,61 @@
     <flag>NeverAutoResearch</flag>
   </tech>
   
+  <!-- Current statue page, readable by optional UI integrations. -->
+  <tech name="SerpAnyPowerPage_ArchaicMain">
+    <status>UNOBTAINABLE</status>
+    <flag>NeverAutoResearch</flag>
+    <flag>HideFromDialogs</flag>
+    <flag>HideAllNotifications</flag>
+    <effects/>
+  </tech>
+  <tech name="SerpAnyPowerPage_ArchaicMore">
+    <status>UNOBTAINABLE</status>
+    <flag>NeverAutoResearch</flag>
+    <flag>HideFromDialogs</flag>
+    <flag>HideAllNotifications</flag>
+    <effects/>
+  </tech>
+  <tech name="SerpAnyPowerPage_ClassicMain">
+    <status>UNOBTAINABLE</status>
+    <flag>NeverAutoResearch</flag>
+    <flag>HideFromDialogs</flag>
+    <flag>HideAllNotifications</flag>
+    <effects/>
+  </tech>
+  <tech name="SerpAnyPowerPage_ClassicMore">
+    <status>UNOBTAINABLE</status>
+    <flag>NeverAutoResearch</flag>
+    <flag>HideFromDialogs</flag>
+    <flag>HideAllNotifications</flag>
+    <effects/>
+  </tech>
+  <tech name="SerpAnyPowerPage_HeroicMain">
+    <status>UNOBTAINABLE</status>
+    <flag>NeverAutoResearch</flag>
+    <flag>HideFromDialogs</flag>
+    <flag>HideAllNotifications</flag>
+    <effects/>
+  </tech>
+  <tech name="SerpAnyPowerPage_HeroicMore">
+    <status>UNOBTAINABLE</status>
+    <flag>NeverAutoResearch</flag>
+    <flag>HideFromDialogs</flag>
+    <flag>HideAllNotifications</flag>
+    <effects/>
+  </tech>
+  <tech name="SerpAnyPowerPage_MythicMain">
+    <status>UNOBTAINABLE</status>
+    <flag>NeverAutoResearch</flag>
+    <flag>HideFromDialogs</flag>
+    <flag>HideAllNotifications</flag>
+    <effects/>
+  </tech>
+  <tech name="SerpAnyPowerPage_MythicMore">
+    <status>UNOBTAINABLE</status>
+    <flag>NeverAutoResearch</flag>
+    <flag>HideFromDialogs</flag>
+    <flag>HideAllNotifications</flag>
+    <effects/>
+  </tech>
 </techtreemods>

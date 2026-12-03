@@ -60,6 +60,7 @@
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
                             <ContentPresenter Margin="12,10" />
                             <!-- The button retains the native tooltip model. Its Tag supplies the optional live notes. -->
@@ -85,6 +86,135 @@
                                             </DataTrigger>
                                             <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="GodPower4">
                                                 <Setter Property="ItemTemplate" Value="{StaticResource SerpUIGodPowerNotes4}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ItemsControl.Style>
+                            </ItemsControl>
+                            <ItemsControl Grid.Row="2" Margin="12,0,12,0" Focusable="False">
+                                <ItemsControl.Style>
+                                    <Style TargetType="ItemsControl">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid11Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid11Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid21Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid21Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid31Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid31Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid41Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid41Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid51Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid51Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid61Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid61Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid12Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid12Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid22Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid22Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid32Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid32Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid42Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid42Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid52Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid52Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid62Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid62Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid13Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid13Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid23Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid23Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid33Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid33Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid43Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid43Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid53Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid53Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid63Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid63Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid14Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid14Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid24Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid24Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid34Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid34Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid44Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid44Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid54Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid54Button}" />
+                                                <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding PlacementTarget.Name, RelativeSource={RelativeSource TemplatedParent}}" Value="Grid64Button">
+                                                <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueGrid64Button}" />
                                                 <Setter Property="ItemsSource" Value="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource TemplatedParent}}" />
                                                 <Setter Property="Visibility" Value="Visible" />
                                             </DataTrigger>

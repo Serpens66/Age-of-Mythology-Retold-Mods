@@ -1,4 +1,5 @@
 Unreleased:
+- Show live and base values in the existing Choose Any GodPower statue research tooltips when XSBridge is active.
 - Fixed blank Godpower tooltips by keeping the stock HUD tooltip binding and attaching the live notes to its template.
 - Updated affected UI overrides and verified live Godpower tooltips on Retold 19.18883 (Steam build 26901076).
 - Refresh god power stats during the match in the mouse HUD. Values follow the actual power in each slot, alongside the game's localized description.

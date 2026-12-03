@@ -147,6 +147,37 @@ lines. Ghost Lake and 39 other installed map scripts
 include the library directly. `land_unknown.xs` includes it indirectly.
 See [map coverage](#map-coverage-and-mode-selection) for additional probes.
 
+#### Choose Any GodPower statue
+
+The optional statue preview uses the native research tooltip for each
+button and renders player-specific values underneath. XS reads the
+statue page marker and publishes the slots on that page once per game
+second while the local statue is selected. Pages and grant powers are
+generated from the selection technologies in Choose Any GodPower.
+That mod can run by itself. Without SerpUI, XSBridge or a recognized
+page marker, the statue uses the normal research tooltips.
+
+Retold's documented tech functions can read the rollover and replace
+the icon, but expose no way to set arbitrary live rollover text on a
+research command. On Steam 26901076, the command button probe did not
+expose a tech key or a URI for its image object. The page marker and
+grid coordinates give the preview a key independent of language.
+
+In the Watering Hole single-player probe (seed 29259), Bolt remained
+unowned while the open research tooltip updated from 10,000 to 4,321
+damage. Its cost query returned `-1` before the grant, so the preview
+showed the authored first-recast cost as a base value. The same grid
+position displayed Deconstruction, Blood Pact and Valor as the test
+changed pages and age. Valor showed the non-Atlantean variant's modifiers
+for Zeus and the stock Valor record after a Kronos player was initialized.
+The test opened the existing tooltip template
+programmatically with its own HUD placement target. Physical mouse
+hover and multiplayer were outside the probe.
+Choose Any GodPower also reached a normal single-player match as the
+only active mod in a separate run.
+
+#### Updating the generated tooltip data
+
 Enable **SerpUI** and **XSBridge**. Close Retold and double-click
 [`updatefiles.bat`](../SerpUI/updatefiles.bat) in the SerpUI folder to regenerate
 the tooltip files from the installed Steam game. The updater discovers the

@@ -3787,6 +3787,9 @@
                     <Setter Property="HorizontalAlignment" Value="Center" />
                     <Setter Property="VerticalAlignment" Value="Center" />
                     <Style.Triggers>
+                        <DataTrigger Binding="{Binding PositionZ}" Value="-21999">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
                         <DataTrigger Binding="{Binding PositionZ}" Value="-19420">
                             <Setter Property="Visibility" Value="Collapsed" />
                         </DataTrigger>
@@ -7453,6 +7456,7 @@
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
+                <Border x:Name="SerpUIStatuePromptSource" Visibility="Collapsed" Tag="{Binding WorldSpacePrompts.Prompts}" />
                 <Button
                     x:Name="Grid11Button"
                     Grid.Row="1"
@@ -7462,6 +7466,8 @@
                     DataContext="{Binding CommandPanel.Grid11Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7474,6 +7480,8 @@
                     DataContext="{Binding CommandPanel.Grid21Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7486,6 +7494,8 @@
                     DataContext="{Binding CommandPanel.Grid31Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7498,6 +7508,8 @@
                     DataContext="{Binding CommandPanel.Grid41Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7510,6 +7522,8 @@
                     DataContext="{Binding CommandPanel.Grid51Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7522,6 +7536,8 @@
                     DataContext="{Binding CommandPanel.Grid61Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7534,6 +7550,8 @@
                     DataContext="{Binding CommandPanel.Grid12Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7546,6 +7564,8 @@
                     DataContext="{Binding CommandPanel.Grid22Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7558,6 +7578,8 @@
                     DataContext="{Binding CommandPanel.Grid32Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7570,6 +7592,8 @@
                     DataContext="{Binding CommandPanel.Grid42Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7582,6 +7606,8 @@
                     DataContext="{Binding CommandPanel.Grid52Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7594,6 +7620,8 @@
                     DataContext="{Binding CommandPanel.Grid62Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7606,6 +7634,8 @@
                     DataContext="{Binding CommandPanel.Grid13Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7618,6 +7648,8 @@
                     DataContext="{Binding CommandPanel.Grid23Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7630,6 +7662,8 @@
                     DataContext="{Binding CommandPanel.Grid33Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7642,6 +7676,8 @@
                     DataContext="{Binding CommandPanel.Grid43Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7654,6 +7690,8 @@
                     DataContext="{Binding CommandPanel.Grid53Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7666,6 +7704,8 @@
                     DataContext="{Binding CommandPanel.Grid63Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7678,6 +7718,8 @@
                     DataContext="{Binding CommandPanel.Grid14Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7690,6 +7732,8 @@
                     DataContext="{Binding CommandPanel.Grid24Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7702,6 +7746,8 @@
                     DataContext="{Binding CommandPanel.Grid34Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7714,6 +7760,8 @@
                     DataContext="{Binding CommandPanel.Grid44Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7726,6 +7774,8 @@
                     DataContext="{Binding CommandPanel.Grid54Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
@@ -7738,6 +7788,8 @@
                     DataContext="{Binding CommandPanel.Grid64Button}"
                     IsEnabled="{Binding IsEnabled}"
                     Style="{StaticResource CommandButton}"
+                    Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
                     Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />

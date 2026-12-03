@@ -1,7 +1,8 @@
 ﻿
 param(
     [Parameter(Mandatory)] [string]$SnapshotPath,
-    [string]$Language = 'English', [switch]$AllLanguages
+    [string]$Language = 'English', [switch]$AllLanguages,
+    [string]$ChooseAnyPowers
 )
 
 $ErrorActionPreference = 'Stop'
@@ -72,6 +73,13 @@ $entries = [ordered]@{
         New-Stat RADIUS (Get-Number $power 'radius') ' m'
         New-Stat HEALING (Get-Number $power 'healspeed')
         New-Stat NON_IDLE_HEALING (Get-Number $power 'slowhealmultiplier') '×'
+    }
+    Valor_Other_Serp = {
+        New-Stat VALOR_HP (Get-Number $power "unitmodify[.='MaxHP'][@apply='multiply']/@amount") '×'
+        New-Stat VALOR_DAMAGE (Get-Number $power "unitmodify[.='Damage'][@apply='multiply']/@amount") '×'
+        New-Stat VALOR_GATHER (Get-Number $power "unitmodify[.='GatherRate'][@apply='multiply']/@amount") '×'
+        New-Stat BUILD_MULTIPLIER (Get-Number $power "unitmodify[.='BuildRate'][@apply='multiply']/@amount") '×'
+        New-Stat VALOR_RANGE (Get-Number $power "unitmodify[.='RangeAbsolute'][@apply='add']/@amount") ' m'
     }
     CeaseFire = {
         New-Stat DURATION (Get-Number $power 'activetime') ' s'
@@ -231,6 +239,10 @@ $labels = [ordered]@{
     SHIELD_REGEN = 'Added shield regeneration', 'Zusätzliche Schildregeneration'
     SPEED_MULTIPLIER = 'Movement speed', 'Bewegungsgeschwindigkeit'
     BUILD_MULTIPLIER = 'Build rate', 'Baurate'
+    VALOR_HP = 'Maximum hit points', 'Maximale Trefferpunkte'
+    VALOR_DAMAGE = 'Damage', 'Schaden'
+    VALOR_GATHER = 'Gather rate', 'Sammelrate'
+    VALOR_RANGE = 'Added range', 'Zusätzliche Reichweite'
     SLEEP_TIME = 'Sleep duration', 'Schlafdauer'
     FAVOR_ON_DEATH = 'Favor on death', 'Gunst beim Tod'
 }
@@ -286,6 +298,15 @@ foreach ($include in $powerIndex.SelectNodes('/powers/include')) {
             DescriptionId = $power.rolloverid
         })
     }
+}
+if ($ChooseAnyPowers) {
+    $variant = (Read-Xml $ChooseAnyPowers).SelectSingleNode('/powersmod/power[@name="Valor_Other_Serp"]')
+    if (!$variant) { throw 'Choose Any GodPower is missing its non-Atlantean Valor variant.' }
+    $definitions.Add('Valor_Other_Serp', [pscustomobject]@{
+        Node = $variant
+        TitleId = $variant.displaynameid
+        DescriptionId = $variant.rolloverid
+    })
 }
 
 # These fields retain their data meaning across power types. Configured

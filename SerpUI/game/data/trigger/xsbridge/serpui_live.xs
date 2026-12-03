@@ -1,5 +1,5 @@
 // Retold 100.19.18883.0, Steam 26901076.
-const int cSerpUILivePowerCount = 137;
+const int cSerpUILivePowerCount = 138;
 const string cSerpUILiveBoltStrike = "BoltStrike";
 string serpUITextBaseHeader = "Base values";
 string serpUITextRadiusLive = "Live radius";
@@ -8,6 +8,7 @@ string serpUITextObserved = "Last observed active time";
 string serpUITextConfigured = "Configured duration (base)";
 string serpUITextRecast = "First recast cost (base)";
 string serpUITextFavor = " favor";
+string serpUITextStatueOtherValor = "Non-Atlantean variant: improves the target's stats.";
 string serpUITextDamageLiveHack = "Live hack damage per hit";
 string serpUITextDamageLivePierce = "Live pierce damage per hit";
 string serpUITextDamageLiveCrush = "Live crush damage per hit";
@@ -25,6 +26,7 @@ void serpUILiveLoadLabels()
    serpUITextConfigured = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_Configured"));
    serpUITextRecast = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_Recast"));
    serpUITextFavor = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_Favor"));
+   serpUITextStatueOtherValor = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_StatueOtherValor"));
    serpUITextDamageLiveHack = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_DamageLiveHack"));
    serpUITextDamageLivePierce = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_DamageLivePierce"));
    serpUITextDamageLiveCrush = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_DamageLiveCrush"));
@@ -640,6 +642,10 @@ void serpUILiveLoadCatalog128()
    serpUILivePowerNames[136] = "AnimalSacrifice";
    serpUILiveBaseDuration[136] = 15.0;
    serpUILiveTextProto[136] = kbProtoUnitGetID("SerpUICarrier_Power_AnimalSacrifice");
+   serpUILivePowerNames[137] = "Valor_Other_Serp";
+   serpUILiveBaseRadius[137] = 0.1;
+   serpUILiveBaseCost[137] = 1.0;
+   serpUILiveTextProto[137] = kbProtoUnitGetID("SerpUICarrier_Power_Valor_Other_Serp");
 }
 void serpUILiveInit()
 {
@@ -845,9 +851,14 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
       }
    }
 
-   if (serpUILiveDuration[cell] > 0)
+   int observed = -1;
+   if (cell >= 0)
    {
-      tooltip = serpUILiveAppend(tooltip, serpUITextObserved + ": " + serpUILiveDuration[cell] + " ms");
+      observed = serpUILiveDuration[cell];
+   }
+   if (observed > 0)
+   {
+      tooltip = serpUILiveAppend(tooltip, serpUITextObserved + ": " + observed + " ms");
    }
    else if (serpUILiveBaseDuration[power] > 0.0)
    {
@@ -865,7 +876,10 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
    }
 
    // Keep the live readings separately for the save-based acceptance check.
-   serpUILivePublished[cell] = tooltip;
+   if (cell >= 0)
+   {
+      serpUILivePublished[cell] = tooltip;
+   }
    int textProto = serpUILiveTextProto[power];
    if (textProto >= 0)
    {
@@ -967,5 +981,220 @@ highFrequency
             }
          }
       }
+   }
+}
+const int cSerpUIStatueSlots = 24;
+const float cSerpUIStatueSlotX = -22000.0;
+const float cSerpUIStatueMarkerZ = -21999.0;
+const string cSerpUIStatueProto = "StatueAnyPower_Archaic_Serp";
+int[] serpUIStatuePageIDs = default;
+int[] serpUIStatuePowerIDs = default;
+string[] serpUIStatueVisibleText = default;
+int serpUIStatueLastPage = -1;
+int serpUIStatueNextSample = 0;
+int serpUIStatueNextRefresh = 0;
+bool serpUIStatueInitialized = false;
+
+const int cSerpUIStatuePageCount = 8;
+void serpUIStatueLoadCatalog()
+{
+   serpUIStatuePageIDs[0] = kbTechGetID("SerpAnyPowerPage_ArchaicMain");
+   serpUIStatuePowerIDs[3] = kbGodPowerGetID("Lure");
+   serpUIStatuePowerIDs[9] = kbGodPowerGetID("Sentinel");
+   serpUIStatuePowerIDs[15] = kbGodPowerGetID("Bolt");
+   serpUIStatuePowerIDs[1] = kbGodPowerGetID("Rain");
+   serpUIStatuePowerIDs[7] = kbGodPowerGetID("Prosperity");
+   serpUIStatuePowerIDs[13] = kbGodPowerGetID("Vision");
+   serpUIStatuePowerIDs[2] = kbGodPowerGetID("DwarvenMine");
+   serpUIStatuePowerIDs[8] = kbGodPowerGetID("GreatHunt");
+   serpUIStatuePowerIDs[14] = kbGodPowerGetID("Spy");
+   serpUIStatuePowerIDs[20] = kbGodPowerGetID("Gullinbursti");
+   serpUIStatuePowerIDs[0] = kbGodPowerGetID("Deconstruction");
+   serpUIStatuePowerIDs[6] = kbGodPowerGetID("Shockwave");
+   serpUIStatuePowerIDs[12] = kbGodPowerGetID("GaiaForest");
+   serpUIStatuePowerIDs[4] = kbGodPowerGetID("ThePeachBlossomSpring");
+   serpUIStatuePowerIDs[10] = kbGodPowerGetID("Creation");
+   serpUIStatuePowerIDs[16] = kbGodPowerGetID("ProsperousSeeds");
+   serpUIStatuePowerIDs[5] = kbGodPowerGetID("SolarShield");
+   serpUIStatuePowerIDs[11] = kbGodPowerGetID("Kusanagi");
+   serpUIStatuePowerIDs[17] = kbGodPowerGetID("NewMoon");
+   serpUIStatuePowerIDs[21] = kbGodPowerGetID("Wither");
+   serpUIStatuePageIDs[1] = kbTechGetID("SerpAnyPowerPage_ArchaicMore");
+   serpUIStatuePowerIDs[24] = kbGodPowerGetID("BloodPact");
+   serpUIStatuePowerIDs[30] = kbGodPowerGetID("ObsidianMirror");
+   serpUIStatuePowerIDs[36] = kbGodPowerGetID("Tailwind");
+   serpUIStatuePageIDs[2] = kbTechGetID("SerpAnyPowerPage_ClassicMain");
+   serpUIStatuePowerIDs[51] = kbGodPowerGetID("Restoration");
+   serpUIStatuePowerIDs[57] = kbGodPowerGetID("CeaseFire");
+   serpUIStatuePowerIDs[63] = kbGodPowerGetID("Pestilence");
+   serpUIStatuePowerIDs[49] = kbGodPowerGetID("PlagueOfSerpents");
+   serpUIStatuePowerIDs[55] = kbGodPowerGetID("Eclipse");
+   serpUIStatuePowerIDs[61] = kbGodPowerGetID("ShiftingSands");
+   serpUIStatuePowerIDs[50] = kbGodPowerGetID("ForestFire");
+   serpUIStatuePowerIDs[56] = kbGodPowerGetID("HealingSpring");
+   serpUIStatuePowerIDs[62] = kbGodPowerGetID("Undermine");
+   serpUIStatuePowerIDs[68] = kbGodPowerGetID("AsgardianBastion");
+   serpUIStatuePowerIDs[48] = kbGodPowerGetID("Valor");
+   serpUIStatuePowerIDs[54] = kbGodPowerGetID("Carnivora");
+   serpUIStatuePowerIDs[60] = kbGodPowerGetID("SpiderLair");
+   serpUIStatuePowerIDs[52] = kbGodPowerGetID("LightningWeapons");
+   serpUIStatuePowerIDs[58] = kbGodPowerGetID("EarthWall");
+   serpUIStatuePowerIDs[64] = kbGodPowerGetID("Vanish");
+   serpUIStatuePowerIDs[53] = kbGodPowerGetID("ShrineOfTheHunt");
+   serpUIStatuePowerIDs[59] = kbGodPowerGetID("Goshinboku");
+   serpUIStatuePowerIDs[65] = kbGodPowerGetID("Swampland");
+   serpUIStatuePowerIDs[69] = kbGodPowerGetID("ArcadianMeadow");
+   serpUIStatuePageIDs[3] = kbTechGetID("SerpAnyPowerPage_ClassicMore");
+   serpUIStatuePowerIDs[72] = kbGodPowerGetID("Lullaby");
+   serpUIStatuePowerIDs[78] = kbGodPowerGetID("AgaveBloom");
+   serpUIStatuePowerIDs[84] = kbGodPowerGetID("Infestation");
+   serpUIStatuePageIDs[4] = kbTechGetID("SerpAnyPowerPage_HeroicMain");
+   serpUIStatuePowerIDs[99] = kbGodPowerGetID("Bronze");
+   serpUIStatuePowerIDs[105] = kbGodPowerGetID("UnderworldPassage");
+   serpUIStatuePowerIDs[111] = kbGodPowerGetID("Curse");
+   serpUIStatuePowerIDs[97] = kbGodPowerGetID("Citadel");
+   serpUIStatuePowerIDs[103] = kbGodPowerGetID("LocustSwarm");
+   serpUIStatuePowerIDs[109] = kbGodPowerGetID("Ancestors");
+   serpUIStatuePowerIDs[98] = kbGodPowerGetID("FlamingWeapons");
+   serpUIStatuePowerIDs[104] = kbGodPowerGetID("Frost");
+   serpUIStatuePowerIDs[110] = kbGodPowerGetID("WalkingWoods");
+   serpUIStatuePowerIDs[116] = kbGodPowerGetID("Tempest");
+   serpUIStatuePowerIDs[96] = kbGodPowerGetID("Chaos");
+   serpUIStatuePowerIDs[102] = kbGodPowerGetID("HesperidesTree");
+   serpUIStatuePowerIDs[108] = kbGodPowerGetID("Traitor");
+   serpUIStatuePowerIDs[100] = kbGodPowerGetID("ForestProtection");
+   serpUIStatuePowerIDs[106] = kbGodPowerGetID("DroughtLand");
+   serpUIStatuePowerIDs[112] = kbGodPowerGetID("VenomBeast");
+   serpUIStatuePowerIDs[101] = kbGodPowerGetID("Shogun");
+   serpUIStatuePowerIDs[107] = kbGodPowerGetID("SmitingGust");
+   serpUIStatuePowerIDs[113] = kbGodPowerGetID("ThunderBurst");
+   serpUIStatuePowerIDs[117] = kbGodPowerGetID("CommunalHearth");
+   serpUIStatuePageIDs[5] = kbTechGetID("SerpAnyPowerPage_HeroicMore");
+   serpUIStatuePowerIDs[120] = kbGodPowerGetID("Purge");
+   serpUIStatuePowerIDs[126] = kbGodPowerGetID("EarthMonster");
+   serpUIStatuePowerIDs[132] = kbGodPowerGetID("Starfall");
+   serpUIStatuePageIDs[6] = kbTechGetID("SerpAnyPowerPage_MythicMain");
+   serpUIStatuePowerIDs[147] = kbGodPowerGetID("PlentyVault");
+   serpUIStatuePowerIDs[153] = kbGodPowerGetID("LightningStorm");
+   serpUIStatuePowerIDs[159] = kbGodPowerGetID("Earthquake");
+   serpUIStatuePowerIDs[145] = kbGodPowerGetID("SonOfOsiris");
+   serpUIStatuePowerIDs[151] = kbGodPowerGetID("Tornado");
+   serpUIStatuePowerIDs[157] = kbGodPowerGetID("Meteor");
+   serpUIStatuePowerIDs[146] = kbGodPowerGetID("Nidhogg");
+   serpUIStatuePowerIDs[152] = kbGodPowerGetID("Ragnarok");
+   serpUIStatuePowerIDs[158] = kbGodPowerGetID("Fimbulwinter");
+   serpUIStatuePowerIDs[164] = kbGodPowerGetID("Inferno");
+   serpUIStatuePowerIDs[144] = kbGodPowerGetID("TartarianGate");
+   serpUIStatuePowerIDs[150] = kbGodPowerGetID("Vortex");
+   serpUIStatuePowerIDs[156] = kbGodPowerGetID("Implode");
+   serpUIStatuePowerIDs[148] = kbGodPowerGetID("GreatFlood");
+   serpUIStatuePowerIDs[154] = kbGodPowerGetID("YinglongsWrath");
+   serpUIStatuePowerIDs[160] = kbGodPowerGetID("BlazingPrairie");
+   serpUIStatuePowerIDs[149] = kbGodPowerGetID("SacredGate");
+   serpUIStatuePowerIDs[155] = kbGodPowerGetID("DragonTyphoon");
+   serpUIStatuePowerIDs[161] = kbGodPowerGetID("DivineSlash");
+   serpUIStatuePowerIDs[165] = kbGodPowerGetID("UnderworldInvasion");
+   serpUIStatuePageIDs[7] = kbTechGetID("SerpAnyPowerPage_MythicMore");
+   serpUIStatuePowerIDs[168] = kbGodPowerGetID("Volcano");
+   serpUIStatuePowerIDs[174] = kbGodPowerGetID("MonolithOfTlaloc");
+   serpUIStatuePowerIDs[180] = kbGodPowerGetID("CorruptedGround");
+}
+
+int serpUIStatueVisiblePage(int player = -1)
+{
+   if (player <= 0 || trUnitTypeIsSelected(cSerpUIStatueProto, false) == false)
+   {
+      return(-1);
+   }
+   int page = -1;
+   for (int i = 0; i < cSerpUIStatuePageCount; i++)
+   {
+      if (serpUIStatuePageIDs[i] >= 0 && trTechStatusCheck(player, serpUIStatuePageIDs[i], cTechStatusObtainable))
+      {
+         if (page >= 0)
+         {
+            return(-1);
+         }
+         page = i;
+      }
+   }
+   return(page);
+}
+
+rule serpUIStatueRefresh
+active
+highFrequency
+{
+   if (serpUILiveInitialized == false)
+   {
+      return;
+   }
+   if (serpUIStatueInitialized == false)
+   {
+      if (cSerpUIStatuePageCount == 0 || kbProtoUnitGetID(cSerpUIStatueProto) < 0 ||
+          kbTechGetID("SerpAnyPowerPage_ArchaicMain") < 0)
+      {
+         xsDisableSelf();
+         return;
+      }
+      serpUIStatuePageIDs = new int(cSerpUIStatuePageCount, -1);
+      serpUIStatuePowerIDs = new int(cSerpUIStatuePageCount * cSerpUIStatueSlots, -1);
+      serpUIStatueVisibleText = new string(cSerpUIStatueSlots, "");
+      serpUIStatueLoadCatalog();
+      serpUIStatueInitialized = true;
+   }
+
+   int now = xsGetTimeMS();
+   if (now < serpUIStatueNextSample)
+   {
+      return;
+   }
+   serpUIStatueNextSample = now + 100;
+   int player = trCurrentPlayer();
+   int page = serpUIStatueVisiblePage(player);
+   if (page == serpUIStatueLastPage && (page < 0 || now < serpUIStatueNextRefresh))
+   {
+      return;
+   }
+   serpUIStatueLastPage = page;
+   serpUIStatueNextRefresh = now + 1000;
+
+   int valor = kbGodPowerGetID("Valor");
+   for (int slot = 0; slot < cSerpUIStatueSlots; slot++)
+   {
+      string text = "";
+      if (page >= 0)
+      {
+         int powerID = serpUIStatuePowerIDs[page * cSerpUIStatueSlots + slot];
+         bool otherValor = powerID >= 0 && powerID == valor && kbCultureGetName(kbPlayerGetCulture(player)) != "Atlantean";
+         if (otherValor)
+         {
+            powerID = kbGodPowerGetID("Valor_Other_Serp");
+         }
+         int index = serpUILiveIndex(powerID);
+         if (index >= 0)
+         {
+            text = serpUILiveReadDetails(player, powerID, index);
+            if (otherValor)
+            {
+               text = serpUILiveAppend(serpUITextStatueOtherValor, text);
+            }
+         }
+      }
+      if (serpUIStatueVisibleText[slot] == text)
+      {
+         continue;
+      }
+      string id = "SerpUI.StatuePower." + slot;
+      if (text == "")
+      {
+         trWorldSpacePromptHide(id);
+      }
+      else
+      {
+         float x = cSerpUIStatueSlotX - slot;
+         trWorldSpacePromptArea(id, vector(x, 0, cSerpUIStatueMarkerZ), text, vector(0, 0, 0), false);
+      }
+      serpUIStatueVisibleText[slot] = text;
    }
 }

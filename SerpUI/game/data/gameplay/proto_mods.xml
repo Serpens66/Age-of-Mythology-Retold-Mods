@@ -48,6 +48,13 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
+  <unit name="SerpUICarrier_Label_StatueOtherValor">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_STATUEOTHERVALOR</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
   <unit name="SerpUICarrier_Label_DamageLiveHack">
     <rollovertextid>STR_SERPUI_RUNTIME_LABEL_DAMAGELIVEHACK</rollovertextid>
     <flag>HideFromDialogs</flag>
@@ -1058,6 +1065,13 @@
   </unit>
   <unit name="SerpUICarrier_Power_AnimalSacrifice">
     <rollovertextid>STR_SERPUI_RUNTIME_POWER_ANIMALSACRIFICE</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_Power_Valor_Other_Serp">
+    <rollovertextid>STR_SERPUI_RUNTIME_POWER_VALOR_OTHER_SERP</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>

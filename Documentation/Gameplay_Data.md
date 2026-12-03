@@ -176,8 +176,14 @@ has a `stringmods.txt` that combines the localized power name and its culture
 name in the title. The original `rollovertextid` still supplies the description
 from the game, including description changes under the same ID. Changes to
 power or culture names require regenerating their combined titles. The 92
-original description references and all 27 title files were checked statically.
-In-game rendering was not tested.
+original description references and all 27 title files were checked statically
+for the title change.
+
+The statue now exposes its active age/page in eight hidden technologies.
+Each page transition sets one marker obtainable and clears the others.
+The markers have no independent gameplay effects. SerpUI uses them to
+associate the command grid with the actual grant records. The native
+research buttons and their rollover IDs remain in Choose Any GodPower.
 
 ## Current stock behavior for gameplay overrides
 

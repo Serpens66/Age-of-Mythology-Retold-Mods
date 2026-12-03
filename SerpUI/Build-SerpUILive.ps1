@@ -7,6 +7,7 @@ param(
     [string]$SnapshotPath,
 
     [string]$OutputRoot,
+    [string]$ChooseAnyGodPowerRoot,
 
     [switch]$InPlace,
 
@@ -56,7 +57,17 @@ function Quote-Xs([string]$Value) {
     return '"' + $escaped + '"'
 }
 
-$source = & (Join-Path $PSScriptRoot 'Update-GodPowerTooltips.ps1') -SnapshotPath $snapshot -AllLanguages
+if (!$ChooseAnyGodPowerRoot) { $ChooseAnyGodPowerRoot = Join-Path $PSScriptRoot '../Choose Any GodPower' }
+$choiceTechs = Join-Path $ChooseAnyGodPowerRoot 'game/data/gameplay/techtree_mods.xml'
+$choicePowers = Join-Path $ChooseAnyGodPowerRoot 'game/data/gameplay/powers_mods.xml'
+$readCatalog = @{ SnapshotPath = $snapshot; AllLanguages = $true }
+$choiceTree = $null
+if (!$Acceptance -and (Test-Path -LiteralPath $choiceTechs)) {
+    $choiceTree = [xml]::new()
+    $choiceTree.Load((Resolve-Path -LiteralPath $choiceTechs).Path)
+    $readCatalog.ChooseAnyPowers = (Resolve-Path -LiteralPath $choicePowers).Path
+}
+$source = & (Join-Path $PSScriptRoot 'Update-GodPowerTooltips.ps1') @readCatalog
 $catalog = $source.Powers
 $proto = $source.Proto
 
@@ -90,6 +101,7 @@ $labels = [ordered]@{
     Configured = 'Configured duration (base)', 'Konfigurierte Aktivzeit (Basiswert)'
     Recast = 'First recast cost (base)', 'Erste erneute Nutzung (Basiswert)'
     Favor = ' favor', ' Gunst'
+    StatueOtherValor = 'Non-Atlantean variant: improves the target''s stats.', 'Nicht-atlantische Variante: Verbessert die Werte des Ziels.'
     DamageLiveHack = 'Live hack damage per hit', 'Live-Nahkampfschaden je Treffer'
     DamageLivePierce = 'Live pierce damage per hit', 'Live-Fernkampfschaden je Treffer'
     DamageLiveCrush = 'Live crush damage per hit', 'Live-Belagerungsschaden je Treffer'
@@ -203,6 +215,46 @@ $templateParts = $template.TrimEnd().Replace($anchor, ($catalogCalls -join [Envi
 if ($templateParts.Count -ne 2) { throw 'Expected the SerpUI runtime declarations and initialization.' }
 $runtime.Insert($catalogStart, $templateParts[0])
 $runtime.Add($templateParts[1])
+$pages = @('ArchaicMain','ArchaicMore','ClassicMain','ClassicMore','HeroicMain','HeroicMore','MythicMain','MythicMore')
+$statueCatalog = [Collections.Generic.List[string]]::new()
+$statueCatalog.Add("const int cSerpUIStatuePageCount = $([int][bool]$choiceTree * $pages.Count);")
+$statueCatalog.Add('void serpUIStatueLoadCatalog()')
+$statueCatalog.Add('{')
+if ($choiceTree) {
+    $mappedChoices = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    for ($page = 0; $page -lt $pages.Count; $page++) {
+        $pageName = $pages[$page]
+        $pageTech = $choiceTree.SelectSingleNode("/techtreemods/tech[@name='StatueAnyPower_${pageName}_Serp']")
+        if (!$pageTech) { throw "Missing Choose Any GodPower page $pageName." }
+        $statueCatalog.Add("   serpUIStatuePageIDs[$page] = kbTechGetID(""SerpAnyPowerPage_$pageName"");")
+        $usedSlots = @{}
+        foreach ($command in $pageTech.SelectNodes('effects/effect[@subtype="CommandAdd"][@tech][target="StatueAnyPower_Archaic_Serp"]')) {
+            $techName = $command.GetAttribute('tech')
+            $tech = $choiceTree.SelectSingleNode("/techtreemods/tech[@name='$techName'][starts-with(displaynameid,'STR_SERP_ANYPOWER_TITLE_')]")
+            if (!$tech) { continue }
+            if (!$mappedChoices.Add($techName)) { throw "Duplicate statue choice $techName." }
+            $row = [int]$command.GetAttribute('row')
+            $column = [int]$command.GetAttribute('column')
+            $slot = $row * 6 + $column
+            if ($row -notin 0..3 -or $column -notin 0..5 -or $usedSlots.ContainsKey($slot)) {
+                throw "Invalid or duplicate slot for $techName on page $pageName."
+            }
+            $usedSlots[$slot] = $true
+            $grant = $tech.SelectSingleNode('effects/effect[@subtype="GodPower"]')
+            $powerName = if ($grant) { $grant.GetAttribute('power') } elseif ($techName -eq 'GrantValor_Serp') { 'Valor' }
+            if (!$powerName -or !$catalog.Contains($powerName)) { throw "No Godpower mapping for $techName." }
+            $cell = $page * 24 + $slot
+            $statueCatalog.Add("   serpUIStatuePowerIDs[$cell] = kbGodPowerGetID($(Quote-Xs $powerName));")
+        }
+    }
+    $expectedChoices = $choiceTree.SelectNodes('/techtreemods/tech[starts-with(displaynameid,"STR_SERP_ANYPOWER_TITLE_")]').Count
+    if ($mappedChoices.Count -ne $expectedChoices) {
+        throw "Only $($mappedChoices.Count) of $expectedChoices statue choices were mapped."
+    }
+}
+$statueCatalog.Add('}')
+$statueRuntime = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Live/StatueTooltips.xs') -Raw).TrimEnd()
+$runtime.Add($statueRuntime.Replace('// Generated statue catalog.', ($statueCatalog -join [Environment]::NewLine)))
 if ($Acceptance -and !$CatalogCoverage) {
     $runtime.AddRange([string[]](Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Live/Acceptance.xs')))
 }
