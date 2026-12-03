@@ -371,12 +371,15 @@ SerpUI presents the stock Godpower tooltip model in a shared popup.
 `Content/InGame/SerpUI_TooltipPin.xaml` previews it after 350 ms of hover
 and pins it three seconds after the preview opens. A click or Escape
 dismisses the pin. Both mouse HUDs use this controller for the four
-equipped slots. The Choose Any Godpower statue uses the same timing and card
-layout through one dedicated controller in `Content/InGame/SerpUI_ResearchPin.xaml`.
-The command panel latches the hovered button's slot before opening the popup.
-XS publishes an eligibility marker for each current Godpower choice and a mode
-marker while the statue is selected. One reader checks the active choice. The
-ordinary command buttons retain the stock tooltip service.
+equipped slots. The Choose Any Godpower statue uses the same card layout
+through one dedicated controller in `Content/InGame/SerpUI_ResearchPin.xaml`.
+The native tooltip handles the research preview. When the pin timer elapses,
+SerpUI suppresses the source button's native tooltip and waits for
+`ToolTipService.IsOpen` to become false before opening its own popup. This one
+popup holds the release-click and Escape button; its dismissal completes on
+a later UI tick. The command panel latches the hovered slot. XS publishes an
+eligibility marker for each choice and a mode marker while the statue is
+selected. One reader checks the active choice.
 
 `Content/InGame/SerpUI_GodPowerDetails.xaml` keeps the power values in the
 main panel and displays one hover row per spawned object or detailed effect.
@@ -397,7 +400,7 @@ A 485-unit side card wrapped the attack text less than the 460-unit trial.
 The current shared layout takes the width of the right-hand grid column for
 the side card, up to 970 UI units. The column reserves a gap and an 8-unit
 viewport margin. Standard WPF layout checks covered widths from 640 to 2560;
-the wider layout has not yet been rendered in Retold.
+the wider layout rendered in the later Sentinel takeover test.
 
 In the same setup, the pinned Choose Any Godpower research tooltip showed
 the unowned Sentinel changing from 250 to 1,234 maximum HP after the pointer
@@ -414,6 +417,19 @@ dismissal action releases the hold on a later UI tick. A directed outside click
 cleared a held Sentinel tooltip without terminating the match. After re-pinning,
 a directed Escape closed it while the statue stayed selected and the game menu
 stayed closed. The outside click also deselected the statue.
+
+**Statue takeover regression, Steam 26901076.** A physical mouse test
+reported overlapping previews and a crash on click. The user and an earlier
+automated crash dump show the same native null read (`0xC0000005` at
+`AoMRT_s.exe+0x1312CBA`, `mov rax,[rbx]` with RBX zero). The dumps do not
+identify the object or prove which interface callback caused the fault.
+
+With native-first preview and one pinned popup, a scripted Watering Hole
+test pinned Sentinel, showed its detail card, updated HP from 250 to 1,234
+and closed both panels using the shared Escape action. The statue stayed
+selected and the match continued. The directed window click caused no crash
+but did not invoke the release-click action. Physical hover and click were
+outside that run.
 
 On Steam 26901076, a regular mouse hover over Bolt was reported to show an
 empty tooltip. An earlier test had rendered a separately opened copy of the
