@@ -119,6 +119,7 @@
                     <Style.Triggers>
                         <MultiDataTrigger>
                             <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Text}" Value="SerpUI.ResearchMode" />
                                 <Condition Binding="{Binding PositionX}" Value="-22150" />
                                 <Condition Binding="{Binding PositionY}" Value="0" />
                                 <Condition Binding="{Binding PositionZ}" Value="-21999" />

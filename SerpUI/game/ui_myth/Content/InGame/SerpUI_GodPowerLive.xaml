@@ -60,6 +60,9 @@
             <DataTrigger Binding="{Binding PositionY}" Value="113">
                 <Setter Property="Visibility" Value="Collapsed" />
             </DataTrigger>
+            <DataTrigger Binding="{Binding Text}" Value="SerpUI.Inactive">
+                <Setter Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
         </Style.Triggers>
     </Style>
 

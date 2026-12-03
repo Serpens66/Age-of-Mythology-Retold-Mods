@@ -231,6 +231,9 @@
                 </MultiDataTrigger.Conditions>
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
+            <DataTrigger Binding="{Binding Text}" Value="SerpUI.Inactive">
+                <Setter Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
         </Style.Triggers>
     </Style>
 

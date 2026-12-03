@@ -5,6 +5,7 @@ int[] serpUIStatuePageIDs = default;
 int[] serpUIStatuePowerIDs = default;
 string[] serpUIStatueVisibleText = default;
 int serpUIStatueLastPage = -1;
+int serpUIStatuePromptEpoch = -1;
 int serpUIStatueNextSample = 0;
 int serpUIStatueNextRefresh = 0;
 bool serpUIStatueInitialized = false;
@@ -67,16 +68,18 @@ highFrequency
    {
       return;
    }
+   bool selectionChanged = ((page >= 0) != (serpUIStatueLastPage >= 0));
+   int promptEpoch = now / 10000;
+   bool refreshPrompts = (promptEpoch != serpUIStatuePromptEpoch);
+   serpUIStatuePromptEpoch = promptEpoch;
    serpUIStatueLastPage = page;
    serpUIStatueNextRefresh = now + 1000;
 
-   if (page >= 0)
+   if (selectionChanged || (page >= 0 && refreshPrompts))
    {
-      trWorldSpacePromptArea("SerpUI.ResearchMode", vector(-22150.0, 0, cSerpUIStatueMarkerZ), "SerpUI.ResearchMode", vector(0, 0, 0), false);
-   }
-   else
-   {
-      trWorldSpacePromptHide("SerpUI.ResearchMode");
+      string mode = "";
+      if (page >= 0) { mode = "SerpUI.ResearchMode"; }
+      serpUILivePublishPrompt("SerpUI.ResearchMode", -22150.0, 0, cSerpUIStatueMarkerZ, mode);
    }
    int valor = kbGodPowerGetID("Valor");
    for (int slot = 0; slot < cSerpUIStatueSlots; slot++)
@@ -103,16 +106,9 @@ highFrequency
       }
       string id = "SerpUI.StatuePower." + slot;
       float x = cSerpUIStatueSlotX - slot;
-      if (serpUIStatueVisibleText[slot] != text)
+      if (serpUIStatueVisibleText[slot] != text || (refreshPrompts && text != ""))
       {
-         if (text == "")
-         {
-            trWorldSpacePromptHide(id);
-         }
-         else
-         {
-            trWorldSpacePromptArea(id, vector(x, 0, cSerpUIStatueMarkerZ), text, vector(0, 0, 0), false);
-         }
+         serpUILivePublishPrompt(id, x, 0, cSerpUIStatueMarkerZ, text);
          serpUIStatueVisibleText[slot] = text;
       }
       serpUILiveShowSpawnCards(id, x, cSerpUIStatueMarkerZ, player, power, slot + cSerpUILiveSlotCount);

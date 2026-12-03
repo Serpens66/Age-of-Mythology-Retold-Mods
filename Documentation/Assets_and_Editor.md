@@ -509,6 +509,35 @@ unit description rendered. The displayed live health changed from 250 to
 opening the menu. Both runs used the standard mouse HUD. Static checks
 confirmed that both mouse layouts use the same equipped-pin controller.
 
+**Repeated tooltip collection crash, Steam 26901076.** The dumps
+`AoMRT_sQI5P6DU3.dmp` and `AoMRT_sTN013IP6.dmp` match the same recovered
+22-frame path as the equipped Deconstruction crash. The calling collection
+is derived from `AVUI::ObservableCollectionBase`. Its notification enters
+`ListCollectionView` and `ItemCollection`. In the container generator region,
+Retold dispatches an action with ordinal 1, corresponding to Remove, then
+reads a guarded owner reference. At `+0x1312CB8` it zeroes RBX and at
+`+0x1312CBA` it reads through RBX. The exact container and source of every
+removal are unresolved.
+
+SerpUI keeps its prompt IDs and publishes an inactive text and off-map
+position when a value or statue selection ends. The layouts ignore these
+records. The publisher checks for changed live values at its existing rate.
+Active records are also refreshed every ten seconds to recover missing
+entries after loading a save. The equipped tooltip keeps its presenter and
+collection binding after the first preview, so dismissal does not clear
+them through an `IsOpen` binding. The same-ID replacement internals of
+`trWorldSpacePromptArea` are unresolved in the retail executable.
+
+On Steppe (seed `4645`), the final source completed three pin-and-dismiss
+cycles in the equipped HUD and three at the Choose Any GodPower statue in
+one match. The equipped test covered Deconstruction and Sentinel. Enter
+and Escape invoked the production dismissal action. Two actual selection
+clears removed the statue command panel between cycles. Sentinel's open
+detail retained its portrait and description as live health changed from
+250 to 1,234. The game exited normally and created no dump. These tests
+used simulated hover and window-targeted keys for dismissal. They did
+not reproduce physical mouse release.
+
 On Steam 26901076, a regular mouse hover over Bolt was reported to show an
 empty tooltip. An earlier test had rendered a separately opened copy of the
 custom tooltip, so it had missed the HUD button's opening path. Both mouse

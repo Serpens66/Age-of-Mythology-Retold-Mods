@@ -36,6 +36,7 @@ const int cSerpUILiveMaxSpawnLines = 6;
 bool serpUILiveInitialized = false;
 int serpUILiveNextSample = 0;
 int serpUILiveNextPublish = 0;
+int serpUILivePromptEpoch = -1;
 int serpUILiveBoltStrike = -1;
 int serpUILiveMaxPowerID = -1;
 const int cSerpUILiveSlotCount = 4;
@@ -67,6 +68,7 @@ int[] serpUILiveSpawnGetter = default;
 string[] serpUILiveSpawnAction = default;
 int[] serpUILiveVisibleCardCount = default;
 int[] serpUILiveCardRefreshEpoch = default;
+string[] serpUILiveSlotPromptText = default;
 string[] serpUILiveCardPromptText = default;
 int[] serpUILiveSpawnStart = default;
 int[] serpUILiveSpawnProto = default;
@@ -3669,6 +3671,7 @@ void serpUILiveInit()
    serpUILiveCardRefreshEpoch = new int(tooltipSlots, -1);
    int promptCount = cSerpUILiveSpawnSinglePrompts + cSerpUILiveMaxSpawnLines;
    int promptCells = tooltipSlots * cSerpUILiveMaxSpawnCards * promptCount;
+   serpUILiveSlotPromptText = new string(cSerpUILiveSlotCount, "");
    serpUILiveCardPromptText = new string(promptCells, "");
    serpUILiveSpawnStart = new int(spawnStartCount, 0);
    serpUILiveSpawnProto = new int(cSerpUILiveSpawnStatCount, -1);
@@ -3951,6 +3954,17 @@ string serpUILiveResolveSpawnLine(int player = -1, int line = -1)
    return(details);
 }
 
+void serpUILivePublishPrompt(string id = "", float x = 0.0, float y = 0.0, float z = 0.0, string text = "")
+{
+   // Keep the ID in the collection. SerpUI's layouts ignore the inactive position.
+   if (text == "")
+   {
+      trWorldSpacePromptArea(id, vector(x, y, z - 1000.0), "SerpUI.Inactive", vector(0, 0, 0), false);
+      return;
+   }
+   trWorldSpacePromptArea(id, vector(x, y, z), text, vector(0, 0, 0), false);
+}
+
 void serpUILiveWriteCardPrompt(string id = "", float x = 0.0, float z = 0.0, int slot = -1, int row = 0, int kind = 1, string text = "", bool force = false, int line = 0)
 {
    int promptCount = cSerpUILiveSpawnSinglePrompts + cSerpUILiveMaxSpawnLines;
@@ -3965,14 +3979,7 @@ void serpUILiveWriteCardPrompt(string id = "", float x = 0.0, float z = 0.0, int
    }
    string key = id + ".Card." + row + "." + kind;
    if (kind == 2) { key = key + "." + line; }
-   if (text == "")
-   {
-      trWorldSpacePromptHide(key);
-   }
-   else
-   {
-      trWorldSpacePromptArea(key, vector(x, row * 10 + kind, z), text, vector(0, 0, 0), false);
-   }
+   serpUILivePublishPrompt(key, x, row * 10 + kind, z, text);
    serpUILiveCardPromptText[cell] = text;
 }
 
@@ -4137,18 +4144,14 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
    return(tooltip);
 }
 
-void serpUILiveShowSlot(int slot = 0, string text = "", int player = -1, int power = -1)
+void serpUILiveShowSlot(int slot = 0, string text = "", int player = -1, int power = -1, bool force = false)
 {
-   // These prompt IDs and the off-map positions are SerpUI's HUD transport.
    string id = "SerpUI.GodPowerSlot." + slot;
    float markerX = cSerpUILivePromptSlotX - slot;
-   if (text == "")
+   if (serpUILiveSlotPromptText[slot] != text || (force && text != ""))
    {
-      trWorldSpacePromptHide(id);
-   }
-   else
-   {
-      trWorldSpacePromptArea(id, vector(markerX, 0, cSerpUILivePromptMarkerZ), text, vector(0, 0, 0), false);
+      serpUILivePublishPrompt(id, markerX, 0, cSerpUILivePromptMarkerZ, text);
+      serpUILiveSlotPromptText[slot] = text;
    }
    serpUILiveShowSpawnCards(id, markerX, cSerpUILivePromptMarkerZ, player, power, slot);
 }
@@ -4172,6 +4175,13 @@ highFrequency
    if (publish)
    {
       serpUILiveNextPublish = now + 1000;
+   }
+   // Periodically rebuild active prompts that may be missing after loading a save.
+   int promptEpoch = now / 10000;
+   bool refreshPrompts = (publish && promptEpoch != serpUILivePromptEpoch);
+   if (refreshPrompts)
+   {
+      serpUILivePromptEpoch = promptEpoch;
    }
    int localPlayer = trCurrentPlayer();
    for (int player = 1; player <= cNumberPlayers; player++)
@@ -4220,8 +4230,7 @@ highFrequency
             string details = serpUILiveReadDetails(player, powerID, power, cell);
             if (player == localPlayer)
             {
-               // Republishing also rebuilds the HUD prompts after a save is loaded.
-               serpUILiveShowSlot(slot, details, player, power);
+               serpUILiveShowSlot(slot, details, player, power, refreshPrompts);
             }
          }
       }
@@ -4234,6 +4243,7 @@ int[] serpUIStatuePageIDs = default;
 int[] serpUIStatuePowerIDs = default;
 string[] serpUIStatueVisibleText = default;
 int serpUIStatueLastPage = -1;
+int serpUIStatuePromptEpoch = -1;
 int serpUIStatueNextSample = 0;
 int serpUIStatueNextRefresh = 0;
 bool serpUIStatueInitialized = false;
@@ -4399,16 +4409,18 @@ highFrequency
    {
       return;
    }
+   bool selectionChanged = ((page >= 0) != (serpUIStatueLastPage >= 0));
+   int promptEpoch = now / 10000;
+   bool refreshPrompts = (promptEpoch != serpUIStatuePromptEpoch);
+   serpUIStatuePromptEpoch = promptEpoch;
    serpUIStatueLastPage = page;
    serpUIStatueNextRefresh = now + 1000;
 
-   if (page >= 0)
+   if (selectionChanged || (page >= 0 && refreshPrompts))
    {
-      trWorldSpacePromptArea("SerpUI.ResearchMode", vector(-22150.0, 0, cSerpUIStatueMarkerZ), "SerpUI.ResearchMode", vector(0, 0, 0), false);
-   }
-   else
-   {
-      trWorldSpacePromptHide("SerpUI.ResearchMode");
+      string mode = "";
+      if (page >= 0) { mode = "SerpUI.ResearchMode"; }
+      serpUILivePublishPrompt("SerpUI.ResearchMode", -22150.0, 0, cSerpUIStatueMarkerZ, mode);
    }
    int valor = kbGodPowerGetID("Valor");
    for (int slot = 0; slot < cSerpUIStatueSlots; slot++)
@@ -4435,16 +4447,9 @@ highFrequency
       }
       string id = "SerpUI.StatuePower." + slot;
       float x = cSerpUIStatueSlotX - slot;
-      if (serpUIStatueVisibleText[slot] != text)
+      if (serpUIStatueVisibleText[slot] != text || (refreshPrompts && text != ""))
       {
-         if (text == "")
-         {
-            trWorldSpacePromptHide(id);
-         }
-         else
-         {
-            trWorldSpacePromptArea(id, vector(x, 0, cSerpUIStatueMarkerZ), text, vector(0, 0, 0), false);
-         }
+         serpUILivePublishPrompt(id, x, 0, cSerpUIStatueMarkerZ, text);
          serpUIStatueVisibleText[slot] = text;
       }
       serpUILiveShowSpawnCards(id, x, cSerpUIStatueMarkerZ, player, power, slot + cSerpUILiveSlotCount);
