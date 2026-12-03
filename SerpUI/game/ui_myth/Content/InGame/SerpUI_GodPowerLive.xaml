@@ -4,14 +4,22 @@
     xmlns:core="clr-namespace:CoreUI">
     <!-- Match SerpUI's off-map prompt markers in Live/Tooltips.xs. -->
     <Style x:Key="SerpUIGodPowerNotesText" TargetType="TextBlock">
-        <!-- Render the native inline icon tags in the generated stat rows. -->
         <Setter Property="core:TextFormatting.PermissionLevel" Value="EnableAllFormatting" />
         <Setter Property="Visibility" Value="Collapsed" />
-        <Setter Property="Margin" Value="0,4,0,10" />
+        <Setter Property="Margin" Value="0,1,0,3" />
         <Setter Property="TextAlignment" Value="Left" />
         <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="MaxWidth" Value="800" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding PositionY}" Value="2">
+                <Setter Property="Margin" Value="0,7,0,2" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionY}" Value="3">
+                <Setter Property="Margin" Value="0,1,0,5" />
+            </DataTrigger>
+        </Style.Triggers>
     </Style>
+
 
     <DataTemplate x:Key="SerpUIGodPowerNotes1">
         <TextBlock Text="{Binding Text}">

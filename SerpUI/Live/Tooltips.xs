@@ -5,6 +5,11 @@ int serpUILiveBoltStrike = -1;
 int serpUILiveMaxPowerID = -1;
 const int cSerpUILiveSlotCount = 4;
 const int cSerpUILiveDamageCount = 4;
+const int cSerpUISpawnArmor = 1;
+const int cSerpUISpawnDamage = 2;
+const int cSerpUISpawnActionFloat = 3;
+const int cSerpUISpawnRange = 4;
+const int cSerpUISpawnActionInt = 5;
 const float cSerpUILivePromptSlotX = -19421.0;
 const float cSerpUILivePromptMarkerZ = -19420.0;
 
@@ -12,8 +17,16 @@ string[] serpUILivePowerNames = default;
 int[] serpUILivePowerIDs = default;
 int[] serpUILiveIndexByID = default;
 int[] serpUILiveTextProto = default;
+int[] serpUILivePowerCardStart = default;
+int[] serpUILiveSpawnHeading = default;
+int[] serpUILiveSpawnAge = default;
+int[] serpUILiveSpawnCardText = default;
+int[] serpUILiveSpawnDescription = default;
 int[] serpUILiveSpawnPrefix = default;
 int[] serpUILiveSpawnTail = default;
+int[] serpUILiveSpawnGetter = default;
+string[] serpUILiveSpawnAction = default;
+int[] serpUILiveHudCardCount = default;
 int[] serpUILiveSpawnStart = default;
 int[] serpUILiveSpawnProto = default;
 int[] serpUILiveSpawnType = default;
@@ -38,13 +51,22 @@ void serpUILiveInit()
    const int playerCount = cNumberPlayersPlusNature;
    int cellCount = playerCount * cSerpUILivePowerCount;
    int damageCellCount = cSerpUILivePowerCount * cSerpUILiveDamageCount;
-   int spawnStartCount = cSerpUILivePowerCount + 1;
+   int powerCardStartCount = cSerpUILivePowerCount + 1;
+   int spawnStartCount = cSerpUILiveSpawnCardCount + 1;
    int slotCellCount = playerCount * cSerpUILiveSlotCount;
    serpUILivePowerNames = new string(cSerpUILivePowerCount, "");
    serpUILivePowerIDs = new int(cSerpUILivePowerCount, -1);
    serpUILiveTextProto = new int(cSerpUILivePowerCount, -1);
+   serpUILivePowerCardStart = new int(powerCardStartCount, 0);
+   serpUILiveSpawnHeading = new int(cSerpUILiveSpawnCardCount, 0);
+   serpUILiveSpawnAge = new int(cSerpUILiveSpawnCardCount, -1);
+   serpUILiveSpawnCardText = new int(cSerpUILiveSpawnCardCount, -1);
+   serpUILiveSpawnDescription = new int(cSerpUILiveSpawnCardCount, -1);
    serpUILiveSpawnPrefix = new int(cSerpUILiveSpawnStatCount, -1);
-   serpUILiveSpawnTail = new int(cSerpUILivePowerCount, -1);
+   serpUILiveSpawnTail = new int(cSerpUILiveSpawnCardCount, -1);
+   serpUILiveSpawnGetter = new int(cSerpUILiveSpawnStatCount, 0);
+   serpUILiveSpawnAction = new string(cSerpUILiveSpawnStatCount, "");
+   serpUILiveHudCardCount = new int(cSerpUILiveSlotCount, 0);
    serpUILiveSpawnStart = new int(spawnStartCount, 0);
    serpUILiveSpawnProto = new int(cSerpUILiveSpawnStatCount, -1);
    serpUILiveSpawnType = new int(cSerpUILiveSpawnStatCount, -1);
@@ -210,48 +232,151 @@ string serpUILiveSpawnNumber(float value = 0.0)
    return(number);
 }
 
-string serpUILiveResolveSpawnDetails(int player = -1, int power = -1, string fallback = "")
+string serpUILiveArmorNumber(float value = 0.0)
 {
-   int start = serpUILiveSpawnStart[power];
-   int stop = serpUILiveSpawnStart[power + 1];
+   int hundredths = xsFloatToInt(round(value * 100.0));
+   string sign = "";
+   if (hundredths < 0)
+   {
+      sign = "-";
+      hundredths = 0 - hundredths;
+   }
+   int whole = hundredths / 100;
+   int fraction = hundredths - whole * 100;
+   string number = sign + whole;
+   if (fraction == 0)
+   {
+      return(number);
+   }
+   int tenths = fraction / 10;
+   int remainder = fraction - tenths * 10;
+   number = number + serpUITextDecimalSeparator + tenths;
+   if (remainder != 0)
+   {
+      number = number + remainder;
+   }
+   return(number);
+}
+
+string serpUILiveResolveSpawnCard(int player = -1, int card = -1)
+{
+   int description = serpUILiveSpawnDescription[card];
+   if (description >= 0)
+   {
+      return(kbProtoUnitGetLongRollover(player, description));
+   }
+   int textProto = serpUILiveSpawnCardText[card];
+   if (textProto < 0)
+   {
+      return("");
+   }
+   int start = serpUILiveSpawnStart[card];
+   int stop = serpUILiveSpawnStart[card + 1];
    if (stop <= start)
    {
-      return(fallback);
+      return(kbProtoUnitGetLongRollover(player, textProto));
    }
+
    string details = "";
    for (int stat = start; stat < stop; stat++)
    {
       int prefixID = serpUILiveSpawnPrefix[stat];
       if (prefixID < 0)
       {
-         return(fallback);
+         return(kbProtoUnitGetLongRollover(player, textProto));
       }
       string prefix = kbProtoUnitGetLongRollover(player, prefixID);
       if (prefix == "")
       {
-         return(fallback);
+         return(kbProtoUnitGetLongRollover(player, textProto));
       }
+
       int proto = serpUILiveSpawnProto[stat];
+      int getter = serpUILiveSpawnGetter[stat];
       float value = -1.0;
+      bool received = false;
       if (proto >= 0)
       {
          int statType = serpUILiveSpawnType[stat];
-         value = kbPlayerGetProtoStatFloat(player, proto, statType);
+         string action = serpUILiveSpawnAction[stat];
+         if (getter == cSerpUISpawnDamage) { value = kbProtoUnitGetActionDamageForType(player, proto, action, statType); }
+         else if (getter == cSerpUISpawnActionFloat) { value = kbProtoUnitGetActionStatFloat(player, proto, action, statType); }
+         else if (getter == cSerpUISpawnActionInt) { value = kbProtoUnitGetActionStatInt(player, proto, action, statType); }
+         else if (getter == cSerpUISpawnRange) { value = kbProtoUnitGetActionMaximumRange(player, proto, action, statType); }
+         else { value = kbPlayerGetProtoStatFloat(player, proto, statType); }
+         if (getter == cSerpUISpawnArmor)
+         {
+            if (value != -1.0)
+            {
+               value = value * 100.0;
+               received = true;
+            }
+         }
+         else
+         {
+            received = value >= 0.0;
+         }
       }
       string suffix = "";
-      if (value < 0.0)
+      if (received == false)
       {
          value = serpUILiveSpawnBase[stat];
          suffix = serpUITextBaseSuffix;
       }
-      details = details + prefix + serpUILiveSpawnNumber(value) + serpUILiveSpawnUnit[stat] + suffix;
+      string number = "";
+      if (getter == cSerpUISpawnArmor) { number = serpUILiveArmorNumber(value); }
+      else { number = serpUILiveSpawnNumber(value); }
+      details = details + prefix + number + serpUILiveSpawnUnit[stat] + suffix;
    }
-   int tailID = serpUILiveSpawnTail[power];
+   int tailID = serpUILiveSpawnTail[card];
    if (tailID >= 0)
    {
       details = details + kbProtoUnitGetLongRollover(player, tailID);
    }
    return(details);
+}
+
+int serpUILiveShowSpawnCards(string id = "", float x = 0.0, float z = 0.0, int player = -1, int power = -1, int previous = 0)
+{
+   int shown = 0;
+   if (power >= 0)
+   {
+      int start = serpUILivePowerCardStart[power];
+      int stop = serpUILivePowerCardStart[power + 1];
+      int playerAge = kbPlayerGetAge(player);
+      int latestAge = -1;
+      for (int card = start; card < stop; card++)
+      {
+         int age = serpUILiveSpawnAge[card];
+         if (age <= playerAge && age > latestAge)
+         {
+            latestAge = age;
+         }
+      }
+      for (int card = start; card < stop; card++)
+      {
+         int age = serpUILiveSpawnAge[card];
+         if (age >= 0 && age != latestAge)
+         {
+            continue;
+         }
+         string text = serpUILiveResolveSpawnCard(player, card);
+         if (text != "")
+         {
+            string key = id + ".Card." + shown;
+            float kind = 1.0;
+            if (serpUILiveSpawnHeading[card] == 1) { kind = 2.0; }
+            if (serpUILiveSpawnDescription[card] >= 0) { kind = 3.0; }
+            trWorldSpacePromptArea(key, vector(x, kind, z), text, vector(0, 0, 0), false);
+            shown++;
+         }
+      }
+   }
+   for (int old = shown; old < previous; old++)
+   {
+      trWorldSpacePromptHide(id + ".Card." + old);
+   }
+   return(shown);
 }
 
 string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, int cell = -1)
@@ -328,8 +453,7 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
    int textProto = serpUILiveTextProto[power];
    if (textProto >= 0)
    {
-      string baseDetails = kbProtoUnitGetLongRollover(player, textProto);
-      string details = serpUILiveResolveSpawnDetails(player, power, baseDetails);
+      string details = kbProtoUnitGetLongRollover(player, textProto);
       if (details != "")
       {
          tooltip = serpUILiveAppend(tooltip, details);
@@ -338,17 +462,20 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
    return(tooltip);
 }
 
-void serpUILiveShowSlot(int slot = 0, string text = "")
+void serpUILiveShowSlot(int slot = 0, string text = "", int player = -1, int power = -1)
 {
    // These prompt IDs and the off-map positions are SerpUI's HUD transport.
    string id = "SerpUI.GodPowerSlot." + slot;
+   float markerX = cSerpUILivePromptSlotX - slot;
    if (text == "")
    {
       trWorldSpacePromptHide(id);
-      return;
    }
-   float markerX = cSerpUILivePromptSlotX - slot;
-   trWorldSpacePromptArea(id, vector(markerX, 0, cSerpUILivePromptMarkerZ), text, vector(0, 0, 0), false);
+   else
+   {
+      trWorldSpacePromptArea(id, vector(markerX, 0, cSerpUILivePromptMarkerZ), text, vector(0, 0, 0), false);
+   }
+   serpUILiveHudCardCount[slot] = serpUILiveShowSpawnCards(id, markerX, cSerpUILivePromptMarkerZ, player, power, serpUILiveHudCardCount[slot]);
 }
 
 rule serpUILiveRefresh
@@ -419,7 +546,7 @@ highFrequency
             if (player == localPlayer)
             {
                // Republishing also rebuilds the HUD prompts after a save is loaded.
-               serpUILiveShowSlot(slot, details);
+               serpUILiveShowSlot(slot, details, player, power);
             }
          }
       }

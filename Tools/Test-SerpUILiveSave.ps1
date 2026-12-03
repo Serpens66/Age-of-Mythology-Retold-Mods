@@ -113,7 +113,7 @@ if ($reports.Count -ne 1) { throw "Expected one runtime report in the captured s
 $report = [regex]::Match($reports[0], $reportPattern)
 Write-Host $report.Value
 
-$iconMarkup = '<icon=\\?"\(16\)\(resources/[A-Za-z0-9_./-]+\.png\)\\?"> '
+$iconMarkup = '<icon=\\?"\(\d+(?:,\d+)?\)\(resources/[A-Za-z0-9_./-]+\.png\)\\?"> '
 $duration = [int]$report.Groups['duration'].Value
 $checks = [ordered]@{
     baseline = '- Divine damage per hit: 10000\n- First recast cost: 55 favor'

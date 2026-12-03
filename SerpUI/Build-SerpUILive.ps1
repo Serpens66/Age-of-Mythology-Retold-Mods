@@ -95,6 +95,9 @@ $statIcons = @{
     food = 'res_food.png'; wood = 'res_wood.png'; gold = 'res_gold.png'
     hack = 'stat_hack_dmg.png'; pierce = 'stat_pierce_dmg.png'; crush = 'stat_crush_dmg.png'; divine = 'stat_divine_dmg.png'
     hackArmor = 'stat_hack_armor.png'; pierceArmor = 'stat_pierce_armor.png'; crushArmor = 'stat_crush_armor.png'
+    hack_armor = 'stat_hack_armor.png'; pierce_armor = 'stat_pierce_armor.png'; crush_armor = 'stat_crush_armor.png'
+    hack_dmg = 'stat_hack_dmg.png'; pierce_dmg = 'stat_pierce_dmg.png'; crush_dmg = 'stat_crush_dmg.png'; divine_dmg = 'stat_divine_dmg.png'
+    rof = 'stat_rof.png'; projectile = 'stat_projectile.png'
 }
 function Get-SerpUIIconTag([string]$Icon) {
     $path = if ($statIcons.ContainsKey($Icon)) { 'resources/in_game/' + $statIcons[$Icon] }
@@ -172,22 +175,28 @@ $baseIcons = @{
 }
 $spawnMarker = '[[SerpUISpawnStat]]'
 $spawnStatCount = 0
+$spawnCardCount = 0
 
-function Format-StatRow($Stat, [string]$BaseSuffix, [switch]$Live) {
-    $parts = foreach ($part in $Stat.Segments) {
+function Format-StatRow($Stat, [string]$BaseSuffix, [switch]$Live, [switch]$Card) {
+    $result = [Text.StringBuilder]::new()
+    foreach ($part in $Stat.Segments) {
         $text = $part.Text
         $tag = if ($part.Icon) { Get-SerpUIIconTag $part.Icon }
         if ($part.Icon -and !$tag) { $text = $part.AltText }
-        if ($Live) {
-            if ($part.LiveStat) {
+        if ($Card) {
+            if ($Live -and ($part.LiveStat -or $part.LiveKind)) {
                 $text = $text.Replace($part.ValueText, $spawnMarker)
             } elseif ($part.HasBaseNumber) {
                 $text += $BaseSuffix
             }
         }
-        $tag + $text
+        if ($result.Length) {
+            $separator = if ($part.NewLineBefore) { "`n" } else { ' · ' }
+            $null = $result.Append($separator)
+        }
+        $null = $result.Append($tag).Append($text)
     }
-    return ($parts -join ' · ')
+    return $result.ToString()
 }
 
 $index = 0
@@ -252,33 +261,90 @@ foreach ($powerName in $catalog.Keys) {
     $stringId = "STR_SERPUI_RUNTIME_POWER_$($powerName.ToUpperInvariant())"
     $carriers[$carrierName] = @{ RolloverId = $stringId }
     $catalogLines.Add("   serpUILiveTextProto[$index] = kbProtoUnitGetID($(Quote-Xs $carrierName));")
-    $catalogLines.Add("   serpUILiveSpawnStart[$index] = $spawnStatCount;")
-    $spawnStart = $spawnStatCount
-    foreach ($stat in $source.Translations['English'][$powerName].BaseStats) {
-        foreach ($part in $stat.Segments | Where-Object LiveStat) {
+    $catalogLines.Add("   serpUILivePowerCardStart[$index] = $spawnCardCount;")
+    $englishCards = $source.Translations['English'][$powerName].SpawnCards
+    for ($card = 0; $card -lt $englishCards.Count; $card++) {
+        $definition = $englishCards[$card]
+        $catalogLines.Add("   serpUILiveSpawnStart[$spawnCardCount] = $spawnStatCount;")
+        if ($definition.AgeIndex -ge 0) {
+            $catalogLines.Add("   serpUILiveSpawnAge[$spawnCardCount] = $($definition.AgeIndex);")
+        }
+        if ($definition.DescriptionProto) {
+            $catalogLines.Add("   serpUILiveSpawnDescription[$spawnCardCount] = kbProtoUnitGetID($(Quote-Xs $definition.DescriptionProto));")
+            $spawnCardCount++
+            continue
+        }
+        $cardId = "STR_SERPUI_RUNTIME_SPAWN_CARD_$spawnCardCount"
+        $cardCarrier = "SerpUICarrier_SpawnCard_$spawnCardCount"
+        $spawnCarriers[$cardCarrier] = @{ RolloverId = $cardId }
+        $catalogLines.Add("   serpUILiveSpawnCardText[$spawnCardCount] = kbProtoUnitGetID($(Quote-Xs $cardCarrier));")
+        if ($definition.IsHeading) {
+            $catalogLines.Add("   serpUILiveSpawnHeading[$spawnCardCount] = 1;")
+        }
+        $spawnStart = $spawnStatCount
+        foreach ($part in $definition.Segments | Where-Object { $_.LiveStat -or $_.LiveKind }) {
             $prefixId = "STR_SERPUI_RUNTIME_SPAWN_PREFIX_$spawnStatCount"
             $prefixCarrier = "SerpUICarrier_SpawnPrefix_$spawnStatCount"
             $spawnCarriers[$prefixCarrier] = @{ RolloverId = $prefixId }
             $catalogLines.Add("   serpUILiveSpawnPrefix[$spawnStatCount] = kbProtoUnitGetID($(Quote-Xs $prefixCarrier));")
-            $catalogLines.Add("   serpUILiveSpawnProto[$spawnStatCount] = kbProtoUnitGetID($(Quote-Xs $stat.ProtoName));")
-            $catalogLines.Add("   serpUILiveSpawnType[$spawnStatCount] = cProtoStat$($part.LiveStat);")
+            $catalogLines.Add("   serpUILiveSpawnProto[$spawnStatCount] = kbProtoUnitGetID($(Quote-Xs $definition.ProtoName));")
+            $nativeType = switch ($part.LiveKind) {
+                'Armor'       { "cProtoStatArmor$($part.DamageType)" }
+                'Damage'      { "cXSDamageType$($part.DamageType)" }
+                'ActionFloat' { "cActionStat$($part.ActionStat)" }
+                'ActionInt'   { "cActionStat$($part.ActionStat)" }
+                'Range'       { '-1' }
+                default       { "cProtoStat$($part.LiveStat)" }
+            }
+            if ($part.LiveKind) {
+                $catalogLines.Add("   serpUILiveSpawnGetter[$spawnStatCount] = cSerpUISpawn$($part.LiveKind);")
+            }
+            if ($part.Action -and $part.LiveKind -ne 'Armor') {
+                $catalogLines.Add("   serpUILiveSpawnAction[$spawnStatCount] = $(Quote-Xs $part.Action);")
+            }
+            $catalogLines.Add("   serpUILiveSpawnType[$spawnStatCount] = $nativeType;")
             $catalogLines.Add("   serpUILiveSpawnBase[$spawnStatCount] = $(Format-XsNumber $part.BaseNumber);")
             if ($part.Unit) {
                 $catalogLines.Add("   serpUILiveSpawnUnit[$spawnStatCount] = $(Quote-Xs $part.Unit);")
             }
             $spawnStatCount++
         }
+        $hasLiveSpawns = $spawnStatCount -gt $spawnStart
+        $tailTexts = [ordered]@{}
+        foreach ($language in $stringFiles.Keys) {
+            $localizedCard = $source.Translations[$language][$powerName].SpawnCards[$card]
+            $baseSuffix = $labels.BaseSuffix[[int]($language -eq 'German')]
+            $stringFiles[$language][$cardId] = Format-StatRow $localizedCard $baseSuffix -Card
+            if ($hasLiveSpawns) {
+                $liveText = Format-StatRow $localizedCard $baseSuffix -Card -Live
+                $parts = [regex]::Split($liveText, [regex]::Escape($spawnMarker))
+                if ($parts.Length -ne ($spawnStatCount - $spawnStart + 1)) {
+                    throw "Live spawn placeholders do not match the catalog for $powerName card $card in $language."
+                }
+                for ($part = 0; $part -lt $parts.Length - 1; $part++) {
+                    if (!$parts[$part]) { throw "Empty live spawn prefix for $powerName card $card in $language." }
+                    $partId = "STR_SERPUI_RUNTIME_SPAWN_PREFIX_$($spawnStart + $part)"
+                    $stringFiles[$language][$partId] = $parts[$part]
+                }
+                $tailTexts[$language] = $parts[-1]
+            }
+        }
+        if (@($tailTexts.Values | Where-Object { $_ }).Count) {
+            $tailId = "STR_SERPUI_RUNTIME_SPAWN_TAIL_$spawnCardCount"
+            $tailCarrier = "SerpUICarrier_SpawnTail_$spawnCardCount"
+            $spawnCarriers[$tailCarrier] = @{ RolloverId = $tailId }
+            $catalogLines.Add("   serpUILiveSpawnTail[$spawnCardCount] = kbProtoUnitGetID($(Quote-Xs $tailCarrier));")
+            foreach ($language in $tailTexts.Keys) { $stringFiles[$language][$tailId] = $tailTexts[$language] }
+        }
+        $spawnCardCount++
     }
-    $hasLiveSpawns = $spawnStatCount -gt $spawnStart
-    $tailTexts = [ordered]@{}
+
     foreach ($language in $stringFiles.Keys) {
         $text = $source.Translations[$language][$powerName]
         $isGerman = $language -eq 'German'
         $baseSuffix = $labels.BaseSuffix[[int]$isGerman]
-        $basis = [Collections.Generic.List[string]]::new()
-        $liveBasis = [Collections.Generic.List[string]]::new()
         $shownBaseIcons = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
-        foreach ($stat in $text.BaseStats | Where-Object Key -notin $rows) {
+        $basis = foreach ($stat in $text.BaseStats | Where-Object Key -notin $rows) {
             $suffix = if ($stat.Plural) { if ($isGerman) { ' (Basiswerte)' } else { ' (base values)' } } else { $baseSuffix }
             $row = if ($stat.Segments) { Format-StatRow $stat $baseSuffix } else {
                 $tag = if ($stat.Key -like 'STR_SERPUI_GP_*') {
@@ -287,41 +353,16 @@ foreach ($powerName in $catalog.Keys) {
                 }
                 $tag + $stat.Text
             }
-            $baseLine = '- ' + $row + $suffix
-            $basis.Add($baseLine)
-            if ($hasLiveSpawns) {
-                $liveLine = if (@($stat.Segments | Where-Object LiveStat).Count) {
-                    '- ' + (Format-StatRow $stat $baseSuffix -Live)
-                } else { $baseLine }
-                $liveBasis.Add($liveLine)
-            }
+            '- ' + $row + $suffix
         }
         $stringFiles[$language][$stringId] = $basis -join "`n"
-        if ($hasLiveSpawns) {
-            $parts = [regex]::Split(($liveBasis -join "`n"), [regex]::Escape($spawnMarker))
-            if ($parts.Length -ne ($spawnStatCount - $spawnStart + 1)) {
-                throw "Live spawn placeholders do not match the catalog for $powerName in $language."
-            }
-            for ($part = 0; $part -lt $parts.Length - 1; $part++) {
-                $partId = "STR_SERPUI_RUNTIME_SPAWN_PREFIX_$($spawnStart + $part)"
-                if (!$parts[$part]) { throw "Empty live spawn prefix for $powerName in $language." }
-                $stringFiles[$language][$partId] = $parts[$part]
-            }
-            $tailTexts[$language] = $parts[-1]
-        }
-    }
-    if (@($tailTexts.Values | Where-Object { $_ }).Count) {
-        $tailId = "STR_SERPUI_RUNTIME_SPAWN_TAIL_$($powerName.ToUpperInvariant())"
-        $tailCarrier = "SerpUICarrier_SpawnTail_$powerName"
-        $spawnCarriers[$tailCarrier] = @{ RolloverId = $tailId }
-        $catalogLines.Add("   serpUILiveSpawnTail[$index] = kbProtoUnitGetID($(Quote-Xs $tailCarrier));")
-        foreach ($language in $tailTexts.Keys) { $stringFiles[$language][$tailId] = $tailTexts[$language] }
     }
     $runtime.AddRange($catalogLines.ToArray())
     $index++
 }
 
-$runtime.Add("   serpUILiveSpawnStart[$index] = $spawnStatCount;")
+$runtime.Add("   serpUILiveSpawnStart[$spawnCardCount] = $spawnStatCount;")
+$runtime.Add("   serpUILivePowerCardStart[$index] = $spawnCardCount;")
 $runtime.Add('}')
 # Append live carriers after the established set so existing carriers keep their order.
 foreach ($name in $spawnCarriers.Keys) { $carriers[$name] = $spawnCarriers[$name] }
@@ -332,7 +373,7 @@ if ([regex]::Matches($template, [regex]::Escape($anchor)).Count -ne 1) {
 }
 $templateParts = $template.TrimEnd().Replace($anchor, ($catalogCalls -join [Environment]::NewLine)) -split '(?m)(?=^void serpUILiveInit\(\))', 2
 if ($templateParts.Count -ne 2) { throw 'Expected the SerpUI runtime declarations and initialization.' }
-$spawnConstants = "const int cSerpUILiveSpawnStatCount = $spawnStatCount;`n"
+$spawnConstants = "const int cSerpUILiveSpawnStatCount = $spawnStatCount;`nconst int cSerpUILiveSpawnCardCount = $spawnCardCount;`n"
 $runtime.Insert($catalogStart, $spawnConstants + $templateParts[0])
 $runtime.Add($templateParts[1])
 $pages = @('ArchaicMain','ArchaicMore','ClassicMain','ClassicMore','HeroicMain','HeroicMore','MythicMain','MythicMore')

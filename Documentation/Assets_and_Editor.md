@@ -299,6 +299,35 @@ HUD files now bind `ToolTip` directly to the stock button model. The shared
 reads the optional slot notes from the placement target. It selects among
 four slot templates from `Content/InGame/SerpUI_GodPowerLive.xaml`.
 
+Retold's inline icon tag accepts a size and image path. On 19.18883, changing
+the size alone did not align the top of the icon with the text. At font
+size 18, the 16-pixel heart's visible ink began five pixels above adjacent
+digits in the HUD. A local `Image` style with a `TranslateTransform` moved
+the icon in a static XAML `TextBlock`, but the same local setter had no
+effect on native icons in SerpUI's runtime-bound `TextBlock`. Automatic
+icon sizing made the image larger. Explicit `Image` elements beside text,
+as used by the stock unit panel, are a separate layout option.
+
+A temporary prototype on Steam 26901076, Watering Hole seed 29259, used the
+existing slot markers and displayed each test stat in a grid with a real
+`Image` and a wrapping, bound `TextBlock`. In the actual Sentinel statue
+tooltip the test icon and glyph ink occupied the same pixel rows at the
+captured UI scale. The long row wrapped below its own text. The value in
+the open tooltip changed from 1234 to 2345 while 118 off-slot prompts were
+republished each second. This check covered continued updates and did not
+measure frame times. Reusing the slot after a page change cleared the test
+rows. The prototype ran in an isolated package.
+
+A second prototype used a `WrapPanel` for two short stat tiles in the
+Plague of Serpents HUD tooltip. Both appeared on one line. The long test
+row wrapped underneath its text. The HP and damage tiles updated from 50
+to 137 and 5 to 17 in the open popup. The separate heart and the adjacent
+glyphs occupied the same 12 pixel rows, while the inline heart in the
+original card remained five pixels higher. For this test the line
+boundaries used a fixed width, which made the popup about 21 screen pixels
+wider in the same test window. Variable width and the cost of a complete
+multi-icon rollout were outside the probe.
+
 In an isolated Watering Hole match (seed `29259`), a programmatically
 opened instance of the shared tooltip template used the actual HUD
 buttons as placement targets and read their `ToolTip` objects. It showed

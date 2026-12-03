@@ -7,6 +7,17 @@ $serpUISpawnLabels = @{
     PerAge = '{0}, depending on age', '{0}, je nach Zeitalter'
     IfNoWildlife = 'if no wild animals are in range', 'wenn keine Wildtiere in Reichweite sind'
     FromGate = 'from the gate', 'aus dem Tor'
+    OnLand = 'on land', 'an Land'
+    OnWater = 'on water', 'im Wasser'
+    UnlimitedSupply = 'Unlimited supply', 'Unbegrenzter Vorrat'
+    GatherRate = 'Gather rate', 'Sammelrate'
+    Attack = 'Attack', 'Angriff'
+    MeleeAttack = 'Melee attack', 'Nahkampfangriff'
+    RangedAttack = 'Ranged attack', 'Fernkampfangriff'
+    StatMinRange = 'Minimum range', 'Mindestreichweite'
+    StatMeleeAttack = 'Melee attack', 'Nahkampfangriff'
+    StatRangedAttack = 'Ranged attack', 'Fernkampfangriff'
+    StatAntiAirAttack = 'Anti-air attack', 'Flugabwehr'
     Hatches = 'when an egg hatches', 'wenn ein Ei schlüpft'
     OnDeath = 'when {0} is destroyed', 'wenn {0} zerstört wird'
     FromNest = 'periodically from {0}', 'regelmäßig aus {0}'
@@ -80,14 +91,25 @@ function Get-SerpUISpawnEntries([Xml.XmlElement]$Power, [hashtable]$Units) {
     foreach ($node in $Power.SelectNodes('createunit | createagespecificunit')) {
         $unitName = $node.InnerText.Trim()
         $age = $node.GetAttribute('age')
-        $key = "$unitName/$age"
+        $water = $node.GetAttribute('waterprotoid')
         $number = Get-SerpUISpawnNumber $node '@quantity'
-        if (!$entryGroups.Contains($key)) {
-            $entryGroups[$key] = New-SerpUISpawnEntry $unitName -Age $age -Quantity $number
-        } elseif ($entryGroups[$key].Quantity -gt 0 -and $number -gt 0) {
-            $entryGroups[$key].Quantity += $number
+        $variants = [ordered]@{}
+        if ($water -and $water -ne $unitName) {
+            $variants[$unitName] = 'OnLand'
+            $variants[$water] = 'OnWater'
         } else {
-            $entryGroups[$key].Quantity = 0
+            $variants[$unitName] = ''
+        }
+        foreach ($variant in $variants.Keys) {
+            $condition = $variants[$variant]
+            $key = "$variant/$age/$condition"
+            if (!$entryGroups.Contains($key)) {
+                $entryGroups[$key] = New-SerpUISpawnEntry $variant -Age $age -Quantity $number -Condition $condition -Maximum:([bool]$condition)
+            } elseif ($entryGroups[$key].Quantity -gt 0 -and $number -gt 0) {
+                $entryGroups[$key].Quantity += $number
+            } else {
+                $entryGroups[$key].Quantity = 0
+            }
         }
     }
 
@@ -204,7 +226,16 @@ function Get-SerpUISpawnStats([Xml.XmlElement]$Unit, $Entry) {
     if ($Entry.AttackRange -gt 0) {
         [pscustomobject]@{ Number = $Entry.AttackRange; Unit = ' m'; Label = 'StatRange'; Icon = 'range' }
     }
+    $unlimited = $null -ne $Unit.SelectSingleNode("flag[.='UnlimitedSupply']")
+    if ($unlimited) {
+        [pscustomobject]@{ Label = 'UnlimitedSupply' }
+    }
+    $gatherRate = Get-SerpUISpawnNumber $Unit 'gatherratemultiplier'
+    if ($gatherRate -gt 0 -and $gatherRate -ne 1) {
+        [pscustomobject]@{ Number = $gatherRate; Label = 'GatherRate'; Multiplier = $true }
+    }
     foreach ($resource in $Unit.SelectNodes('initialresource[@resourcetype]')) {
+        if ($unlimited) { continue }
         $name = $resource.GetAttribute('resourcetype')
         if ($name -notin 'Food', 'Wood', 'Gold', 'Favor') { continue }
         $number = Get-SerpUISpawnNumber $resource '.'
@@ -220,7 +251,7 @@ function Get-SerpUISpawnStats([Xml.XmlElement]$Unit, $Entry) {
     }
 }
 
-function Get-SerpUISpawnCatalog([xml]$Proto, [xml]$ArenaProto, $Ages, $Definitions) {
+function Get-SerpUISpawnCatalog([xml]$Proto, [xml]$ArenaProto, [string]$Gameplay, $Ages, $Definitions) {
     $units = @{}
     foreach ($unit in $Proto.SelectNodes('/proto/unit')) {
         $units[$unit.GetAttribute('name')] = $unit
@@ -232,10 +263,13 @@ function Get-SerpUISpawnCatalog([xml]$Proto, [xml]$ArenaProto, $Ages, $Definitio
         }
     }
     $ageIds = @{}
-    foreach ($age in $Ages) { $ageIds[$age.name] = $age.displaynameid }
+    for ($i = 0; $i -lt $Ages.Count; $i++) {
+        $ageIds[$Ages[$i].name] = @{ Id = $Ages[$i].displaynameid; Index = $i }
+    }
 
     $catalog = @{}
     foreach ($name in $Definitions.Keys) {
+        $descriptions = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
         $rows = foreach ($entry in Get-SerpUISpawnEntries $Definitions[$name].Node $units) {
             if (!$entry.Unit) {
                 [pscustomobject]@{ Entry = $entry; NameLabel = 'Fallen'; Stats = @() }
@@ -252,7 +286,10 @@ function Get-SerpUISpawnCatalog([xml]$Proto, [xml]$ArenaProto, $Ages, $Definitio
                 'EmbellishmentClass' -in $typeNames -or $entry.Unit -like 'PathBlock*' -or $entry.Unit -like 'VFX*')) {
                 continue
             }
-            $stats = @(Get-SerpUISpawnStats $unit $entry | Select-Object -First 3)
+            $stats = @(Get-SerpUISpawnStats $unit $entry)
+            if (!$unit.SelectSingleNode("flag[.='NotSelectable']")) {
+                $stats += @(Get-SerpUISpawnCombatStats $unit $Gameplay)
+            }
             if (!$stats.Count -and $entry.Quantity -le 0 -and !$entry.Amount) { continue }
             $sourceId = if ($entry.Source) { [string]$units[$entry.Source].displaynameid }
             $ageId = if ($entry.Age) { $ageIds[$entry.Age] }
@@ -261,7 +298,9 @@ function Get-SerpUISpawnCatalog([xml]$Proto, [xml]$ArenaProto, $Ages, $Definitio
                 NameId = $nameId
                 NameLabel = $nameLabel
                 SourceId = $sourceId
-                AgeId = $ageId
+                AgeId = if ($ageId) { $ageId.Id }
+                AgeIndex = if ($ageId) { $ageId.Index } else { -1 }
+                DescriptionProto = if ($unit.rollovertextid -and $descriptions.Add("$($unit.rollovertextid)/$($entry.Age)")) { $entry.Unit }
                 Stats = $stats
             }
         }
@@ -281,7 +320,8 @@ function Format-SerpUISpawnRows($Rows, [int]$LabelColumn, [scriptblock]$ResolveS
         $name = if ($row.NameLabel) { $label[$row.NameLabel] } else { & $ResolveString $row.NameId }
         if ($row.AgeId) { $name = "$name ($(& $ResolveString $row.AgeId))" }
         if ($entry.Quantity -gt 1 -or ($entry.Quantity -gt 0 -and $entry.Maximum)) {
-            $name = "$($entry.Quantity) × $name"
+            $amount = $entry.Quantity.ToString('0.############################', $numberCulture)
+            $name = "$amount × $name"
             if ($entry.Maximum) { $name = $label.Maximum -f $name }
         } elseif ($entry.Amount -and !$entry.Condition) {
             $name = $label.PerAge -f "$($entry.Amount) × $name"
@@ -294,29 +334,79 @@ function Format-SerpUISpawnRows($Rows, [int]$LabelColumn, [scriptblock]$ResolveS
         $heading = if ($entry.Transform) { $label.Transforms -f $name } elseif ($entry.Condition -eq 'Fallen') {
             $label.Resurrects -f $name
         } else { $label.Creates -f $name }
-        $segments = @(
-            [pscustomobject]@{ Text = $heading; AltText = $heading; Icon = ''; HasBaseNumber = ($entry.Quantity -gt 1 -or $entry.Maximum -and $entry.Quantity -gt 0 -or $entry.Amount) }
-            foreach ($stat in $row.Stats) {
-                $value = $stat.Number.ToString('0.############################', $numberCulture) + $stat.Unit
-                $fullText = "$($label[$stat.Label]): $value"
+
+        $groups = [ordered]@{ Attributes = [Collections.Generic.List[object]]::new() }
+        foreach ($stat in $row.Stats) {
+            $groupName = if ($stat.Action -and $stat.LiveKind -ne 'Armor') { $stat.Action } else { 'Attributes' }
+            if (!$groups.Contains($groupName)) { $groups[$groupName] = [Collections.Generic.List[object]]::new() }
+            $groups[$groupName].Add($stat)
+        }
+        foreach ($groupName in $groups.Keys) {
+            $attributes = $groupName -eq 'Attributes'
+            $group = $groups[$groupName]
+            $groupTitle = if ($attributes) { $heading }
+                          elseif ($group[0].ActionNameId) { & $ResolveString $group[0].ActionNameId }
+                          elseif ($group[0].ActionLabel) { $label[$group[0].ActionLabel] }
+                          elseif ($groupName -eq 'HandAttack') { $label.MeleeAttack }
+                          elseif ($groupName -eq 'RangedAttack') { $label.RangedAttack }
+                          else { $label.Attack }
+            $segments = @(
                 [pscustomobject]@{
-                    Text = if ($stat.Icon) { $value } else { $fullText }
-                    AltText = $fullText
-                    Icon = $stat.Icon
-                    LiveStat = $stat.LiveStat
-                    BaseNumber = $stat.Number
-                    ValueText = $value
-                    Unit = $stat.Unit
-                    HasBaseNumber = $true
+                    Text = $groupTitle; AltText = $groupTitle
+                    HasBaseNumber = $attributes -and ($entry.Quantity -gt 1 -or $entry.Maximum -and $entry.Quantity -gt 0 -or $entry.Amount)
                 }
+                $first = $true
+                foreach ($stat in $group) {
+                    $statLabel = if ($stat.Label -like 'STR_*') { & $ResolveString $stat.Label } else { $label[$stat.Label] }
+                    $markBase = $null -ne $stat.Number
+                    $value = ''
+                    $fullText = $statLabel
+                    $icon = if ($stat.IconPath) { $stat.IconPath } else { $stat.Icon }
+                    if ($markBase) {
+                        $number = $stat.Number.ToString('0.############################', $numberCulture)
+                        $unit = $stat.Unit
+                        if ($stat.Target -or $stat.Multiplier) {
+                            $unit = ''
+                            $number = '×' + $number
+                        }
+                        $value = $number + $unit
+                        if ($stat.Target) {
+                            $target = if ($stat.TargetId) { & $ResolveString $stat.TargetId } else { $stat.Target }
+                            $statLabel = $statLabel -f $target
+                        }
+                        $fullText = "$($statLabel): $value"
+                    }
+                    $keepLabel = !$icon -or $stat.Target -or $stat.Icon -in 'rof', 'area', 'projectile'
+                    [pscustomobject]@{
+                        Text = if ($keepLabel) { $fullText } else { $value }
+                        AltText = $fullText
+                        Icon = $icon
+                        LiveStat = $stat.LiveStat
+                        LiveKind = $stat.LiveKind
+                        Action = $stat.Action
+                        ActionStat = $stat.ActionStat
+                        DamageType = $stat.DamageType
+                        BaseNumber = $stat.Number
+                        ValueText = $value
+                        Unit = $stat.Unit
+                        HasBaseNumber = $markBase
+                        NewLineBefore = $first
+                    }
+                    $first = $false
+                }
+            )
+            [pscustomobject]@{
+                Segments = $segments
+                ProtoName = $entry.Unit
+                AgeIndex = if ($null -ne $row.AgeIndex) { $row.AgeIndex } else { -1 }
+                IsHeading = $attributes
             }
-        )
-        [pscustomobject]@{
-            Key = 'STR_SERPUI_GP_SPAWN_OBJECT'
-            Text = $segments.AltText -join ' · '
-            Plural = ($row.Stats.Count + [int]($entry.Quantity -gt 0 -or $entry.Amount) -gt 1)
-            Segments = $segments
-            ProtoName = $entry.Unit
+        }
+        if ($row.DescriptionProto) {
+            [pscustomobject]@{
+                DescriptionProto = $row.DescriptionProto
+                AgeIndex = $row.AgeIndex
+            }
         }
     }
 }

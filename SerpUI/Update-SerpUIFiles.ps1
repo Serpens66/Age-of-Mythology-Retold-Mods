@@ -74,7 +74,7 @@ $stage = New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()
 try {
     $data = New-Item -ItemType Directory -Path (Join-Path $stage.FullName 'game/data')
     $wanted = @($entries | Where-Object {
-        $_ -match '^gameplay/(?:powers|proto|aotg_proto|ages|unit_type_data)\.xml\.XMB$|^gameplay/god_powers/[^/]+\.godpowers\.XMB$'
+        $_ -match '^gameplay/(?:powers|proto|aotg_proto|ages|unit_type_data)\.xml\.XMB$|^gameplay/god_powers/[^/]+\.godpowers\.XMB$|^gameplay/tactics/[^/]+\.tactics\.XMB$'
     }) + $tables
     & $CryBarPath bar export $archive @wanted -o $data.FullName --decompress --convert --quiet
     if ($LASTEXITCODE -ne 0) { throw 'CryBar could not export the Godpower data.' }

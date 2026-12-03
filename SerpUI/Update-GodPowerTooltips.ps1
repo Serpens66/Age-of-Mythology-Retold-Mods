@@ -10,6 +10,7 @@ $culture = [Globalization.CultureInfo]::InvariantCulture
 $data = Join-Path (Resolve-Path -LiteralPath $SnapshotPath).Path 'game/data'
 $gameplay = Join-Path $data 'gameplay'
 . (Join-Path $PSScriptRoot 'Live/SpawnTooltipData.ps1')
+. (Join-Path $PSScriptRoot 'Live/SpawnCombatData.ps1')
 . (Join-Path $PSScriptRoot 'Live/ModifierTooltipData.ps1')
 
 function Read-Xml([string]$Path) {
@@ -339,6 +340,8 @@ foreach ($powerName in $definitions.Keys) {
             continue
         }
         $value = Get-Number $power $field.Path
+        # Three seconds is the shared activation window. It does not describe the result of an instant cast.
+        if ($field.Label -eq 'ACTIVE_TIME' -and $value -eq 3) { continue }
         if ($value -ge 0) {
             $rows.Add((New-Stat $field.Label $value $field.Unit))
         }
@@ -372,7 +375,6 @@ $languages = if ($AllLanguages) {
 }
 $arenaProtoPath = Join-Path $gameplay 'aotg_proto.xml'
 $arenaProto = if (Test-Path -LiteralPath $arenaProtoPath) { Read-Xml $arenaProtoPath }
-$spawnCatalog = Get-SerpUISpawnCatalog $proto $arenaProto $ages $definitions
 $unitIndex = @{}
 foreach ($document in @($arenaProto, $proto)) {
     if ($document) {
@@ -380,6 +382,7 @@ foreach ($document in @($arenaProto, $proto)) {
     }
 }
 $unitTypes = Read-Xml (Join-Path $gameplay 'unit_type_data.xml')
+$spawnCatalog = Get-SerpUISpawnCatalog $proto $arenaProto $gameplay $ages $definitions
 $effectCatalog = Get-SerpUIEffectRows $unitTypes $ages $definitions $unitIndex
 $wantedIds = @(
     foreach ($name in $definitions.Keys) {
@@ -395,6 +398,11 @@ $wantedIds = @(
             if ($spawn.NameId -and !$spawn.NameLabel) { $spawn.NameId }
             if ($spawn.SourceId) { $spawn.SourceId }
             if ($spawn.AgeId) { $spawn.AgeId }
+            foreach ($stat in $spawn.Stats) {
+                if ($stat.Label -like 'STR_*') { $stat.Label }
+                if ($stat.TargetId) { $stat.TargetId }
+                if ($stat.ActionNameId) { $stat.ActionNameId }
+            }
         }
     }
 ) | Sort-Object -Unique
@@ -446,8 +454,8 @@ foreach ($selected in $languages) {
                     [pscustomobject]@{ Key = $stat.Label; Text = $label + ': ' + $stat.Value }
                 }
                 Format-SerpUIEffectRows $effectCatalog[$powerName] $labelColumn $numberCulture ${function:Get-GameString}
-                Format-SerpUISpawnRows $spawnCatalog[$powerName] $labelColumn ${function:Get-GameString}
             )
+            SpawnCards = @(Format-SerpUISpawnRows $spawnCatalog[$powerName] $labelColumn ${function:Get-GameString})
         }
     }
     $translations[$selected] = $languagePowers

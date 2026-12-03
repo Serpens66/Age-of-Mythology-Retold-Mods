@@ -235,8 +235,33 @@ now appear once per stat type, with the text labels on every age row.
 
 #### Spawned objects and timing phases
 
+The unit preview has independent prompt entries for the unit's heading and
+core stats, each regular attack, and the same long rollover string the stock
+unit tooltip reads. The HUD and statue use the same entries. Distinct entries
+keep the extra unit information out of the main tooltip's observed 1023-unit
+rich-text buffer. The preview shows the local player's current age variant
+where the power defines age-specific spawns. It shows terrain alternatives
+separately where the power provides `waterprotoid`.
+
+Maximum HP, armor, speed, sight, initial lifespan, regular per-hit damage,
+attack interval, range, area, and physical projectile count use the
+appropriate player-specific XS getters where a field exists. The card marks
+target multipliers, authored volley display overrides and other configured
+values as base values. Unlimited supplies use the stock `UnlimitedSupply`
+flag to replace internal resource quantities with an unlimited-supply label.
+
+A Watering Hole test on 19.18883 rendered both Plague of Serpents variants
+and their long rollover strings before casting. Runtime changes to the land
+Serpent appeared in the open tooltip without affecting the water variant.
+A selected Serpent created from the same player-specific ProtoUnit for the
+control had 137 maximum HP, 37/29/57% armor, 4 speed, 17 hack damage, a 1.9 s
+attack interval and 1.5 m range. Those figures matched the preview. The
+control was created expressly for comparison after the cast attempt, so this
+test establishes the stat match and preview, not the cast's spawn placement.
+
 SerpUI reads spawned objects from the installed `.godpowers`, `proto.xml`
-and `aotg_proto.xml` on 19.18883. Static generation produced spawn lines for
+and `aotg_proto.xml`, and reads regular attacks with their `.tactics` defaults
+on 19.18883. Static generation produced spawn lines for
 52 of the 138 catalog entries across 27 language tables, including the
 optional Valor variant in the catalog total. The HUD and statue use the
 same generated lines, with localized unit names and a base-value label.

@@ -5,6 +5,7 @@ const string cSerpUIStatueProto = "StatueAnyPower_Archaic_Serp";
 int[] serpUIStatuePageIDs = default;
 int[] serpUIStatuePowerIDs = default;
 string[] serpUIStatueVisibleText = default;
+int[] serpUIStatueVisibleCards = default;
 int serpUIStatueLastPage = -1;
 int serpUIStatueNextSample = 0;
 int serpUIStatueNextRefresh = 0;
@@ -52,6 +53,7 @@ highFrequency
       serpUIStatuePageIDs = new int(cSerpUIStatuePageCount, -1);
       serpUIStatuePowerIDs = new int(cSerpUIStatuePageCount * cSerpUIStatueSlots, -1);
       serpUIStatueVisibleText = new string(cSerpUIStatueSlots, "");
+      serpUIStatueVisibleCards = new int(cSerpUIStatueSlots, 0);
       serpUIStatueLoadCatalog();
       serpUIStatueInitialized = true;
    }
@@ -75,6 +77,7 @@ highFrequency
    for (int slot = 0; slot < cSerpUIStatueSlots; slot++)
    {
       string text = "";
+      int power = -1;
       if (page >= 0)
       {
          int powerID = serpUIStatuePowerIDs[page * cSerpUIStatueSlots + slot];
@@ -83,30 +86,30 @@ highFrequency
          {
             powerID = kbGodPowerGetID("Valor_Other_Serp");
          }
-         int index = serpUILiveIndex(powerID);
-         if (index >= 0)
+         power = serpUILiveIndex(powerID);
+         if (power >= 0)
          {
-            text = serpUILiveReadDetails(player, powerID, index);
+            text = serpUILiveReadDetails(player, powerID, power);
             if (otherValor)
             {
                text = serpUILiveAppend("- " + serpUITextStatueOtherValor, text);
             }
          }
       }
-      if (serpUIStatueVisibleText[slot] == text)
-      {
-         continue;
-      }
       string id = "SerpUI.StatuePower." + slot;
-      if (text == "")
+      float x = cSerpUIStatueSlotX - slot;
+      if (serpUIStatueVisibleText[slot] != text)
       {
-         trWorldSpacePromptHide(id);
+         if (text == "")
+         {
+            trWorldSpacePromptHide(id);
+         }
+         else
+         {
+            trWorldSpacePromptArea(id, vector(x, 0, cSerpUIStatueMarkerZ), text, vector(0, 0, 0), false);
+         }
+         serpUIStatueVisibleText[slot] = text;
       }
-      else
-      {
-         float x = cSerpUIStatueSlotX - slot;
-         trWorldSpacePromptArea(id, vector(x, 0, cSerpUIStatueMarkerZ), text, vector(0, 0, 0), false);
-      }
-      serpUIStatueVisibleText[slot] = text;
+      serpUIStatueVisibleCards[slot] = serpUILiveShowSpawnCards(id, x, cSerpUIStatueMarkerZ, player, power, serpUIStatueVisibleCards[slot]);
    }
 }
