@@ -9,6 +9,8 @@ $ErrorActionPreference = 'Stop'
 $culture = [Globalization.CultureInfo]::InvariantCulture
 $data = Join-Path (Resolve-Path -LiteralPath $SnapshotPath).Path 'game/data'
 $gameplay = Join-Path $data 'gameplay'
+. (Join-Path $PSScriptRoot 'Live/SpawnTooltipData.ps1')
+. (Join-Path $PSScriptRoot 'Live/ModifierTooltipData.ps1')
 
 function Read-Xml([string]$Path) {
     $document = [xml]::new()
@@ -34,13 +36,14 @@ function Get-Number([Xml.XmlNode]$Node, [string]$Path) {
     }
 }
 
-function New-Stat([string]$Label, [decimal]$Number, [string]$Unit = '') {
+function New-Stat([string]$Label, [decimal]$Number, [string]$Unit = '', [string]$AgeId = '') {
     if ($Label -notlike 'STR_*') {
         $Label = "STR_SERPUI_GP_$Label"
     }
     [pscustomobject]@{
         Label = $Label
         Value = $Number.ToString('0.############################', $culture) + $Unit
+        AgeId = $AgeId
     }
 }
 
@@ -57,15 +60,11 @@ $entries = [ordered]@{
     Bolt = {
         $strike = Get-Action 'strikeproto' 'HandAttack'
         New-Stat DIVINE_HIT (Get-Number $strike "damage[@type='Divine']")
-        New-Stat TITAN_MULTIPLIER (Get-Number $strike "damagebonus[@type='AbstractTitan']") '×'
-    }
-    Sentinel = {
-        New-Stat GUARDS (Get-Number $power "createunit[.='Sentinel']/@quantity")
     }
     Lure = {
         for ($age = 1; $age -le $ages.Count; $age++) {
             $label = (Get-RequiredNode $ages[$age - 1] 'displaynameid').InnerText
-            New-Stat $label (Get-Number $power "ageinfo[.='$age']/@maxfood")
+            New-Stat FOOD_LIMIT (Get-Number $power "ageinfo[.='$age']/@maxfood") -AgeId $label
         }
     }
     Restoration = {
@@ -73,13 +72,6 @@ $entries = [ordered]@{
         New-Stat RADIUS (Get-Number $power 'radius') ' m'
         New-Stat HEALING (Get-Number $power 'healspeed')
         New-Stat NON_IDLE_HEALING (Get-Number $power 'slowhealmultiplier') '×'
-    }
-    Valor_Other_Serp = {
-        New-Stat VALOR_HP (Get-Number $power "unitmodify[.='MaxHP'][@apply='multiply']/@amount") '×'
-        New-Stat VALOR_DAMAGE (Get-Number $power "unitmodify[.='Damage'][@apply='multiply']/@amount") '×'
-        New-Stat VALOR_GATHER (Get-Number $power "unitmodify[.='GatherRate'][@apply='multiply']/@amount") '×'
-        New-Stat BUILD_MULTIPLIER (Get-Number $power "unitmodify[.='BuildRate'][@apply='multiply']/@amount") '×'
-        New-Stat VALOR_RANGE (Get-Number $power "unitmodify[.='RangeAbsolute'][@apply='add']/@amount") ' m'
     }
     CeaseFire = {
         New-Stat DURATION (Get-Number $power 'activetime') ' s'
@@ -132,7 +124,6 @@ $entries = [ordered]@{
         New-Stat DURATION (Get-Number $power 'activetime') ' s'
         New-Stat RADIUS (Get-Number $power 'radius') ' m'
         New-Stat CRUSH_HIT (Get-Number $attack "damage[@type='Crush']")
-        New-Stat BUILDING_MULTIPLIER (Get-Number $attack "damagebonus[@type='Building']") '×'
         foreach ($zone in 'epicenter', 'middle', 'outer') {
             New-Stat "$($zone.ToUpperInvariant())_MULTIPLIER" (Get-Number $power "${zone}zonedamageratio") '×'
         }
@@ -153,18 +144,10 @@ $entries = [ordered]@{
         New-Stat GOLD_GATHER_RATE (Get-Number $power "effect[@type='WorkRate'][@unittype='GoldResource']/@amount") '×'
         New-Stat TRADE_RATE (Get-Number $power "effect[@type='WorkRate'][@action='Trade']/@amount") '×'
     }
-    SolarShield = {
-        foreach ($age in $ages) {
-            $ageName = (Get-RequiredNode $age 'name').InnerText
-            $label = (Get-RequiredNode $age 'displaynameid').InnerText
-            New-Stat $label (Get-Number $power "unitmodify[.='MaxShieldPoints'][@age='$ageName'][@apply='Add']/@amount")
-        }
-        New-Stat SHIELD_REGEN (Get-Number $power "unitmodify[.='ShieldRegenRate'][@apply='Add']/@amount")
-    }
     GreatHunt = {
         foreach ($age in 1..$ages.Count) {
             $label = (Get-RequiredNode $ages[$age - 1] 'displaynameid').InnerText
-            New-Stat $label (Get-Number $power "maxfood[@age='$age']")
+            New-Stat FOOD_LIMIT (Get-Number $power "maxfood[@age='$age']") -AgeId $label
         }
     }
     CommunalHearth = {
@@ -181,9 +164,7 @@ $labels = [ordered]@{
     DURATION = 'Duration', 'Wirkdauer'
     RADIUS = 'Radius', 'Radius'
     DIVINE_HIT = 'Divine damage per hit', 'Göttlicher Schaden je Treffer'
-    TITAN_MULTIPLIER = 'Damage against Titans', 'Schaden gegen Titanen'
-    GUARDS = 'Guards created', 'Erschaffene Wächter'
-    FOOD_LIMIT_HEADER = 'Food limit by age', 'Nahrungslimit je Zeitalter'
+    FOOD_LIMIT = 'Food limit', 'Nahrungslimit'
     HEALING = 'Hit points healed per second', 'Geheilte Trefferpunkte pro Sekunde'
     NON_IDLE_HEALING = 'Healing on non-idle targets', 'Heilung bei nicht untätigen Zielen'
     EIDOLON_BASE = 'Revived units, base count', 'Wiedererweckte Einheiten, Grundmenge'
@@ -202,7 +183,6 @@ $labels = [ordered]@{
     WOOD_INCOME = 'Wood per second', 'Holz pro Sekunde'
     GOLD_INCOME = 'Gold per second', 'Gold pro Sekunde'
     CRUSH_HIT = 'Base crush damage per hit', 'Basis-Belagerungsschaden je Treffer'
-    BUILDING_MULTIPLIER = 'Damage against buildings', 'Schaden gegen Gebäude'
     EPICENTER_MULTIPLIER = 'Epicenter damage', 'Schaden im Epizentrum'
     MIDDLE_MULTIPLIER = 'Middle zone damage', 'Schaden in der mittleren Zone'
     OUTER_MULTIPLIER = 'Outer zone damage', 'Schaden in der äußeren Zone'
@@ -215,7 +195,6 @@ $labels = [ordered]@{
     COST_INCREMENT = 'Cost increase per recast (favor)', 'Mehrkosten je erneuter Nutzung (Gunst)'
     HACK_HIT = 'Hack damage per hit', 'Nahkampfschaden je Treffer'
     PIERCE_HIT = 'Pierce damage per hit', 'Fernkampfschaden je Treffer'
-    SPAWN_COUNT = 'Configured spawn count', 'Konfigurierte Spawn-Anzahl'
     WAVE_COUNT = 'Wave count', 'Wellenanzahl'
     WAVE_RADIUS = 'Wave radius', 'Wellenradius'
     STRIKE_COUNT = 'Strike count', 'Anzahl der Einschläge'
@@ -226,25 +205,13 @@ $labels = [ordered]@{
     DAMAGE_DEPTH = 'Damage area length', 'Länge des Schadensbereichs'
     PULL_RADIUS = 'Pull radius', 'Sogradius'
     BLAST_RADIUS = 'Explosion radius', 'Explosionsradius'
-    WALL_SEGMENTS = 'Wall segments', 'Mauersegmente'
     FREE_RESEARCHES = 'Maximum free researches', 'Maximale kostenlose Forschungen'
-    RECRUIT_COUNT = 'Cocoons created', 'Erschaffene Kokons'
-    TREE_COUNT = 'Trees created', 'Erschaffene Bäume'
     DECONSTRUCTION_FACTOR = 'Deconstruction time factor', 'Zeitfaktor der Dekonstruktion'
     FARM_GATHER_RATE = 'Farm gather rate', 'Sammelrate auf Feldern'
     FISH_GATHER_RATE = 'Fishing rate', 'Fischfangrate'
     GOLD_GATHER_RATE = 'Gold gather rate', 'Sammelrate für Gold'
     TRADE_RATE = 'Trade rate', 'Handelsrate'
-    SHIELD_BY_AGE = 'Shield points by age', 'Schildpunkte je Zeitalter'
-    SHIELD_REGEN = 'Added shield regeneration', 'Zusätzliche Schildregeneration'
-    SPEED_MULTIPLIER = 'Movement speed', 'Bewegungsgeschwindigkeit'
-    BUILD_MULTIPLIER = 'Build rate', 'Baurate'
-    VALOR_HP = 'Maximum hit points', 'Maximale Trefferpunkte'
-    VALOR_DAMAGE = 'Damage', 'Schaden'
-    VALOR_GATHER = 'Gather rate', 'Sammelrate'
-    VALOR_RANGE = 'Added range', 'Zusätzliche Reichweite'
     SLEEP_TIME = 'Sleep duration', 'Schlafdauer'
-    FAVOR_ON_DEATH = 'Favor on death', 'Gunst beim Tod'
 }
 
 
@@ -320,7 +287,6 @@ $commonFields = @(
     @{ Path = 'healspeed'; Label = 'HEALING'; Unit = '' }
     @{ Path = 'slowhealmultiplier'; Label = 'NON_IDLE_HEALING'; Unit = '×' }
     @{ Path = 'dualpowermindistance'; Label = 'PORTAL_DISTANCE'; Unit = ' m'; Type = 'Teleport' }
-    @{ Path = 'createunit[not(starts-with(., "VFX"))]/@quantity'; Label = 'SPAWN_COUNT'; Unit = '' }
     @{ Path = 'wavecount'; Label = 'WAVE_COUNT'; Unit = '' }
     @{ Path = 'waveradius'; Label = 'WAVE_RADIUS'; Unit = ' m' }
     @{ Path = 'numberofstrikes'; Label = 'STRIKE_COUNT'; Unit = '' }
@@ -331,20 +297,36 @@ $commonFields = @(
     @{ Path = 'damagedepth'; Label = 'DAMAGE_DEPTH'; Unit = ' m' }
     @{ Path = 'pullradius'; Label = 'PULL_RADIUS'; Unit = ' m' }
     @{ Path = 'exploderadius'; Label = 'BLAST_RADIUS'; Unit = ' m' }
-    @{ Path = 'wallsegmentcount'; Label = 'WALL_SEGMENTS'; Unit = '' }
     @{ Path = 'maxfreeresearches'; Label = 'FREE_RESEARCHES'; Unit = '' }
-    @{ Path = 'numbertocreate'; Label = 'RECRUIT_COUNT'; Unit = ''; Type = 'Spiders' }
-    @{ Path = 'totalnumberoftrees'; Label = 'TREE_COUNT'; Unit = '' }
     @{ Path = 'timefactor'; Label = 'DECONSTRUCTION_FACTOR'; Unit = '×'; Type = 'Deconstruction' }
-    @{ Path = "unitmodify[.='Speed'][@apply='Multiply'][not(@age)]/@amount"; Label = 'SPEED_MULTIPLIER'; Unit = '×' }
-    @{ Path = "unitmodify[.='BuildRate'][@apply='Multiply'][not(@age)]/@amount"; Label = 'BUILD_MULTIPLIER'; Unit = '×' }
-    @{ Path = "unitmodify[.='FavorDeathReward'][@apply='Set'][not(@age)]/@amount"; Label = 'FAVOR_ON_DEATH'; Unit = '' }
     @{ Path = "onhiteffect[@type='Sleep']/@duration"; Label = 'SLEEP_TIME'; Unit = ' s' }
 )
 
 $stats = [ordered]@{}
+$phases = [ordered]@{}
+$phaseLabels = [ordered]@{
+    builduptime = 'Buildup', 'Aufbau'
+    activetime = 'Active phase', 'Aktivphase'
+    shutdowntime = 'Fade-out', 'Ausklang'
+}
+$eclipsePhases = @(
+    'Bonus duration: {0} s ({1} s buildup + {2} s active phase) · Fade-out: {3} s'
+    'Wirkbonus: {0} s ({1} s Aufbau + {2} s Aktivphase) · Ausklang: {3} s'
+)
 foreach ($powerName in $definitions.Keys) {
     $power = $definitions[$powerName].Node
+    $phases[$powerName] = [ordered]@{}
+    if ($power.SelectSingleNode('builduptime | shutdowntime')) {
+        foreach ($field in $phaseLabels.Keys) {
+            if ($power.SelectSingleNode($field)) {
+                $seconds = Get-Number $power $field
+                if ($seconds -gt 0) {
+                    $phases[$powerName][$field] = $seconds
+                }
+            }
+        }
+        if ($phases[$powerName].Count -lt 2) { $phases[$powerName].Clear() }
+    }
     $rows = [Collections.Generic.List[object]]::new()
     if ($entries.Contains($powerName)) {
         $rows.AddRange([object[]]@(& $entries[$powerName]))
@@ -353,7 +335,6 @@ foreach ($powerName in $definitions.Keys) {
         if (($field.Type -and $field.Type -ne $power.GetAttribute('type')) -or
             ($rows.Label -contains "STR_SERPUI_GP_$($field.Label)") -or
             ($field.Label -eq 'ACTIVE_TIME' -and $rows.Label -contains 'STR_SERPUI_GP_DURATION') -or
-            ($field.Label -eq 'SPAWN_COUNT' -and $rows.Label -contains 'STR_SERPUI_GP_GUARDS') -or
             $power.SelectNodes($field.Path).Count -ne 1) {
             continue
         }
@@ -375,7 +356,9 @@ foreach ($powerName in $definitions.Keys) {
             }
         }
     }
-    $stats[$powerName] = $rows.ToArray()
+    $stats[$powerName] = @($rows.ToArray() | Where-Object {
+        !$phases[$powerName].Count -or $_.Label -notin 'STR_SERPUI_GP_DURATION', 'STR_SERPUI_GP_ACTIVE_TIME'
+    })
 }
 
 
@@ -387,11 +370,32 @@ $languages = if ($AllLanguages) {
 } else {
     @($Language)
 }
+$arenaProtoPath = Join-Path $gameplay 'aotg_proto.xml'
+$arenaProto = if (Test-Path -LiteralPath $arenaProtoPath) { Read-Xml $arenaProtoPath }
+$spawnCatalog = Get-SerpUISpawnCatalog $proto $arenaProto $ages $definitions
+$unitIndex = @{}
+foreach ($document in @($arenaProto, $proto)) {
+    if ($document) {
+        foreach ($unit in $document.SelectNodes('/proto/unit')) { $unitIndex[$unit.GetAttribute('name')] = $unit }
+    }
+}
+$unitTypes = Read-Xml (Join-Path $gameplay 'unit_type_data.xml')
+$effectCatalog = Get-SerpUIEffectRows $unitTypes $ages $definitions $unitIndex
 $wantedIds = @(
     foreach ($name in $definitions.Keys) {
         $definitions[$name].TitleId
         $definitions[$name].DescriptionId
         $stats[$name] | Where-Object { $_.Label -notlike 'STR_SERPUI_GP_*' } | ForEach-Object Label
+        $stats[$name] | Where-Object AgeId | ForEach-Object AgeId
+        foreach ($effect in $effectCatalog[$name]) {
+            if ($effect.HeadingId) { $effect.HeadingId }
+            $effect.Items | ForEach-Object { if ($_.TargetId) { $_.TargetId }; $_.Exclusions | Where-Object { $_ -like 'STR_*' } }
+        }
+        foreach ($spawn in $spawnCatalog[$name]) {
+            if ($spawn.NameId -and !$spawn.NameLabel) { $spawn.NameId }
+            if ($spawn.SourceId) { $spawn.SourceId }
+            if ($spawn.AgeId) { $spawn.AgeId }
+        }
     }
 ) | Sort-Object -Unique
 $translations = [ordered]@{}
@@ -399,6 +403,7 @@ foreach ($selected in $languages) {
     Write-Verbose "Reading $selected Godpower text."
     $localized = if ($selected -eq 'English') { $english } else { Read-StringTable $selected $wantedIds }
     $labelColumn = [int]($selected -eq 'German')
+    $numberCulture = if ($labelColumn) { [Globalization.CultureInfo]::GetCultureInfo('de-DE') } else { $culture }
     $languagePowers = [ordered]@{}
     foreach ($powerName in $definitions.Keys) {
         $definition = $definitions[$powerName]
@@ -408,7 +413,27 @@ foreach ($selected in $languages) {
         $languagePowers[$powerName] = [pscustomobject]@{
             Title = $title
             Description = $description
+            HasPhases = $phases[$powerName].Count -gt 0
             BaseStats = @(
+                $powerPhases = $phases[$powerName]
+                if ($powerPhases.Count) {
+                    $phaseText = if ($powerName -eq 'Eclipse' -and $powerPhases.Count -eq 3) {
+                        # The Eclipse bonus starts with buildup and ends before fade-out (tested on 19.18883).
+                        $phaseValues = @(
+                            $powerPhases.builduptime + $powerPhases.activetime
+                            $powerPhases.builduptime
+                            $powerPhases.activetime
+                            $powerPhases.shutdowntime
+                        ) | ForEach-Object { $_.ToString('0.############################', $numberCulture) }
+                        $eclipsePhases[$labelColumn] -f $phaseValues
+                    } else {
+                        $parts = foreach ($field in $powerPhases.Keys) {
+                            $phaseLabels[$field][$labelColumn] + ': ' + $powerPhases[$field].ToString('0.############################', $numberCulture) + ' s'
+                        }
+                        $parts -join ' · '
+                    }
+                    [pscustomobject]@{ Key = 'STR_SERPUI_GP_PHASES'; Text = $phaseText; Plural = $true }
+                }
                 foreach ($stat in $stats[$powerName]) {
                     $label = if ($stat.Label.StartsWith('STR_SERPUI_GP_')) {
                         $key = $stat.Label.Substring('STR_SERPUI_GP_'.Length)
@@ -417,8 +442,11 @@ foreach ($selected in $languages) {
                     } else {
                         Get-GameString $stat.Label
                     }
+                    if ($stat.AgeId) { $label += ' (' + (Get-GameString $stat.AgeId) + ')' }
                     [pscustomobject]@{ Key = $stat.Label; Text = $label + ': ' + $stat.Value }
                 }
+                Format-SerpUIEffectRows $effectCatalog[$powerName] $labelColumn $numberCulture ${function:Get-GameString}
+                Format-SerpUISpawnRows $spawnCatalog[$powerName] $labelColumn ${function:Get-GameString}
             )
         }
     }

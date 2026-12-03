@@ -12,8 +12,16 @@ string[] serpUILivePowerNames = default;
 int[] serpUILivePowerIDs = default;
 int[] serpUILiveIndexByID = default;
 int[] serpUILiveTextProto = default;
+int[] serpUILiveSpawnPrefix = default;
+int[] serpUILiveSpawnTail = default;
+int[] serpUILiveSpawnStart = default;
+int[] serpUILiveSpawnProto = default;
+int[] serpUILiveSpawnType = default;
+float[] serpUILiveSpawnBase = default;
+string[] serpUILiveSpawnUnit = default;
 float[] serpUILiveBaseRadius = default;
 float[] serpUILiveBaseDuration = default;
+int[] serpUILiveHasPhases = default;
 float[] serpUILiveBaseCost = default;
 int[] serpUILiveDamageProto = default;
 float[] serpUILiveBaseDamage = default;
@@ -30,12 +38,21 @@ void serpUILiveInit()
    const int playerCount = cNumberPlayersPlusNature;
    int cellCount = playerCount * cSerpUILivePowerCount;
    int damageCellCount = cSerpUILivePowerCount * cSerpUILiveDamageCount;
+   int spawnStartCount = cSerpUILivePowerCount + 1;
    int slotCellCount = playerCount * cSerpUILiveSlotCount;
    serpUILivePowerNames = new string(cSerpUILivePowerCount, "");
    serpUILivePowerIDs = new int(cSerpUILivePowerCount, -1);
    serpUILiveTextProto = new int(cSerpUILivePowerCount, -1);
+   serpUILiveSpawnPrefix = new int(cSerpUILiveSpawnStatCount, -1);
+   serpUILiveSpawnTail = new int(cSerpUILivePowerCount, -1);
+   serpUILiveSpawnStart = new int(spawnStartCount, 0);
+   serpUILiveSpawnProto = new int(cSerpUILiveSpawnStatCount, -1);
+   serpUILiveSpawnType = new int(cSerpUILiveSpawnStatCount, -1);
+   serpUILiveSpawnBase = new float(cSerpUILiveSpawnStatCount, 0.0);
+   serpUILiveSpawnUnit = new string(cSerpUILiveSpawnStatCount, "");
    serpUILiveBaseRadius = new float(cSerpUILivePowerCount, -1.0);
    serpUILiveBaseDuration = new float(cSerpUILivePowerCount, -1.0);
+   serpUILiveHasPhases = new int(cSerpUILivePowerCount, 0);
    serpUILiveBaseCost = new float(cSerpUILivePowerCount, -1.0);
    serpUILiveDamageProto = new int(cSerpUILivePowerCount, -1);
    serpUILiveBaseDamage = new float(damageCellCount, -1.0);
@@ -176,6 +193,67 @@ void serpUILiveSampleDuration(int player = -1, int powerID = -1, int cell = -1, 
    }
 }
 
+string serpUILiveSpawnNumber(float value = 0.0)
+{
+   string number = serpUILiveNumber(value);
+   if (serpUITextDecimalSeparator == ",")
+   {
+      int decimalPosition = xsStringFindFirst(number, ".", 0, true);
+      if (decimalPosition > 0)
+      {
+         int fraction = decimalPosition + 1;
+         int end = xsStringLength(number) - 1;
+         int wholeEnd = decimalPosition - 1;
+         return(xsStringSubstring(number, 0, wholeEnd) + serpUITextDecimalSeparator + xsStringSubstring(number, fraction, end));
+      }
+   }
+   return(number);
+}
+
+string serpUILiveResolveSpawnDetails(int player = -1, int power = -1, string fallback = "")
+{
+   int start = serpUILiveSpawnStart[power];
+   int stop = serpUILiveSpawnStart[power + 1];
+   if (stop <= start)
+   {
+      return(fallback);
+   }
+   string details = "";
+   for (int stat = start; stat < stop; stat++)
+   {
+      int prefixID = serpUILiveSpawnPrefix[stat];
+      if (prefixID < 0)
+      {
+         return(fallback);
+      }
+      string prefix = kbProtoUnitGetLongRollover(player, prefixID);
+      if (prefix == "")
+      {
+         return(fallback);
+      }
+      int proto = serpUILiveSpawnProto[stat];
+      float value = -1.0;
+      if (proto >= 0)
+      {
+         int statType = serpUILiveSpawnType[stat];
+         value = kbPlayerGetProtoStatFloat(player, proto, statType);
+      }
+      string suffix = "";
+      if (value < 0.0)
+      {
+         value = serpUILiveSpawnBase[stat];
+         suffix = serpUITextBaseSuffix;
+      }
+      details = details + prefix + serpUILiveSpawnNumber(value) + serpUILiveSpawnUnit[stat] + suffix;
+   }
+   int tailID = serpUILiveSpawnTail[power];
+   if (tailID >= 0)
+   {
+      details = details + kbProtoUnitGetLongRollover(player, tailID);
+   }
+   return(details);
+}
+
 string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, int cell = -1)
 {
    string tooltip = "";
@@ -225,7 +303,7 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
    {
       tooltip = serpUILiveAppend(tooltip, "- " + serpUITextObserved + ": " + observed + " ms");
    }
-   else if (serpUILiveBaseDuration[power] > 0.0)
+   else if (serpUILiveBaseDuration[power] > 0.0 && serpUILiveHasPhases[power] == 0)
    {
       tooltip = serpUILiveAppend(tooltip, "- " + serpUITextConfigured + ": " + serpUILiveNumber(serpUILiveBaseDuration[power]) + " s" + serpUITextBaseSuffix);
    }
@@ -251,9 +329,10 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
    if (textProto >= 0)
    {
       string baseDetails = kbProtoUnitGetLongRollover(player, textProto);
-      if (baseDetails != "")
+      string details = serpUILiveResolveSpawnDetails(player, power, baseDetails);
+      if (details != "")
       {
-         tooltip = serpUILiveAppend(tooltip, baseDetails);
+         tooltip = serpUILiveAppend(tooltip, details);
       }
    }
    return(tooltip);

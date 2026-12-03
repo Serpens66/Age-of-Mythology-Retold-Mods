@@ -1,4 +1,7 @@
 Unreleased:
+- Show target modifiers together by age, including all Blood Pact bonuses, and use stock icons for damage, armor and target classes.
+- Show spawned objects in the HUD and statue tooltips with live hit points, sight, speed, and lifespan where applicable. Mark authored values individually.
+- Clarify Eclipse's timing phases, Solar Shield's shield points and age-based food limits.
 - List Godpower stats in compact rows with an inline base-value label in the HUD and statue tooltips.
 - Show live and base values in the existing Choose Any GodPower statue research tooltips when XSBridge is active.
 - Fixed blank Godpower tooltips by keeping the stock HUD tooltip binding and attaching the live notes to its template.

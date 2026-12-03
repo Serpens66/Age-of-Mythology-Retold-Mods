@@ -89,12 +89,26 @@ function Format-XsNumber([decimal]$Value) {
     return $Value.ToString('0.0###########################', [Globalization.CultureInfo]::InvariantCulture)
 }
 
+$statIcons = @{
+    hp = 'stat_hp.png'; speed = 'stat_speed.png'; time = 'stat_time.png'; range = 'stat_range.png'
+    area = 'stat_area.png'; shield = 'stat_shield.png'; favor = 'res_favor.png'
+    food = 'res_food.png'; wood = 'res_wood.png'; gold = 'res_gold.png'
+    hack = 'stat_hack_dmg.png'; pierce = 'stat_pierce_dmg.png'; crush = 'stat_crush_dmg.png'; divine = 'stat_divine_dmg.png'
+    hackArmor = 'stat_hack_armor.png'; pierceArmor = 'stat_pierce_armor.png'; crushArmor = 'stat_crush_armor.png'
+}
+function Get-SerpUIIconTag([string]$Icon) {
+    $path = if ($statIcons.ContainsKey($Icon)) { 'resources/in_game/' + $statIcons[$Icon] }
+            elseif ($Icon -match '^resources/[A-Za-z0-9_./-]+\.png$') { $Icon }
+    if ($path) { return '<icon="(16)({0})"> ' -f $path }
+}
+
 $runtime = [Collections.Generic.List[string]]::new()
 $runtime.Add("// Retold $gameVersion, Steam $buildId.")
 $runtime.Add("const int cSerpUILivePowerCount = $($catalog.Count);")
 $runtime.Add("const string cSerpUILiveBoltStrike = $(Quote-Xs $strike);")
 $labels = [ordered]@{
     BaseSuffix = ' (base value)', ' (Basiswert)'
+    DecimalSeparator = '.', ','
     Radius = 'Radius', 'Radius'
     Observed = 'Last observed active time', 'Zuletzt gemessene Aktivzeit'
     Configured = 'Configured duration', 'Konfigurierte Aktivzeit'
@@ -106,7 +120,17 @@ $labels = [ordered]@{
     DamageCrush = 'Crush damage per hit', 'Belagerungsschaden je Treffer'
     DamageDivine = 'Divine damage per hit', 'Göttlicher Schaden je Treffer'
 }
+$runtimeIcons = @{
+    DamageHack = 'hack'; DamagePierce = 'pierce'; DamageCrush = 'crush'; DamageDivine = 'divine'
+    Configured = 'time'; Observed = 'time'; Recast = 'favor'
+}
+foreach ($label in $runtimeIcons.Keys) {
+    $tag = Get-SerpUIIconTag $runtimeIcons[$label]
+    $labels[$label] = @($labels[$label] | ForEach-Object { $tag + $_ })
+}
+
 $carriers = [ordered]@{}
+$spawnCarriers = [ordered]@{}
 $stringFiles = [ordered]@{}
 foreach ($language in $source.Translations.Keys) {
     $stringFiles[$language] = [ordered]@{}
@@ -115,7 +139,11 @@ $labelAssignments = [Collections.Generic.List[string]]::new()
 foreach ($label in $labels.Keys) {
     $carrierName = "SerpUICarrier_Label_$label"
     $stringId = "STR_SERPUI_RUNTIME_LABEL_$($label.ToUpperInvariant())"
-    $carriers[$carrierName] = @{ RolloverId = $stringId }
+    if ($label -eq 'DecimalSeparator') {
+        $spawnCarriers[$carrierName] = @{ RolloverId = $stringId }
+    } else {
+        $carriers[$carrierName] = @{ RolloverId = $stringId }
+    }
     foreach ($language in $stringFiles.Keys) {
         $stringFiles[$language][$stringId] = $labels[$label][[int]($language -eq 'German')]
     }
@@ -132,9 +160,39 @@ $catalogLines = [Collections.Generic.List[string]]::new()
 $catalogCalls = [Collections.Generic.List[string]]::new()
 
 $damageTypes = @('Hack', 'Pierce', 'Crush', 'Divine')
+$baseIcons = @{
+    HACK_HIT = 'hack'; PIERCE_HIT = 'pierce'; CRUSH_HIT = 'crush'; DIVINE_HIT = 'divine'
+    DAMAGE_RADIUS = 'area'; DAMAGE_WIDTH = 'area'; DAMAGE_DEPTH = 'area'; GATHER_RADIUS = 'area'
+    DURATION = 'time'; ACTIVE_TIME = 'time'; PHASES = 'time'; SLEEP_TIME = 'time'; STUN_TIME = 'time'
+    FREEZE_HOLD = 'time'; WAVE_DURATION = 'time'; COST_BASE = 'favor'; COST_INCREMENT = 'favor'
+    FOOD_INCOME = 'food'; WOOD_INCOME = 'wood'; GOLD_INCOME = 'gold'
+    SOLDIERS_HACK = 'hackArmor'; SOLDIERS_PIERCE = 'pierceArmor'; WARSHIPS_HACK = 'hackArmor'
+    WARSHIPS_PIERCE = 'pierceArmor'; WARSHIPS_CRUSH = 'crushArmor'; MYTH_UNITS_HACK = 'hackArmor'
+    MYTH_UNITS_PIERCE = 'pierceArmor'; MYTH_UNITS_CRUSH = 'crushArmor'
+}
+$spawnMarker = '[[SerpUISpawnStat]]'
+$spawnStatCount = 0
+
+function Format-StatRow($Stat, [string]$BaseSuffix, [switch]$Live) {
+    $parts = foreach ($part in $Stat.Segments) {
+        $text = $part.Text
+        $tag = if ($part.Icon) { Get-SerpUIIconTag $part.Icon }
+        if ($part.Icon -and !$tag) { $text = $part.AltText }
+        if ($Live) {
+            if ($part.LiveStat) {
+                $text = $text.Replace($part.ValueText, $spawnMarker)
+            } elseif ($part.HasBaseNumber) {
+                $text += $BaseSuffix
+            }
+        }
+        $tag + $text
+    }
+    return ($parts -join ' · ')
+}
+
 $index = 0
 foreach ($powerName in $catalog.Keys) {
-    if ($index % 16 -eq 0) {
+    if ($index % 8 -eq 0) {
         if ($index -gt 0) { $runtime.Add('}') }
         $function = "serpUILiveLoadCatalog$index"
         $catalogCalls.Add("   $function();")
@@ -156,6 +214,9 @@ foreach ($powerName in $catalog.Keys) {
     $duration = Get-CatalogValue ($power.SelectSingleNode('activetime'))
     # Three seconds is the common engine activation window, including instant
     # effects such as Bolt. Display longer authored windows as configured values.
+    if ($source.Translations['English'][$powerName].HasPhases) {
+        $catalogLines.Add("   serpUILiveHasPhases[$index] = 1;")
+    }
     if ($duration -gt 3) {
         if ($Acceptance -and $powerName -eq 'Restoration') { $duration = 9 }
         $catalogLines.Add("   serpUILiveBaseDuration[$index] = $(Format-XsNumber $duration);")
@@ -191,17 +252,79 @@ foreach ($powerName in $catalog.Keys) {
     $stringId = "STR_SERPUI_RUNTIME_POWER_$($powerName.ToUpperInvariant())"
     $carriers[$carrierName] = @{ RolloverId = $stringId }
     $catalogLines.Add("   serpUILiveTextProto[$index] = kbProtoUnitGetID($(Quote-Xs $carrierName));")
+    $catalogLines.Add("   serpUILiveSpawnStart[$index] = $spawnStatCount;")
+    $spawnStart = $spawnStatCount
+    foreach ($stat in $source.Translations['English'][$powerName].BaseStats) {
+        foreach ($part in $stat.Segments | Where-Object LiveStat) {
+            $prefixId = "STR_SERPUI_RUNTIME_SPAWN_PREFIX_$spawnStatCount"
+            $prefixCarrier = "SerpUICarrier_SpawnPrefix_$spawnStatCount"
+            $spawnCarriers[$prefixCarrier] = @{ RolloverId = $prefixId }
+            $catalogLines.Add("   serpUILiveSpawnPrefix[$spawnStatCount] = kbProtoUnitGetID($(Quote-Xs $prefixCarrier));")
+            $catalogLines.Add("   serpUILiveSpawnProto[$spawnStatCount] = kbProtoUnitGetID($(Quote-Xs $stat.ProtoName));")
+            $catalogLines.Add("   serpUILiveSpawnType[$spawnStatCount] = cProtoStat$($part.LiveStat);")
+            $catalogLines.Add("   serpUILiveSpawnBase[$spawnStatCount] = $(Format-XsNumber $part.BaseNumber);")
+            if ($part.Unit) {
+                $catalogLines.Add("   serpUILiveSpawnUnit[$spawnStatCount] = $(Quote-Xs $part.Unit);")
+            }
+            $spawnStatCount++
+        }
+    }
+    $hasLiveSpawns = $spawnStatCount -gt $spawnStart
+    $tailTexts = [ordered]@{}
     foreach ($language in $stringFiles.Keys) {
         $text = $source.Translations[$language][$powerName]
-        $suffix = $labels.BaseSuffix[[int]($language -eq 'German')]
-        $basis = @($text.BaseStats | Where-Object Key -notin $rows | ForEach-Object { '- ' + $_.Text + $suffix })
+        $isGerman = $language -eq 'German'
+        $baseSuffix = $labels.BaseSuffix[[int]$isGerman]
+        $basis = [Collections.Generic.List[string]]::new()
+        $liveBasis = [Collections.Generic.List[string]]::new()
+        $shownBaseIcons = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+        foreach ($stat in $text.BaseStats | Where-Object Key -notin $rows) {
+            $suffix = if ($stat.Plural) { if ($isGerman) { ' (Basiswerte)' } else { ' (base values)' } } else { $baseSuffix }
+            $row = if ($stat.Segments) { Format-StatRow $stat $baseSuffix } else {
+                $tag = if ($stat.Key -like 'STR_SERPUI_GP_*') {
+                    $icon = $baseIcons[$stat.Key.Substring('STR_SERPUI_GP_'.Length)]
+                    if ($icon -and $shownBaseIcons.Add($icon)) { Get-SerpUIIconTag $icon }
+                }
+                $tag + $stat.Text
+            }
+            $baseLine = '- ' + $row + $suffix
+            $basis.Add($baseLine)
+            if ($hasLiveSpawns) {
+                $liveLine = if (@($stat.Segments | Where-Object LiveStat).Count) {
+                    '- ' + (Format-StatRow $stat $baseSuffix -Live)
+                } else { $baseLine }
+                $liveBasis.Add($liveLine)
+            }
+        }
         $stringFiles[$language][$stringId] = $basis -join "`n"
+        if ($hasLiveSpawns) {
+            $parts = [regex]::Split(($liveBasis -join "`n"), [regex]::Escape($spawnMarker))
+            if ($parts.Length -ne ($spawnStatCount - $spawnStart + 1)) {
+                throw "Live spawn placeholders do not match the catalog for $powerName in $language."
+            }
+            for ($part = 0; $part -lt $parts.Length - 1; $part++) {
+                $partId = "STR_SERPUI_RUNTIME_SPAWN_PREFIX_$($spawnStart + $part)"
+                if (!$parts[$part]) { throw "Empty live spawn prefix for $powerName in $language." }
+                $stringFiles[$language][$partId] = $parts[$part]
+            }
+            $tailTexts[$language] = $parts[-1]
+        }
+    }
+    if (@($tailTexts.Values | Where-Object { $_ }).Count) {
+        $tailId = "STR_SERPUI_RUNTIME_SPAWN_TAIL_$($powerName.ToUpperInvariant())"
+        $tailCarrier = "SerpUICarrier_SpawnTail_$powerName"
+        $spawnCarriers[$tailCarrier] = @{ RolloverId = $tailId }
+        $catalogLines.Add("   serpUILiveSpawnTail[$index] = kbProtoUnitGetID($(Quote-Xs $tailCarrier));")
+        foreach ($language in $tailTexts.Keys) { $stringFiles[$language][$tailId] = $tailTexts[$language] }
     }
     $runtime.AddRange($catalogLines.ToArray())
     $index++
 }
 
+$runtime.Add("   serpUILiveSpawnStart[$index] = $spawnStatCount;")
 $runtime.Add('}')
+# Append live carriers after the established set so existing carriers keep their order.
+foreach ($name in $spawnCarriers.Keys) { $carriers[$name] = $spawnCarriers[$name] }
 $template = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Live/Tooltips.xs') -Raw
 $anchor = '   // Catalog initialization is inserted by the builder.'
 if ([regex]::Matches($template, [regex]::Escape($anchor)).Count -ne 1) {
@@ -209,7 +332,8 @@ if ([regex]::Matches($template, [regex]::Escape($anchor)).Count -ne 1) {
 }
 $templateParts = $template.TrimEnd().Replace($anchor, ($catalogCalls -join [Environment]::NewLine)) -split '(?m)(?=^void serpUILiveInit\(\))', 2
 if ($templateParts.Count -ne 2) { throw 'Expected the SerpUI runtime declarations and initialization.' }
-$runtime.Insert($catalogStart, $templateParts[0])
+$spawnConstants = "const int cSerpUILiveSpawnStatCount = $spawnStatCount;`n"
+$runtime.Insert($catalogStart, $spawnConstants + $templateParts[0])
 $runtime.Add($templateParts[1])
 $pages = @('ArchaicMain','ArchaicMore','ClassicMain','ClassicMore','HeroicMain','HeroicMore','MythicMain','MythicMore')
 $statueCatalog = [Collections.Generic.List[string]]::new()

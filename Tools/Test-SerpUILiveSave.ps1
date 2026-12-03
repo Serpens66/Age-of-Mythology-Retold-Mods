@@ -113,6 +113,7 @@ if ($reports.Count -ne 1) { throw "Expected one runtime report in the captured s
 $report = [regex]::Match($reports[0], $reportPattern)
 Write-Host $report.Value
 
+$iconMarkup = '<icon=\\?"\(16\)\(resources/[A-Za-z0-9_./-]+\.png\)\\?"> '
 $duration = [int]$report.Groups['duration'].Value
 $checks = [ordered]@{
     baseline = '- Divine damage per hit: 10000\n- First recast cost: 55 favor'
@@ -123,7 +124,8 @@ $checks = [ordered]@{
     control = '10000'
 }
 foreach ($key in $checks.Keys) {
-    if ($report.Groups[$key].Value -cne $checks[$key]) { throw "Unexpected runtime result for $key." }
+    $plain = $report.Groups[$key].Value -replace $iconMarkup, ''
+    if ($plain -cne $checks[$key]) { throw "Unexpected runtime result for $key." }
 }
 if ($duration -lt 8800 -or $duration -gt 9200) { throw "Unexpected observed duration: $duration ms." }
 if (!$report.Groups['pestilence'].Value.StartsWith('- Radius: 50 m\n', [StringComparison]::Ordinal)) {
@@ -132,11 +134,11 @@ if (!$report.Groups['pestilence'].Value.StartsWith('- Radius: 50 m\n', [StringCo
 
 # Also require each published result in the saved HUD prompt for the fixture's slot.
 $bolt = if ($Reloaded) { $report.Groups['currentBolt'].Value } else { $report.Groups['bolt'].Value }
-if ($Reloaded -and $bolt -cne '- Divine damage per hit: 6789\n- First recast cost: 55 favor') {
+if ($Reloaded -and ($bolt -replace $iconMarkup, '') -cne '- Divine damage per hit: 6789\n- First recast cost: 55 favor') {
     throw 'The post-reload save is missing the newly updated Bolt damage.'
 }
 $slots = @{ 0 = $report.Groups['after'].Value; 1 = $bolt; 2 = $report.Groups['pestilence'].Value }
 foreach ($slot in $slots.GetEnumerator()) {
-    Assert-SlotText $slot.Key $slot.Value.Replace('\n', [string][char]10)
+    Assert-SlotText $slot.Key $slot.Value.Replace('\n', [string][char]10).Replace('\"', '"')
 }
 Write-Output "SerpUI Live passed. Restoration active for $duration ms."

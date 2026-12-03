@@ -207,6 +207,93 @@ and visible shared, campaign and Arena of the Gods definitions. Internal
 records without a stock tooltip, including the Vibrant Land passive, are
 outside the display catalog.
 
+#### Unit modifiers and attack targets
+
+The tooltip generator reads supported `unitmodify` fields and operations
+from every catalogued power. It groups unconditional effects together and
+puts age-specific effects on the same row for each age. On Steam 26901076,
+this includes Blood Pact's speed, build rate, model scale, death reward,
+and age-specific gather rate, damage and maximum HP. The same mapping
+handles Solar Shield's shield and healing effects with their exclusions,
+Tailwind, New Moon, and the optional Valor variant. These are authored
+power modifiers, so their rows carry the base-value label.
+
+For a power's unambiguous `strikeproto` or `attackproto` `HandAttack`, the
+generator reads target multipliers alongside the existing damage fields.
+It uses the target names and class icons from `unit_type_data.xml`. More
+specific target types retain their scope, including the non-Titan variant
+of MythUnit. A static fixture changed Blood Pact's Heroic gather multiplier
+and added both myth-unit targets to Bolt's strike. Both changes appeared in
+the generated rows. The four damage types use the stock attack icons in
+both the live and base-value display paths.
+
+A programmatically opened HUD popup on Watering Hole rendered all five
+Blood Pact ages and Bolt's divine damage and Titan marker on Steam 26901076.
+An earlier render cut the long Blood Pact text at 1023 UTF-16 code units,
+although the save retained the full string. Repeated icons in age tables
+now appear once per stat type, with the text labels on every age row.
+
+#### Spawned objects and timing phases
+
+SerpUI reads spawned objects from the installed `.godpowers`, `proto.xml`
+and `aotg_proto.xml` on 19.18883. Static generation produced spawn lines for
+52 of the 138 catalog entries across 27 language tables, including the
+optional Valor variant in the catalog total. The HUD and statue use the
+same generated lines, with localized unit names and a base-value label.
+The unit tooltip in the shipped `SystemResources/Tooltips.xaml` requires an
+`AthensProtoUnitViewModel`. A search of the shipped UI XAML found no binding
+that resolves this model from a ProtoUnit ID in either Godpower view. SerpUI
+uses the stock `stat_hp.png` and `stat_speed.png` assets for those figures.
+
+Vision creates `VisionRevealer` and the visual effect `VFXVision`. The
+revealer has 10 m of initial line of sight and an `AutoLOS` cap of 60 m.
+Solar Shield's age modifiers target `MaxShieldPoints`. Eclipse's authored
+values are 6 s of buildup, 49 s of active time and 3 s of fade-out. In the
+Steam 26901076 single-player Watering Hole test with SerpUI, XSBridge and
+Choose Any GodPower, the Minotaur damage bonus ended about 55.1 s after
+casting. The `kbGodPowerCheckActive` interval lasted about 58.1 s. The
+Eclipse tooltip derives its 55 s bonus duration from buildup plus the
+active phase and shows the fade-out separately. A follow-up recorded a
+34.05 s active-flag interval for Fimbulwinter, whose three authored phases
+are 6 s, 25 s and 3 s.
+
+In the same test, `kbPlayerGetProtoStatFloat` read player-specific ProtoUnit
+changes before casting or selecting Sentinel. Sentinel HP changed from 250 to
+1234, the Vision revealer's initial line of sight from 10 m to 17 m and the
+first Gullinbursti variant's speed from 6.5 to 7. A second player's values were
+unchanged. The HUD and statue resolve hit points, ProtoUnit sight, movement
+speed, and initial lifespan for the viewing player whenever the catalog has
+the corresponding field. The values refresh on the existing one-second
+cycle. Counts, Vision's `AutoLOS` cap, other authored fields and unavailable
+runtime readings carry an inline base-value label. The original base-only
+strings also serve as a fallback if a localized live template is unavailable.
+The generator splits localized rows into text prefixes and tails. XS appends
+each queried value directly. In the 19.18883 fixture, applying several inserts
+through `trFormatString` repeated the final argument and left the double-digit
+placeholders unresolved.
+
+A follow-up on the same build and map saved the statue's Sentinel preview
+before the player owned the power or any sentinels. The preview contained
+five sentinels, 250 HP and 26 m of sight. Switching to the next statue page
+cleared the old slot's supplement. A programmatically opened popup using the
+actual statue research and HUD button models rendered the vanilla red HP
+icon on the Sentinel row in both views. Saved HUD prompts also contained
+the four Gullinbursti variants and both Tartarian Gate spawn rows. The
+Vision and Solar Shield lines were checked in the generated strings.
+Physical hover was outside these tests.
+
+A later Watering Hole test with the live resolver kept both native Sentinel
+popups open through changes from 250 to 1234 and then 2345 HP. The first
+statue update occurred with zero charges and zero spawned sentinels. The
+same save recorded Vision at 17 m initial sight with a 60 m authored cap,
+Archaic Gullinbursti at 543 HP and 63 s of initial lifespan, and Tartarian
+Spawn at 8.25 movement speed. Player 2's readings stayed at their original
+values. The test used the programmatically opened native HUD and statue
+tooltips, Steam 26901076, XSBridge, Choose Any GodPower and a test copy of
+the SerpUI payload.
+
+#### Runtime notes and prior verification
+
 The 19.18883 build regenerated the same catalog, ProtoUnit carriers and
 additional strings across all 27 languages. The Greek power XMB used by
 the acceptance fixture retained the same SHA-256. A Watering Hole
