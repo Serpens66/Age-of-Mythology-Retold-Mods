@@ -464,7 +464,7 @@
                         DataContext="{Binding ProgressionAndGodAbilities.GodAbility0Button}"
                         IsEnabled="{Binding IsEnabled}"
                         Style="{StaticResource GodAbilityButton}"
-                        ToolTipService.ShowDuration="999999999"
+                        ToolTipService.IsEnabled="False"
                         ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                         Tag="{Binding ElementName=SerpUIGodPowerPromptSource, Path=Tag}"
                         ToolTip="{Binding ToolTip}" />
@@ -477,7 +477,7 @@
                         DataContext="{Binding ProgressionAndGodAbilities.GodAbility1Button}"
                         IsEnabled="{Binding IsEnabled}"
                         Style="{StaticResource GodAbilityButton}"
-                        ToolTipService.ShowDuration="999999999"
+                        ToolTipService.IsEnabled="False"
                         ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                         Tag="{Binding ElementName=SerpUIGodPowerPromptSource, Path=Tag}"
                         ToolTip="{Binding ToolTip}" />
@@ -527,7 +527,7 @@
                         DataContext="{Binding ProgressionAndGodAbilities.GodAbility2Button}"
                         IsEnabled="{Binding IsEnabled}"
                         Style="{StaticResource GodAbilityButton}"
-                        ToolTipService.ShowDuration="999999999"
+                        ToolTipService.IsEnabled="False"
                         ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                         Tag="{Binding ElementName=SerpUIGodPowerPromptSource, Path=Tag}"
                         ToolTip="{Binding ToolTip}" />
@@ -541,10 +541,26 @@
                         DataContext="{Binding ProgressionAndGodAbilities.GodAbility3Button}"
                         IsEnabled="{Binding IsEnabled}"
                         Style="{StaticResource GodAbilityButton}"
-                        ToolTipService.ShowDuration="999999999"
+                        ToolTipService.IsEnabled="False"
                         ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                         Tag="{Binding ElementName=SerpUIGodPowerPromptSource, Path=Tag}"
                         ToolTip="{Binding ToolTip}" />
+                    <Control
+                        DataContext="{Binding ElementName=GodPower1}"
+                        Style="{DynamicResource SerpUITooltipPinHost}"
+                        Tag="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Control
+                        DataContext="{Binding ElementName=GodPower2}"
+                        Style="{DynamicResource SerpUITooltipPinHost}"
+                        Tag="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Control
+                        DataContext="{Binding ElementName=GodPower3}"
+                        Style="{DynamicResource SerpUITooltipPinHost}"
+                        Tag="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Control
+                        DataContext="{Binding ElementName=GodPower4}"
+                        Style="{DynamicResource SerpUITooltipPinHost}"
+                        Tag="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
                 </StackPanel>
             </Grid>
 

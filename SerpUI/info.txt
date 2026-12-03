@@ -5,8 +5,10 @@ Interface improvements for Age of Mythology: Retold.
 - Aligns the tag filter and search field, with compact text and matching heights.
 - Shows the full mod title on hover when the list truncates it.
 - Keeps the My Mods list at its scroll position when an installed mod is enabled or disabled.
-- Extends XAML hover tooltips to about 11.6 days, including the age button, command grid, and menus.
-- With XSBridge on supported random maps, mouse HUD god power tooltips show the game's description plus live readings and labelled base values for the power in each slot.
+- Extends XAML hover tooltips to about 11.6 days, including the age button, ordinary command grid tooltips, and menus.
+- Mouse Godpower tooltips pin automatically three seconds after opening in the equipped bar and at the Choose Any Godpower statue with XSBridge. Click or press Escape to dismiss.
+- Hover an outcome in a pinned tooltip to inspect the unit or effect in a side card.
+- With XSBridge on supported random maps, mouse HUD god power tooltips show the game's description plus live readings and labelled base values for the power in each slot. The Choose Any Godpower statue can show these readings before a power is equipped.
 
 Compatibility
 - Compatible with Retold 19.18883 (Steam build 26901076). The live Godpower tooltips were tested in single-player.

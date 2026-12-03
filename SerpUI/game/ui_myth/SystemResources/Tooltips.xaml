@@ -10,6 +10,7 @@
 
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/Content/InGame/SerpUI_GodPowerLive.xaml" />
+        <ResourceDictionary Source="/Content/InGame/SerpUI_GodPowerDetails.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
     <DataTemplate x:Key="DividerLine">

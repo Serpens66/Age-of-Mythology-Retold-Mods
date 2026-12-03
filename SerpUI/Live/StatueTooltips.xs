@@ -1,11 +1,11 @@
-const int cSerpUIStatueSlots = 24;
 const float cSerpUIStatueSlotX = -22000.0;
 const float cSerpUIStatueMarkerZ = -21999.0;
 const string cSerpUIStatueProto = "StatueAnyPower_Archaic_Serp";
 int[] serpUIStatuePageIDs = default;
 int[] serpUIStatuePowerIDs = default;
 string[] serpUIStatueVisibleText = default;
-int[] serpUIStatueVisibleCards = default;
+bool[] serpUIStatuePinEligible = default;
+int serpUIStatuePinEpoch = -1;
 int serpUIStatueLastPage = -1;
 int serpUIStatueNextSample = 0;
 int serpUIStatueNextRefresh = 0;
@@ -53,7 +53,7 @@ highFrequency
       serpUIStatuePageIDs = new int(cSerpUIStatuePageCount, -1);
       serpUIStatuePowerIDs = new int(cSerpUIStatuePageCount * cSerpUIStatueSlots, -1);
       serpUIStatueVisibleText = new string(cSerpUIStatueSlots, "");
-      serpUIStatueVisibleCards = new int(cSerpUIStatueSlots, 0);
+      serpUIStatuePinEligible = new bool(cSerpUIStatueSlots, false);
       serpUIStatueLoadCatalog();
       serpUIStatueInitialized = true;
    }
@@ -73,6 +73,17 @@ highFrequency
    serpUIStatueLastPage = page;
    serpUIStatueNextRefresh = now + 1000;
 
+   int pinEpoch = now / 10000;
+   bool refreshPinMarkers = pinEpoch != serpUIStatuePinEpoch;
+   serpUIStatuePinEpoch = pinEpoch;
+   if (page >= 0)
+   {
+      trWorldSpacePromptArea("SerpUI.ResearchMode", vector(-22150.0, 0, cSerpUIStatueMarkerZ), "SerpUI.ResearchMode", vector(0, 0, 0), false);
+   }
+   else
+   {
+      trWorldSpacePromptHide("SerpUI.ResearchMode");
+   }
    int valor = kbGodPowerGetID("Valor");
    for (int slot = 0; slot < cSerpUIStatueSlots; slot++)
    {
@@ -110,6 +121,20 @@ highFrequency
          }
          serpUIStatueVisibleText[slot] = text;
       }
-      serpUIStatueVisibleCards[slot] = serpUILiveShowSpawnCards(id, x, cSerpUIStatueMarkerZ, player, power, serpUIStatueVisibleCards[slot]);
+      bool pinEligible = power >= 0;
+      if (pinEligible != serpUIStatuePinEligible[slot] || (pinEligible && refreshPinMarkers))
+      {
+         string marker = "SerpUI.ResearchPin." + slot;
+         if (pinEligible)
+         {
+            trWorldSpacePromptArea(marker, vector(-22100.0 - slot, 0, cSerpUIStatueMarkerZ), marker, vector(0, 0, 0), false);
+         }
+         else
+         {
+            trWorldSpacePromptHide(marker);
+         }
+         serpUIStatuePinEligible[slot] = pinEligible;
+      }
+      serpUILiveShowSpawnCards(id, x, cSerpUIStatueMarkerZ, player, power, slot + cSerpUILiveSlotCount);
    }
 }

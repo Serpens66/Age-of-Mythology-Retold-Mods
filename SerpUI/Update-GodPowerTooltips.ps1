@@ -384,6 +384,23 @@ foreach ($document in @($arenaProto, $proto)) {
 $unitTypes = Read-Xml (Join-Path $gameplay 'unit_type_data.xml')
 $spawnCatalog = Get-SerpUISpawnCatalog $proto $arenaProto $gameplay $ages $definitions
 $effectCatalog = Get-SerpUIEffectRows $unitTypes $ages $definitions $unitIndex
+$nestedEffects = @{}
+foreach ($name in $effectCatalog.Keys) {
+    $rows = $effectCatalog[$name]
+    if (!$rows.Count) { continue }
+
+    # Decide layout once so a power has the same card indexes in every locale.
+    # Up to three short modifiers that share a single line can stay inline.
+    $englishEffects = @(Format-SerpUIEffectRows $rows 0 $culture { param($id) $english[$id] })
+    if ($englishEffects.Count -eq 1 -and $englishEffects[0].Segments.Count -le 3 -and $englishEffects[0].Text.Length -le 150) {
+        continue
+    }
+    $nestedEffects[$name] = if ($rows | Where-Object HeadingId) {
+        'Effects by age', 'Effekte je Zeitalter'
+    } else {
+        'Additional effects', 'Weitere Effekte'
+    }
+}
 $wantedIds = @(
     foreach ($name in $definitions.Keys) {
         $definitions[$name].TitleId
@@ -418,6 +435,7 @@ foreach ($selected in $languages) {
         $description = Get-GameString $definition.DescriptionId
         $title = Get-GameString $definition.TitleId
         if (!$title -or !$description) { throw "Empty required text for $powerName in $selected." }
+        $effects = @(Format-SerpUIEffectRows $effectCatalog[$powerName] $labelColumn $numberCulture ${function:Get-GameString})
         $languagePowers[$powerName] = [pscustomobject]@{
             Title = $title
             Description = $description
@@ -453,9 +471,37 @@ foreach ($selected in $languages) {
                     if ($stat.AgeId) { $label += ' (' + (Get-GameString $stat.AgeId) + ')' }
                     [pscustomobject]@{ Key = $stat.Label; Text = $label + ': ' + $stat.Value }
                 }
-                Format-SerpUIEffectRows $effectCatalog[$powerName] $labelColumn $numberCulture ${function:Get-GameString}
+                if (!$nestedEffects.ContainsKey($powerName)) { $effects }
             )
-            SpawnCards = @(Format-SerpUISpawnRows $spawnCatalog[$powerName] $labelColumn ${function:Get-GameString})
+            SpawnCards = @(
+                Format-SerpUISpawnRows $spawnCatalog[$powerName] $labelColumn ${function:Get-GameString}
+                if ($nestedEffects.ContainsKey($powerName)) {
+                    $effectSegments = @(
+                        foreach ($effect in $effects) {
+                            $first = $true
+                            $afterHeading = $false
+                            foreach ($segment in $effect.Segments) {
+                                [pscustomobject]@{
+                                    Text = $segment.Text
+                                    AltText = $segment.AltText
+                                    Icon = $segment.Icon
+                                    HasBaseNumber = $segment.HasBaseNumber
+                                    NewLineBefore = $first
+                                    Separator = if ($afterHeading) { ' ' }
+                                }
+                                $first = $false
+                                $afterHeading = $segment.IsHeading
+                            }
+                        }
+                    )
+                    [pscustomobject]@{
+                        Summary = $nestedEffects[$powerName][$labelColumn]
+                        Segments = $effectSegments
+                        AgeIndex = -1
+                        IconPath = ($effectSegments | Where-Object Icon | Select-Object -First 1).Icon
+                    }
+                }
+            )
         }
     }
     $translations[$selected] = $languagePowers

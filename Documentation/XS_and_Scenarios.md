@@ -235,13 +235,17 @@ now appear once per stat type, with the text labels on every age row.
 
 #### Spawned objects and timing phases
 
-The unit preview has independent prompt entries for the unit's heading and
-core stats, each regular attack, and the same long rollover string the stock
-unit tooltip reads. The HUD and statue use the same entries. Distinct entries
-keep the extra unit information out of the main tooltip's observed 1023-unit
-rich-text buffer. The preview shows the local player's current age variant
-where the power defines age-specific spawns. It shows terrain alternatives
-separately where the power provides `waterprotoid`.
+The HUD and statue publish the same outcome groups. Each group has a summary,
+a portrait record, stat lines and, when available, the long rollover string used
+by the stock unit tooltip. The publisher marks the HUD or statue slot in
+the prompt's world X/Z coordinates and packs the outcome index and record
+type into Y. Separate X/Z markers identify the active statue research page and
+the slots that offer a Godpower. The command panel uses those markers to route
+its single research tooltip. The UI matches both keys, so another slot cannot supply
+the portrait or stats. Separate stat records keep individual rich-text
+strings below the observed 1023 UTF-16 code-unit limit. The preview shows
+the local player's current age variant for age-dependent spawns and separate
+terrain alternatives where the power provides `waterprotoid`.
 
 Maximum HP, armor, speed, sight, initial lifespan, regular per-hit damage,
 attack interval, range, area, and physical projectile count use the

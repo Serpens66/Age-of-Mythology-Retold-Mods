@@ -1,6 +1,5 @@
 ﻿# Read authored spawn records once, then format the same descriptions for each language.
 $serpUISpawnLabels = @{
-    Creates = 'Creates: {0}', 'Erzeugt: {0}'
     Transforms = 'Transforms into: {0}', 'Wandelt um in: {0}'
     Resurrects = 'Resurrects: {0}', 'Erweckt wieder: {0}'
     Maximum = 'up to {0}', 'bis zu {0}'
@@ -30,6 +29,7 @@ $serpUISpawnLabels = @{
     StatMaxLOS = 'Maximum sight', 'Maximale Sichtweite'
     StatLifespan = 'Lifespan', 'Lebensdauer'
     StatRange = 'Attack range', 'Angriffsreichweite'
+    AgainstTarget = 'Against {0}', 'Gegen {0}'
     StatDivine = 'Divine damage per hit', 'Göttlicher Schaden je Treffer'
     StatRecharge = 'Recharge time', 'Aufladezeit'
     StatFood = 'Food', 'Nahrung'
@@ -300,6 +300,7 @@ function Get-SerpUISpawnCatalog([xml]$Proto, [xml]$ArenaProto, [string]$Gameplay
                 SourceId = $sourceId
                 AgeId = if ($ageId) { $ageId.Id }
                 AgeIndex = if ($ageId) { $ageId.Index } else { -1 }
+                IconPath = ([string]$unit.icon).Replace('\', '/').TrimStart('/')
                 DescriptionProto = if ($unit.rollovertextid -and $descriptions.Add("$($unit.rollovertextid)/$($entry.Age)")) { $entry.Unit }
                 Stats = $stats
             }
@@ -333,7 +334,7 @@ function Format-SerpUISpawnRows($Rows, [int]$LabelColumn, [scriptblock]$ResolveS
         }
         $heading = if ($entry.Transform) { $label.Transforms -f $name } elseif ($entry.Condition -eq 'Fallen') {
             $label.Resurrects -f $name
-        } else { $label.Creates -f $name }
+        } else { $name }
 
         $groups = [ordered]@{ Attributes = [Collections.Generic.List[object]]::new() }
         foreach ($stat in $row.Stats) {
@@ -341,19 +342,17 @@ function Format-SerpUISpawnRows($Rows, [int]$LabelColumn, [scriptblock]$ResolveS
             if (!$groups.Contains($groupName)) { $groups[$groupName] = [Collections.Generic.List[object]]::new() }
             $groups[$groupName].Add($stat)
         }
-        foreach ($groupName in $groups.Keys) {
-            $attributes = $groupName -eq 'Attributes'
-            $group = $groups[$groupName]
-            $groupTitle = if ($attributes) { $heading }
-                          elseif ($group[0].ActionNameId) { & $ResolveString $group[0].ActionNameId }
-                          elseif ($group[0].ActionLabel) { $label[$group[0].ActionLabel] }
-                          elseif ($groupName -eq 'HandAttack') { $label.MeleeAttack }
-                          elseif ($groupName -eq 'RangedAttack') { $label.RangedAttack }
-                          else { $label.Attack }
-            $segments = @(
-                [pscustomobject]@{
-                    Text = $groupTitle; AltText = $groupTitle
-                    HasBaseNumber = $attributes -and ($entry.Quantity -gt 1 -or $entry.Maximum -and $entry.Quantity -gt 0 -or $entry.Amount)
+        $segments = @(
+            foreach ($groupName in $groups.Keys) {
+                $attributes = $groupName -eq 'Attributes'
+                $group = $groups[$groupName]
+                if (!$attributes) {
+                    $groupTitle = if ($group[0].ActionLabel -and $label[$group[0].ActionLabel]) { $label[$group[0].ActionLabel] }
+                                  elseif ($group[0].ActionNameId) { & $ResolveString $group[0].ActionNameId }
+                                  elseif ($groupName -eq 'HandAttack') { $label.MeleeAttack }
+                                  elseif ($groupName -eq 'RangedAttack') { $label.RangedAttack }
+                                  else { $label.Attack }
+                    [pscustomobject]@{ Text = $groupTitle + ':'; AltText = $groupTitle + ':'; NewLineBefore = $true }
                 }
                 $first = $true
                 foreach ($stat in $group) {
@@ -372,7 +371,7 @@ function Format-SerpUISpawnRows($Rows, [int]$LabelColumn, [scriptblock]$ResolveS
                         $value = $number + $unit
                         if ($stat.Target) {
                             $target = if ($stat.TargetId) { & $ResolveString $stat.TargetId } else { $stat.Target }
-                            $statLabel = $statLabel -f $target
+                            $statLabel = $label.AgainstTarget -f $target
                         }
                         $fullText = "$($statLabel): $value"
                     }
@@ -390,23 +389,19 @@ function Format-SerpUISpawnRows($Rows, [int]$LabelColumn, [scriptblock]$ResolveS
                         ValueText = $value
                         Unit = $stat.Unit
                         HasBaseNumber = $markBase
-                        NewLineBefore = $first
+                        Separator = if ((!$attributes -and $first) -or ($icon -and !$keepLabel)) { '  ' }
                     }
                     $first = $false
                 }
-            )
-            [pscustomobject]@{
-                Segments = $segments
-                ProtoName = $entry.Unit
-                AgeIndex = if ($null -ne $row.AgeIndex) { $row.AgeIndex } else { -1 }
-                IsHeading = $attributes
             }
-        }
-        if ($row.DescriptionProto) {
-            [pscustomobject]@{
-                DescriptionProto = $row.DescriptionProto
-                AgeIndex = $row.AgeIndex
-            }
+        )
+        [pscustomobject]@{
+            Summary = $heading
+            Segments = $segments
+            ProtoName = $entry.Unit
+            AgeIndex = if ($null -ne $row.AgeIndex) { $row.AgeIndex } else { -1 }
+            IconPath = $row.IconPath
+            DescriptionProto = $row.DescriptionProto
         }
     }
 }

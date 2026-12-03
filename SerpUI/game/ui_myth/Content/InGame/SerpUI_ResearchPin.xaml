@@ -1,0 +1,369 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:core="clr-namespace:CoreUI">
+    <!-- Finish the input callback before unloading the pinned popup. -->
+    <Storyboard x:Key="SerpUIResearchDismissPulse">
+        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ResearchDismissPending" Storyboard.TargetProperty="Opacity">
+            <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0" />
+            <DiscreteDoubleKeyFrame KeyTime="0:0:0.08" Value="1" />
+            <DiscreteDoubleKeyFrame KeyTime="0:0:0.16" Value="0" />
+        </DoubleAnimationUsingKeyFrames>
+    </Storyboard>
+    <ControlTemplate x:Key="SerpUIResearchPinController" TargetType="ContentControl">
+        <Grid x:Name="ResearchPinRoot" Tag="{TemplateBinding Tag}">
+            <Border x:Name="ResearchHover" Focusable="{TemplateBinding IsTabStop}" Visibility="Collapsed" />
+            <Border x:Name="ResearchPreview" Opacity="0" Visibility="Collapsed" />
+            <Border x:Name="ResearchDelay" Opacity="0" Visibility="Collapsed" />
+            <Border x:Name="ResearchHeld" Opacity="0" Visibility="Collapsed" />
+            <Border x:Name="ResearchDismissPending" Opacity="0" Visibility="Collapsed" />
+            <Popup x:Name="ResearchPopup" AllowsTransparency="True" Focusable="False"
+                Placement="Relative" PlacementTarget="{Binding Tag, ElementName=ResearchPinRoot}" StaysOpen="True">
+                <Grid x:Name="ResearchDismiss"
+                    Width="{Binding PlacementTarget.ActualWidth, ElementName=ResearchPopup}"
+                    Height="{Binding PlacementTarget.ActualHeight, ElementName=ResearchPopup}">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="IsHitTestVisible" Value="False" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Opacity, ElementName=ResearchHeld, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="IsHitTestVisible" Value="True" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <Border Background="Transparent" />
+                    <Grid Width="1140" MaxWidth="{Binding PlacementTarget.ActualWidth, ElementName=ResearchPopup}"
+                        Margin="0,0,0,290" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+                        <Grid MaxWidth="624" HorizontalAlignment="Left" VerticalAlignment="Top"
+                            DataContext="{Binding DataContext, ElementName=ResearchPinRoot}">
+                            <Rectangle Margin="-1" Fill="{DynamicResource TooltipBackground}" />
+                            <StackPanel Margin="12,10">
+                                <ContentPresenter Content="{Binding ToolTip}">
+                                    <ContentPresenter.Resources>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource SerpUIPinnableTooltipText}" />
+                                    </ContentPresenter.Resources>
+                                </ContentPresenter>
+                                <ItemsControl ItemsSource="{Binding Tag}" Tag="Bottom"
+                                    ItemTemplate="{DynamicResource SerpUIPinnablePromptRow}" />
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Popup>
+            <Popup x:Name="ResearchKeyboard" core:AthensNavigation.PopupFocusOnOpen="True"
+                PlacementTarget="{Binding DataContext, ElementName=ResearchPinRoot}" StaysOpen="True">
+                <Grid x:Name="ResearchKeyboardScope" Width="2" Height="2" FocusManager.IsFocusScope="True"
+                    core:AthensInput.DefaultFocus="{Binding ElementName=ResearchEscape}">
+                    <Button x:Name="ResearchEscape" Focusable="True" IsCancel="True" Opacity="0" />
+                </Grid>
+            </Popup>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding Focusable, ElementName=ResearchHover}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard x:Name="ResearchHoverClock">
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ResearchPreview" Storyboard.TargetProperty="Opacity">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0" />
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0.35" Value="1" />
+                            </DoubleAnimationUsingKeyFrames>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ResearchDelay" Storyboard.TargetProperty="Opacity">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0" />
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:3.35" Value="1" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+                <DataTrigger.ExitActions>
+                    <RemoveStoryboard BeginStoryboardName="ResearchHoverClock" />
+                </DataTrigger.ExitActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Opacity, ElementName=ResearchPreview, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                <Setter TargetName="ResearchPopup" Property="IsOpen" Value="True" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Opacity, ElementName=ResearchDelay, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard x:Name="ResearchHoldClock">
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ResearchHeld" Storyboard.TargetProperty="Opacity">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="1" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Opacity, ElementName=ResearchHeld, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                <Setter TargetName="ResearchPopup" Property="IsOpen" Value="True" />
+                <Setter TargetName="ResearchKeyboard" Property="IsOpen" Value="True" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Opacity, ElementName=ResearchDismissPending, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                <DataTrigger.EnterActions>
+                    <RemoveStoryboard BeginStoryboardName="ResearchHoldClock" />
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <EventTrigger RoutedEvent="UIElement.PreviewMouseDown" SourceName="ResearchDismiss">
+                <BeginStoryboard Storyboard="{StaticResource SerpUIResearchDismissPulse}" />
+            </EventTrigger>
+            <EventTrigger RoutedEvent="ButtonBase.Click" SourceName="ResearchEscape">
+                <BeginStoryboard Storyboard="{StaticResource SerpUIResearchDismissPulse}" />
+            </EventTrigger>
+            <EventTrigger RoutedEvent="UIElement.PreviewMouseDown" SourceName="ResearchKeyboardScope">
+                <BeginStoryboard Storyboard="{StaticResource SerpUIResearchDismissPulse}" />
+            </EventTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIResearchMarkerRow">
+        <Border Height="1">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid11Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22100" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid21Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22101" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid31Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22102" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid41Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22103" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid51Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22104" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid61Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22105" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid12Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22106" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid22Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22107" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid32Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22108" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid42Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22109" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid52Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22110" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid62Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22111" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid13Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22112" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid23Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22113" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid33Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22114" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid43Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22115" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid53Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22116" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid63Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22117" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid14Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22118" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid24Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22119" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid34Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22120" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid44Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22121" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid54Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22122" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid64Button" />
+                                <Condition Binding="{Binding PositionX}" Value="-22123" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+        </Border>
+    </DataTemplate>
+
+    <ControlTemplate x:Key="SerpUIResearchMarkerScan" TargetType="ContentControl">
+        <ItemsControl ItemsSource="{Binding Tag}"
+            ItemTemplate="{StaticResource SerpUIResearchMarkerRow}" />
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIResearchModeMarker">
+        <Border Height="1">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding PositionX}" Value="-22150" />
+                                <Condition Binding="{Binding PositionY}" Value="0" />
+                                <Condition Binding="{Binding PositionZ}" Value="-21999" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+        </Border>
+    </DataTemplate>
+</ResourceDictionary>

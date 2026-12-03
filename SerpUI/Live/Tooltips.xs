@@ -4,6 +4,8 @@ int serpUILiveNextPublish = 0;
 int serpUILiveBoltStrike = -1;
 int serpUILiveMaxPowerID = -1;
 const int cSerpUILiveSlotCount = 4;
+const int cSerpUIStatueSlots = 24;
+const int cSerpUILiveSpawnSinglePrompts = 3;
 const int cSerpUILiveDamageCount = 4;
 const int cSerpUISpawnArmor = 1;
 const int cSerpUISpawnDamage = 2;
@@ -18,15 +20,19 @@ int[] serpUILivePowerIDs = default;
 int[] serpUILiveIndexByID = default;
 int[] serpUILiveTextProto = default;
 int[] serpUILivePowerCardStart = default;
-int[] serpUILiveSpawnHeading = default;
+int[] serpUILiveSpawnSummary = default;
+string[] serpUILiveSpawnPortrait = default;
 int[] serpUILiveSpawnAge = default;
-int[] serpUILiveSpawnCardText = default;
+int[] serpUILiveSpawnLineStart = default;
+int[] serpUILiveSpawnLineText = default;
 int[] serpUILiveSpawnDescription = default;
 int[] serpUILiveSpawnPrefix = default;
 int[] serpUILiveSpawnTail = default;
 int[] serpUILiveSpawnGetter = default;
 string[] serpUILiveSpawnAction = default;
-int[] serpUILiveHudCardCount = default;
+int[] serpUILiveVisibleCardCount = default;
+int[] serpUILiveCardRefreshEpoch = default;
+string[] serpUILiveCardPromptText = default;
 int[] serpUILiveSpawnStart = default;
 int[] serpUILiveSpawnProto = default;
 int[] serpUILiveSpawnType = default;
@@ -52,21 +58,29 @@ void serpUILiveInit()
    int cellCount = playerCount * cSerpUILivePowerCount;
    int damageCellCount = cSerpUILivePowerCount * cSerpUILiveDamageCount;
    int powerCardStartCount = cSerpUILivePowerCount + 1;
-   int spawnStartCount = cSerpUILiveSpawnCardCount + 1;
+   int spawnLineStartCount = cSerpUILiveSpawnCardCount + 1;
+   int spawnStartCount = cSerpUILiveSpawnLineCount + 1;
    int slotCellCount = playerCount * cSerpUILiveSlotCount;
    serpUILivePowerNames = new string(cSerpUILivePowerCount, "");
    serpUILivePowerIDs = new int(cSerpUILivePowerCount, -1);
    serpUILiveTextProto = new int(cSerpUILivePowerCount, -1);
    serpUILivePowerCardStart = new int(powerCardStartCount, 0);
-   serpUILiveSpawnHeading = new int(cSerpUILiveSpawnCardCount, 0);
+   serpUILiveSpawnSummary = new int(cSerpUILiveSpawnCardCount, -1);
+   serpUILiveSpawnPortrait = new string(cSerpUILiveSpawnCardCount, "");
    serpUILiveSpawnAge = new int(cSerpUILiveSpawnCardCount, -1);
-   serpUILiveSpawnCardText = new int(cSerpUILiveSpawnCardCount, -1);
+   serpUILiveSpawnLineStart = new int(spawnLineStartCount, 0);
+   serpUILiveSpawnLineText = new int(cSerpUILiveSpawnLineCount, -1);
    serpUILiveSpawnDescription = new int(cSerpUILiveSpawnCardCount, -1);
    serpUILiveSpawnPrefix = new int(cSerpUILiveSpawnStatCount, -1);
-   serpUILiveSpawnTail = new int(cSerpUILiveSpawnCardCount, -1);
+   serpUILiveSpawnTail = new int(cSerpUILiveSpawnLineCount, -1);
    serpUILiveSpawnGetter = new int(cSerpUILiveSpawnStatCount, 0);
    serpUILiveSpawnAction = new string(cSerpUILiveSpawnStatCount, "");
-   serpUILiveHudCardCount = new int(cSerpUILiveSlotCount, 0);
+   int tooltipSlots = cSerpUILiveSlotCount + cSerpUIStatueSlots;
+   serpUILiveVisibleCardCount = new int(tooltipSlots, 0);
+   serpUILiveCardRefreshEpoch = new int(tooltipSlots, -1);
+   int promptCount = cSerpUILiveSpawnSinglePrompts + cSerpUILiveMaxSpawnLines;
+   int promptCells = tooltipSlots * cSerpUILiveMaxSpawnCards * promptCount;
+   serpUILiveCardPromptText = new string(promptCells, "");
    serpUILiveSpawnStart = new int(spawnStartCount, 0);
    serpUILiveSpawnProto = new int(cSerpUILiveSpawnStatCount, -1);
    serpUILiveSpawnType = new int(cSerpUILiveSpawnStatCount, -1);
@@ -258,20 +272,15 @@ string serpUILiveArmorNumber(float value = 0.0)
    return(number);
 }
 
-string serpUILiveResolveSpawnCard(int player = -1, int card = -1)
+string serpUILiveResolveSpawnLine(int player = -1, int line = -1)
 {
-   int description = serpUILiveSpawnDescription[card];
-   if (description >= 0)
-   {
-      return(kbProtoUnitGetLongRollover(player, description));
-   }
-   int textProto = serpUILiveSpawnCardText[card];
+   int textProto = serpUILiveSpawnLineText[line];
    if (textProto < 0)
    {
       return("");
    }
-   int start = serpUILiveSpawnStart[card];
-   int stop = serpUILiveSpawnStart[card + 1];
+   int start = serpUILiveSpawnStart[line];
+   int stop = serpUILiveSpawnStart[line + 1];
    if (stop <= start)
    {
       return(kbProtoUnitGetLongRollover(player, textProto));
@@ -328,7 +337,7 @@ string serpUILiveResolveSpawnCard(int player = -1, int card = -1)
       else { number = serpUILiveSpawnNumber(value); }
       details = details + prefix + number + serpUILiveSpawnUnit[stat] + suffix;
    }
-   int tailID = serpUILiveSpawnTail[card];
+   int tailID = serpUILiveSpawnTail[line];
    if (tailID >= 0)
    {
       details = details + kbProtoUnitGetLongRollover(player, tailID);
@@ -336,9 +345,36 @@ string serpUILiveResolveSpawnCard(int player = -1, int card = -1)
    return(details);
 }
 
-int serpUILiveShowSpawnCards(string id = "", float x = 0.0, float z = 0.0, int player = -1, int power = -1, int previous = 0)
+void serpUILiveWriteCardPrompt(string id = "", float x = 0.0, float z = 0.0, int slot = -1, int row = 0, int kind = 1, string text = "", bool force = false, int line = 0)
+{
+   int promptCount = cSerpUILiveSpawnSinglePrompts + cSerpUILiveMaxSpawnLines;
+   int field = 0;
+   if (kind == 2) { field = cSerpUILiveSpawnSinglePrompts + line; }
+   else if (kind >= 3) { field = kind - 2; }
+   int cell = (slot * cSerpUILiveMaxSpawnCards + row) * promptCount + field;
+   string oldText = serpUILiveCardPromptText[cell];
+   if (oldText == text && (text == "" || force == false))
+   {
+      return;
+   }
+   string key = id + ".Card." + row + "." + kind;
+   if (kind == 2) { key = key + "." + line; }
+   if (text == "")
+   {
+      trWorldSpacePromptHide(key);
+   }
+   else
+   {
+      trWorldSpacePromptArea(key, vector(x, row * 10 + kind, z), text, vector(0, 0, 0), false);
+   }
+   serpUILiveCardPromptText[cell] = text;
+}
+
+void serpUILiveShowSpawnCards(string id = "", float x = 0.0, float z = 0.0, int player = -1, int power = -1, int slot = -1)
 {
    int shown = 0;
+   int refreshEpoch = xsGetTimeMS() / 10000;
+   bool force = serpUILiveCardRefreshEpoch[slot] != refreshEpoch;
    if (power >= 0)
    {
       int start = serpUILivePowerCardStart[power];
@@ -360,23 +396,56 @@ int serpUILiveShowSpawnCards(string id = "", float x = 0.0, float z = 0.0, int p
          {
             continue;
          }
-         string text = serpUILiveResolveSpawnCard(player, card);
-         if (text != "")
+         int summaryID = serpUILiveSpawnSummary[card];
+         if (summaryID < 0)
          {
-            string key = id + ".Card." + shown;
-            float kind = 1.0;
-            if (serpUILiveSpawnHeading[card] == 1) { kind = 2.0; }
-            if (serpUILiveSpawnDescription[card] >= 0) { kind = 3.0; }
-            trWorldSpacePromptArea(key, vector(x, kind, z), text, vector(0, 0, 0), false);
-            shown++;
+            continue;
          }
+         string summary = kbProtoUnitGetLongRollover(player, summaryID);
+         if (summary == "")
+         {
+            continue;
+         }
+
+         string description = "";
+         int descriptionID = serpUILiveSpawnDescription[card];
+         if (descriptionID >= 0)
+         {
+            description = kbProtoUnitGetLongRollover(player, descriptionID);
+         }
+
+         // Hidden siblings use the same slot and row encoded in Y. 1 = row,
+         // 2 = stats, 3 = direct portrait URI, 4 = stock description.
+         serpUILiveWriteCardPrompt(id, x, z, slot, shown, 1, summary, force);
+         int line = 0;
+         int lineStop = serpUILiveSpawnLineStart[card + 1];
+         for (int detail = serpUILiveSpawnLineStart[card]; detail < lineStop; detail++)
+         {
+            serpUILiveWriteCardPrompt(id, x, z, slot, shown, 2, serpUILiveResolveSpawnLine(player, detail), force, line);
+            line++;
+         }
+         for (int staleLine = line; staleLine < cSerpUILiveMaxSpawnLines; staleLine++)
+         {
+            serpUILiveWriteCardPrompt(id, x, z, slot, shown, 2, "", false, staleLine);
+         }
+         serpUILiveWriteCardPrompt(id, x, z, slot, shown, 3, serpUILiveSpawnPortrait[card], force);
+         serpUILiveWriteCardPrompt(id, x, z, slot, shown, 4, description, force);
+         shown++;
       }
    }
-   for (int old = shown; old < previous; old++)
+   for (int old = shown; old < serpUILiveVisibleCardCount[slot]; old++)
    {
-      trWorldSpacePromptHide(id + ".Card." + old);
+      serpUILiveWriteCardPrompt(id, x, z, slot, old, 1);
+      serpUILiveWriteCardPrompt(id, x, z, slot, old, 3);
+      serpUILiveWriteCardPrompt(id, x, z, slot, old, 4);
+      for (int oldLine = 0; oldLine < cSerpUILiveMaxSpawnLines; oldLine++)
+      {
+         serpUILiveWriteCardPrompt(id, x, z, slot, old, 2, "", false, oldLine);
+      }
    }
-   return(shown);
+   serpUILiveVisibleCardCount[slot] = shown;
+   // Refresh unchanged markers periodically so saved games can restore them.
+   serpUILiveCardRefreshEpoch[slot] = refreshEpoch;
 }
 
 string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, int cell = -1)
@@ -475,7 +544,7 @@ void serpUILiveShowSlot(int slot = 0, string text = "", int player = -1, int pow
    {
       trWorldSpacePromptArea(id, vector(markerX, 0, cSerpUILivePromptMarkerZ), text, vector(0, 0, 0), false);
    }
-   serpUILiveHudCardCount[slot] = serpUILiveShowSpawnCards(id, markerX, cSerpUILivePromptMarkerZ, player, power, serpUILiveHudCardCount[slot]);
+   serpUILiveShowSpawnCards(id, markerX, cSerpUILivePromptMarkerZ, player, power, slot);
 }
 
 rule serpUILiveRefresh

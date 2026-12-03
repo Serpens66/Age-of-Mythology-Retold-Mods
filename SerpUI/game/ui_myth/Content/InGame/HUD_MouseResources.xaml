@@ -12,6 +12,11 @@
     xmlns:wpfextensions="clr-namespace:WPFExtensions"
     xmlns:pregame="clr-namespace:athenswpf.Content.Pregame"
     mc:Ignorable="d">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Content/InGame/SerpUI_TooltipPin.xaml" />
+        <ResourceDictionary Source="/Content/InGame/SerpUI_ResearchPin.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
     <!--  Chat Menu Resources  -->
 
     <!--  AI Taunt view model  -->
@@ -4627,7 +4632,7 @@
                             DataContext="{Binding ProgressionAndGodAbilities.GodAbility0Button}"
                             IsEnabled="{Binding IsEnabled}"
                             Style="{StaticResource GodAbilityButton}"
-                            ToolTipService.ShowDuration="999999999"
+                            ToolTipService.IsEnabled="False"
                             ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                             Tag="{Binding ElementName=SerpUIGodPowerPromptSource, Path=Tag}"
                             ToolTip="{Binding ToolTip}" />
@@ -4640,7 +4645,7 @@
                             DataContext="{Binding ProgressionAndGodAbilities.GodAbility1Button}"
                             IsEnabled="{Binding IsEnabled}"
                             Style="{StaticResource GodAbilityButton}"
-                            ToolTipService.ShowDuration="999999999"
+                            ToolTipService.IsEnabled="False"
                             ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                             Tag="{Binding ElementName=SerpUIGodPowerPromptSource, Path=Tag}"
                             ToolTip="{Binding ToolTip}" />
@@ -4676,7 +4681,7 @@
                             DataContext="{Binding ProgressionAndGodAbilities.GodAbility2Button}"
                             IsEnabled="{Binding IsEnabled}"
                             Style="{StaticResource GodAbilityButton}"
-                            ToolTipService.ShowDuration="999999999"
+                            ToolTipService.IsEnabled="False"
                             ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                             Tag="{Binding ElementName=SerpUIGodPowerPromptSource, Path=Tag}"
                             ToolTip="{Binding ToolTip}" />
@@ -4690,10 +4695,26 @@
                             DataContext="{Binding ProgressionAndGodAbilities.GodAbility3Button}"
                             IsEnabled="{Binding IsEnabled}"
                             Style="{StaticResource GodAbilityButton}"
-                            ToolTipService.ShowDuration="999999999"
+                            ToolTipService.IsEnabled="False"
                             ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                             Tag="{Binding ElementName=SerpUIGodPowerPromptSource, Path=Tag}"
                             ToolTip="{Binding ToolTip}" />
+                        <Control
+                            DataContext="{Binding ElementName=GodPower1}"
+                            Style="{DynamicResource SerpUITooltipPinHost}"
+                            Tag="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                        <Control
+                            DataContext="{Binding ElementName=GodPower2}"
+                            Style="{DynamicResource SerpUITooltipPinHost}"
+                            Tag="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                        <Control
+                            DataContext="{Binding ElementName=GodPower3}"
+                            Style="{DynamicResource SerpUITooltipPinHost}"
+                            Tag="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                        <Control
+                            DataContext="{Binding ElementName=GodPower4}"
+                            Style="{DynamicResource SerpUITooltipPinHost}"
+                            Tag="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
                     </StackPanel>
                 </Grid>
                 <!--  Titan Power  -->
@@ -7457,6 +7478,52 @@
                 </Grid.RowDefinitions>
 
                 <Border x:Name="SerpUIStatuePromptSource" Visibility="Collapsed" Tag="{Binding WorldSpacePrompts.Prompts}" />
+                <Border x:Name="SerpUIResearchSlot" Width="0" Visibility="Collapsed" />
+                <Border x:Name="SerpUIResearchOwner" Visibility="Collapsed" />
+                <ItemsControl x:Name="SerpUIResearchMode" Width="1" IsHitTestVisible="False"
+                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                    ItemsSource="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
+                    ItemTemplate="{StaticResource SerpUIResearchModeMarker}" />
+                <ContentControl x:Name="SerpUIResearchGate" Width="1" Focusable="False" IsHitTestVisible="False"
+                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                    DataContext="{Binding Tag, ElementName=SerpUIResearchOwner}">
+                    <ContentControl.Style>
+                        <Style TargetType="ContentControl">
+                            <Setter Property="Template" Value="{x:Null}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="Template" Value="{StaticResource SerpUIResearchMarkerScan}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ContentControl.Style>
+                </ContentControl>
+                <Border x:Name="SerpUIResearchMute" Visibility="Collapsed">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Width" Value="0" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchGate, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="Width" Value="{Binding Width, ElementName=SerpUIResearchSlot}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                </Border>
+                <ContentControl x:Name="SerpUIResearchPin" Width="0" Height="0" Focusable="False"
+                    DataContext="{Binding Tag, ElementName=SerpUIResearchOwner}" IsTabStop="{Binding IsMouseOver}"
+                    Tag="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}">
+                    <ContentControl.Style>
+                        <Style TargetType="ContentControl">
+                            <Setter Property="Template" Value="{x:Null}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchGate, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="Template" Value="{StaticResource SerpUIResearchPinController}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ContentControl.Style>
+                </ContentControl>
                 <Button
                     x:Name="Grid11Button"
                     Grid.Row="1"
@@ -7465,12 +7532,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid11Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid21Button"
                     Grid.Row="1"
@@ -7479,12 +7555,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid21Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=2}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid31Button"
                     Grid.Row="1"
@@ -7493,12 +7578,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid31Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=3}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid41Button"
                     Grid.Row="1"
@@ -7507,12 +7601,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid41Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=4}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid51Button"
                     Grid.Row="1"
@@ -7521,12 +7624,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid51Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=5}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid61Button"
                     Grid.Row="1"
@@ -7535,12 +7647,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid61Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=6}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid12Button"
                     Grid.Row="2"
@@ -7549,12 +7670,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid12Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=7}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid22Button"
                     Grid.Row="2"
@@ -7563,12 +7693,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid22Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=8}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid32Button"
                     Grid.Row="2"
@@ -7577,12 +7716,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid32Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=9}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid42Button"
                     Grid.Row="2"
@@ -7591,12 +7739,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid42Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=10}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid52Button"
                     Grid.Row="2"
@@ -7605,12 +7762,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid52Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=11}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid62Button"
                     Grid.Row="2"
@@ -7619,12 +7785,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid62Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=12}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid13Button"
                     Grid.Row="3"
@@ -7633,12 +7808,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid13Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=13}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid23Button"
                     Grid.Row="3"
@@ -7647,12 +7831,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid23Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=14}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid33Button"
                     Grid.Row="3"
@@ -7661,12 +7854,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid33Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=15}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid43Button"
                     Grid.Row="3"
@@ -7675,12 +7877,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid43Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=16}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid53Button"
                     Grid.Row="3"
@@ -7689,12 +7900,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid53Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=17}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid63Button"
                     Grid.Row="3"
@@ -7703,12 +7923,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid63Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=18}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid14Button"
                     Grid.Row="4"
@@ -7717,12 +7946,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid14Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=19}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid24Button"
                     Grid.Row="4"
@@ -7731,12 +7969,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid24Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=20}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid34Button"
                     Grid.Row="4"
@@ -7745,12 +7992,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid34Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=21}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid44Button"
                     Grid.Row="4"
@@ -7759,12 +8015,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid44Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=22}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid54Button"
                     Grid.Row="4"
@@ -7773,12 +8038,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid54Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=23}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button
                     x:Name="Grid64Button"
                     Grid.Row="4"
@@ -7787,12 +8061,21 @@
                     Command="{Binding OnCommandClick}"
                     DataContext="{Binding CommandPanel.Grid64Button}"
                     IsEnabled="{Binding IsEnabled}"
-                    Style="{StaticResource CommandButton}"
                     Tag="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
                     ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                     ToolTip="{Binding ToolTipText}"
                     ToolTipService.ShowDuration="999999999"
-                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" />
+                    Visibility="{Binding IsVisible, Converter={StaticResource BoolToVisibility}}" >
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchMute, Converter={StaticResource NumberEquality}, ConverterParameter=24}" Value="True">
+                                    <Setter Property="ToolTipService.IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
 
                 <Rectangle
                     Grid.Row="0"
@@ -7836,6 +8119,344 @@
             </Grid>
         </controls:AthensPanel>
 
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid11Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="1" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid11Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid21Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="2" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=2}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid21Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid31Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="3" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=3}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid31Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid41Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="4" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=4}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid41Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid51Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="5" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=5}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid51Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid61Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="6" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=6}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid61Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid12Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="7" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=7}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid12Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid22Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="8" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=8}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid22Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid32Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="9" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=9}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid32Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid42Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="10" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=10}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid42Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid52Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="11" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=11}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid52Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid62Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="12" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=12}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid62Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid13Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="13" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=13}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid13Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid23Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="14" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=14}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid23Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid33Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="15" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=15}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid33Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid43Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="16" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=16}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid43Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid53Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="17" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=17}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid53Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid63Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="18" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=18}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid63Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid14Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="19" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=19}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid14Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid24Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="20" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=20}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid24Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid34Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="21" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=21}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid34Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid44Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="22" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=22}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid44Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid54Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="23" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=23}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid54Button}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid64Button}" Value="True">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="24" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=24}" Value="True">
+                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid64Button}" />
+            </DataTrigger>
+        </ControlTemplate.Triggers>
     </ControlTemplate>
 
     <ControlTemplate x:Key="GlobalBuildQueue">
@@ -8227,7 +8848,7 @@
     </ControlTemplate>
 
     <ControlTemplate x:Key="HUDLayout">
-        <Grid>
+        <Grid x:Name="SerpUITooltipViewport">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="1.7*" />
@@ -8264,6 +8885,7 @@
                 Grid.Column="1"
                 Focusable="False"
                 RenderTransformOrigin="0.5,0.0"
+                Tag="{Binding ElementName=SerpUITooltipViewport}"
                 Template="{DynamicResource ResourcesHeader}"
                 Visibility="{Binding DisplayGodPowersAndResourcesPanel, Converter={StaticResource BoolToVisibilityHidden}}">
 
@@ -8509,6 +9131,7 @@
                     Grid.Row="0"
                     Grid.RowSpan="2"
                     Focusable="False"
+                    Tag="{Binding ElementName=SerpUITooltipViewport}"
                     Template="{DynamicResource CommandsPanel}"
                     Visibility="{Binding DisplayCommandPanel, Converter={StaticResource BoolToVisibilityHidden}}" />
 

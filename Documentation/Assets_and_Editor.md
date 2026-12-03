@@ -367,8 +367,48 @@ both dismissal events.
 
 #### SerpUI god power tooltips
 
-Current SerpUI extends the mouse HUD's stock tooltip with per-slot data from
-the [XS tooltip builder and runtime](XS_and_Scenarios.md#serpui-live-tooltips-on-standard-random-maps).
+SerpUI presents the stock Godpower tooltip model in a shared popup.
+`Content/InGame/SerpUI_TooltipPin.xaml` previews it after 350 ms of hover
+and pins it three seconds after the preview opens. A click or Escape
+dismisses the pin. Both mouse HUDs use this controller for the four
+equipped slots. The Choose Any Godpower statue uses the same timing and card
+layout through one dedicated controller in `Content/InGame/SerpUI_ResearchPin.xaml`.
+The command panel latches the hovered button's slot before opening the popup.
+XS publishes an eligibility marker for each current Godpower choice and a mode
+marker while the statue is selected. One reader checks the active choice. The
+ordinary command buttons retain the stock tooltip service.
+
+`Content/InGame/SerpUI_GodPowerDetails.xaml` keeps the power values in the
+main panel and displays one hover row per spawned object or detailed effect.
+The side card renders the portrait next to the stats and displays the stock
+unit description below. The
+[XS tooltip builder and runtime](XS_and_Scenarios.md#serpui-live-tooltips-on-standard-random-maps)
+publish the data by slot and row.
+
+**Game tested, Steam 26901076 / Retold 19.18883.** On Watering Hole
+(seed `29259`), simulated hover tested all four equipped slots in the
+standard mouse HUD. A short hover closed normally. A held card survived
+leaving the original slot, and a directed click and Escape each closed it.
+Bolt updated from 10,000 to 4,321 divine damage in the open card. Plague of
+Serpents showed separate land and water rows. The land card rendered the
+Serpent portrait, stats to its right, and the stock description below.
+A 485-unit side card wrapped the attack text less than the 460-unit trial.
+
+In the same setup, the pinned Choose Any Godpower research tooltip showed
+the unowned Sentinel changing from 250 to 1,234 maximum HP after the pointer
+signal ended. Bolt also pinned from a different research slot. The page arrow
+kept its native tooltip service. These checks used simulated hover on the
+standard mouse HUD.
+
+Earlier probes found that condition composition did not arm the research
+storyboard even when each input matched independently. A later per-slot
+controller rollout also activated readers on neighboring buttons. The current
+layout separates routing, eligibility and timing. It keeps the popup and its
+clock in a single controller and supplies the source button as data context. The
+dismissal action releases the hold on a later UI tick. A directed outside click
+cleared a held Sentinel tooltip without terminating the match. After re-pinning,
+a directed Escape closed it while the statue stayed selected and the game menu
+stayed closed. The outside click also deselected the statue.
 
 On Steam 26901076, a regular mouse hover over Bolt was reported to show an
 empty tooltip. An earlier test had rendered a separately opened copy of the

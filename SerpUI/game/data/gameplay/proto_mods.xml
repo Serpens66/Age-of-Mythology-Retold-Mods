@@ -1049,8 +1049,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_0">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_0</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_0">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_0</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_0">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_0</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1091,8 +1098,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_1">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_1</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_1">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_1</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1119,8 +1126,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_3">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_3</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_1">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_1</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_2">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_2</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1161,8 +1175,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_5">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_5</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_2">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_2</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_3">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_3</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1210,15 +1231,22 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_7">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_7</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_3">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_3</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_8">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_8</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_4">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_4</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_4">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_4</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1259,8 +1287,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_10">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_10</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_5">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_5</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_5">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_5</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1273,8 +1308,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_12">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_12</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_6">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_6</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_6">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_6</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1315,8 +1357,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_14">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_14</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_7">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_7</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_7">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_7</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1329,15 +1378,22 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnTail_14">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_TAIL_14</rollovertextid>
+  <unit name="SerpUICarrier_SpawnTail_7">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_TAIL_7</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_15">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_15</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_8">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_8</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_8">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_8</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1385,8 +1441,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_16">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_16</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_9">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_9</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1413,8 +1469,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_18">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_18</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_9">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_9</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_10">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_10</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1462,8 +1525,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_19">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_19</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_11">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_11</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1490,8 +1553,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_21">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_21</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_10">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_10</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_12">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_12</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1511,8 +1581,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_22">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_22</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_11">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_11</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_13">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_13</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1567,8 +1644,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_23">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_23</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_14">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_14</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1595,8 +1672,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_25">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_25</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_12">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_12</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_15">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_15</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1651,8 +1735,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_26">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_26</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_16">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_16</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1686,8 +1770,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_28">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_28</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_13">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_13</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_17">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_17</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1707,8 +1798,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_29">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_29</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_14">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_14</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_18">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_18</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1721,8 +1819,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_31">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_31</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_15">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_15</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_19">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_19</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1735,8 +1840,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_32">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_32</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_16">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_16</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_20">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_20</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1784,8 +1896,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_34">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_34</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_17">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_17</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_21">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_21</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1840,8 +1959,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_35">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_35</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_22">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_22</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1882,8 +2001,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_37">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_37</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_18">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_18</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_23">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_23</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1938,8 +2064,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_38">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_38</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_24">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_24</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -1980,8 +2106,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_40">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_40</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_19">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_19</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_25">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_25</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2036,8 +2169,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_41">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_41</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_26">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_26</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2078,8 +2211,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_43">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_43</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_20">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_20</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_27">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_27</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2134,8 +2274,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_44">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_44</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_28">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_28</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2176,8 +2316,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_46">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_46</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_21">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_21</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_29">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_29</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2197,8 +2344,36 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_48">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_48</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_22">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_22</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_30">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_30</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_31">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_31</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnSummary_23">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_23</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_32">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_32</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2239,8 +2414,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_49">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_49</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_33">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_33</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2274,15 +2449,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnTail_49">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_TAIL_49</rollovertextid>
+  <unit name="SerpUICarrier_SpawnTail_33">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_TAIL_33</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_50">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_50</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_34">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_34</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2309,8 +2484,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_51">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_51</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_35">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_35</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2337,15 +2512,22 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnTail_51">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_TAIL_51</rollovertextid>
+  <unit name="SerpUICarrier_SpawnTail_35">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_TAIL_35</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_53">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_53</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_24">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_24</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_36">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_36</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2393,8 +2575,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_54">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_54</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_37">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_37</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2421,8 +2603,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_56">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_56</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_25">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_25</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_38">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_38</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2470,8 +2659,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_57">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_57</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_39">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_39</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2512,8 +2701,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_59">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_59</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_26">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_26</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_40">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_40</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2533,8 +2729,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_60">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_60</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_27">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_27</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_41">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_41</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2547,8 +2750,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_62">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_62</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_28">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_28</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_42">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_42</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2589,8 +2799,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_63">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_63</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_43">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_43</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2617,8 +2827,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_65">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_65</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_29">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_29</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_44">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_44</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2659,8 +2876,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_66">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_66</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_45">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_45</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2687,8 +2904,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_68">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_68</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_30">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_30</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_46">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_46</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2729,8 +2953,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_70">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_70</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_31">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_31</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_47">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_47</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2743,8 +2974,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_72">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_72</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_32">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_32</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_48">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_48</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2764,8 +3002,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_74">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_74</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_33">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_33</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_49">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_49</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2813,8 +3058,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_75">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_75</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_50">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_50</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2841,8 +3086,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_77">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_77</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_34">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_34</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_51">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_51</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2883,8 +3135,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_79">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_79</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_35">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_35</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_52">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_52</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2932,8 +3191,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_80">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_80</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_53">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_53</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2967,8 +3226,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_82">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_82</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_36">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_36</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_54">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_54</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -2981,8 +3247,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_83">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_83</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_37">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_37</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_55">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_55</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3023,8 +3296,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_85">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_85</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_38">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_38</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_56">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_56</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3072,8 +3352,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_86">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_86</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_57">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_57</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3100,8 +3380,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_88">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_88</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_39">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_39</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_58">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_58</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3149,8 +3436,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_89">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_89</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_59">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_59</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3177,8 +3464,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_91">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_91</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_40">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_40</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_60">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_60</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3219,8 +3513,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_93">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_93</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_41">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_41</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_61">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_61</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3268,8 +3569,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_94">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_94</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_62">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_62</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3296,8 +3597,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_96">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_96</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_42">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_42</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_63">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_63</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3345,8 +3653,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_97">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_97</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_64">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_64</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3373,8 +3681,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_99">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_99</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_43">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_43</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_65">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_65</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3429,8 +3744,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_100">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_100</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_66">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_66</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3457,8 +3772,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_102">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_102</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_44">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_44</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_67">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_67</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3506,8 +3828,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_103">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_103</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_68">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_68</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3534,8 +3856,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_105">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_105</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_45">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_45</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_69">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_69</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3548,8 +3877,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_107">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_107</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_46">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_46</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_70">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_70</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3569,8 +3905,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_108">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_108</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_47">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_47</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_71">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_71</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3618,8 +3961,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_109">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_109</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_72">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_72</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3660,8 +4003,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_110">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_110</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_73">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_73</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3702,8 +4045,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_112">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_112</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_48">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_48</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_74">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_74</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3744,8 +4094,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_113">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_113</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_75">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_75</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3772,8 +4122,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_115">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_115</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_49">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_49</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_76">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_76</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3786,8 +4143,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_117">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_117</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_50">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_50</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_77">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_77</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3835,8 +4199,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_119">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_119</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_51">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_51</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_78">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_78</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3891,8 +4262,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_120">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_120</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_79">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_79</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3912,8 +4283,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_121">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_121</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_80">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_80</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3940,8 +4311,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_122">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_122</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_81">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_81</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -3968,8 +4339,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_124">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_124</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_52">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_52</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_82">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_82</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -4010,8 +4388,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_126">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_126</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_53">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_53</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_83">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_83</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -4052,8 +4437,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_128">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_128</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_54">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_54</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_84">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_84</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -4101,8 +4493,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_129">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_129</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_85">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_85</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -4129,8 +4521,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_131">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_131</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_55">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_55</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_86">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_86</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -4178,8 +4577,64 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_133">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_133</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_56">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_56</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_87">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_87</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_88">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_88</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_89">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_89</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_90">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_90</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_91">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_91</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_92">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_92</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnSummary_57">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_57</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_93">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_93</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -4192,8 +4647,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_134">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_134</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_58">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_58</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_94">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_94</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -4206,8 +4668,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_136">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_136</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_59">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_59</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_95">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_95</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -4220,8 +4689,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_137">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_137</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_60">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_60</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_96">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_96</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -4262,15 +4738,29 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_139">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_139</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_61">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_61</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_140">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_140</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_97">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_97</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnSummary_62">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_62</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_98">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_98</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -4290,8 +4780,64 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_141">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_141</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_63">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_63</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_99">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_99</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_100">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_100</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_101">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_101</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_102">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_102</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_103">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_103</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_104">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_104</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnSummary_64">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_64</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_105">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_105</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -4339,8 +4885,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_143">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_143</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_65">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_65</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_106">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_106</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -4388,8 +4941,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_144">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_144</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_107">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_107</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -4416,8 +4969,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_146">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_146</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_66">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_66</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_108">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_108</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -4458,8 +5018,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_148">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_148</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_67">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_67</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_109">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_109</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -4479,8 +5046,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_149">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_149</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_68">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_68</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_110">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_110</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -4528,8 +5102,8 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_150">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_150</rollovertextid>
+  <unit name="SerpUICarrier_SpawnLine_111">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_111</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -4556,8 +5130,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_152">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_152</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_69">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_69</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_112">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_112</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -4598,8 +5179,15 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_SpawnCard_154">
-    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_CARD_154</rollovertextid>
+  <unit name="SerpUICarrier_SpawnSummary_70">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_70</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_113">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_113</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -4614,6 +5202,27 @@
   </unit>
   <unit name="SerpUICarrier_SpawnPrefix_405">
     <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_PREFIX_405</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnSummary_71">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_SUMMARY_71</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_114">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_114</rollovertextid>
+    <flag>HideFromDialogs</flag>
+    <flag>NotManuallyPlaceable</flag>
+    <flag>NotPlayerPlaceable</flag>
+    <flag>NotSelectable</flag>
+  </unit>
+  <unit name="SerpUICarrier_SpawnLine_115">
+    <rollovertextid>STR_SERPUI_RUNTIME_SPAWN_LINE_115</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>

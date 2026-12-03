@@ -1,4 +1,4 @@
-# Labels and arithmetic for the unit modifiers used by shipped Godpowers.
+﻿# Labels and arithmetic for the unit modifiers used by shipped Godpowers.
 $serpUIUnitModifiers = @{
     'Speed/Multiply'                = @{ Labels = 'Speed', 'Tempo'; Icon = 'speed'; Style = 'multiplier' }
     'BuildRate/Multiply'            = @{ Labels = 'Build rate', 'Baurate'; Style = 'multiplier' }
@@ -120,7 +120,7 @@ function Format-SerpUIEffectRows($Rows, [int]$LabelColumn, $NumberCulture, [scri
             $segments = @(
                 if ($offset -eq 0 -and $row.HeadingId) {
                     $heading = & $ResolveString $row.HeadingId
-                    [pscustomobject]@{ Text = $heading; AltText = $heading }
+                    [pscustomobject]@{ Text = $heading + ":"; AltText = $heading + ":"; IsHeading = $true }
                 }
                 for ($i = $offset; $i -lt $end; $i++) {
                     $item = $row.Items[$i]
@@ -139,7 +139,7 @@ function Format-SerpUIEffectRows($Rows, [int]$LabelColumn, $NumberCulture, [scri
                     }
                     $icon = $item.Icon
                     if ($row.HeadingId -and $icon -and !$ageIcons.Add($icon)) { $icon = '' }
-                    [pscustomobject]@{ Text = $text; AltText = $text; Icon = $icon }
+                    [pscustomobject]@{ Text = $text; AltText = $text; Icon = $icon; HasBaseNumber = $true }
                 }
             )
             [pscustomobject]@{ Text = $segments.Text -join ' · '; Segments = $segments; Plural = ($end - $offset -gt 1) }
