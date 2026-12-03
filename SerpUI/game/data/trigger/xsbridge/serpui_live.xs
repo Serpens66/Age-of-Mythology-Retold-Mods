@@ -1,40 +1,30 @@
 // Retold 100.19.18883.0, Steam 26901076.
 const int cSerpUILivePowerCount = 138;
 const string cSerpUILiveBoltStrike = "BoltStrike";
-string serpUITextBaseHeader = "Base values";
-string serpUITextRadiusLive = "Live radius";
-string serpUITextRadiusBase = "Radius (base)";
+string serpUITextBaseSuffix = " (base value)";
+string serpUITextRadius = "Radius";
 string serpUITextObserved = "Last observed active time";
-string serpUITextConfigured = "Configured duration (base)";
-string serpUITextRecast = "First recast cost (base)";
+string serpUITextConfigured = "Configured duration";
+string serpUITextRecast = "First recast cost";
 string serpUITextFavor = " favor";
 string serpUITextStatueOtherValor = "Non-Atlantean variant: improves the target's stats.";
-string serpUITextDamageLiveHack = "Live hack damage per hit";
-string serpUITextDamageLivePierce = "Live pierce damage per hit";
-string serpUITextDamageLiveCrush = "Live crush damage per hit";
-string serpUITextDamageLiveDivine = "Live divine damage per hit";
-string serpUITextDamageBaseHack = "Base hack damage per hit";
-string serpUITextDamageBasePierce = "Base pierce damage per hit";
-string serpUITextDamageBaseCrush = "Base crush damage per hit";
-string serpUITextDamageBaseDivine = "Base divine damage per hit";
+string serpUITextDamageHack = "Hack damage per hit";
+string serpUITextDamagePierce = "Pierce damage per hit";
+string serpUITextDamageCrush = "Crush damage per hit";
+string serpUITextDamageDivine = "Divine damage per hit";
 void serpUILiveLoadLabels()
 {
-   serpUITextBaseHeader = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_BaseHeader"));
-   serpUITextRadiusLive = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_RadiusLive"));
-   serpUITextRadiusBase = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_RadiusBase"));
+   serpUITextBaseSuffix = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_BaseSuffix"));
+   serpUITextRadius = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_Radius"));
    serpUITextObserved = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_Observed"));
    serpUITextConfigured = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_Configured"));
    serpUITextRecast = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_Recast"));
    serpUITextFavor = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_Favor"));
    serpUITextStatueOtherValor = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_StatueOtherValor"));
-   serpUITextDamageLiveHack = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_DamageLiveHack"));
-   serpUITextDamageLivePierce = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_DamageLivePierce"));
-   serpUITextDamageLiveCrush = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_DamageLiveCrush"));
-   serpUITextDamageLiveDivine = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_DamageLiveDivine"));
-   serpUITextDamageBaseHack = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_DamageBaseHack"));
-   serpUITextDamageBasePierce = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_DamageBasePierce"));
-   serpUITextDamageBaseCrush = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_DamageBaseCrush"));
-   serpUITextDamageBaseDivine = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_DamageBaseDivine"));
+   serpUITextDamageHack = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_DamageHack"));
+   serpUITextDamagePierce = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_DamagePierce"));
+   serpUITextDamageCrush = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_DamageCrush"));
+   serpUITextDamageDivine = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_DamageDivine"));
 }
 bool serpUILiveInitialized = false;
 int serpUILiveNextSample = 0;
@@ -56,8 +46,7 @@ float[] serpUILiveBaseCost = default;
 int[] serpUILiveDamageProto = default;
 float[] serpUILiveBaseDamage = default;
 int[] serpUILiveDamageTypes = default;
-string[] serpUILiveDamageLiveLabels = default;
-string[] serpUILiveDamageBaseLabels = default;
+string[] serpUILiveDamageLabels = default;
 
 int[] serpUILiveSlotPowers = default;
 int[] serpUILiveStarted = default;
@@ -667,16 +656,11 @@ void serpUILiveInit()
    serpUILiveDamageTypes[2] = cXSDamageTypeCrush;
    serpUILiveDamageTypes[3] = cXSDamageTypeDivine;
    serpUILiveLoadLabels();
-   serpUILiveDamageLiveLabels = new string(cSerpUILiveDamageCount, "");
-   serpUILiveDamageBaseLabels = new string(cSerpUILiveDamageCount, "");
-   serpUILiveDamageLiveLabels[0] = serpUITextDamageLiveHack;
-   serpUILiveDamageLiveLabels[1] = serpUITextDamageLivePierce;
-   serpUILiveDamageLiveLabels[2] = serpUITextDamageLiveCrush;
-   serpUILiveDamageLiveLabels[3] = serpUITextDamageLiveDivine;
-   serpUILiveDamageBaseLabels[0] = serpUITextDamageBaseHack;
-   serpUILiveDamageBaseLabels[1] = serpUITextDamageBasePierce;
-   serpUILiveDamageBaseLabels[2] = serpUITextDamageBaseCrush;
-   serpUILiveDamageBaseLabels[3] = serpUITextDamageBaseDivine;
+   serpUILiveDamageLabels = new string(cSerpUILiveDamageCount, "");
+   serpUILiveDamageLabels[0] = serpUITextDamageHack;
+   serpUILiveDamageLabels[1] = serpUITextDamagePierce;
+   serpUILiveDamageLabels[2] = serpUITextDamageCrush;
+   serpUILiveDamageLabels[3] = serpUITextDamageDivine;
 
    serpUILiveLoadCatalog0();
    serpUILiveLoadCatalog16();
@@ -830,11 +814,11 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
          float liveDamage = kbProtoUnitGetActionDamageForType(player, protoID, "HandAttack", damageType);
          if (liveDamage >= 0.0)
          {
-            tooltip = serpUILiveAppend(tooltip, serpUILiveDamageLiveLabels[damage] + ": " + serpUILiveNumber(liveDamage));
+            tooltip = serpUILiveAppend(tooltip, "- " + serpUILiveDamageLabels[damage] + ": " + serpUILiveNumber(liveDamage));
             continue;
          }
       }
-      tooltip = serpUILiveAppend(tooltip, serpUILiveDamageBaseLabels[damage] + ": " + serpUILiveNumber(amount));
+      tooltip = serpUILiveAppend(tooltip, "- " + serpUILiveDamageLabels[damage] + ": " + serpUILiveNumber(amount) + serpUITextBaseSuffix);
    }
 
    float baseRadius = serpUILiveBaseRadius[power];
@@ -843,11 +827,11 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
       float radius = kbGodPowerGetRadius(powerID, player);
       if (radius > 0.0)
       {
-         tooltip = serpUILiveAppend(tooltip, serpUITextRadiusLive + ": " + serpUILiveNumber(radius) + " m");
+         tooltip = serpUILiveAppend(tooltip, "- " + serpUITextRadius + ": " + serpUILiveNumber(radius) + " m");
       }
       else
       {
-         tooltip = serpUILiveAppend(tooltip, serpUITextRadiusBase + ": " + serpUILiveNumber(baseRadius) + " m");
+         tooltip = serpUILiveAppend(tooltip, "- " + serpUITextRadius + ": " + serpUILiveNumber(baseRadius) + " m" + serpUITextBaseSuffix);
       }
    }
 
@@ -858,21 +842,23 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
    }
    if (observed > 0)
    {
-      tooltip = serpUILiveAppend(tooltip, serpUITextObserved + ": " + observed + " ms");
+      tooltip = serpUILiveAppend(tooltip, "- " + serpUITextObserved + ": " + observed + " ms");
    }
    else if (serpUILiveBaseDuration[power] > 0.0)
    {
-      tooltip = serpUILiveAppend(tooltip, serpUITextConfigured + ": " + serpUILiveNumber(serpUILiveBaseDuration[power]) + " s");
+      tooltip = serpUILiveAppend(tooltip, "- " + serpUITextConfigured + ": " + serpUILiveNumber(serpUILiveBaseDuration[power]) + " s" + serpUITextBaseSuffix);
    }
 
    float recastCost = kbGodPowerGetDataCost(powerID, player);
+   string recastSuffix = "";
    if (recastCost < 0.0)
    {
       recastCost = serpUILiveBaseCost[power];
+      recastSuffix = serpUITextBaseSuffix;
    }
    if (recastCost >= 0.0)
    {
-      tooltip = serpUILiveAppend(tooltip, serpUITextRecast + ": " + serpUILiveNumber(recastCost) + serpUITextFavor);
+      tooltip = serpUILiveAppend(tooltip, "- " + serpUITextRecast + ": " + serpUILiveNumber(recastCost) + serpUITextFavor + recastSuffix);
    }
 
    // Keep the live readings separately for the save-based acceptance check.
@@ -886,11 +872,7 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
       string baseDetails = kbProtoUnitGetLongRollover(player, textProto);
       if (baseDetails != "")
       {
-         if (tooltip != "")
-         {
-            tooltip = tooltip + "\n";
-         }
-         tooltip = serpUILiveAppend(tooltip, serpUITextBaseHeader + "\n" + baseDetails);
+         tooltip = serpUILiveAppend(tooltip, baseDetails);
       }
    }
    return(tooltip);
@@ -1177,7 +1159,7 @@ highFrequency
             text = serpUILiveReadDetails(player, powerID, index);
             if (otherValor)
             {
-               text = serpUILiveAppend(serpUITextStatueOtherValor, text);
+               text = serpUILiveAppend("- " + serpUITextStatueOtherValor, text);
             }
          }
       }

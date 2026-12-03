@@ -94,22 +94,17 @@ $runtime.Add("// Retold $gameVersion, Steam $buildId.")
 $runtime.Add("const int cSerpUILivePowerCount = $($catalog.Count);")
 $runtime.Add("const string cSerpUILiveBoltStrike = $(Quote-Xs $strike);")
 $labels = [ordered]@{
-    BaseHeader = 'Base values', 'Basiswerte'
-    RadiusLive = 'Live radius', 'Live-Radius'
-    RadiusBase = 'Radius (base)', 'Radius (Basiswert)'
+    BaseSuffix = ' (base value)', ' (Basiswert)'
+    Radius = 'Radius', 'Radius'
     Observed = 'Last observed active time', 'Zuletzt gemessene Aktivzeit'
-    Configured = 'Configured duration (base)', 'Konfigurierte Aktivzeit (Basiswert)'
-    Recast = 'First recast cost (base)', 'Erste erneute Nutzung (Basiswert)'
+    Configured = 'Configured duration', 'Konfigurierte Aktivzeit'
+    Recast = 'First recast cost', 'Erste erneute Nutzung'
     Favor = ' favor', ' Gunst'
     StatueOtherValor = 'Non-Atlantean variant: improves the target''s stats.', 'Nicht-atlantische Variante: Verbessert die Werte des Ziels.'
-    DamageLiveHack = 'Live hack damage per hit', 'Live-Nahkampfschaden je Treffer'
-    DamageLivePierce = 'Live pierce damage per hit', 'Live-Fernkampfschaden je Treffer'
-    DamageLiveCrush = 'Live crush damage per hit', 'Live-Belagerungsschaden je Treffer'
-    DamageLiveDivine = 'Live divine damage per hit', 'Live-göttlicher Schaden je Treffer'
-    DamageBaseHack = 'Base hack damage per hit', 'Basis-Nahkampfschaden je Treffer'
-    DamageBasePierce = 'Base pierce damage per hit', 'Basis-Fernkampfschaden je Treffer'
-    DamageBaseCrush = 'Base crush damage per hit', 'Basis-Belagerungsschaden je Treffer'
-    DamageBaseDivine = 'Base divine damage per hit', 'Basis-göttlicher Schaden je Treffer'
+    DamageHack = 'Hack damage per hit', 'Nahkampfschaden je Treffer'
+    DamagePierce = 'Pierce damage per hit', 'Fernkampfschaden je Treffer'
+    DamageCrush = 'Crush damage per hit', 'Belagerungsschaden je Treffer'
+    DamageDivine = 'Divine damage per hit', 'Göttlicher Schaden je Treffer'
 }
 $carriers = [ordered]@{}
 $stringFiles = [ordered]@{}
@@ -198,7 +193,8 @@ foreach ($powerName in $catalog.Keys) {
     $catalogLines.Add("   serpUILiveTextProto[$index] = kbProtoUnitGetID($(Quote-Xs $carrierName));")
     foreach ($language in $stringFiles.Keys) {
         $text = $source.Translations[$language][$powerName]
-        $basis = @($text.BaseStats | Where-Object Key -notin $rows | ForEach-Object Text)
+        $suffix = $labels.BaseSuffix[[int]($language -eq 'German')]
+        $basis = @($text.BaseStats | Where-Object Key -notin $rows | ForEach-Object { '- ' + $_.Text + $suffix })
         $stringFiles[$language][$stringId] = $basis -join "`n"
     }
     $runtime.AddRange($catalogLines.ToArray())

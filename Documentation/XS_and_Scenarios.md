@@ -232,7 +232,10 @@ append that entry's text to the stock tooltip. The normal world-prompt layout
 hides entries at the reserved Z coordinate. This leaves other prompts and
 HUD timers available. The source of the stock title and description is the
 game's own tooltip model. Unplaceable ProtoUnit records resolve the added
-labels and generated base values through `stringmods.txt`. Regenerate base
+labels and generated base values through `stringmods.txt`. The two tooltip
+layouts use the same compact list. Values from installed definitions carry
+an inline base-value suffix, including when a live query falls back to
+that data. Regenerate base
 values after balance updates. Custom labels are German in the German table
 and English in the other tables. Without an active map hook there are no
 supplemental entries. Use acceptance packages only in isolated tests.

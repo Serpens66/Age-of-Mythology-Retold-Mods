@@ -115,24 +115,24 @@ Write-Host $report.Value
 
 $duration = [int]$report.Groups['duration'].Value
 $checks = [ordered]@{
-    baseline = 'Live divine damage per hit: 10000\nFirst recast cost (base): 55 favor'
-    bolt = 'Live divine damage per hit: 4321\nFirst recast cost (base): 55 favor'
-    before = 'Live radius: 37 m\nConfigured duration (base): 9 s\nFirst recast cost (base): 73 favor'
+    baseline = '- Divine damage per hit: 10000\n- First recast cost: 55 favor'
+    bolt = '- Divine damage per hit: 4321\n- First recast cost: 55 favor'
+    before = '- Radius: 37 m\n- Configured duration: 9 s (base value)\n- First recast cost: 73 favor'
     charges = '2'
-    after = 'Live radius: 37 m\nLast observed active time: ' + $duration + ' ms\nFirst recast cost (base): 73 favor'
+    after = '- Radius: 37 m\n- Last observed active time: ' + $duration + ' ms\n- First recast cost: 73 favor'
     control = '10000'
 }
 foreach ($key in $checks.Keys) {
     if ($report.Groups[$key].Value -cne $checks[$key]) { throw "Unexpected runtime result for $key." }
 }
 if ($duration -lt 8800 -or $duration -gt 9200) { throw "Unexpected observed duration: $duration ms." }
-if (!$report.Groups['pestilence'].Value.StartsWith('Live radius: 50 m\n', [StringComparison]::Ordinal)) {
+if (!$report.Groups['pestilence'].Value.StartsWith('- Radius: 50 m\n', [StringComparison]::Ordinal)) {
     throw 'Unexpected Pestilence radius.'
 }
 
 # Also require each published result in the saved HUD prompt for the fixture's slot.
 $bolt = if ($Reloaded) { $report.Groups['currentBolt'].Value } else { $report.Groups['bolt'].Value }
-if ($Reloaded -and $bolt -cne 'Live divine damage per hit: 6789\nFirst recast cost (base): 55 favor') {
+if ($Reloaded -and $bolt -cne '- Divine damage per hit: 6789\n- First recast cost: 55 favor') {
     throw 'The post-reload save is missing the newly updated Bolt damage.'
 }
 $slots = @{ 0 = $report.Groups['after'].Value; 1 = $bolt; 2 = $report.Groups['pestilence'].Value }

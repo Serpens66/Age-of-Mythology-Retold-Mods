@@ -1,20 +1,13 @@
 <protomods>
-  <unit name="SerpUICarrier_Label_BaseHeader">
-    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_BASEHEADER</rollovertextid>
+  <unit name="SerpUICarrier_Label_BaseSuffix">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_BASESUFFIX</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_Label_RadiusLive">
-    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_RADIUSLIVE</rollovertextid>
-    <flag>HideFromDialogs</flag>
-    <flag>NotManuallyPlaceable</flag>
-    <flag>NotPlayerPlaceable</flag>
-    <flag>NotSelectable</flag>
-  </unit>
-  <unit name="SerpUICarrier_Label_RadiusBase">
-    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_RADIUSBASE</rollovertextid>
+  <unit name="SerpUICarrier_Label_Radius">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_RADIUS</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
@@ -55,57 +48,29 @@
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_Label_DamageLiveHack">
-    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_DAMAGELIVEHACK</rollovertextid>
+  <unit name="SerpUICarrier_Label_DamageHack">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_DAMAGEHACK</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_Label_DamageLivePierce">
-    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_DAMAGELIVEPIERCE</rollovertextid>
+  <unit name="SerpUICarrier_Label_DamagePierce">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_DAMAGEPIERCE</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_Label_DamageLiveCrush">
-    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_DAMAGELIVECRUSH</rollovertextid>
+  <unit name="SerpUICarrier_Label_DamageCrush">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_DAMAGECRUSH</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>
     <flag>NotSelectable</flag>
   </unit>
-  <unit name="SerpUICarrier_Label_DamageLiveDivine">
-    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_DAMAGELIVEDIVINE</rollovertextid>
-    <flag>HideFromDialogs</flag>
-    <flag>NotManuallyPlaceable</flag>
-    <flag>NotPlayerPlaceable</flag>
-    <flag>NotSelectable</flag>
-  </unit>
-  <unit name="SerpUICarrier_Label_DamageBaseHack">
-    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_DAMAGEBASEHACK</rollovertextid>
-    <flag>HideFromDialogs</flag>
-    <flag>NotManuallyPlaceable</flag>
-    <flag>NotPlayerPlaceable</flag>
-    <flag>NotSelectable</flag>
-  </unit>
-  <unit name="SerpUICarrier_Label_DamageBasePierce">
-    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_DAMAGEBASEPIERCE</rollovertextid>
-    <flag>HideFromDialogs</flag>
-    <flag>NotManuallyPlaceable</flag>
-    <flag>NotPlayerPlaceable</flag>
-    <flag>NotSelectable</flag>
-  </unit>
-  <unit name="SerpUICarrier_Label_DamageBaseCrush">
-    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_DAMAGEBASECRUSH</rollovertextid>
-    <flag>HideFromDialogs</flag>
-    <flag>NotManuallyPlaceable</flag>
-    <flag>NotPlayerPlaceable</flag>
-    <flag>NotSelectable</flag>
-  </unit>
-  <unit name="SerpUICarrier_Label_DamageBaseDivine">
-    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_DAMAGEBASEDIVINE</rollovertextid>
+  <unit name="SerpUICarrier_Label_DamageDivine">
+    <rollovertextid>STR_SERPUI_RUNTIME_LABEL_DAMAGEDIVINE</rollovertextid>
     <flag>HideFromDialogs</flag>
     <flag>NotManuallyPlaceable</flag>
     <flag>NotPlayerPlaceable</flag>

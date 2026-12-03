@@ -89,7 +89,7 @@ highFrequency
             text = serpUILiveReadDetails(player, powerID, index);
             if (otherValor)
             {
-               text = serpUILiveAppend(serpUITextStatueOtherValor, text);
+               text = serpUILiveAppend("- " + serpUITextStatueOtherValor, text);
             }
          }
       }

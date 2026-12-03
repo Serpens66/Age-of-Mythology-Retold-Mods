@@ -18,8 +18,7 @@ float[] serpUILiveBaseCost = default;
 int[] serpUILiveDamageProto = default;
 float[] serpUILiveBaseDamage = default;
 int[] serpUILiveDamageTypes = default;
-string[] serpUILiveDamageLiveLabels = default;
-string[] serpUILiveDamageBaseLabels = default;
+string[] serpUILiveDamageLabels = default;
 
 int[] serpUILiveSlotPowers = default;
 int[] serpUILiveStarted = default;
@@ -46,16 +45,11 @@ void serpUILiveInit()
    serpUILiveDamageTypes[2] = cXSDamageTypeCrush;
    serpUILiveDamageTypes[3] = cXSDamageTypeDivine;
    serpUILiveLoadLabels();
-   serpUILiveDamageLiveLabels = new string(cSerpUILiveDamageCount, "");
-   serpUILiveDamageBaseLabels = new string(cSerpUILiveDamageCount, "");
-   serpUILiveDamageLiveLabels[0] = serpUITextDamageLiveHack;
-   serpUILiveDamageLiveLabels[1] = serpUITextDamageLivePierce;
-   serpUILiveDamageLiveLabels[2] = serpUITextDamageLiveCrush;
-   serpUILiveDamageLiveLabels[3] = serpUITextDamageLiveDivine;
-   serpUILiveDamageBaseLabels[0] = serpUITextDamageBaseHack;
-   serpUILiveDamageBaseLabels[1] = serpUITextDamageBasePierce;
-   serpUILiveDamageBaseLabels[2] = serpUITextDamageBaseCrush;
-   serpUILiveDamageBaseLabels[3] = serpUITextDamageBaseDivine;
+   serpUILiveDamageLabels = new string(cSerpUILiveDamageCount, "");
+   serpUILiveDamageLabels[0] = serpUITextDamageHack;
+   serpUILiveDamageLabels[1] = serpUITextDamagePierce;
+   serpUILiveDamageLabels[2] = serpUITextDamageCrush;
+   serpUILiveDamageLabels[3] = serpUITextDamageDivine;
 
    // Catalog initialization is inserted by the builder.
 
@@ -201,11 +195,11 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
          float liveDamage = kbProtoUnitGetActionDamageForType(player, protoID, "HandAttack", damageType);
          if (liveDamage >= 0.0)
          {
-            tooltip = serpUILiveAppend(tooltip, serpUILiveDamageLiveLabels[damage] + ": " + serpUILiveNumber(liveDamage));
+            tooltip = serpUILiveAppend(tooltip, "- " + serpUILiveDamageLabels[damage] + ": " + serpUILiveNumber(liveDamage));
             continue;
          }
       }
-      tooltip = serpUILiveAppend(tooltip, serpUILiveDamageBaseLabels[damage] + ": " + serpUILiveNumber(amount));
+      tooltip = serpUILiveAppend(tooltip, "- " + serpUILiveDamageLabels[damage] + ": " + serpUILiveNumber(amount) + serpUITextBaseSuffix);
    }
 
    float baseRadius = serpUILiveBaseRadius[power];
@@ -214,11 +208,11 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
       float radius = kbGodPowerGetRadius(powerID, player);
       if (radius > 0.0)
       {
-         tooltip = serpUILiveAppend(tooltip, serpUITextRadiusLive + ": " + serpUILiveNumber(radius) + " m");
+         tooltip = serpUILiveAppend(tooltip, "- " + serpUITextRadius + ": " + serpUILiveNumber(radius) + " m");
       }
       else
       {
-         tooltip = serpUILiveAppend(tooltip, serpUITextRadiusBase + ": " + serpUILiveNumber(baseRadius) + " m");
+         tooltip = serpUILiveAppend(tooltip, "- " + serpUITextRadius + ": " + serpUILiveNumber(baseRadius) + " m" + serpUITextBaseSuffix);
       }
    }
 
@@ -229,21 +223,23 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
    }
    if (observed > 0)
    {
-      tooltip = serpUILiveAppend(tooltip, serpUITextObserved + ": " + observed + " ms");
+      tooltip = serpUILiveAppend(tooltip, "- " + serpUITextObserved + ": " + observed + " ms");
    }
    else if (serpUILiveBaseDuration[power] > 0.0)
    {
-      tooltip = serpUILiveAppend(tooltip, serpUITextConfigured + ": " + serpUILiveNumber(serpUILiveBaseDuration[power]) + " s");
+      tooltip = serpUILiveAppend(tooltip, "- " + serpUITextConfigured + ": " + serpUILiveNumber(serpUILiveBaseDuration[power]) + " s" + serpUITextBaseSuffix);
    }
 
    float recastCost = kbGodPowerGetDataCost(powerID, player);
+   string recastSuffix = "";
    if (recastCost < 0.0)
    {
       recastCost = serpUILiveBaseCost[power];
+      recastSuffix = serpUITextBaseSuffix;
    }
    if (recastCost >= 0.0)
    {
-      tooltip = serpUILiveAppend(tooltip, serpUITextRecast + ": " + serpUILiveNumber(recastCost) + serpUITextFavor);
+      tooltip = serpUILiveAppend(tooltip, "- " + serpUITextRecast + ": " + serpUILiveNumber(recastCost) + serpUITextFavor + recastSuffix);
    }
 
    // Keep the live readings separately for the save-based acceptance check.
@@ -257,11 +253,7 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
       string baseDetails = kbProtoUnitGetLongRollover(player, textProto);
       if (baseDetails != "")
       {
-         if (tooltip != "")
-         {
-            tooltip = tooltip + "\n";
-         }
-         tooltip = serpUILiveAppend(tooltip, serpUITextBaseHeader + "\n" + baseDetails);
+         tooltip = serpUILiveAppend(tooltip, baseDetails);
       }
    }
    return(tooltip);
