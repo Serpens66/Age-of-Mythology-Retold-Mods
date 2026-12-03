@@ -104,6 +104,20 @@ tech-tree and Compendium bindings when extracting a layout. Check hover
 and controller tooltips separately.
 [Official 19.18883 notes](https://www.ageofempires.com/news/age-of-mythology-retold-update-19-18883/)
 
+### Non-ASCII text in XAML
+
+Use numeric XML character references for localized text written directly in
+Retold XAML. For German, write `&#xE4;`, `&#xF6;`, `&#xFC;`, `&#xC4;`,
+`&#xD6;`, `&#xDC;`, and `&#xDF;` for ä, ö, ü, Ä, Ö, Ü, and ß. Keep CRLF
+line endings. For existing game text, keep its `core:LocString` binding.
+These references are for XML and XAML. For `stringmods.txt`, follow the
+encoding of the corresponding shipped string table.
+
+On Steam 26901076 / Retold 19.18883 the local tooltip test rendered a literal
+UTF-8 `ä` as `Ã¤` in a XAML `Text` attribute. The replacement
+`Gottheitenf&#xE4;higkeiten` decodes to the intended word in the XML parser.
+The F11 tooltip fixture rendered the corrected word on the same build.
+
 ### UI layout overrides
 
 The installed archive is `game/ui/UI.bar`. Its logical root is
@@ -286,6 +300,71 @@ game update, compare with the new stock XAML and reapply the relevant edits.
 The Mythic UI comparison above was static. It establishes how the package
 is built, and runtime behavior still needs to be verified.
 
+#### Pinned tooltip with a glossary term
+
+`Serp Tooltip Pin Test` overrides the standard mouse HUD from Steam 26901076
+/ Retold 19.18883. Its **Anheften** toggle opens a popup bound to the first
+God Power button's tooltip object. The stock button and its bindings are
+preserved. The underlined **Gunst** label uses a separate hoverable element.
+Its `IsMouseOver` binding controls a second box beside the original content,
+inside the same popup. An earlier diagnostic variant placed that second box
+in a nested `Popup`. It opened near the left edge of the screen when forced
+open, even though its declared placement target was the term.
+
+**Game tested without a mouse.** In an isolated Watering Hole single-player
+match (seed `29259`), only the diagnostic fixture and XSBridge were active.
+XS granted Bolt in slot one. A storyboard opened and closed the main popup
+and supplied a boolean input to the same visibility trigger used by the
+glossary. The four Retold screenshots showed the full stock Bolt description,
+the description with the explanation beside it, the description alone again,
+and both boxes closed. The game clock advanced by 29,660 ms during observation.
+The user confirmed the click and hover sequence in a manual Zeus skirmish.
+Their screenshot shows the pointer over **Gunst** with both boxes visible,
+and exposed the literal UTF-8 rendering issue described above.
+
+The first keyboard attempt used an AVUI `AccessText` mnemonic. The user
+observed that **Alt+K** did not pin the tooltip in a match. The log showed
+no loading error for that control. Whether the mnemonic failed to register
+or the game consumed its input remains open.
+
+The F11 experiment observed `GlobalOptions.TimeVisible`, while
+`toggleTime` cycles through hidden, short, and expanded clock displays.
+The short-to-expanded transition leaves the observed boolean unchanged.
+A follow-up tested **Toggle Score Display** (**F10** by default) by
+observing both transitions of `Scoreboard.IsScoreboardVisible`.
+That version still changed the native score visibility.
+
+The first God Power slot uses one popup for both hover preview and pinned
+display. The content presenter uses the stock tooltip object and styling.
+Pinning keeps the main box in place and reveals the glossary term beneath
+it. A viewport-sized transparent surface catches a click while the tooltip
+is pinned. The click stops the storyboard that holds the pin. The pin
+and close buttons were removed.
+
+**Repeated-pin probe, Retold 19.18883.** In Watering Hole (seed `29259`),
+a scripted hover input drove the preview in the standard mouse HUD. A
+comparison of the main tooltip rectangle before and after pinning in the
+shared-popup probe found no differing pixels in the sampled interior.
+The F10 run sent two keypresses with separate hover windows and posted one
+click to the world area and another to the tooltip area. The screenshots
+after both clicks show the tooltip closed. Physical pointer routing
+during the keypress remains a manual check.
+
+**Automatic pin.** In the current test layout, one storyboard opens the
+preview after 350 ms of hover and makes it eligible for pinning five
+seconds later. Leaving the slot removes that clock. A separate storyboard
+holds the pin independently of hover. A click on the viewport or Escape
+in the pinned popup's keyboard scope removes the holding clock so that
+the next hover can start a fresh cycle.
+
+The isolated Watering Hole probe on 19.18883 used scripted hover with the
+standard mouse HUD. It captured a short preview disappearing, automatic
+pinning after a longer hover, dismissal by Escape with no game menu
+visible, then a second automatic pin and dismissal by click. Escape and
+the click were sent to the test window. The fixture briefly disabled
+viewport hit testing for screenshots while pinned and restored it for
+both dismissal events.
+
 #### SerpUI god power tooltips
 
 Current SerpUI extends the mouse HUD's stock tooltip with per-slot data from
@@ -323,10 +402,12 @@ Plague of Serpents HUD tooltip. Both appeared on one line. The long test
 row wrapped underneath its text. The HP and damage tiles updated from 50
 to 137 and 5 to 17 in the open popup. The separate heart and the adjacent
 glyphs occupied the same 12 pixel rows, while the inline heart in the
-original card remained five pixels higher. For this test the line
-boundaries used a fixed width, which made the popup about 21 screen pixels
-wider in the same test window. Variable width and the cost of a complete
-multi-icon rollout were outside the probe.
+original card remained five pixels higher. The fixture set both the panel
+and its row boundaries to a fixed width of 800 UI units. The resulting
+popup was about 21 screen pixels wider in the same test window. That
+measurement reflects the fixture's width rule. An equal-content comparison
+with automatic width and the cost of a complete multi-icon rollout were
+outside the probe.
 
 In an isolated Watering Hole match (seed `29259`), a programmatically
 opened instance of the shared tooltip template used the actual HUD

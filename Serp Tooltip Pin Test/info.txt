@@ -1,0 +1,9 @@
+Serp Tooltip Pin Test
+
+Testmod für anheftbare Tooltips in Retold 19.18883.
+
+Im Standard-Maus-HUD über Blitz im ersten Slot hovern. Der Tooltip heftet sich fünf Sekunden nach dem Öffnen automatisch an. Beim vorzeitigen Wegfahren verschwindet die Vorschau. Die angeheftete Beschreibung bleibt beim Wegfahren sichtbar und schließt erst bei einem Mausklick im Spielfenster oder mit Escape.
+
+Im angehefteten Tooltip über „Gunst“ hovern, um die Begriffserklärung anzuzeigen.
+
+Andere Mods mit einer eigenen HUD_MouseResources.xaml für diesen Test deaktivieren.
