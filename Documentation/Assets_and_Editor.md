@@ -371,18 +371,14 @@ SerpUI presents the stock Godpower tooltip model in a shared popup.
 `Content/InGame/SerpUI_TooltipPin.xaml` previews it after 350 ms of hover
 and pins it three seconds after the preview opens. A click or Escape
 dismisses the pin. Both mouse HUDs use this controller for the four
-equipped slots. The Choose Any Godpower statue uses the same card layout
-through one dedicated controller in `Content/InGame/SerpUI_ResearchPin.xaml`.
-XS publishes a mode marker while the statue is selected. The mouse command
-panel uses it to disable the native tooltip and clear the button's
-`ToolTip` on the 20 grid cells reserved for power research. The cell set was
-checked against the Choose Any GodPower tech tree. Navigation cells retain
-their normal tooltip service. The command panel latches the hovered slot.
-The SerpUI popup uses the button model's `ToolTipText` and waits for the
-native per-button open state to clear. It previews after 350 ms and keeps
-the same open popup when the pin activates three seconds later. Pinning
-enables mouse hit testing for the outcome rows and dismiss surface.
-Release-click and Escape share a dismissal action on a later UI tick.
+equipped slots. The Choose Any GodPower statue uses a separate popup
+controller that stays mounted in the mouse HUD while the command panel
+changes selection. Only a hovered power choice in statue mode suppresses
+its native tooltip. The command panel sends a numbered slot to the HUD
+after it observes the native tooltip closed and disabled. The HUD reads
+the slot's command model and retains the same popup for preview and pin.
+Losing statue eligibility hides its surface and clears the pin clock on a
+later UI tick.
 
 `Content/InGame/SerpUI_GodPowerDetails.xaml` keeps the power values in the
 main panel and displays one hover row per spawned object or detailed effect.
@@ -455,7 +451,7 @@ and `WM_MOUSEHOVER` to the game window. The actual command button kept
 `IsMouseOver` and `ToolTipService.IsOpen` false. This run verified startup
 and clean exit. Physical hover still needs verification.
 
-**Single statue popup, Steam 26901076.** A Watering Hole test with SerpUI,
+**Single statue popup experiment, Steam 26901076.** A Watering Hole test with SerpUI,
 XSBridge, Choose Any GodPower and Fast Mythic Age drove the production
 preview and pin clock with a scripted hover signal. A short hover opened
 and dismissed the Sentinel card. Its main panel kept the same bounds and
@@ -463,8 +459,31 @@ pixel-identical interior across preview and pin. The native tooltip stayed
 disabled and empty on the choice button. The navigation button kept its
 native tooltip enabled. A simulated outcome hover displayed the unit
 detail card. Escape dismissed both cards and the statue stayed selected.
-The game continued and exited normally. Physical mouse entry and
-release-click dismissal remain open for verification.
+The game continued and exited normally. The test kept the statue selected
+and did not cover deselection. The user subsequently reported crashes on
+deselecting the statue without hover. The dumps at 22:58:41 and 23:02:55
+match the earlier `TemplateNameScope` fault, while the 23:01:47 dump
+matches the earlier collection fault at `+0x1312CBA`. The two failure
+paths can occur before the popup opens.
+
+On Steppe (seed `4645`, Steam 26901076), the native-tooltip fallback
+and the archived single-popup version both passed selection switches between
+the Choose Any GodPower statue and a villager.
+Targeted bindings for `uiClearSelection()` and
+`deselectOrShowGameMenu()` then cleared the statue selection and hid the
+command panel without a crash in either run. The two versions used the same
+XS module, XSBridge, Choose Any GodPower and Fast Mythic Age. No mouse
+input was sent, so the physical deselection crash remains unreproduced.
+
+**Resident statue popup, Steam 26901076.** On Steppe (seed `4645`) with
+SerpUI, XSBridge, Choose Any GodPower and Fast Mythic Age, a scripted hover
+latched the Sentinel command from an unset slot. The native tooltip stayed
+closed during custom preview. The main panel remained open after the hover
+signal ended and the pin took over. Switching to a villager cleared the
+pin, and selecting the statue again did not restore it. A fresh pin worked
+and Escape dismissed it. Earlier iterations used the actual engine commands
+to clear an idle statue selection. Physical hover and click routing remain
+outside these private-desktop tests.
 
 On Steam 26901076, a regular mouse hover over Bolt was reported to show an
 empty tooltip. An earlier test had rendered a separately opened copy of the

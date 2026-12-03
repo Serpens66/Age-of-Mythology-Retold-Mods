@@ -7443,7 +7443,7 @@
         </controls:AthensPanel>
     </ControlTemplate>
 
-    <ControlTemplate x:Key="CommandsPanel">
+    <ControlTemplate x:Key="CommandsPanel" TargetType="Control">
         <controls:AthensPanel
             Grid.Column="0"
             Width="426"
@@ -7477,32 +7477,9 @@
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
-                <!-- Choose Any Godpower reserves rows 1–3 and slots 34/44 for power choices. -->
-                <Border x:Name="SerpUIStatuePromptSource" Visibility="Collapsed" Tag="{Binding WorldSpacePrompts.Prompts}" />
                 <Border x:Name="SerpUIResearchSlot" Width="0" Visibility="Collapsed" />
-                <Border x:Name="SerpUIResearchOwner" Visibility="Collapsed" />
-                <ItemsControl x:Name="SerpUIResearchMode" Width="1" IsHitTestVisible="False"
-                    HorizontalAlignment="Left" VerticalAlignment="Top"
-                    ItemsSource="{Binding ElementName=SerpUIStatuePromptSource, Path=Tag}"
-                    ItemTemplate="{StaticResource SerpUIResearchModeMarker}" />
-                <ContentControl x:Name="SerpUIResearchPin" Width="0" Height="0" Focusable="False"
-                    DataContext="{Binding Tag, ElementName=SerpUIResearchOwner}" IsTabStop="{Binding IsMouseOver}"
-                    Tag="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}">
-                    <ContentControl.Style>
-                        <Style TargetType="ContentControl">
-                            <Setter Property="Template" Value="{x:Null}" />
-                            <Style.Triggers>
-                                <MultiDataTrigger>
-                                    <MultiDataTrigger.Conditions>
-                                        <Condition Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
-                                        <Condition Binding="{Binding Path=(ToolTipService.IsEnabled)}" Value="False" />
-                                    </MultiDataTrigger.Conditions>
-                                    <Setter Property="Template" Value="{StaticResource SerpUIResearchPinController}" />
-                                </MultiDataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </ContentControl.Style>
-                </ContentControl>
+                <Border x:Name="SerpUIStatuePromptSource" Visibility="Collapsed" Tag="{Binding WorldSpacePrompts.Prompts}" />
+
                 <Button
                     x:Name="Grid11Button"
                     Grid.Row="1"
@@ -7519,10 +7496,14 @@
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
                             <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        <Condition Binding="{Binding Path=(Canvas.Top), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>
@@ -7543,10 +7524,14 @@
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
                             <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        <Condition Binding="{Binding Path=(Canvas.Top), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>
@@ -7567,10 +7552,14 @@
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
                             <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        <Condition Binding="{Binding Path=(Canvas.Top), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>
@@ -7591,10 +7580,14 @@
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
                             <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        <Condition Binding="{Binding Path=(Canvas.Top), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>
@@ -7615,10 +7608,14 @@
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
                             <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        <Condition Binding="{Binding Path=(Canvas.Top), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>
@@ -7639,10 +7636,14 @@
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
                             <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        <Condition Binding="{Binding Path=(Canvas.Top), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>
@@ -7663,10 +7664,14 @@
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
                             <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        <Condition Binding="{Binding Path=(Canvas.Top), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>
@@ -7687,10 +7692,14 @@
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
                             <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        <Condition Binding="{Binding Path=(Canvas.Top), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>
@@ -7711,10 +7720,14 @@
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
                             <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        <Condition Binding="{Binding Path=(Canvas.Top), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>
@@ -7735,10 +7748,14 @@
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
                             <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        <Condition Binding="{Binding Path=(Canvas.Top), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>
@@ -7759,10 +7776,14 @@
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
                             <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        <Condition Binding="{Binding Path=(Canvas.Top), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>
@@ -7783,10 +7804,14 @@
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
                             <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        <Condition Binding="{Binding Path=(Canvas.Top), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>
@@ -7807,10 +7832,14 @@
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
                             <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        <Condition Binding="{Binding Path=(Canvas.Top), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>
@@ -7831,10 +7860,14 @@
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
                             <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        <Condition Binding="{Binding Path=(Canvas.Top), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>
@@ -7855,10 +7888,14 @@
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
                             <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        <Condition Binding="{Binding Path=(Canvas.Top), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>
@@ -7879,10 +7916,14 @@
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
                             <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        <Condition Binding="{Binding Path=(Canvas.Top), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>
@@ -7903,10 +7944,14 @@
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
                             <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        <Condition Binding="{Binding Path=(Canvas.Top), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>
@@ -7927,10 +7972,14 @@
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
                             <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        <Condition Binding="{Binding Path=(Canvas.Top), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>
@@ -7981,10 +8030,14 @@
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
                             <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        <Condition Binding="{Binding Path=(Canvas.Top), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>
@@ -8005,10 +8058,14 @@
                         <Style TargetType="Button" BasedOn="{StaticResource CommandButton}">
                             <Setter Property="ToolTip" Value="{Binding ToolTipText}" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                        <Condition Binding="{Binding Path=(Canvas.Top), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
                                     <Setter Property="ToolTip" Value="{x:Null}" />
                                     <Setter Property="ToolTipService.IsEnabled" Value="False" />
-                                </DataTrigger>
+                                </MultiDataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>
@@ -8085,10 +8142,15 @@
                 </Rectangle>
             </Grid>
         </controls:AthensPanel>
-
         <ControlTemplate.Triggers>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid11Button}" Value="True">
-                <DataTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsMouseOver, ElementName=Grid11Button}" Value="True" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsEnabled), ElementName=Grid11Button}" Value="False" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsOpen), ElementName=Grid11Button}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Canvas.Right" Value="1" />
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
@@ -8096,13 +8158,19 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
             <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid11Button}" />
+                <Setter Property="Canvas.Left" Value="1" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid21Button}" Value="True">
-                <DataTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsMouseOver, ElementName=Grid21Button}" Value="True" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsEnabled), ElementName=Grid21Button}" Value="False" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsOpen), ElementName=Grid21Button}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Canvas.Right" Value="1" />
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
@@ -8110,13 +8178,19 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
             <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=2}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid21Button}" />
+                <Setter Property="Canvas.Left" Value="2" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid31Button}" Value="True">
-                <DataTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsMouseOver, ElementName=Grid31Button}" Value="True" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsEnabled), ElementName=Grid31Button}" Value="False" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsOpen), ElementName=Grid31Button}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Canvas.Right" Value="1" />
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
@@ -8124,13 +8198,19 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
             <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=3}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid31Button}" />
+                <Setter Property="Canvas.Left" Value="3" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid41Button}" Value="True">
-                <DataTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsMouseOver, ElementName=Grid41Button}" Value="True" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsEnabled), ElementName=Grid41Button}" Value="False" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsOpen), ElementName=Grid41Button}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Canvas.Right" Value="1" />
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
@@ -8138,13 +8218,19 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
             <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=4}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid41Button}" />
+                <Setter Property="Canvas.Left" Value="4" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid51Button}" Value="True">
-                <DataTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsMouseOver, ElementName=Grid51Button}" Value="True" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsEnabled), ElementName=Grid51Button}" Value="False" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsOpen), ElementName=Grid51Button}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Canvas.Right" Value="1" />
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
@@ -8152,13 +8238,19 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
             <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=5}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid51Button}" />
+                <Setter Property="Canvas.Left" Value="5" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid61Button}" Value="True">
-                <DataTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsMouseOver, ElementName=Grid61Button}" Value="True" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsEnabled), ElementName=Grid61Button}" Value="False" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsOpen), ElementName=Grid61Button}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Canvas.Right" Value="1" />
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
@@ -8166,13 +8258,19 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
             <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=6}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid61Button}" />
+                <Setter Property="Canvas.Left" Value="6" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid12Button}" Value="True">
-                <DataTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsMouseOver, ElementName=Grid12Button}" Value="True" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsEnabled), ElementName=Grid12Button}" Value="False" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsOpen), ElementName=Grid12Button}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Canvas.Right" Value="1" />
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
@@ -8180,13 +8278,19 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
             <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=7}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid12Button}" />
+                <Setter Property="Canvas.Left" Value="7" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid22Button}" Value="True">
-                <DataTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsMouseOver, ElementName=Grid22Button}" Value="True" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsEnabled), ElementName=Grid22Button}" Value="False" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsOpen), ElementName=Grid22Button}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Canvas.Right" Value="1" />
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
@@ -8194,13 +8298,19 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
             <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=8}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid22Button}" />
+                <Setter Property="Canvas.Left" Value="8" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid32Button}" Value="True">
-                <DataTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsMouseOver, ElementName=Grid32Button}" Value="True" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsEnabled), ElementName=Grid32Button}" Value="False" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsOpen), ElementName=Grid32Button}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Canvas.Right" Value="1" />
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
@@ -8208,13 +8318,19 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
             <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=9}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid32Button}" />
+                <Setter Property="Canvas.Left" Value="9" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid42Button}" Value="True">
-                <DataTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsMouseOver, ElementName=Grid42Button}" Value="True" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsEnabled), ElementName=Grid42Button}" Value="False" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsOpen), ElementName=Grid42Button}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Canvas.Right" Value="1" />
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
@@ -8222,13 +8338,19 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
             <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=10}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid42Button}" />
+                <Setter Property="Canvas.Left" Value="10" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid52Button}" Value="True">
-                <DataTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsMouseOver, ElementName=Grid52Button}" Value="True" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsEnabled), ElementName=Grid52Button}" Value="False" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsOpen), ElementName=Grid52Button}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Canvas.Right" Value="1" />
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
@@ -8236,13 +8358,19 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
             <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=11}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid52Button}" />
+                <Setter Property="Canvas.Left" Value="11" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid62Button}" Value="True">
-                <DataTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsMouseOver, ElementName=Grid62Button}" Value="True" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsEnabled), ElementName=Grid62Button}" Value="False" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsOpen), ElementName=Grid62Button}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Canvas.Right" Value="1" />
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
@@ -8250,13 +8378,19 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
             <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=12}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid62Button}" />
+                <Setter Property="Canvas.Left" Value="12" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid13Button}" Value="True">
-                <DataTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsMouseOver, ElementName=Grid13Button}" Value="True" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsEnabled), ElementName=Grid13Button}" Value="False" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsOpen), ElementName=Grid13Button}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Canvas.Right" Value="1" />
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
@@ -8264,13 +8398,19 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
             <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=13}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid13Button}" />
+                <Setter Property="Canvas.Left" Value="13" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid23Button}" Value="True">
-                <DataTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsMouseOver, ElementName=Grid23Button}" Value="True" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsEnabled), ElementName=Grid23Button}" Value="False" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsOpen), ElementName=Grid23Button}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Canvas.Right" Value="1" />
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
@@ -8278,13 +8418,19 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
             <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=14}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid23Button}" />
+                <Setter Property="Canvas.Left" Value="14" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid33Button}" Value="True">
-                <DataTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsMouseOver, ElementName=Grid33Button}" Value="True" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsEnabled), ElementName=Grid33Button}" Value="False" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsOpen), ElementName=Grid33Button}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Canvas.Right" Value="1" />
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
@@ -8292,13 +8438,19 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
             <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=15}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid33Button}" />
+                <Setter Property="Canvas.Left" Value="15" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid43Button}" Value="True">
-                <DataTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsMouseOver, ElementName=Grid43Button}" Value="True" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsEnabled), ElementName=Grid43Button}" Value="False" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsOpen), ElementName=Grid43Button}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Canvas.Right" Value="1" />
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
@@ -8306,13 +8458,19 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
             <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=16}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid43Button}" />
+                <Setter Property="Canvas.Left" Value="16" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid53Button}" Value="True">
-                <DataTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsMouseOver, ElementName=Grid53Button}" Value="True" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsEnabled), ElementName=Grid53Button}" Value="False" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsOpen), ElementName=Grid53Button}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Canvas.Right" Value="1" />
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
@@ -8320,13 +8478,19 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
             <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=17}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid53Button}" />
+                <Setter Property="Canvas.Left" Value="17" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid63Button}" Value="True">
-                <DataTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsMouseOver, ElementName=Grid63Button}" Value="True" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsEnabled), ElementName=Grid63Button}" Value="False" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsOpen), ElementName=Grid63Button}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Canvas.Right" Value="1" />
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
@@ -8334,41 +8498,19 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
             <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=18}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid63Button}" />
+                <Setter Property="Canvas.Left" Value="18" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid14Button}" Value="True">
-                <DataTrigger.EnterActions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
-                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="19" />
-                            </DoubleAnimationUsingKeyFrames>
-                        </Storyboard>
-                    </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
-            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=19}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid14Button}" />
-            </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid24Button}" Value="True">
-                <DataTrigger.EnterActions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
-                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="20" />
-                            </DoubleAnimationUsingKeyFrames>
-                        </Storyboard>
-                    </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
-            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=20}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid24Button}" />
-            </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid34Button}" Value="True">
-                <DataTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsMouseOver, ElementName=Grid34Button}" Value="True" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsEnabled), ElementName=Grid34Button}" Value="False" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsOpen), ElementName=Grid34Button}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Canvas.Right" Value="1" />
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
@@ -8376,13 +8518,19 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
             <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=21}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid34Button}" />
+                <Setter Property="Canvas.Left" Value="21" />
             </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid44Button}" Value="True">
-                <DataTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsMouseOver, ElementName=Grid44Button}" Value="True" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsEnabled), ElementName=Grid44Button}" Value="False" />
+                    <Condition Binding="{Binding Path=(ToolTipService.IsOpen), ElementName=Grid44Button}" Value="False" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Canvas.Right" Value="1" />
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
@@ -8390,38 +8538,10 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
             <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=22}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid44Button}" />
-            </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid54Button}" Value="True">
-                <DataTrigger.EnterActions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
-                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="23" />
-                            </DoubleAnimationUsingKeyFrames>
-                        </Storyboard>
-                    </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
-            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=23}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid54Button}" />
-            </DataTrigger>
-            <DataTrigger Binding="{Binding IsMouseOver, ElementName=Grid64Button}" Value="True">
-                <DataTrigger.EnterActions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SerpUIResearchSlot" Storyboard.TargetProperty="Width">
-                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="24" />
-                            </DoubleAnimationUsingKeyFrames>
-                        </Storyboard>
-                    </BeginStoryboard>
-                </DataTrigger.EnterActions>
-            </DataTrigger>
-            <DataTrigger Binding="{Binding Width, ElementName=SerpUIResearchSlot, Converter={StaticResource NumberEquality}, ConverterParameter=24}" Value="True">
-                <Setter TargetName="SerpUIResearchOwner" Property="Tag" Value="{Binding ElementName=Grid64Button}" />
+                <Setter Property="Canvas.Left" Value="22" />
             </DataTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
@@ -8828,6 +8948,120 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
+            <!-- Keep the research popup mounted when the command panel goes away. -->
+            <ItemsControl x:Name="SerpUIResearchMode" Width="1" IsHitTestVisible="False"
+                HorizontalAlignment="Left" VerticalAlignment="Top"
+                ItemsSource="{Binding WorldSpacePrompts.Prompts}"
+                ItemTemplate="{StaticResource SerpUIResearchModeMarker}" />
+            <Border x:Name="Grid11Button" Visibility="Collapsed" DataContext="{Binding CommandPanel.Grid11Button}" Tag="{Binding ItemsSource, ElementName=SerpUIResearchMode}" />
+            <Border x:Name="Grid21Button" Visibility="Collapsed" DataContext="{Binding CommandPanel.Grid21Button}" Tag="{Binding ItemsSource, ElementName=SerpUIResearchMode}" />
+            <Border x:Name="Grid31Button" Visibility="Collapsed" DataContext="{Binding CommandPanel.Grid31Button}" Tag="{Binding ItemsSource, ElementName=SerpUIResearchMode}" />
+            <Border x:Name="Grid41Button" Visibility="Collapsed" DataContext="{Binding CommandPanel.Grid41Button}" Tag="{Binding ItemsSource, ElementName=SerpUIResearchMode}" />
+            <Border x:Name="Grid51Button" Visibility="Collapsed" DataContext="{Binding CommandPanel.Grid51Button}" Tag="{Binding ItemsSource, ElementName=SerpUIResearchMode}" />
+            <Border x:Name="Grid61Button" Visibility="Collapsed" DataContext="{Binding CommandPanel.Grid61Button}" Tag="{Binding ItemsSource, ElementName=SerpUIResearchMode}" />
+            <Border x:Name="Grid12Button" Visibility="Collapsed" DataContext="{Binding CommandPanel.Grid12Button}" Tag="{Binding ItemsSource, ElementName=SerpUIResearchMode}" />
+            <Border x:Name="Grid22Button" Visibility="Collapsed" DataContext="{Binding CommandPanel.Grid22Button}" Tag="{Binding ItemsSource, ElementName=SerpUIResearchMode}" />
+            <Border x:Name="Grid32Button" Visibility="Collapsed" DataContext="{Binding CommandPanel.Grid32Button}" Tag="{Binding ItemsSource, ElementName=SerpUIResearchMode}" />
+            <Border x:Name="Grid42Button" Visibility="Collapsed" DataContext="{Binding CommandPanel.Grid42Button}" Tag="{Binding ItemsSource, ElementName=SerpUIResearchMode}" />
+            <Border x:Name="Grid52Button" Visibility="Collapsed" DataContext="{Binding CommandPanel.Grid52Button}" Tag="{Binding ItemsSource, ElementName=SerpUIResearchMode}" />
+            <Border x:Name="Grid62Button" Visibility="Collapsed" DataContext="{Binding CommandPanel.Grid62Button}" Tag="{Binding ItemsSource, ElementName=SerpUIResearchMode}" />
+            <Border x:Name="Grid13Button" Visibility="Collapsed" DataContext="{Binding CommandPanel.Grid13Button}" Tag="{Binding ItemsSource, ElementName=SerpUIResearchMode}" />
+            <Border x:Name="Grid23Button" Visibility="Collapsed" DataContext="{Binding CommandPanel.Grid23Button}" Tag="{Binding ItemsSource, ElementName=SerpUIResearchMode}" />
+            <Border x:Name="Grid33Button" Visibility="Collapsed" DataContext="{Binding CommandPanel.Grid33Button}" Tag="{Binding ItemsSource, ElementName=SerpUIResearchMode}" />
+            <Border x:Name="Grid43Button" Visibility="Collapsed" DataContext="{Binding CommandPanel.Grid43Button}" Tag="{Binding ItemsSource, ElementName=SerpUIResearchMode}" />
+            <Border x:Name="Grid53Button" Visibility="Collapsed" DataContext="{Binding CommandPanel.Grid53Button}" Tag="{Binding ItemsSource, ElementName=SerpUIResearchMode}" />
+            <Border x:Name="Grid63Button" Visibility="Collapsed" DataContext="{Binding CommandPanel.Grid63Button}" Tag="{Binding ItemsSource, ElementName=SerpUIResearchMode}" />
+            <Border x:Name="Grid34Button" Visibility="Collapsed" DataContext="{Binding CommandPanel.Grid34Button}" Tag="{Binding ItemsSource, ElementName=SerpUIResearchMode}" />
+            <Border x:Name="Grid44Button" Visibility="Collapsed" DataContext="{Binding CommandPanel.Grid44Button}" Tag="{Binding ItemsSource, ElementName=SerpUIResearchMode}" />
+            <Border x:Name="SerpUIResearchOwner" Visibility="Collapsed">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Path=(Canvas.Left), ElementName=SerpUIResearchCommands, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                <Setter Property="Tag" Value="{Binding ElementName=Grid11Button}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=(Canvas.Left), ElementName=SerpUIResearchCommands, Converter={StaticResource NumberEquality}, ConverterParameter=2}" Value="True">
+                                <Setter Property="Tag" Value="{Binding ElementName=Grid21Button}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=(Canvas.Left), ElementName=SerpUIResearchCommands, Converter={StaticResource NumberEquality}, ConverterParameter=3}" Value="True">
+                                <Setter Property="Tag" Value="{Binding ElementName=Grid31Button}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=(Canvas.Left), ElementName=SerpUIResearchCommands, Converter={StaticResource NumberEquality}, ConverterParameter=4}" Value="True">
+                                <Setter Property="Tag" Value="{Binding ElementName=Grid41Button}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=(Canvas.Left), ElementName=SerpUIResearchCommands, Converter={StaticResource NumberEquality}, ConverterParameter=5}" Value="True">
+                                <Setter Property="Tag" Value="{Binding ElementName=Grid51Button}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=(Canvas.Left), ElementName=SerpUIResearchCommands, Converter={StaticResource NumberEquality}, ConverterParameter=6}" Value="True">
+                                <Setter Property="Tag" Value="{Binding ElementName=Grid61Button}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=(Canvas.Left), ElementName=SerpUIResearchCommands, Converter={StaticResource NumberEquality}, ConverterParameter=7}" Value="True">
+                                <Setter Property="Tag" Value="{Binding ElementName=Grid12Button}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=(Canvas.Left), ElementName=SerpUIResearchCommands, Converter={StaticResource NumberEquality}, ConverterParameter=8}" Value="True">
+                                <Setter Property="Tag" Value="{Binding ElementName=Grid22Button}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=(Canvas.Left), ElementName=SerpUIResearchCommands, Converter={StaticResource NumberEquality}, ConverterParameter=9}" Value="True">
+                                <Setter Property="Tag" Value="{Binding ElementName=Grid32Button}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=(Canvas.Left), ElementName=SerpUIResearchCommands, Converter={StaticResource NumberEquality}, ConverterParameter=10}" Value="True">
+                                <Setter Property="Tag" Value="{Binding ElementName=Grid42Button}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=(Canvas.Left), ElementName=SerpUIResearchCommands, Converter={StaticResource NumberEquality}, ConverterParameter=11}" Value="True">
+                                <Setter Property="Tag" Value="{Binding ElementName=Grid52Button}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=(Canvas.Left), ElementName=SerpUIResearchCommands, Converter={StaticResource NumberEquality}, ConverterParameter=12}" Value="True">
+                                <Setter Property="Tag" Value="{Binding ElementName=Grid62Button}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=(Canvas.Left), ElementName=SerpUIResearchCommands, Converter={StaticResource NumberEquality}, ConverterParameter=13}" Value="True">
+                                <Setter Property="Tag" Value="{Binding ElementName=Grid13Button}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=(Canvas.Left), ElementName=SerpUIResearchCommands, Converter={StaticResource NumberEquality}, ConverterParameter=14}" Value="True">
+                                <Setter Property="Tag" Value="{Binding ElementName=Grid23Button}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=(Canvas.Left), ElementName=SerpUIResearchCommands, Converter={StaticResource NumberEquality}, ConverterParameter=15}" Value="True">
+                                <Setter Property="Tag" Value="{Binding ElementName=Grid33Button}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=(Canvas.Left), ElementName=SerpUIResearchCommands, Converter={StaticResource NumberEquality}, ConverterParameter=16}" Value="True">
+                                <Setter Property="Tag" Value="{Binding ElementName=Grid43Button}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=(Canvas.Left), ElementName=SerpUIResearchCommands, Converter={StaticResource NumberEquality}, ConverterParameter=17}" Value="True">
+                                <Setter Property="Tag" Value="{Binding ElementName=Grid53Button}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=(Canvas.Left), ElementName=SerpUIResearchCommands, Converter={StaticResource NumberEquality}, ConverterParameter=18}" Value="True">
+                                <Setter Property="Tag" Value="{Binding ElementName=Grid63Button}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=(Canvas.Left), ElementName=SerpUIResearchCommands, Converter={StaticResource NumberEquality}, ConverterParameter=21}" Value="True">
+                                <Setter Property="Tag" Value="{Binding ElementName=Grid34Button}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Path=(Canvas.Left), ElementName=SerpUIResearchCommands, Converter={StaticResource NumberEquality}, ConverterParameter=22}" Value="True">
+                                <Setter Property="Tag" Value="{Binding ElementName=Grid44Button}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+            </Border>
+            <ContentControl x:Name="SerpUIResearchPin" Width="0" Height="0" Focusable="False"
+                DataContext="{Binding Tag, ElementName=SerpUIResearchOwner}"
+                IsTabStop="{Binding Path=(Canvas.Right), ElementName=SerpUIResearchCommands, Converter={StaticResource NumberEquality}, ConverterParameter=1}"
+                Tag="{Binding ElementName=SerpUITooltipViewport}"
+                Template="{StaticResource SerpUIResearchPinController}">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl">
+                        <Setter Property="Canvas.Bottom" Value="0" />
+                        <Style.Triggers>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding DataContext.UnitPanel.HasUnitSelected, ElementName=SerpUITooltipViewport}" Value="True" />
+                                    <Condition Binding="{Binding ActualHeight, ElementName=SerpUIResearchMode, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Canvas.Bottom" Value="1" />
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+
             <!--  World space prompts  -->
             <Control
                 Grid.Row="0"
@@ -9094,11 +9328,11 @@
                     Visibility="{Binding DisplayUnitPanel, Converter={StaticResource BoolToVisibilityHidden}}" />
 
                 <!--  Command Panel  -->
-                <Control
+                <Control x:Name="SerpUIResearchCommands"
                     Grid.Row="0"
                     Grid.RowSpan="2"
                     Focusable="False"
-                    Tag="{Binding ElementName=SerpUITooltipViewport}"
+                    Canvas.Top="{Binding ActualHeight, ElementName=SerpUIResearchMode}"
                     Template="{DynamicResource CommandsPanel}"
                     Visibility="{Binding DisplayCommandPanel, Converter={StaticResource BoolToVisibilityHidden}}" />
 

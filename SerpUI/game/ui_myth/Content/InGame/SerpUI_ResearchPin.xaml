@@ -12,6 +12,8 @@
     </Storyboard>
     <ControlTemplate x:Key="SerpUIResearchPinController" TargetType="ContentControl">
         <Grid x:Name="ResearchPinRoot" Tag="{TemplateBinding Tag}">
+            <Border x:Name="ResearchAvailability" Visibility="Collapsed"
+                Width="{Binding Path=(Canvas.Bottom), RelativeSource={RelativeSource TemplatedParent}}" />
             <Border x:Name="ResearchHover" Focusable="{TemplateBinding IsTabStop}" Visibility="Collapsed" />
             <Border x:Name="ResearchPreview" Opacity="0" Visibility="Collapsed" />
             <Border x:Name="ResearchDelay" Opacity="0" Visibility="Collapsed" />
@@ -20,18 +22,8 @@
             <Border x:Name="ResearchDismissPending" Opacity="0" Visibility="Collapsed" />
             <Popup x:Name="ResearchPopup" AllowsTransparency="True" Focusable="False"
                 core:AthensNavigation.PopupFocusOnOpen="True"
+                IsOpen="{Binding Opacity, ElementName=ResearchVisible, Converter={StaticResource NumberEquality}, ConverterParameter=1}"
                 Placement="Relative" PlacementTarget="{Binding Tag, ElementName=ResearchPinRoot}" StaysOpen="True">
-                <Popup.Style>
-                    <Style TargetType="Popup">
-                        <Setter Property="IsOpen" Value="False" />
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding Opacity, ElementName=ResearchVisible, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
-                                <Setter Property="IsOpen"
-                                    Value="{Binding Path=DataContext.(ToolTipService.IsOpen), ElementName=ResearchPinRoot, Converter={StaticResource BoolInversion}}" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Popup.Style>
                 <Grid x:Name="ResearchSurface" IsHitTestVisible="False"
                     Width="{Binding PlacementTarget.ActualWidth, ElementName=ResearchPopup}"
                     Height="{Binding PlacementTarget.ActualHeight, ElementName=ResearchPopup}"
@@ -59,8 +51,13 @@
             </Popup>
         </Grid>
         <ControlTemplate.Triggers>
-            <DataTrigger Binding="{Binding Focusable, ElementName=ResearchHover}" Value="True">
-                <DataTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding Focusable, ElementName=ResearchHover}" Value="True" />
+                    <Condition Binding="{Binding Width, ElementName=ResearchAvailability, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                    <Condition Binding="{Binding DataContext, ElementName=ResearchPinRoot, Converter={StaticResource NotNullToBool}}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard x:Name="ResearchHoverClock">
                         <Storyboard>
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ResearchPreview" Storyboard.TargetProperty="Opacity">
@@ -73,10 +70,16 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </BeginStoryboard>
-                </DataTrigger.EnterActions>
-                <DataTrigger.ExitActions>
+                </MultiDataTrigger.EnterActions>
+                <MultiDataTrigger.ExitActions>
                     <RemoveStoryboard BeginStoryboardName="ResearchHoverClock" />
-                </DataTrigger.ExitActions>
+                </MultiDataTrigger.ExitActions>
+            </MultiDataTrigger>
+            <DataTrigger Binding="{Binding Width, ElementName=ResearchAvailability, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="True">
+                <Setter TargetName="ResearchSurface" Property="Visibility" Value="Collapsed" />
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard Storyboard="{StaticResource SerpUIResearchDismissPulse}" />
+                </DataTrigger.EnterActions>
             </DataTrigger>
             <DataTrigger Binding="{Binding Opacity, ElementName=ResearchPreview, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
                 <Setter TargetName="ResearchVisible" Property="Opacity" Value="1" />
