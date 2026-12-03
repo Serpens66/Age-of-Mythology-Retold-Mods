@@ -370,8 +370,10 @@ both dismissal events.
 SerpUI presents the stock Godpower tooltip model in a shared popup.
 `Content/InGame/SerpUI_TooltipPin.xaml` previews it after 350 ms of hover
 and pins it three seconds after the preview opens. A click or Escape
-dismisses the pin. Both mouse HUDs use this controller for the four
-equipped slots. The Choose Any GodPower statue uses a separate popup
+dismisses the pin. The equipped controller uses one popup for both phases
+and handles a release-click or Escape through one button. It clears the
+hover and hold clocks on a later UI tick. Both mouse HUDs use this controller
+for the four equipped slots. The Choose Any GodPower statue uses a separate popup
 controller that stays mounted in the mouse HUD while the command panel
 changes selection. Only a hovered power choice in statue mode suppresses
 its native tooltip. The command panel sends a numbered slot to the HUD
@@ -484,6 +486,28 @@ pin, and selecting the statue again did not restore it. A fresh pin worked
 and Escape dismissed it. Earlier iterations used the actual engine commands
 to clear an idle statue selection. Physical hover and click routing remain
 outside these private-desktop tests.
+
+**Equipped Deconstruction dismissal, Steam 26901076.** The user reported
+a crash when clicking to close a pinned toolbar tooltip.
+The `AoMRT_sILT90GH1.dmp` dump at 23:41:12 shows an access violation
+at `AoMRT_s.exe+0x1312CBA` and the same 22 recovered frames as the
+earlier AVUI collection fault. The older toolbar controller removed
+the pin clock from `PreviewMouseDown` and closed two popups in that path.
+The replacement uses one popup and defers the release-click or Escape
+cleanup by 120 ms.
+
+On Steppe with SerpUI, XSBridge, Choose Any GodPower and Fast Mythic Age,
+scripted hover opened Deconstruction and closed the short preview on leave.
+A longer hover retained the pin after leave. Enter on the focused dismissal
+button closed the pin through the production click handler and the game
+continued. No physical mouse input was sent.
+
+A second Steppe run pinned equipped Sentinel and exposed its detail card
+with a simulated outcome hover. Its portrait, combat stats and localized
+unit description rendered. The displayed live health changed from 250 to
+1,234 while pinned. Escape dismissed the main and detail panels without
+opening the menu. Both runs used the standard mouse HUD. Static checks
+confirmed that both mouse layouts use the same equipped-pin controller.
 
 On Steam 26901076, a regular mouse hover over Bolt was reported to show an
 empty tooltip. An earlier test had rendered a separately opened copy of the

@@ -2,15 +2,25 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:core="clr-namespace:CoreUI">
+    <!-- Release the popup after the input callback has returned. -->
+    <Storyboard x:Key="SerpUIEquippedDismissPulse">
+        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="PinDismissPending" Storyboard.TargetProperty="Opacity">
+            <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0" />
+            <DiscreteDoubleKeyFrame KeyTime="0:0:0.12" Value="1" />
+            <DiscreteDoubleKeyFrame KeyTime="0:0:0.24" Value="0" />
+        </DoubleAnimationUsingKeyFrames>
+    </Storyboard>
     <ControlTemplate x:Key="SerpUITooltipPinController" TargetType="Control">
         <Grid x:Name="PinRoot" Tag="{TemplateBinding Tag}">
             <Border x:Name="PinReady" IsEnabled="False" Visibility="Collapsed" />
             <Border x:Name="PreviewReady" IsEnabled="False" Visibility="Collapsed" />
             <Border x:Name="PinHeld" IsEnabled="False" Visibility="Collapsed" />
+            <Border x:Name="PinDismissPending" Opacity="0" Visibility="Collapsed" />
             <Popup
                 x:Name="TooltipPopup"
                 AllowsTransparency="True"
                 Focusable="False"
+                core:AthensNavigation.PopupFocusOnOpen="True"
                 Placement="Relative"
                 PlacementTarget="{Binding Tag, ElementName=PinRoot}"
                 StaysOpen="True">
@@ -18,45 +28,41 @@
                     x:Name="DismissSurface"
                     Width="{Binding PlacementTarget.ActualWidth, ElementName=TooltipPopup}"
                     Height="{Binding PlacementTarget.ActualHeight, ElementName=TooltipPopup}"
-                    IsHitTestVisible="{Binding IsEnabled, ElementName=PinHeld}">
-                    <Border Background="Transparent" />
-                    <!-- Reserve room for the side card without moving the main card when it opens. -->
-                    <Grid
-                        x:Name="TooltipLane" MaxWidth="1604"
-                        Margin="8,112,8,290"
-                        HorizontalAlignment="Stretch"
-                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
-                        <ContentPresenter
-                            ContentTemplate="{DynamicResource SerpUIPinnableTooltipContent}"
-                            Focusable="False"
-                            HorizontalAlignment="Stretch"
-                            Tag="{Binding VerticalAlignment, ElementName=TooltipLane}">
-                            <ContentPresenter.Style>
-                                <Style TargetType="ContentPresenter">
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsOpen, ElementName=TooltipPopup}" Value="True">
-                                            <Setter Property="Content" Value="{Binding DataContext, ElementName=PinRoot}" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </ContentPresenter.Style>
-                        </ContentPresenter>
-                    </Grid>
-                </Grid>
-            </Popup>
-            <!-- Only a pinned popup takes keyboard focus. Escape removes the holding clock. -->
-            <Popup
-                core:AthensNavigation.PopupFocusOnOpen="True"
-                IsOpen="{Binding IsEnabled, ElementName=PinHeld}"
-                PlacementTarget="{Binding DataContext, ElementName=PinRoot}"
-                StaysOpen="True">
-                <Grid
-                    x:Name="EscapeScope"
-                    Width="2"
-                    Height="2"
+                    IsHitTestVisible="{Binding IsEnabled, ElementName=PinHeld}"
                     FocusManager.IsFocusScope="True"
-                    core:AthensInput.DefaultFocus="{Binding ElementName=EscapeButton}">
-                    <Button x:Name="EscapeButton" Focusable="True" IsCancel="True" Opacity="0" />
+                    core:AthensInput.DefaultFocus="{Binding ElementName=TooltipDismiss}">
+                    <Button x:Name="TooltipDismiss" Focusable="True" IsCancel="True" ClickMode="Release"
+                        HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Grid Background="Transparent">
+                                    <ContentPresenter Content="{TemplateBinding Content}" />
+                                </Grid>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <!-- Reserve room for the side card without moving the main card when it opens. -->
+                        <Grid
+                            x:Name="TooltipLane" MaxWidth="1604"
+                            Margin="8,112,8,290"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                            <ContentPresenter
+                                ContentTemplate="{DynamicResource SerpUIPinnableTooltipContent}"
+                                Focusable="False"
+                                HorizontalAlignment="Stretch"
+                                Tag="{Binding VerticalAlignment, ElementName=TooltipLane}">
+                                <ContentPresenter.Style>
+                                    <Style TargetType="ContentPresenter">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsOpen, ElementName=TooltipPopup}" Value="True">
+                                                <Setter Property="Content" Value="{Binding DataContext, ElementName=PinRoot}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ContentPresenter.Style>
+                            </ContentPresenter>
+                        </Grid>
+                    </Button>
                 </Grid>
             </Popup>
         </Grid>
@@ -108,22 +114,22 @@
             </MultiDataTrigger>
             <DataTrigger Binding="{Binding IsEnabled, ElementName=PinRoot}" Value="False">
                 <DataTrigger.EnterActions>
-                    <RemoveStoryboard BeginStoryboardName="TooltipPinHold" />
+                    <BeginStoryboard Storyboard="{StaticResource SerpUIEquippedDismissPulse}" />
                 </DataTrigger.EnterActions>
             </DataTrigger>
             <DataTrigger Binding="{Binding DataContext.IsVisible, ElementName=PinRoot}" Value="False">
                 <DataTrigger.EnterActions>
+                    <BeginStoryboard Storyboard="{StaticResource SerpUIEquippedDismissPulse}" />
+                </DataTrigger.EnterActions>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Opacity, ElementName=PinDismissPending, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                <DataTrigger.EnterActions>
+                    <RemoveStoryboard BeginStoryboardName="TooltipHoverDelay" />
                     <RemoveStoryboard BeginStoryboardName="TooltipPinHold" />
                 </DataTrigger.EnterActions>
             </DataTrigger>
-            <EventTrigger RoutedEvent="UIElement.PreviewMouseDown" SourceName="DismissSurface">
-                <RemoveStoryboard BeginStoryboardName="TooltipPinHold" />
-            </EventTrigger>
-            <EventTrigger RoutedEvent="ButtonBase.Click" SourceName="EscapeButton">
-                <RemoveStoryboard BeginStoryboardName="TooltipPinHold" />
-            </EventTrigger>
-            <EventTrigger RoutedEvent="UIElement.PreviewMouseDown" SourceName="EscapeScope">
-                <RemoveStoryboard BeginStoryboardName="TooltipPinHold" />
+            <EventTrigger RoutedEvent="ButtonBase.Click" SourceName="TooltipDismiss">
+                <BeginStoryboard Storyboard="{StaticResource SerpUIEquippedDismissPulse}" />
             </EventTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
