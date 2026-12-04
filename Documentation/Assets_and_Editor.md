@@ -625,6 +625,59 @@ measurement reflects the fixture's width rule. An equal-content comparison
 with automatic width and the cost of a complete multi-icon rollout were
 outside the probe.
 
+The equipped Godpower bar and the Choose Any GodPower statue present
+stat icons as XAML images next to their values in both main and detail
+cards. Each image opens a short label inside the existing popup.
+`SerpUI_StatPresentations.xaml` maps each stat presentation to an icon
+and string ID. Stock labels use the game language. Additional labels use
+German and English, with English as the fallback. `Live/Tooltips.xs`
+publishes ordered tile IDs alongside the aggregate text for native
+fallbacks. Detail rows use one sequence per card and retire its unused
+tail when the outcome changes. The detail views match a prompt to the
+selected outcome's slot before testing its row.
+
+Holding an outcome row for three seconds pins its detail card after the
+main card is pinned. The side card can then accept pointer hits. The
+equipped popup reuses one detail viewer for its selected row. The
+resident statue popup retains its row-local detail controller. Both
+frames overlay their cards. The wide stage can use the remaining side
+lane for long rows, including the age-specific effects.
+
+On Steam 26901076, a private Steppe test at 1440 × 900 and HUD scale 1.0
+measured the top of the icon and the adjacent capital letter in the
+three equipped Blood Pact stat rows. The difference was 0–1 screen
+pixels. A second run changed both saved mouse-HUD scale settings to
+0.8, confirmed the smaller layout, and measured the same difference.
+Both tests used the game's renderer and scripted hover signals.
+
+The Blood Pact detail card showed one general line and five age lines
+at 1440 × 900. This included the two lines that previously wrapped. The
+Communal Hearth kept its portrait and full description in a compact
+card. A fixture displayed the localized main-card labels by driving
+the icon-hint state. Physical pointer movement and release-click
+routing were outside these checks.
+
+The earlier partial revision completed a combined Steppe test on Steam
+26901076 with SerpUI, XSBridge, Choose Any GodPower and Fast Mythic Age.
+Sentinel's equipped card changed from 250 to 1,234 HP. The statue card
+showed 1,234 HP with both pin frames visible. Directed Enter closed
+both panels and the selection was cleared. The frame counter sampled
+29 FPS at the final statue check, compared with 60 in the matched
+run of the previous revision. The session ended normally and the
+runner verified the restored profile and mod settings.
+
+An earlier prototype's combined test fell from around 60 to 19, 12
+and 9 FPS after opening three detail cards. Its first statue capture
+timed out. With the ordered tile IDs and the slot comparison, a
+scripted Steppe transition from an equipped detail to the statue main
+card completed normally and advanced about 26 seconds in a
+30-second observation. Separate renderer checks on Steam 26901076
+showed Sentinel's individual stat tiles and both pin frames in each
+HUD path. The standalone statue test showed 250 HP and the localized
+`Hitpoints` label. The combined run covered the statue main card.
+Physical pointer routing and repeated mixed cycles with both detail
+paths remain open.
+
 In an isolated Watering Hole match (seed `29259`), a programmatically
 opened instance of the shared tooltip template used the actual HUD
 buttons as placement targets and read their `ToolTip` objects. It showed

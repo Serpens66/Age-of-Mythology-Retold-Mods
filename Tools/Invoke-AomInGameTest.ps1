@@ -33,7 +33,7 @@ $hotkeyPath = Join-Path $profileRoot 'config/user.con'
 $replayRoot = Join-Path $profileRoot 'replays'
 $saveRoot = Join-Path $profileRoot 'savegames'
 $screenshotRoot = Join-Path $profileRoot 'screenshots'
-$replayName = '^Record Game[0-9]*\.mythrec$'
+$replayName = '^(?:Record Game|Spiel aufzeichnen)[0-9]*\.mythrec$'
 if ($MapScript -and $StopAfterModScan) { throw 'A match requires reaching the main menu.' }
 if ($MatchStartOnly -and !$MapScript) { throw 'Pass -MapScript with -MatchStartOnly.' }
 if ($CaptureQuickSave -and (!$MapScript -or $MatchStartOnly)) { throw 'A quicksave requires match observation.' }

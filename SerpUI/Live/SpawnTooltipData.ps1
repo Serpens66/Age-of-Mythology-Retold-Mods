@@ -48,6 +48,21 @@ $serpUISpawnLabels = @{
     ImplodeSphere = 'Implosion sphere', 'Implosionssphäre'
 }
 
+# Add icons without changing the existing text layout of these stats.
+$serpUISpawnExtraIcons = @{
+    StatLOS = 'sight'
+    StatStartLOS = 'sight'
+    StatMaxLOS = 'sight'
+    StatLifespan = 'lifespan'
+    StatRange = 'range'
+    StatMinRange = 'range'
+    GatherRate = 'gather'
+    StatFood = 'food'
+    StatWood = 'wood'
+    StatGold = 'gold'
+    StatFavor = 'favor'
+}
+
 # Gameplay objects without a usable stock display name.
 $serpUISpawnNameLabels = @{
     VisionRevealer = 'SightSource'
@@ -376,10 +391,21 @@ function Format-SerpUISpawnRows($Rows, [int]$LabelColumn, [scriptblock]$ResolveS
                         $fullText = "$($statLabel): $value"
                     }
                     $keepLabel = !$icon -or $stat.Target -or $stat.Icon -in 'rof', 'area', 'projectile'
+                    if (!$icon) {
+                        $icon = if ($stat.Target) { 'multiplier' } else { $serpUISpawnExtraIcons[$stat.Label] }
+                    }
+                    $hoverLabel = $statLabel
+                    if ($stat.Target) {
+                        $hoverLabel = Get-SerpUIDamageMultiplierLabel $LabelColumn
+                    } elseif ($stat.Label -in 'StatHP', 'StatSpeed', 'StatRange', 'StatLOS', 'GatherRate', 'StatFood', 'StatWood', 'StatGold', 'StatFavor') {
+                        $stockLabel = & $ResolveString (Get-SerpUIStatIconLabelId $icon)
+                        $hoverLabel = $stockLabel.Trim().TrimEnd([char[]]':：').TrimEnd()
+                    }
                     [pscustomobject]@{
                         Text = if ($keepLabel) { $fullText } else { $value }
                         AltText = $fullText
                         Icon = $icon
+                        HoverLabel = $hoverLabel
                         LiveStat = $stat.LiveStat
                         LiveKind = $stat.LiveKind
                         Action = $stat.Action

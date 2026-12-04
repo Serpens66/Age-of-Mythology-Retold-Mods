@@ -9,6 +9,7 @@ $ErrorActionPreference = 'Stop'
 $culture = [Globalization.CultureInfo]::InvariantCulture
 $data = Join-Path (Resolve-Path -LiteralPath $SnapshotPath).Path 'game/data'
 $gameplay = Join-Path $data 'gameplay'
+. (Join-Path $PSScriptRoot 'Live/StatPresentation.ps1')
 . (Join-Path $PSScriptRoot 'Live/SpawnTooltipData.ps1')
 . (Join-Path $PSScriptRoot 'Live/SpawnCombatData.ps1')
 . (Join-Path $PSScriptRoot 'Live/ModifierTooltipData.ps1')
@@ -402,6 +403,7 @@ foreach ($name in $effectCatalog.Keys) {
     }
 }
 $wantedIds = @(
+    Get-SerpUIStatIconLabelIds
     foreach ($name in $definitions.Keys) {
         $definitions[$name].TitleId
         $definitions[$name].DescriptionId
@@ -458,7 +460,7 @@ foreach ($selected in $languages) {
                         }
                         $parts -join ' · '
                     }
-                    [pscustomobject]@{ Key = 'STR_SERPUI_GP_PHASES'; Text = $phaseText; Plural = $true }
+                    [pscustomobject]@{ Key = 'STR_SERPUI_GP_PHASES'; Text = $phaseText; LabelText = $phaseLabels.activetime[$labelColumn]; Plural = $true }
                 }
                 foreach ($stat in $stats[$powerName]) {
                     $label = if ($stat.Label.StartsWith('STR_SERPUI_GP_')) {
@@ -468,8 +470,9 @@ foreach ($selected in $languages) {
                     } else {
                         Get-GameString $stat.Label
                     }
+                    $statLabel = $label
                     if ($stat.AgeId) { $label += ' (' + (Get-GameString $stat.AgeId) + ')' }
-                    [pscustomobject]@{ Key = $stat.Label; Text = $label + ': ' + $stat.Value }
+                    [pscustomobject]@{ Key = $stat.Label; Text = $label + ': ' + $stat.Value; LabelText = $statLabel; AgeId = $stat.AgeId }
                 }
                 if (!$nestedEffects.ContainsKey($powerName)) { $effects }
             )
@@ -485,6 +488,7 @@ foreach ($selected in $languages) {
                                     Text = $segment.Text
                                     AltText = $segment.AltText
                                     Icon = $segment.Icon
+                                    HoverLabel = $segment.HoverLabel
                                     HasBaseNumber = $segment.HasBaseNumber
                                     NewLineBefore = $first
                                     Separator = if ($afterHeading) { ' ' }

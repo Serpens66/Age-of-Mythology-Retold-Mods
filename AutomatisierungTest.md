@@ -264,10 +264,12 @@ open.
 The match runner disables autosave for the test. Retold recorded an
 automatic replay in both `optionrecordgame=0` and `optionrecordgame=2`
 trials. An early exit during startup also left a four-byte replay stub.
-For every run, the runner backs up the active profile's
-`Record Game*.mythrec` slots matching the game's observed numeric scheme.
-It archives new or changed files from those slots and restores the original
-slots after exit. Other filenames are outside this rotation scheme.
+For every run, the runner backs up the active profile's English
+`Record Game*.mythrec` and German `Spiel aufzeichnen*.mythrec` slots,
+including their numeric suffixes. It archives new or changed files from
+those slots and restores the original slots after exit. A German-language
+SerpUI run on Steam 26901076 exposed the missing German replay name in
+the earlier runner. Custom replay names are outside this rotation scheme.
 
 The [desktop helper](Tools/AomTestDesktop.cs) is adapted from the local
 Stronghold test helper. The runner uses `CreateDesktopW` and

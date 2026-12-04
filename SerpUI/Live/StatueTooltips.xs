@@ -100,7 +100,7 @@ highFrequency
             text = serpUILiveReadDetails(player, powerID, power);
             if (otherValor)
             {
-               text = serpUILiveAppend("- " + serpUITextStatueOtherValor, text);
+               text = serpUILivePackStat(0, serpUITextStatueOtherValor) + text;
             }
          }
       }
@@ -108,7 +108,8 @@ highFrequency
       float x = cSerpUIStatueSlotX - slot;
       if (serpUIStatueVisibleText[slot] != text || (refreshPrompts && text != ""))
       {
-         serpUILivePublishPrompt(id, x, 0, cSerpUIStatueMarkerZ, text);
+         string fallback = serpUILiveUnpackStats(text, id, x, cSerpUIStatMainY + 1, slot + cSerpUILiveSlotCount);
+         serpUILivePublishPrompt(id, x, cSerpUIStatMainY, cSerpUIStatueMarkerZ, fallback);
          serpUIStatueVisibleText[slot] = text;
       }
       serpUILiveShowSpawnCards(id, x, cSerpUIStatueMarkerZ, player, power, slot + cSerpUILiveSlotCount);

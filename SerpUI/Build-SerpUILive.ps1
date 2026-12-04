@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory)]
     [string]$InstallRoot,
@@ -89,20 +89,8 @@ function Format-XsNumber([decimal]$Value) {
     return $Value.ToString('0.0###########################', [Globalization.CultureInfo]::InvariantCulture)
 }
 
-$statIcons = @{
-    hp = 'stat_hp.png'; speed = 'stat_speed.png'; time = 'stat_time.png'; range = 'stat_range.png'
-    area = 'stat_area.png'; shield = 'stat_shield.png'; favor = 'res_favor.png'
-    food = 'res_food.png'; wood = 'res_wood.png'; gold = 'res_gold.png'
-    hack = 'stat_hack_dmg.png'; pierce = 'stat_pierce_dmg.png'; crush = 'stat_crush_dmg.png'; divine = 'stat_divine_dmg.png'
-    hackArmor = 'stat_hack_armor.png'; pierceArmor = 'stat_pierce_armor.png'; crushArmor = 'stat_crush_armor.png'
-    hack_armor = 'stat_hack_armor.png'; pierce_armor = 'stat_pierce_armor.png'; crush_armor = 'stat_crush_armor.png'
-    hack_dmg = 'stat_hack_dmg.png'; pierce_dmg = 'stat_pierce_dmg.png'; crush_dmg = 'stat_crush_dmg.png'; divine_dmg = 'stat_divine_dmg.png'
-    rof = 'stat_rof.png'; projectile = 'stat_projectile.png'
-}
-function Get-SerpUIIconPath([string]$Icon) {
-    if ($statIcons.ContainsKey($Icon)) { return 'resources/in_game/' + $statIcons[$Icon] }
-    if ($Icon -match '^resources/[A-Za-z0-9_./-]+\.png$') { return $Icon }
-}
+. (Join-Path $PSScriptRoot 'Live/StatPresentation.ps1')
+. (Join-Path $PSScriptRoot 'Live/Build-StatPresentations.ps1')
 
 function Get-SerpUIIconTag([string]$Icon, [int]$Size = 16) {
     $path = Get-SerpUIIconPath $Icon
@@ -129,11 +117,7 @@ $labels = [ordered]@{
 }
 $runtimeIcons = @{
     DamageHack = 'hack'; DamagePierce = 'pierce'; DamageCrush = 'crush'; DamageDivine = 'divine'
-    Configured = 'time'; Observed = 'time'; Recast = 'favor'
-}
-foreach ($label in $runtimeIcons.Keys) {
-    $tag = Get-SerpUIIconTag $runtimeIcons[$label]
-    $labels[$label] = @($labels[$label] | ForEach-Object { $tag + $_ })
+    Configured = 'time'; Observed = 'time'; Recast = 'favor'; Radius = 'area'
 }
 
 $carriers = [ordered]@{}
@@ -153,7 +137,11 @@ foreach ($label in $labels.Keys) {
     }
     foreach ($language in $stringFiles.Keys) {
         $stringFiles[$language][$stringId] = $labels[$label][[int]($language -eq 'German')]
+        if ($runtimeIcons.ContainsKey($label)) {
+            $style = Register-SerpUIStatPresentation -Icon $runtimeIcons[$label] -HoverLabel $stringFiles[$language][$stringId] -Language $language -Role $label
+        }
     }
+    if ($runtimeIcons.ContainsKey($label)) { $runtime.Add("const int cSerpUIStat$label = $style;") }
     $runtime.Add("string serpUIText$label = $(Quote-Xs $labels[$label][0]);")
     $labelAssignments.Add("   serpUIText$label = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID($(Quote-Xs $carrierName)));")
 }
@@ -172,7 +160,10 @@ $baseIcons = @{
     DAMAGE_RADIUS = 'area'; DAMAGE_WIDTH = 'area'; DAMAGE_DEPTH = 'area'; GATHER_RADIUS = 'area'
     DURATION = 'time'; ACTIVE_TIME = 'time'; PHASES = 'time'; SLEEP_TIME = 'time'; STUN_TIME = 'time'
     FREEZE_HOLD = 'time'; WAVE_DURATION = 'time'; COST_BASE = 'favor'; COST_INCREMENT = 'favor'
-    FOOD_INCOME = 'food'; WOOD_INCOME = 'wood'; GOLD_INCOME = 'gold'
+    FOOD_INCOME = 'food'; WOOD_INCOME = 'wood'; GOLD_INCOME = 'gold'; FOOD_LIMIT = 'food'
+    RADIUS = 'area'; HEALING = 'hp'; NON_IDLE_HEALING = 'hp'; PORTAL_DISTANCE = 'range'
+    FARM_GATHER_RATE = 'food'; FISH_GATHER_RATE = 'food'; GOLD_GATHER_RATE = 'gold'; TRADE_RATE = 'gold'
+    WITHER_DAMAGE = 'hp'; GATHER_BONUS = 'speed'; TARGET_VALUE_LIMIT = 'gold'
     SOLDIERS_HACK = 'hackArmor'; SOLDIERS_PIERCE = 'pierceArmor'; WARSHIPS_HACK = 'hackArmor'
     WARSHIPS_PIERCE = 'pierceArmor'; WARSHIPS_CRUSH = 'crushArmor'; MYTH_UNITS_HACK = 'hackArmor'
     MYTH_UNITS_PIERCE = 'pierceArmor'; MYTH_UNITS_CRUSH = 'crushArmor'
@@ -184,24 +175,29 @@ $maxSpawnCardCount = 0
 $spawnLineCount = 0
 $maxSpawnLineCount = 0
 
-function Format-StatRow($Stat, [string]$BaseSuffix, [switch]$Live, [switch]$Card) {
+function Format-StatRow($Stat, $EnglishStat, [string]$Language, [string]$BaseSuffix, [switch]$Live, [switch]$Card,
+    [switch]$IndividualBaseValues) {
     $result = [Text.StringBuilder]::new()
-    foreach ($part in $Stat.Segments) {
+    $numbered = @($Stat.Segments | Where-Object HasBaseNumber)
+    $groupBaseValues = $Card -and !$IndividualBaseValues -and $numbered.Count -gt 1 -and
+        !($numbered | Where-Object { $_.LiveStat -or $_.LiveKind })
+    $groupSuffix = if ($Language -eq 'German') { ' (Basiswerte)' } else { ' (base values)' }
+    for ($index = 0; $index -lt $Stat.Segments.Count; $index++) {
+        $part = $Stat.Segments[$index]
         $text = $part.Text
-        $tag = if ($part.Icon) { Get-SerpUIIconTag $part.Icon }
-        if ($part.Icon -and !$tag) { $text = $part.AltText }
+        $role = $EnglishStat.Segments[$index].HoverLabel
+        $id = Register-SerpUIStatPresentation -Icon $part.Icon -HoverLabel $part.HoverLabel -Language $Language -Role $role
+        if ($part.Icon -and !$id) { $text = $part.AltText }
         if ($Card) {
             if ($Live -and ($part.LiveStat -or $part.LiveKind)) {
                 $text = $text.Replace($part.ValueText, $spawnMarker)
             } elseif ($part.HasBaseNumber) {
-                $text += $BaseSuffix
+                if (!$groupBaseValues) { $text += $BaseSuffix }
+                elseif ($part -eq $numbered[-1]) { $text += $groupSuffix }
             }
         }
-        if ($result.Length) {
-            $separator = if ($part.NewLineBefore) { "`n" } elseif ($part.Separator) { $part.Separator } else { ' · ' }
-            $null = $result.Append($separator)
-        }
-        $null = $result.Append($tag).Append($text)
+        $separator = if (!$result.Length) { '' } elseif ($part.NewLineBefore) { "`n" } elseif ($part.Separator) { $part.Separator } else { ' · ' }
+        $null = $result.Append((Format-SerpUIStatTile $id $separator $text))
     }
     return $result.ToString()
 }
@@ -217,7 +213,8 @@ function Get-SpawnLineRanges([hashtable]$LocalizedCards, $Languages) {
             foreach ($language in $Languages) {
                 $baseSuffix = $labels.BaseSuffix[[int]($language -eq 'German')]
                 $row = @{ Segments = $LocalizedCards[$language].Segments[$first..$candidate] }
-                if ((Format-StatRow $row $baseSuffix -Card).Length -gt 820) {
+                $englishRow = @{ Segments = $parts[$first..$candidate] }
+                if ((Format-StatRow $row $englishRow $language $baseSuffix -Card).Length -gt 820) {
                     $fits = $false
                     break
                 }
@@ -228,7 +225,8 @@ function Get-SpawnLineRanges([hashtable]$LocalizedCards, $Languages) {
         foreach ($language in $Languages) {
             $baseSuffix = $labels.BaseSuffix[[int]($language -eq 'German')]
             $row = @{ Segments = $LocalizedCards[$language].Segments[$first..$last] }
-            if ((Format-StatRow $row $baseSuffix -Card).Length -gt 900) {
+            $englishRow = @{ Segments = $parts[$first..$last] }
+            if ((Format-StatRow $row $englishRow $language $baseSuffix -Card).Length -gt 900) {
                 throw "A SerpUI detail stat for $powerName exceeds the text limit in $language."
             }
         }
@@ -344,6 +342,8 @@ foreach ($powerName in $catalog.Keys) {
             $catalogLines.Add("   serpUILiveSpawnStart[$spawnLineCount] = $spawnStatCount;")
             $spawnStart = $spawnStatCount
             $lineSegments = $definition.Segments[$line.First..$line.Last]
+            $catalogLines.Add("   serpUILiveSpawnLineTileCount[$spawnLineCount] = $($line.Last - $line.First + 1);")
+            $englishLine = @{ Segments = $lineSegments }
             foreach ($part in $lineSegments | Where-Object { $_.LiveStat -or $_.LiveKind }) {
                 $prefixId = "STR_SERPUI_RUNTIME_SPAWN_PREFIX_$spawnStatCount"
                 $prefixCarrier = "SerpUICarrier_SpawnPrefix_$spawnStatCount"
@@ -376,9 +376,9 @@ foreach ($powerName in $catalog.Keys) {
             foreach ($language in $stringFiles.Keys) {
                 $localizedLine = @{ Segments = $localizedCards[$language].Segments[$line.First..$line.Last] }
                 $baseSuffix = $labels.BaseSuffix[[int]($language -eq 'German')]
-                $stringFiles[$language][$lineId] = Format-StatRow $localizedLine $baseSuffix -Card
+                $stringFiles[$language][$lineId] = Format-StatRow $localizedLine $englishLine $language $baseSuffix -Card
                 if (!$hasLiveStats) { continue }
-                $liveText = Format-StatRow $localizedLine $baseSuffix -Card -Live
+                $liveText = Format-StatRow $localizedLine $englishLine $language $baseSuffix -Card -Live
                 $parts = [regex]::Split($liveText, [regex]::Escape($spawnMarker))
                 if ($parts.Length -ne ($spawnStatCount - $spawnStart + 1)) {
                     throw "Live placeholders do not match the catalog for $powerName line $spawnLineCount in $language."
@@ -402,23 +402,27 @@ foreach ($powerName in $catalog.Keys) {
         $spawnCardCount++
     }
 
+    $englishStats = @($source.Translations['English'][$powerName].BaseStats | Where-Object Key -notin $rows)
     foreach ($language in $stringFiles.Keys) {
         $text = $source.Translations[$language][$powerName]
         $isGerman = $language -eq 'German'
         $baseSuffix = $labels.BaseSuffix[[int]$isGerman]
-        $shownBaseIcons = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
-        $basis = foreach ($stat in $text.BaseStats | Where-Object Key -notin $rows) {
+        $localizedStats = @($text.BaseStats | Where-Object Key -notin $rows)
+        $basis = for ($statIndex = 0; $statIndex -lt $localizedStats.Count; $statIndex++) {
+            $stat = $localizedStats[$statIndex]
             $suffix = if ($stat.Plural) { if ($isGerman) { ' (Basiswerte)' } else { ' (base values)' } } else { $baseSuffix }
-            $row = if ($stat.Segments) { Format-StatRow $stat $baseSuffix } else {
-                $tag = if ($stat.Key -like 'STR_SERPUI_GP_*') {
-                    $icon = $baseIcons[$stat.Key.Substring('STR_SERPUI_GP_'.Length)]
-                    if ($icon -and $shownBaseIcons.Add($icon)) { Get-SerpUIIconTag $icon }
+            if ($stat.Segments) {
+                Format-StatRow $stat $englishStats[$statIndex] $language $baseSuffix -Card -IndividualBaseValues
+            } else {
+                $icon = if ($stat.AgeId) { Get-SerpUIAgeIcon $stat.AgeId } elseif ($stat.Key -like 'STR_SERPUI_GP_*') {
+                    $baseIcons[$stat.Key.Substring('STR_SERPUI_GP_'.Length)]
                 }
-                $tag + $stat.Text
+                $label = if (!$stat.AgeId) { $stat.LabelText }
+                $id = Register-SerpUIStatPresentation -Icon $icon -HoverLabel $label -Language $language -Role $stat.Key
+                Format-SerpUIStatTile $id "`n- " ($stat.Text + $suffix)
             }
-            '- ' + $row + $suffix
         }
-        $stringFiles[$language][$stringId] = $basis -join "`n"
+        $stringFiles[$language][$stringId] = $basis -join ''
     }
     $runtime.AddRange($catalogLines.ToArray())
     $index++
@@ -427,6 +431,14 @@ foreach ($powerName in $catalog.Keys) {
 $runtime.Add("   serpUILiveSpawnStart[$spawnLineCount] = $spawnStatCount;")
 $runtime.Add("   serpUILiveSpawnLineStart[$spawnCardCount] = $spawnLineCount;")
 $runtime.Add("   serpUILivePowerCardStart[$index] = $spawnCardCount;")
+$runtime.Add('}')
+$runtime.Add("const int cSerpUIStatPresentationCount = $($statPresentations.Count + 1);")
+$runtime.Add('void serpUILiveLoadStatIcons()')
+$runtime.Add('{')
+foreach ($presentation in $statPresentations) {
+    $tag = '<icon="(16)({0})"> ' -f $presentation.Path
+    $runtime.Add("   serpUILiveStatIcons[$($presentation.Id)] = $(Quote-Xs $tag);")
+}
 $runtime.Add('}')
 # Append live carriers after the established set so existing carriers keep their order.
 foreach ($name in $spawnCarriers.Keys) { $carriers[$name] = $spawnCarriers[$name] }
@@ -530,6 +542,8 @@ try {
     }
 
     $generatedStrings = @()
+    $statPresentationRelative = 'game/ui_myth/Content/InGame/SerpUI_StatPresentations.xaml'
+    Write-SerpUIStatPresentations (Join-Path $stage $statPresentationRelative)
     foreach ($language in $stringFiles.Keys) {
         $relative = "game/data/strings/$language/stringmods.txt"
         $stringPath = Join-Path $stage $relative
@@ -582,6 +596,7 @@ try {
             $protoRelative
             'game/data/gameplay/techtree_mods.xml'
             "game/data/trigger/xsbridge/$moduleID.xs"
+            $statPresentationRelative
         )
         foreach ($relative in $generatedStrings + $generated) {
             $source = Join-Path $stage $relative

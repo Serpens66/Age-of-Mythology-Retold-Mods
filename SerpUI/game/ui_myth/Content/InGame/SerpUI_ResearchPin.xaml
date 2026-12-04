@@ -39,10 +39,11 @@
                                 </Grid>
                             </ControlTemplate>
                         </Button.Template>
-                        <Grid MaxWidth="1604" Margin="8,0,8,290"
+                        <Grid MaxWidth="1920" Margin="8,0,8,290"
                             HorizontalAlignment="Stretch" VerticalAlignment="Bottom">
                             <ContentControl Focusable="False" VerticalAlignment="Top" Tag="Bottom"
-                                Template="{DynamicResource SerpUIPinnableTooltipLayout}"
+                                IsTabStop="{Binding Opacity, ElementName=ResearchHeld, Converter={StaticResource NumberEquality}, ConverterParameter=1, FallbackValue=False}"
+                                Template="{DynamicResource SerpUIStatueTooltipLayout}"
                                 DataContext="{Binding DataContext, ElementName=ResearchPinRoot}"
                                 Content="{Binding DataContext.ToolTipText}" />
                         </Grid>

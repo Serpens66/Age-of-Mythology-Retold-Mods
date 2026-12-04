@@ -15,6 +15,12 @@ const int cSerpUISpawnRange = 4;
 const int cSerpUISpawnActionInt = 5;
 const float cSerpUILivePromptSlotX = -19421.0;
 const float cSerpUILivePromptMarkerZ = -19420.0;
+const int cSerpUIStatMarkerZ = 40000;
+const int cSerpUIStatMainY = 1024;
+const int cSerpUIStatDetailY = 2048;
+const int cSerpUIStatDetailTileOffset = 4096;
+const int cSerpUIStatDetailLineStride = 128;
+const string cSerpUIStatSeparator = "~|~";
 
 string[] serpUILivePowerNames = default;
 int[] serpUILivePowerIDs = default;
@@ -26,6 +32,7 @@ string[] serpUILiveSpawnPortrait = default;
 int[] serpUILiveSpawnAge = default;
 int[] serpUILiveSpawnLineStart = default;
 int[] serpUILiveSpawnLineText = default;
+int[] serpUILiveSpawnLineTileCount = default;
 int[] serpUILiveSpawnDescription = default;
 int[] serpUILiveSpawnPrefix = default;
 int[] serpUILiveSpawnTail = default;
@@ -48,6 +55,10 @@ int[] serpUILiveDamageProto = default;
 float[] serpUILiveBaseDamage = default;
 int[] serpUILiveDamageTypes = default;
 string[] serpUILiveDamageLabels = default;
+string[] serpUILiveStatIcons = default;
+int[] serpUILiveDamageStyles = default;
+int[] serpUILiveMainTileCount = default;
+int[] serpUILiveCardTileCount = default;
 
 int[] serpUILiveSlotPowers = default;
 int[] serpUILiveStarted = default;
@@ -72,6 +83,7 @@ void serpUILiveInit()
    serpUILiveSpawnAge = new int(cSerpUILiveSpawnCardCount, -1);
    serpUILiveSpawnLineStart = new int(spawnLineStartCount, 0);
    serpUILiveSpawnLineText = new int(cSerpUILiveSpawnLineCount, -1);
+   serpUILiveSpawnLineTileCount = new int(cSerpUILiveSpawnLineCount, 0);
    serpUILiveSpawnDescription = new int(cSerpUILiveSpawnCardCount, -1);
    serpUILiveSpawnPrefix = new int(cSerpUILiveSpawnStatCount, -1);
    serpUILiveSpawnTail = new int(cSerpUILiveSpawnLineCount, -1);
@@ -84,6 +96,10 @@ void serpUILiveInit()
    int promptCells = tooltipSlots * cSerpUILiveMaxSpawnCards * promptCount;
    serpUILiveSlotPromptText = new string(cSerpUILiveSlotCount, "");
    serpUILiveCardPromptText = new string(promptCells, "");
+   serpUILiveMainTileCount = new int(tooltipSlots, 0);
+   serpUILiveCardTileCount = new int(tooltipSlots * cSerpUILiveMaxSpawnCards, 0);
+   serpUILiveStatIcons = new string(cSerpUIStatPresentationCount, "");
+   serpUILiveLoadStatIcons();
    serpUILiveSpawnStart = new int(spawnStartCount, 0);
    serpUILiveSpawnProto = new int(cSerpUILiveSpawnStatCount, -1);
    serpUILiveSpawnType = new int(cSerpUILiveSpawnStatCount, -1);
@@ -106,6 +122,11 @@ void serpUILiveInit()
    serpUILiveDamageLabels[1] = serpUITextDamagePierce;
    serpUILiveDamageLabels[2] = serpUITextDamageCrush;
    serpUILiveDamageLabels[3] = serpUITextDamageDivine;
+   serpUILiveDamageStyles = new int(cSerpUILiveDamageCount, 0);
+   serpUILiveDamageStyles[0] = cSerpUIStatDamageHack;
+   serpUILiveDamageStyles[1] = cSerpUIStatDamagePierce;
+   serpUILiveDamageStyles[2] = cSerpUIStatDamageCrush;
+   serpUILiveDamageStyles[3] = cSerpUIStatDamageDivine;
 
    // Catalog initialization is inserted by the builder.
 
@@ -204,15 +225,6 @@ string serpUILiveNumber(float value = 0.0)
    }
    int end = length - 1;
    return(xsStringSubstring(formatted, 0, end));
-}
-
-string serpUILiveAppend(string tooltip = "", string line = "")
-{
-   if (tooltip == "")
-   {
-      return(line);
-   }
-   return(tooltip + "\n" + line);
 }
 
 void serpUILiveSampleDuration(int player = -1, int powerID = -1, int cell = -1, int now = 0)
@@ -359,22 +371,114 @@ void serpUILivePublishPrompt(string id = "", float x = 0.0, float y = 0.0, float
    trWorldSpacePromptArea(id, vector(x, y, z), text, vector(0, 0, 0), false);
 }
 
-void serpUILiveWriteCardPrompt(string id = "", float x = 0.0, float z = 0.0, int slot = -1, int row = 0, int kind = 1, string text = "", bool force = false, int line = 0)
+string serpUILivePackStat(int style = 0, string text = "")
+{
+   return("" + style + cSerpUIStatSeparator + "\n- " + cSerpUIStatSeparator + text + cSerpUIStatSeparator);
+}
+
+// Keep the legacy text prompt for the native fallback and publish individually
+// positioned tiles for the custom popup. X identifies the slot, Y separates
+// the main notes from the detail lines, and the tile's Z selects its icon.
+string serpUILiveUnpackStats(string packed = "", string key = "", float x = 0.0, int y = 0, int mainSlot = -1, int firstTile = 0)
+{
+   string fallback = "";
+   int tile = 0;
+   int cursor = 0;
+   int length = xsStringLength(packed);
+   while (cursor < length)
+   {
+      int styleEnd = xsStringFindFirst(packed, cSerpUIStatSeparator, cursor, true);
+      if (styleEnd <= cursor) { break; }
+      int separatorStart = styleEnd + 3;
+      int separatorEnd = xsStringFindFirst(packed, cSerpUIStatSeparator, separatorStart, true);
+      if (separatorEnd < separatorStart) { break; }
+      int valueStart = separatorEnd + 3;
+      int valueEnd = xsStringFindFirst(packed, cSerpUIStatSeparator, valueStart, true);
+      if (valueEnd <= valueStart) { break; }
+      int style = xsStringToInt(xsStringSubstring(packed, cursor, styleEnd - 1));
+      string separator = "";
+      if (separatorEnd > separatorStart)
+      {
+         separator = xsStringSubstring(packed, separatorStart, separatorEnd - 1);
+      }
+      if (fallback == "" && separator == "\n- ") { separator = "- "; }
+      string value = xsStringSubstring(packed, valueStart, valueEnd - 1);
+      fallback = fallback + separator + serpUILiveStatIcons[style] + value;
+      if (key != "")
+      {
+         serpUILivePublishPrompt(key + ".Tile." + (firstTile + tile), x, y, cSerpUIStatMarkerZ + style, value);
+      }
+      tile++;
+      cursor = valueEnd + 3;
+   }
+   if (mainSlot >= 0)
+   {
+      for (int stale = tile; stale < serpUILiveMainTileCount[mainSlot]; stale++)
+      {
+         serpUILivePublishPrompt(key + ".Tile." + stale, x, y, cSerpUIStatMarkerZ);
+      }
+      serpUILiveMainTileCount[mainSlot] = tile;
+   }
+   return(fallback);
+}
+
+int serpUILiveCardPromptCell(int slot = -1, int row = 0, int kind = 1, int line = 0)
 {
    int promptCount = cSerpUILiveSpawnSinglePrompts + cSerpUILiveMaxSpawnLines;
    int field = 0;
    if (kind == 2) { field = cSerpUILiveSpawnSinglePrompts + line; }
    else if (kind >= 3) { field = kind - 2; }
-   int cell = (slot * cSerpUILiveMaxSpawnCards + row) * promptCount + field;
+   return((slot * cSerpUILiveMaxSpawnCards + row) * promptCount + field);
+}
+
+void serpUILiveWriteCardPrompt(string id = "", float x = 0.0, float z = 0.0, int slot = -1, int row = 0, int kind = 1, string text = "", bool force = false, int line = 0)
+{
+   int cell = serpUILiveCardPromptCell(slot, row, kind, line);
    string oldText = serpUILiveCardPromptText[cell];
    if (oldText == text && (text == "" || force == false))
    {
       return;
    }
    string key = id + ".Card." + row + "." + kind;
-   if (kind == 2) { key = key + "." + line; }
-   serpUILivePublishPrompt(key, x, row * 10 + kind, z, text);
+   int y = row * 10 + kind;
+   if (kind == 2)
+   {
+      key = key + "." + line;
+      y = cSerpUIStatDetailY + y + line * cSerpUIStatDetailLineStride;
+      serpUILivePublishPrompt(key, x, y, z, serpUILiveUnpackStats(text));
+   }
+   else
+   {
+      serpUILivePublishPrompt(key, x, y, z, text);
+   }
    serpUILiveCardPromptText[cell] = text;
+}
+
+// Keep a single ordered ID sequence per detail card. Shorter content retires
+// the unused tail when a page or age changes, without creating placeholder rows.
+void serpUILiveWriteCardTiles(string id = "", float x = 0.0, int slot = -1, int row = 0, int firstLine = 0, int lineCount = 0)
+{
+   string key = id + ".Card." + row;
+   int cell = slot * cSerpUILiveMaxSpawnCards + row;
+   int tile = 0;
+   int firstY = cSerpUIStatDetailY + cSerpUIStatDetailTileOffset + row * 10 + 2;
+   for (int line = 0; line < lineCount; line++)
+   {
+      int y = firstY + line * cSerpUIStatDetailLineStride;
+      if (line > 0)
+      {
+         serpUILivePublishPrompt(key + ".Tile." + tile, x, y, cSerpUIStatMarkerZ, "SerpUI.StatBreak");
+         tile++;
+      }
+      string packed = serpUILiveCardPromptText[serpUILiveCardPromptCell(slot, row, 2, line)];
+      serpUILiveUnpackStats(packed, key, x, y, -1, tile);
+      tile = tile + serpUILiveSpawnLineTileCount[firstLine + line];
+   }
+   for (int stale = tile; stale < serpUILiveCardTileCount[cell]; stale++)
+   {
+      serpUILivePublishPrompt(key + ".Tile." + stale, x, firstY, cSerpUIStatMarkerZ);
+   }
+   serpUILiveCardTileCount[cell] = tile;
 }
 
 void serpUILiveShowSpawnCards(string id = "", float x = 0.0, float z = 0.0, int player = -1, int power = -1, int slot = -1)
@@ -425,16 +529,22 @@ void serpUILiveShowSpawnCards(string id = "", float x = 0.0, float z = 0.0, int 
          // 2 = stats, 3 = direct portrait URI, 4 = stock description.
          serpUILiveWriteCardPrompt(id, x, z, slot, shown, 1, summary, force);
          int line = 0;
+         bool refreshTiles = force;
+         int firstLine = serpUILiveSpawnLineStart[card];
          int lineStop = serpUILiveSpawnLineStart[card + 1];
-         for (int detail = serpUILiveSpawnLineStart[card]; detail < lineStop; detail++)
+         for (int detail = firstLine; detail < lineStop; detail++)
          {
-            serpUILiveWriteCardPrompt(id, x, z, slot, shown, 2, serpUILiveResolveSpawnLine(player, detail), force, line);
+            string packed = serpUILiveResolveSpawnLine(player, detail);
+            if (packed != serpUILiveCardPromptText[serpUILiveCardPromptCell(slot, shown, 2, line)]) { refreshTiles = true; }
+            serpUILiveWriteCardPrompt(id, x, z, slot, shown, 2, packed, force, line);
             line++;
          }
          for (int staleLine = line; staleLine < cSerpUILiveMaxSpawnLines; staleLine++)
          {
+            if (serpUILiveCardPromptText[serpUILiveCardPromptCell(slot, shown, 2, staleLine)] != "") { refreshTiles = true; }
             serpUILiveWriteCardPrompt(id, x, z, slot, shown, 2, "", false, staleLine);
          }
+         if (refreshTiles) { serpUILiveWriteCardTiles(id, x, slot, shown, firstLine, line); }
          serpUILiveWriteCardPrompt(id, x, z, slot, shown, 3, serpUILiveSpawnPortrait[card], force);
          serpUILiveWriteCardPrompt(id, x, z, slot, shown, 4, description, force);
          shown++;
@@ -442,6 +552,7 @@ void serpUILiveShowSpawnCards(string id = "", float x = 0.0, float z = 0.0, int 
    }
    for (int old = shown; old < serpUILiveVisibleCardCount[slot]; old++)
    {
+      serpUILiveWriteCardTiles(id, x, slot, old);
       serpUILiveWriteCardPrompt(id, x, z, slot, old, 1);
       serpUILiveWriteCardPrompt(id, x, z, slot, old, 3);
       serpUILiveWriteCardPrompt(id, x, z, slot, old, 4);
@@ -474,11 +585,11 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
          float liveDamage = kbProtoUnitGetActionDamageForType(player, protoID, "HandAttack", damageType);
          if (liveDamage >= 0.0)
          {
-            tooltip = serpUILiveAppend(tooltip, "- " + serpUILiveDamageLabels[damage] + ": " + serpUILiveNumber(liveDamage));
+            tooltip = tooltip + serpUILivePackStat(serpUILiveDamageStyles[damage], serpUILiveDamageLabels[damage] + ": " + serpUILiveNumber(liveDamage));
             continue;
          }
       }
-      tooltip = serpUILiveAppend(tooltip, "- " + serpUILiveDamageLabels[damage] + ": " + serpUILiveNumber(amount) + serpUITextBaseSuffix);
+      tooltip = tooltip + serpUILivePackStat(serpUILiveDamageStyles[damage], serpUILiveDamageLabels[damage] + ": " + serpUILiveNumber(amount) + serpUITextBaseSuffix);
    }
 
    float baseRadius = serpUILiveBaseRadius[power];
@@ -487,11 +598,11 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
       float radius = kbGodPowerGetRadius(powerID, player);
       if (radius > 0.0)
       {
-         tooltip = serpUILiveAppend(tooltip, "- " + serpUITextRadius + ": " + serpUILiveNumber(radius) + " m");
+         tooltip = tooltip + serpUILivePackStat(cSerpUIStatRadius, serpUITextRadius + ": " + serpUILiveNumber(radius) + " m");
       }
       else
       {
-         tooltip = serpUILiveAppend(tooltip, "- " + serpUITextRadius + ": " + serpUILiveNumber(baseRadius) + " m" + serpUITextBaseSuffix);
+         tooltip = tooltip + serpUILivePackStat(cSerpUIStatRadius, serpUITextRadius + ": " + serpUILiveNumber(baseRadius) + " m" + serpUITextBaseSuffix);
       }
    }
 
@@ -502,11 +613,11 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
    }
    if (observed > 0)
    {
-      tooltip = serpUILiveAppend(tooltip, "- " + serpUITextObserved + ": " + observed + " ms");
+      tooltip = tooltip + serpUILivePackStat(cSerpUIStatObserved, serpUITextObserved + ": " + observed + " ms");
    }
    else if (serpUILiveBaseDuration[power] > 0.0 && serpUILiveHasPhases[power] == 0)
    {
-      tooltip = serpUILiveAppend(tooltip, "- " + serpUITextConfigured + ": " + serpUILiveNumber(serpUILiveBaseDuration[power]) + " s" + serpUITextBaseSuffix);
+      tooltip = tooltip + serpUILivePackStat(cSerpUIStatConfigured, serpUITextConfigured + ": " + serpUILiveNumber(serpUILiveBaseDuration[power]) + " s" + serpUITextBaseSuffix);
    }
 
    float recastCost = kbGodPowerGetDataCost(powerID, player);
@@ -518,13 +629,13 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
    }
    if (recastCost >= 0.0)
    {
-      tooltip = serpUILiveAppend(tooltip, "- " + serpUITextRecast + ": " + serpUILiveNumber(recastCost) + serpUITextFavor + recastSuffix);
+      tooltip = tooltip + serpUILivePackStat(cSerpUIStatRecast, serpUITextRecast + ": " + serpUILiveNumber(recastCost) + serpUITextFavor + recastSuffix);
    }
 
    // Keep the live readings separately for the save-based acceptance check.
    if (cell >= 0)
    {
-      serpUILivePublished[cell] = tooltip;
+      serpUILivePublished[cell] = serpUILiveUnpackStats(tooltip);
    }
    int textProto = serpUILiveTextProto[power];
    if (textProto >= 0)
@@ -532,7 +643,7 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
       string details = kbProtoUnitGetLongRollover(player, textProto);
       if (details != "")
       {
-         tooltip = serpUILiveAppend(tooltip, details);
+         tooltip = tooltip + details;
       }
    }
    return(tooltip);
@@ -544,7 +655,8 @@ void serpUILiveShowSlot(int slot = 0, string text = "", int player = -1, int pow
    float markerX = cSerpUILivePromptSlotX - slot;
    if (serpUILiveSlotPromptText[slot] != text || (force && text != ""))
    {
-      serpUILivePublishPrompt(id, markerX, 0, cSerpUILivePromptMarkerZ, text);
+      string fallback = serpUILiveUnpackStats(text, id, markerX, cSerpUIStatMainY + 1, slot);
+      serpUILivePublishPrompt(id, markerX, cSerpUIStatMainY, cSerpUILivePromptMarkerZ, fallback);
       serpUILiveSlotPromptText[slot] = text;
    }
    serpUILiveShowSpawnCards(id, markerX, cSerpUILivePromptMarkerZ, player, power, slot);

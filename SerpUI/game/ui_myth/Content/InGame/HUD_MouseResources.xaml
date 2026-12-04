@@ -3798,6 +3798,12 @@
                         <DataTrigger Binding="{Binding PositionZ}" Value="-19420">
                             <Setter Property="Visibility" Value="Collapsed" />
                         </DataTrigger>
+                        <DataTrigger Binding="{Binding PositionZ, Converter={StaticResource NumberThreshold}, ConverterParameter=38999}" Value="True">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Text}" Value="SerpUI.Inactive">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
                     </Style.Triggers>
                 </Style>
             </ItemsControl.ItemContainerStyle>

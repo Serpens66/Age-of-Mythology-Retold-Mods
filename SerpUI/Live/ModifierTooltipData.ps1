@@ -1,17 +1,17 @@
 ﻿# Labels and arithmetic for the unit modifiers used by shipped Godpowers.
 $serpUIUnitModifiers = @{
-    'Speed/Multiply'                = @{ Labels = 'Speed', 'Tempo'; Icon = 'speed'; Style = 'multiplier' }
-    'BuildRate/Multiply'            = @{ Labels = 'Build rate', 'Baurate'; Style = 'multiplier' }
-    'VisualScale/Add'               = @{ Labels = 'Model scale', 'Modellskalierung'; Style = 'addition' }
+    'Speed/Multiply'                = @{ Labels = 'Speed', 'Tempo'; Icon = 'speed'; StockHover = $true; Style = 'multiplier' }
+    'BuildRate/Multiply'            = @{ Labels = 'Build rate', 'Baurate'; Icon = 'build'; Style = 'multiplier' }
+    'VisualScale/Add'               = @{ Labels = 'Model scale', 'Modellskalierung'; Icon = 'modelScale'; Style = 'addition' }
     'FavorDeathReward/Set'           = @{ Labels = 'Favor on death', 'Gunst beim Tod'; Icon = 'favor' }
-    'GatherRate/Multiply'           = @{ Labels = 'Gather rate', 'Sammelrate'; Style = 'multiplier' }
-    'Damage/Multiply'               = @{ Labels = 'Damage', 'Schaden'; Style = 'multiplier' }
+    'GatherRate/Multiply'           = @{ Labels = 'Gather rate', 'Sammelrate'; Icon = 'gather'; StockHover = $true; Style = 'multiplier' }
+    'Damage/Multiply'               = @{ Labels = 'Damage', 'Schaden'; Icon = 'damage'; StockHover = $true; Style = 'multiplier' }
     'MaxHP/Multiply'                = @{ Labels = 'Max HP', 'Max. LP'; Icon = 'hp'; Style = 'multiplier' }
-    'RangeAbsolute/Add'             = @{ Labels = 'Attack range', 'Angriffsreichweite'; Icon = 'range'; Style = 'addition'; Unit = ' m' }
-    'MaxShieldPoints/Add'           = @{ Labels = 'Shield points', 'Schildpunkte'; Icon = 'shield'; Style = 'addition' }
+    'RangeAbsolute/Add'             = @{ Labels = 'Attack range', 'Angriffsreichweite'; Icon = 'rangeBonus'; StockHover = $true; Style = 'addition'; Unit = ' m' }
+    'MaxShieldPoints/Add'           = @{ Labels = 'Shield points', 'Schildpunkte'; Icon = 'shield'; StockHover = $true; Style = 'addition' }
     'ShieldRegenRate/Add'            = @{ Labels = 'Shield regeneration', 'Schildregeneration'; Icon = 'shield'; Style = 'addition' }
-    'HealRate/Add'                  = @{ Labels = 'Healing rate', 'Heilrate'; Icon = 'hp'; Style = 'addition' }
-    'MilitaryTrainingRate/Multiply' = @{ Labels = 'Military training rate', 'Militärische Ausbildungsrate'; Style = 'multiplier' }
+    'HealRate/Add'                  = @{ Labels = 'Healing rate', 'Heilrate'; Icon = 'healing'; Style = 'addition' }
+    'MilitaryTrainingRate/Multiply' = @{ Labels = 'Military training rate', 'Militärische Ausbildungsrate'; Icon = 'train'; Style = 'multiplier' }
 }
 
 function Get-SerpUIEffectRows([xml]$UnitTypes, $Ages, $Definitions, [hashtable]$Units) {
@@ -56,6 +56,7 @@ function Get-SerpUIEffectRows([xml]$UnitTypes, $Ages, $Definitions, [hashtable]$
                 Labels = $kind.Labels
                 Number = Get-Number $modifier '@amount'
                 Icon = $kind.Icon
+                StockHover = $kind.StockHover
                 Style = $kind.Style
                 Unit = $kind.Unit
                 Exclusions = @($exclusions)
@@ -112,7 +113,6 @@ function Get-SerpUIEffectRows([xml]$UnitTypes, $Ages, $Definitions, [hashtable]$
 }
 
 function Format-SerpUIEffectRows($Rows, [int]$LabelColumn, $NumberCulture, [scriptblock]$ResolveString) {
-    $ageIcons = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
     foreach ($row in $Rows) {
         $groupSize = if ($row.GroupSize) { $row.GroupSize } else { 3 }
         for ($offset = 0; $offset -lt $row.Items.Count; $offset += $groupSize) {
@@ -120,7 +120,13 @@ function Format-SerpUIEffectRows($Rows, [int]$LabelColumn, $NumberCulture, [scri
             $segments = @(
                 if ($offset -eq 0 -and $row.HeadingId) {
                     $heading = & $ResolveString $row.HeadingId
-                    [pscustomobject]@{ Text = $heading + ":"; AltText = $heading + ":"; IsHeading = $true }
+                    [pscustomobject]@{
+                        Text = $heading + ':'
+                        AltText = $heading + ':'
+                        Icon = Get-SerpUIAgeIcon $row.HeadingId
+                        HoverLabel = $heading
+                        IsHeading = $true
+                    }
                 }
                 for ($i = $offset; $i -lt $end; $i++) {
                     $item = $row.Items[$i]
@@ -129,17 +135,29 @@ function Format-SerpUIEffectRows($Rows, [int]$LabelColumn, $NumberCulture, [scri
                     $number = $item.Number.ToString('0.############################', $NumberCulture)
                     if ($item.Style -eq 'addition' -and $item.Number -gt 0) { $number = '+' + $number }
                     if ($item.Style -eq 'multiplier') { $number = '×' + $number }
-                    $text = "$($label): $number$($item.Unit)"
+                    $valueText = "$number$($item.Unit)"
                     if ($item.Exclusions) {
                         $except = ('except', 'außer')[$LabelColumn]
                         $names = foreach ($id in $item.Exclusions) {
                             if ($id -like 'STR_*') { & $ResolveString $id } else { $id }
                         }
-                        $text += " ($except $($names -join ', '))"
+                        $valueText += " ($except $($names -join ', '))"
                     }
-                    $icon = $item.Icon
-                    if ($row.HeadingId -and $icon -and !$ageIcons.Add($icon)) { $icon = '' }
-                    [pscustomobject]@{ Text = $text; AltText = $text; Icon = $icon; HasBaseNumber = $true }
+                    $text = "$($label): $valueText"
+                    $icon = if ($item.Icon) { $item.Icon } elseif ($item.TargetId) { 'multiplier' }
+                    $hoverLabel = $label
+                    if ($item.TargetId) {
+                        $hoverLabel = Get-SerpUIDamageMultiplierLabel $LabelColumn
+                    } elseif ($item.StockHover) {
+                        $hoverLabel = & $ResolveString (Get-SerpUIStatIconLabelId $icon)
+                    }
+                    [pscustomobject]@{
+                        Text = $text
+                        AltText = $text
+                        Icon = $icon
+                        HoverLabel = $hoverLabel
+                        HasBaseNumber = $true
+                    }
                 }
             )
             [pscustomobject]@{ Text = $segments.Text -join ' · '; Segments = $segments; Plural = ($end - $offset -gt 1) }

@@ -3,16 +3,24 @@ const int cSerpUILivePowerCount = 138;
 const string cSerpUILiveBoltStrike = "BoltStrike";
 string serpUITextBaseSuffix = " (base value)";
 string serpUITextDecimalSeparator = ".";
+const int cSerpUIStatRadius = 1;
 string serpUITextRadius = "Radius";
-string serpUITextObserved = "<icon=\"(16)(resources/in_game/stat_time.png)\"> Last observed active time";
-string serpUITextConfigured = "<icon=\"(16)(resources/in_game/stat_time.png)\"> Configured duration";
-string serpUITextRecast = "<icon=\"(16)(resources/in_game/res_favor.png)\"> First recast cost";
+const int cSerpUIStatObserved = 2;
+string serpUITextObserved = "Last observed active time";
+const int cSerpUIStatConfigured = 3;
+string serpUITextConfigured = "Configured duration";
+const int cSerpUIStatRecast = 4;
+string serpUITextRecast = "First recast cost";
 string serpUITextFavor = " favor";
 string serpUITextStatueOtherValor = "Non-Atlantean variant: improves the target's stats.";
-string serpUITextDamageHack = "<icon=\"(16)(resources/in_game/stat_hack_dmg.png)\"> Hack damage per hit";
-string serpUITextDamagePierce = "<icon=\"(16)(resources/in_game/stat_pierce_dmg.png)\"> Pierce damage per hit";
-string serpUITextDamageCrush = "<icon=\"(16)(resources/in_game/stat_crush_dmg.png)\"> Crush damage per hit";
-string serpUITextDamageDivine = "<icon=\"(16)(resources/in_game/stat_divine_dmg.png)\"> Divine damage per hit";
+const int cSerpUIStatDamageHack = 5;
+string serpUITextDamageHack = "Hack damage per hit";
+const int cSerpUIStatDamagePierce = 6;
+string serpUITextDamagePierce = "Pierce damage per hit";
+const int cSerpUIStatDamageCrush = 7;
+string serpUITextDamageCrush = "Crush damage per hit";
+const int cSerpUIStatDamageDivine = 8;
+string serpUITextDamageDivine = "Divine damage per hit";
 void serpUILiveLoadLabels()
 {
    serpUITextBaseSuffix = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID("SerpUICarrier_Label_BaseSuffix"));
@@ -50,6 +58,12 @@ const int cSerpUISpawnRange = 4;
 const int cSerpUISpawnActionInt = 5;
 const float cSerpUILivePromptSlotX = -19421.0;
 const float cSerpUILivePromptMarkerZ = -19420.0;
+const int cSerpUIStatMarkerZ = 40000;
+const int cSerpUIStatMainY = 1024;
+const int cSerpUIStatDetailY = 2048;
+const int cSerpUIStatDetailTileOffset = 4096;
+const int cSerpUIStatDetailLineStride = 128;
+const string cSerpUIStatSeparator = "~|~";
 
 string[] serpUILivePowerNames = default;
 int[] serpUILivePowerIDs = default;
@@ -61,6 +75,7 @@ string[] serpUILiveSpawnPortrait = default;
 int[] serpUILiveSpawnAge = default;
 int[] serpUILiveSpawnLineStart = default;
 int[] serpUILiveSpawnLineText = default;
+int[] serpUILiveSpawnLineTileCount = default;
 int[] serpUILiveSpawnDescription = default;
 int[] serpUILiveSpawnPrefix = default;
 int[] serpUILiveSpawnTail = default;
@@ -83,6 +98,10 @@ int[] serpUILiveDamageProto = default;
 float[] serpUILiveBaseDamage = default;
 int[] serpUILiveDamageTypes = default;
 string[] serpUILiveDamageLabels = default;
+string[] serpUILiveStatIcons = default;
+int[] serpUILiveDamageStyles = default;
+int[] serpUILiveMainTileCount = default;
+int[] serpUILiveCardTileCount = default;
 
 int[] serpUILiveSlotPowers = default;
 int[] serpUILiveStarted = default;
@@ -108,6 +127,7 @@ void serpUILiveLoadCatalog0()
    serpUILiveSpawnPortrait[0] = "/resources/greek/player_color/units/sentinel_icon.png";
    serpUILiveSpawnLineText[0] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_0");
    serpUILiveSpawnStart[0] = 0;
+   serpUILiveSpawnLineTileCount[0] = 5;
    serpUILiveSpawnPrefix[0] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_0");
    serpUILiveSpawnProto[0] = kbProtoUnitGetID("Sentinel");
    serpUILiveSpawnType[0] = cProtoStatMaxHP;
@@ -135,8 +155,10 @@ void serpUILiveLoadCatalog0()
    serpUILiveSpawnType[4] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[4] = 10.0;
    serpUILiveSpawnUnit[4] = "%";
+   serpUILiveSpawnTail[0] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_0");
    serpUILiveSpawnLineText[1] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_1");
    serpUILiveSpawnStart[1] = 5;
+   serpUILiveSpawnLineTileCount[1] = 4;
    serpUILiveSpawnPrefix[5] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_5");
    serpUILiveSpawnProto[5] = kbProtoUnitGetID("Sentinel");
    serpUILiveSpawnGetter[5] = cSerpUISpawnDamage;
@@ -157,6 +179,7 @@ void serpUILiveLoadCatalog0()
    serpUILiveSpawnType[7] = -1;
    serpUILiveSpawnBase[7] = 18.0;
    serpUILiveSpawnUnit[7] = " m";
+   serpUILiveSpawnTail[1] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_1");
    serpUILivePowerNames[2] = "Lure";
    serpUILiveBaseCost[2] = 20.0;
    serpUILiveTextProto[2] = kbProtoUnitGetID("SerpUICarrier_Power_Lure");
@@ -167,6 +190,7 @@ void serpUILiveLoadCatalog0()
    serpUILiveSpawnPortrait[1] = "/resources/greek/static_color/buildings/lure_icon.png";
    serpUILiveSpawnLineText[2] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_2");
    serpUILiveSpawnStart[2] = 8;
+   serpUILiveSpawnLineTileCount[2] = 5;
    serpUILiveSpawnPrefix[8] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_8");
    serpUILiveSpawnProto[8] = kbProtoUnitGetID("Lure");
    serpUILiveSpawnType[8] = cProtoStatMaxHP;
@@ -194,12 +218,14 @@ void serpUILiveLoadCatalog0()
    serpUILiveSpawnType[12] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[12] = 5.0;
    serpUILiveSpawnUnit[12] = "%";
+   serpUILiveSpawnTail[2] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_2");
    serpUILiveSpawnLineStart[2] = 3;
    serpUILiveSpawnDescription[2] = kbProtoUnitGetID("Chicken");
    serpUILiveSpawnSummary[2] = kbProtoUnitGetID("SerpUICarrier_SpawnSummary_2");
    serpUILiveSpawnPortrait[2] = "/resources/nature/animals/land/chicken_icon.png";
    serpUILiveSpawnLineText[3] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_3");
    serpUILiveSpawnStart[3] = 13;
+   serpUILiveSpawnLineTileCount[3] = 7;
    serpUILiveSpawnPrefix[13] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_13");
    serpUILiveSpawnProto[13] = kbProtoUnitGetID("Chicken");
    serpUILiveSpawnType[13] = cProtoStatMaxHP;
@@ -231,6 +257,7 @@ void serpUILiveLoadCatalog0()
    serpUILiveSpawnType[18] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[18] = 99.0;
    serpUILiveSpawnUnit[18] = "%";
+   serpUILiveSpawnTail[3] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_3");
    serpUILivePowerNames[3] = "Restoration";
    serpUILiveBaseRadius[3] = 25.0;
    serpUILiveBaseDuration[3] = 6.0;
@@ -280,6 +307,7 @@ void serpUILiveLoadCatalog8()
    serpUILiveSpawnPortrait[4] = "/resources/greek/static_color/god_powers/underworld_passage_icon.png";
    serpUILiveSpawnLineText[4] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_4");
    serpUILiveSpawnStart[4] = 19;
+   serpUILiveSpawnLineTileCount[4] = 5;
    serpUILiveSpawnPrefix[19] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_19");
    serpUILiveSpawnProto[19] = kbProtoUnitGetID("UnderworldPassage");
    serpUILiveSpawnType[19] = cProtoStatMaxHP;
@@ -307,6 +335,7 @@ void serpUILiveLoadCatalog8()
    serpUILiveSpawnType[23] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[23] = 5.0;
    serpUILiveSpawnUnit[23] = "%";
+   serpUILiveSpawnTail[4] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_4");
    serpUILivePowerNames[10] = "PlentyVault";
    serpUILiveBaseCost[10] = 300.0;
    serpUILiveTextProto[10] = kbProtoUnitGetID("SerpUICarrier_Power_PlentyVault");
@@ -317,11 +346,13 @@ void serpUILiveLoadCatalog8()
    serpUILiveSpawnPortrait[5] = "/resources/greek/static_color/god_powers/plenty_vault_icon.png";
    serpUILiveSpawnLineText[5] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_5");
    serpUILiveSpawnStart[5] = 24;
+   serpUILiveSpawnLineTileCount[5] = 1;
    serpUILiveSpawnPrefix[24] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_24");
    serpUILiveSpawnProto[24] = kbProtoUnitGetID("PlentyVault");
    serpUILiveSpawnType[24] = cProtoStatLOS;
    serpUILiveSpawnBase[24] = 9.0;
    serpUILiveSpawnUnit[24] = " m";
+   serpUILiveSpawnTail[5] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_5");
    serpUILivePowerNames[11] = "LightningStorm";
    serpUILiveBaseRadius[11] = 40.0;
    serpUILiveHasPhases[11] = 1;
@@ -360,6 +391,7 @@ void serpUILiveLoadCatalog8()
    serpUILiveSpawnPortrait[6] = "/resources/greek_demeter/static_color/god_powers/communal_hearth_icon.png";
    serpUILiveSpawnLineText[6] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_6");
    serpUILiveSpawnStart[6] = 25;
+   serpUILiveSpawnLineTileCount[6] = 5;
    serpUILiveSpawnPrefix[25] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_25");
    serpUILiveSpawnProto[25] = kbProtoUnitGetID("CommunalHearth");
    serpUILiveSpawnType[25] = cProtoStatMaxHP;
@@ -387,6 +419,7 @@ void serpUILiveLoadCatalog8()
    serpUILiveSpawnType[29] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[29] = 10.0;
    serpUILiveSpawnUnit[29] = "%";
+   serpUILiveSpawnTail[6] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_6");
 }
 void serpUILiveLoadCatalog16()
 {
@@ -412,6 +445,7 @@ void serpUILiveLoadCatalog16()
    serpUILiveSpawnPortrait[7] = "/resources/egyptian/static_color/god_powers/vision_icon.png";
    serpUILiveSpawnLineText[7] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_7");
    serpUILiveSpawnStart[7] = 30;
+   serpUILiveSpawnLineTileCount[7] = 2;
    serpUILiveSpawnPrefix[30] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_30");
    serpUILiveSpawnProto[30] = kbProtoUnitGetID("VisionRevealer");
    serpUILiveSpawnType[30] = cProtoStatLOS;
@@ -440,6 +474,7 @@ void serpUILiveLoadCatalog16()
    serpUILiveSpawnPortrait[8] = "/resources/egyptian/player_color/units/serpent_icon.png";
    serpUILiveSpawnLineText[8] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_8");
    serpUILiveSpawnStart[8] = 31;
+   serpUILiveSpawnLineTileCount[8] = 6;
    serpUILiveSpawnPrefix[31] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_31");
    serpUILiveSpawnProto[31] = kbProtoUnitGetID("Serpent");
    serpUILiveSpawnType[31] = cProtoStatMaxHP;
@@ -471,8 +506,10 @@ void serpUILiveLoadCatalog16()
    serpUILiveSpawnType[36] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[36] = 99.0;
    serpUILiveSpawnUnit[36] = "%";
+   serpUILiveSpawnTail[8] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_8");
    serpUILiveSpawnLineText[9] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_9");
    serpUILiveSpawnStart[9] = 37;
+   serpUILiveSpawnLineTileCount[9] = 6;
    serpUILiveSpawnPrefix[37] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_37");
    serpUILiveSpawnProto[37] = kbProtoUnitGetID("Serpent");
    serpUILiveSpawnGetter[37] = cSerpUISpawnDamage;
@@ -493,12 +530,14 @@ void serpUILiveLoadCatalog16()
    serpUILiveSpawnType[39] = -1;
    serpUILiveSpawnBase[39] = 0.75;
    serpUILiveSpawnUnit[39] = " m";
+   serpUILiveSpawnTail[9] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_9");
    serpUILiveSpawnLineStart[9] = 10;
    serpUILiveSpawnDescription[9] = kbProtoUnitGetID("SeaSnake");
    serpUILiveSpawnSummary[9] = kbProtoUnitGetID("SerpUICarrier_SpawnSummary_9");
    serpUILiveSpawnPortrait[9] = "/resources/egyptian/player_color/units/sea_snake_icon.png";
    serpUILiveSpawnLineText[10] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_10");
    serpUILiveSpawnStart[10] = 40;
+   serpUILiveSpawnLineTileCount[10] = 6;
    serpUILiveSpawnPrefix[40] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_40");
    serpUILiveSpawnProto[40] = kbProtoUnitGetID("SeaSnake");
    serpUILiveSpawnType[40] = cProtoStatMaxHP;
@@ -530,8 +569,10 @@ void serpUILiveLoadCatalog16()
    serpUILiveSpawnType[45] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[45] = 50.0;
    serpUILiveSpawnUnit[45] = "%";
+   serpUILiveSpawnTail[10] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_10");
    serpUILiveSpawnLineText[11] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_11");
    serpUILiveSpawnStart[11] = 46;
+   serpUILiveSpawnLineTileCount[11] = 4;
    serpUILiveSpawnPrefix[46] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_46");
    serpUILiveSpawnProto[46] = kbProtoUnitGetID("SeaSnake");
    serpUILiveSpawnGetter[46] = cSerpUISpawnDamage;
@@ -552,6 +593,7 @@ void serpUILiveLoadCatalog16()
    serpUILiveSpawnType[48] = -1;
    serpUILiveSpawnBase[48] = 3.0;
    serpUILiveSpawnUnit[48] = " m";
+   serpUILiveSpawnTail[11] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_11");
    serpUILivePowerNames[22] = "LocustSwarm";
    serpUILiveBaseDuration[22] = 20.0;
    serpUILiveBaseCost[22] = 75.0;
@@ -562,6 +604,7 @@ void serpUILiveLoadCatalog16()
    serpUILiveSpawnPortrait[10] = "/resources/egyptian/static_color/god_powers/locust_swarm_icon.png";
    serpUILiveSpawnLineText[12] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_12");
    serpUILiveSpawnStart[12] = 49;
+   serpUILiveSpawnLineTileCount[12] = 2;
    serpUILiveSpawnPrefix[49] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_49");
    serpUILiveSpawnProto[49] = kbProtoUnitGetID("LocustSwarm");
    serpUILiveSpawnType[49] = cProtoStatLOS;
@@ -571,6 +614,7 @@ void serpUILiveLoadCatalog16()
    serpUILiveSpawnProto[50] = kbProtoUnitGetID("LocustSwarm");
    serpUILiveSpawnType[50] = cProtoStatMaxVelocity;
    serpUILiveSpawnBase[50] = 3.0;
+   serpUILiveSpawnTail[12] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_12");
    serpUILivePowerNames[23] = "Ancestors";
    serpUILiveBaseDuration[23] = 55.0;
    serpUILiveBaseCost[23] = 100.0;
@@ -582,6 +626,7 @@ void serpUILiveLoadCatalog16()
    serpUILiveSpawnPortrait[11] = "/resources/egyptian/player_color/units/minion_icon.png";
    serpUILiveSpawnLineText[13] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_13");
    serpUILiveSpawnStart[13] = 51;
+   serpUILiveSpawnLineTileCount[13] = 7;
    serpUILiveSpawnPrefix[51] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_51");
    serpUILiveSpawnProto[51] = kbProtoUnitGetID("Minion");
    serpUILiveSpawnType[51] = cProtoStatMaxHP;
@@ -618,8 +663,10 @@ void serpUILiveLoadCatalog16()
    serpUILiveSpawnType[57] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[57] = 80.0;
    serpUILiveSpawnUnit[57] = "%";
+   serpUILiveSpawnTail[13] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_13");
    serpUILiveSpawnLineText[14] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_14");
    serpUILiveSpawnStart[14] = 58;
+   serpUILiveSpawnLineTileCount[14] = 6;
    serpUILiveSpawnPrefix[58] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_58");
    serpUILiveSpawnProto[58] = kbProtoUnitGetID("Minion");
    serpUILiveSpawnGetter[58] = cSerpUISpawnDamage;
@@ -640,12 +687,14 @@ void serpUILiveLoadCatalog16()
    serpUILiveSpawnType[60] = -1;
    serpUILiveSpawnBase[60] = 0.5;
    serpUILiveSpawnUnit[60] = " m";
+   serpUILiveSpawnTail[14] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_14");
    serpUILiveSpawnLineStart[12] = 15;
    serpUILiveSpawnDescription[12] = kbProtoUnitGetID("LostShip");
    serpUILiveSpawnSummary[12] = kbProtoUnitGetID("SerpUICarrier_SpawnSummary_12");
    serpUILiveSpawnPortrait[12] = "/resources/egyptian/player_color/units/lost_ship_icon.png";
    serpUILiveSpawnLineText[15] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_15");
    serpUILiveSpawnStart[15] = 61;
+   serpUILiveSpawnLineTileCount[15] = 7;
    serpUILiveSpawnPrefix[61] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_61");
    serpUILiveSpawnProto[61] = kbProtoUnitGetID("LostShip");
    serpUILiveSpawnType[61] = cProtoStatMaxHP;
@@ -682,8 +731,10 @@ void serpUILiveLoadCatalog16()
    serpUILiveSpawnType[67] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[67] = 5.0;
    serpUILiveSpawnUnit[67] = "%";
+   serpUILiveSpawnTail[15] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_15");
    serpUILiveSpawnLineText[16] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_16");
    serpUILiveSpawnStart[16] = 68;
+   serpUILiveSpawnLineTileCount[16] = 5;
    serpUILiveSpawnPrefix[68] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_68");
    serpUILiveSpawnProto[68] = kbProtoUnitGetID("LostShip");
    serpUILiveSpawnGetter[68] = cSerpUISpawnDamage;
@@ -710,6 +761,7 @@ void serpUILiveLoadCatalog16()
    serpUILiveSpawnAction[71] = "RangedAttack";
    serpUILiveSpawnType[71] = cActionStatNumberProjectiles;
    serpUILiveSpawnBase[71] = 3.0;
+   serpUILiveSpawnTail[16] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_16");
 }
 void serpUILiveLoadCatalog24()
 {
@@ -740,6 +792,7 @@ void serpUILiveLoadCatalog24()
    serpUILiveSpawnPortrait[13] = "/resources/egyptian/static_color/god_powers/tornado_icon.png";
    serpUILiveSpawnLineText[17] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_17");
    serpUILiveSpawnStart[17] = 72;
+   serpUILiveSpawnLineTileCount[17] = 2;
    serpUILiveSpawnPrefix[72] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_72");
    serpUILiveSpawnProto[72] = kbProtoUnitGetID("Tornado");
    serpUILiveSpawnType[72] = cProtoStatLOS;
@@ -749,6 +802,7 @@ void serpUILiveLoadCatalog24()
    serpUILiveSpawnProto[73] = kbProtoUnitGetID("Tornado");
    serpUILiveSpawnType[73] = cProtoStatMaxVelocity;
    serpUILiveSpawnBase[73] = 5.0;
+   serpUILiveSpawnTail[17] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_17");
    serpUILivePowerNames[28] = "DwarvenMine";
    serpUILiveBaseCost[28] = 75.0;
    serpUILiveTextProto[28] = kbProtoUnitGetID("SerpUICarrier_Power_DwarvenMine");
@@ -759,11 +813,13 @@ void serpUILiveLoadCatalog24()
    serpUILiveSpawnPortrait[14] = "/resources/norse/static_color/god_powers/dwarven_mine_icon.png";
    serpUILiveSpawnLineText[18] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_18");
    serpUILiveSpawnStart[18] = 74;
+   serpUILiveSpawnLineTileCount[18] = 2;
    serpUILiveSpawnPrefix[74] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_74");
    serpUILiveSpawnProto[74] = kbProtoUnitGetID("MineDwarvenLarge");
    serpUILiveSpawnType[74] = cProtoStatLOS;
    serpUILiveSpawnBase[74] = 18.0;
    serpUILiveSpawnUnit[74] = " m";
+   serpUILiveSpawnTail[18] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_18");
    serpUILivePowerNames[29] = "Spy";
    serpUILiveBaseCost[29] = 30.0;
    serpUILiveTextProto[29] = kbProtoUnitGetID("SerpUICarrier_Power_Spy");
@@ -773,11 +829,13 @@ void serpUILiveLoadCatalog24()
    serpUILiveSpawnPortrait[15] = "/resources/norse/static_color/god_powers/spy_icon.png";
    serpUILiveSpawnLineText[19] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_19");
    serpUILiveSpawnStart[19] = 75;
+   serpUILiveSpawnLineTileCount[19] = 1;
    serpUILiveSpawnPrefix[75] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_75");
    serpUILiveSpawnProto[75] = kbProtoUnitGetID("SpyEye");
    serpUILiveSpawnType[75] = cProtoStatLOS;
    serpUILiveSpawnBase[75] = 27.0;
    serpUILiveSpawnUnit[75] = " m";
+   serpUILiveSpawnTail[19] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_19");
    serpUILivePowerNames[30] = "GreatHunt";
    serpUILiveBaseRadius[30] = 10.0;
    serpUILiveBaseCost[30] = 25.0;
@@ -789,6 +847,7 @@ void serpUILiveLoadCatalog24()
    serpUILiveSpawnPortrait[16] = "/resources/nature/animals/land/elk_icon.png";
    serpUILiveSpawnLineText[20] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_20");
    serpUILiveSpawnStart[20] = 76;
+   serpUILiveSpawnLineTileCount[20] = 7;
    serpUILiveSpawnPrefix[76] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_76");
    serpUILiveSpawnProto[76] = kbProtoUnitGetID("Elk");
    serpUILiveSpawnType[76] = cProtoStatMaxHP;
@@ -820,6 +879,7 @@ void serpUILiveLoadCatalog24()
    serpUILiveSpawnType[81] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[81] = 99.0;
    serpUILiveSpawnUnit[81] = "%";
+   serpUILiveSpawnTail[20] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_20");
    serpUILivePowerNames[31] = "Gullinbursti";
    serpUILiveBaseRadius[31] = 25.0;
    serpUILiveBaseCost[31] = 300.0;
@@ -832,6 +892,7 @@ void serpUILiveLoadCatalog24()
    serpUILiveSpawnPortrait[17] = "/resources/norse_freyr/player_color/units/gullinbursti_icon.png";
    serpUILiveSpawnLineText[21] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_21");
    serpUILiveSpawnStart[21] = 82;
+   serpUILiveSpawnLineTileCount[21] = 7;
    serpUILiveSpawnPrefix[82] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_82");
    serpUILiveSpawnProto[82] = kbProtoUnitGetID("GullinBurstiArchaic");
    serpUILiveSpawnType[82] = cProtoStatMaxHP;
@@ -868,8 +929,10 @@ void serpUILiveLoadCatalog24()
    serpUILiveSpawnType[88] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[88] = 99.0;
    serpUILiveSpawnUnit[88] = "%";
+   serpUILiveSpawnTail[21] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_21");
    serpUILiveSpawnLineText[22] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_22");
    serpUILiveSpawnStart[22] = 89;
+   serpUILiveSpawnLineTileCount[22] = 8;
    serpUILiveSpawnPrefix[89] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_89");
    serpUILiveSpawnProto[89] = kbProtoUnitGetID("GullinBurstiArchaic");
    serpUILiveSpawnGetter[89] = cSerpUISpawnDamage;
@@ -903,6 +966,7 @@ void serpUILiveLoadCatalog24()
    serpUILiveSpawnType[93] = cActionStatDamageArea;
    serpUILiveSpawnBase[93] = 2.5;
    serpUILiveSpawnUnit[93] = " m";
+   serpUILiveSpawnTail[22] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_22");
    serpUILiveSpawnLineStart[18] = 23;
    serpUILiveSpawnAge[18] = 1;
    serpUILiveSpawnDescription[18] = kbProtoUnitGetID("GullinBurstiClassical");
@@ -910,6 +974,7 @@ void serpUILiveLoadCatalog24()
    serpUILiveSpawnPortrait[18] = "/resources/norse_freyr/player_color/units/gullinbursti_icon.png";
    serpUILiveSpawnLineText[23] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_23");
    serpUILiveSpawnStart[23] = 94;
+   serpUILiveSpawnLineTileCount[23] = 7;
    serpUILiveSpawnPrefix[94] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_94");
    serpUILiveSpawnProto[94] = kbProtoUnitGetID("GullinBurstiClassical");
    serpUILiveSpawnType[94] = cProtoStatMaxHP;
@@ -946,8 +1011,10 @@ void serpUILiveLoadCatalog24()
    serpUILiveSpawnType[100] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[100] = 99.0;
    serpUILiveSpawnUnit[100] = "%";
+   serpUILiveSpawnTail[23] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_23");
    serpUILiveSpawnLineText[24] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_24");
    serpUILiveSpawnStart[24] = 101;
+   serpUILiveSpawnLineTileCount[24] = 8;
    serpUILiveSpawnPrefix[101] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_101");
    serpUILiveSpawnProto[101] = kbProtoUnitGetID("GullinBurstiClassical");
    serpUILiveSpawnGetter[101] = cSerpUISpawnDamage;
@@ -981,6 +1048,7 @@ void serpUILiveLoadCatalog24()
    serpUILiveSpawnType[105] = cActionStatDamageArea;
    serpUILiveSpawnBase[105] = 2.5;
    serpUILiveSpawnUnit[105] = " m";
+   serpUILiveSpawnTail[24] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_24");
    serpUILiveSpawnLineStart[19] = 25;
    serpUILiveSpawnAge[19] = 2;
    serpUILiveSpawnDescription[19] = kbProtoUnitGetID("GullinBurstiHeroic");
@@ -988,6 +1056,7 @@ void serpUILiveLoadCatalog24()
    serpUILiveSpawnPortrait[19] = "/resources/norse_freyr/player_color/units/gullinbursti_icon.png";
    serpUILiveSpawnLineText[25] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_25");
    serpUILiveSpawnStart[25] = 106;
+   serpUILiveSpawnLineTileCount[25] = 7;
    serpUILiveSpawnPrefix[106] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_106");
    serpUILiveSpawnProto[106] = kbProtoUnitGetID("GullinBurstiHeroic");
    serpUILiveSpawnType[106] = cProtoStatMaxHP;
@@ -1024,8 +1093,10 @@ void serpUILiveLoadCatalog24()
    serpUILiveSpawnType[112] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[112] = 99.0;
    serpUILiveSpawnUnit[112] = "%";
+   serpUILiveSpawnTail[25] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_25");
    serpUILiveSpawnLineText[26] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_26");
    serpUILiveSpawnStart[26] = 113;
+   serpUILiveSpawnLineTileCount[26] = 8;
    serpUILiveSpawnPrefix[113] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_113");
    serpUILiveSpawnProto[113] = kbProtoUnitGetID("GullinBurstiHeroic");
    serpUILiveSpawnGetter[113] = cSerpUISpawnDamage;
@@ -1059,6 +1130,7 @@ void serpUILiveLoadCatalog24()
    serpUILiveSpawnType[117] = cActionStatDamageArea;
    serpUILiveSpawnBase[117] = 2.5;
    serpUILiveSpawnUnit[117] = " m";
+   serpUILiveSpawnTail[26] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_26");
    serpUILiveSpawnLineStart[20] = 27;
    serpUILiveSpawnAge[20] = 3;
    serpUILiveSpawnDescription[20] = kbProtoUnitGetID("GullinBurstiMythic");
@@ -1066,6 +1138,7 @@ void serpUILiveLoadCatalog24()
    serpUILiveSpawnPortrait[20] = "/resources/norse_freyr/player_color/units/gullinbursti_icon.png";
    serpUILiveSpawnLineText[27] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_27");
    serpUILiveSpawnStart[27] = 118;
+   serpUILiveSpawnLineTileCount[27] = 7;
    serpUILiveSpawnPrefix[118] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_118");
    serpUILiveSpawnProto[118] = kbProtoUnitGetID("GullinBurstiMythic");
    serpUILiveSpawnType[118] = cProtoStatMaxHP;
@@ -1102,8 +1175,10 @@ void serpUILiveLoadCatalog24()
    serpUILiveSpawnType[124] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[124] = 99.0;
    serpUILiveSpawnUnit[124] = "%";
+   serpUILiveSpawnTail[27] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_27");
    serpUILiveSpawnLineText[28] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_28");
    serpUILiveSpawnStart[28] = 125;
+   serpUILiveSpawnLineTileCount[28] = 8;
    serpUILiveSpawnPrefix[125] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_125");
    serpUILiveSpawnProto[125] = kbProtoUnitGetID("GullinBurstiMythic");
    serpUILiveSpawnGetter[125] = cSerpUISpawnDamage;
@@ -1137,6 +1212,7 @@ void serpUILiveLoadCatalog24()
    serpUILiveSpawnType[129] = cActionStatDamageArea;
    serpUILiveSpawnBase[129] = 2.5;
    serpUILiveSpawnUnit[129] = " m";
+   serpUILiveSpawnTail[28] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_28");
 }
 void serpUILiveLoadCatalog32()
 {
@@ -1157,6 +1233,7 @@ void serpUILiveLoadCatalog32()
    serpUILiveSpawnPortrait[21] = "/resources/norse/static_color/buildings/healing_spring_icon.png";
    serpUILiveSpawnLineText[29] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_29");
    serpUILiveSpawnStart[29] = 130;
+   serpUILiveSpawnLineTileCount[29] = 2;
    serpUILiveSpawnPrefix[130] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_130");
    serpUILiveSpawnProto[130] = kbProtoUnitGetID("HealingSpring");
    serpUILiveSpawnType[130] = cProtoStatMaxHP;
@@ -1166,6 +1243,7 @@ void serpUILiveLoadCatalog32()
    serpUILiveSpawnType[131] = cProtoStatLOS;
    serpUILiveSpawnBase[131] = 5.0;
    serpUILiveSpawnUnit[131] = " m";
+   serpUILiveSpawnTail[29] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_29");
    serpUILivePowerNames[34] = "Undermine";
    serpUILiveBaseDuration[34] = 15.0;
    serpUILiveBaseCost[34] = 50.0;
@@ -1175,11 +1253,13 @@ void serpUILiveLoadCatalog32()
    serpUILivePowerCardStart[34] = 22;
    serpUILiveSpawnLineStart[22] = 30;
    serpUILiveSpawnSummary[22] = kbProtoUnitGetID("SerpUICarrier_SpawnSummary_22");
-   serpUILiveSpawnPortrait[22] = "/resources/shared/hud/unit_types/unit_type_building.png";
+   serpUILiveSpawnPortrait[22] = "/resources/in_game/serpui_stat_multiplier.png";
    serpUILiveSpawnLineText[30] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_30");
    serpUILiveSpawnStart[30] = 132;
+   serpUILiveSpawnLineTileCount[30] = 3;
    serpUILiveSpawnLineText[31] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_31");
    serpUILiveSpawnStart[31] = 132;
+   serpUILiveSpawnLineTileCount[31] = 2;
    serpUILivePowerNames[35] = "AsgardianBastion";
    serpUILiveBaseCost[35] = 100.0;
    serpUILiveTextProto[35] = kbProtoUnitGetID("SerpUICarrier_Power_AsgardianBastion");
@@ -1190,6 +1270,7 @@ void serpUILiveLoadCatalog32()
    serpUILiveSpawnPortrait[23] = "/resources/norse_freyr/static_color/buildings/asgardian_hill_fort_icon.png";
    serpUILiveSpawnLineText[32] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_32");
    serpUILiveSpawnStart[32] = 132;
+   serpUILiveSpawnLineTileCount[32] = 5;
    serpUILiveSpawnPrefix[132] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_132");
    serpUILiveSpawnProto[132] = kbProtoUnitGetID("AsgardianHillFort");
    serpUILiveSpawnType[132] = cProtoStatMaxHP;
@@ -1217,8 +1298,10 @@ void serpUILiveLoadCatalog32()
    serpUILiveSpawnType[136] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[136] = 5.0;
    serpUILiveSpawnUnit[136] = "%";
+   serpUILiveSpawnTail[32] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_32");
    serpUILiveSpawnLineText[33] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_33");
    serpUILiveSpawnStart[33] = 137;
+   serpUILiveSpawnLineTileCount[33] = 7;
    serpUILiveSpawnPrefix[137] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_137");
    serpUILiveSpawnProto[137] = kbProtoUnitGetID("AsgardianHillFort");
    serpUILiveSpawnGetter[137] = cSerpUISpawnDamage;
@@ -1249,6 +1332,7 @@ void serpUILiveLoadCatalog32()
    serpUILiveSpawnTail[33] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_33");
    serpUILiveSpawnLineText[34] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_34");
    serpUILiveSpawnStart[34] = 141;
+   serpUILiveSpawnLineTileCount[34] = 5;
    serpUILiveSpawnPrefix[141] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_141");
    serpUILiveSpawnProto[141] = kbProtoUnitGetID("AsgardianHillFort");
    serpUILiveSpawnGetter[141] = cSerpUISpawnDamage;
@@ -1269,8 +1353,10 @@ void serpUILiveLoadCatalog32()
    serpUILiveSpawnType[143] = -1;
    serpUILiveSpawnBase[143] = 4.0;
    serpUILiveSpawnUnit[143] = " m";
+   serpUILiveSpawnTail[34] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_34");
    serpUILiveSpawnLineText[35] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_35");
    serpUILiveSpawnStart[35] = 144;
+   serpUILiveSpawnLineTileCount[35] = 6;
    serpUILiveSpawnPrefix[144] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_144");
    serpUILiveSpawnProto[144] = kbProtoUnitGetID("AsgardianHillFort");
    serpUILiveSpawnGetter[144] = cSerpUISpawnDamage;
@@ -1337,6 +1423,7 @@ void serpUILiveLoadCatalog40()
    serpUILiveSpawnPortrait[24] = "/resources/norse/player_color/units/fimbulwinter_wolf_icon.png";
    serpUILiveSpawnLineText[36] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_36");
    serpUILiveSpawnStart[36] = 147;
+   serpUILiveSpawnLineTileCount[36] = 6;
    serpUILiveSpawnPrefix[147] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_147");
    serpUILiveSpawnProto[147] = kbProtoUnitGetID("FimbulwinterWolf");
    serpUILiveSpawnType[147] = cProtoStatMaxHP;
@@ -1368,8 +1455,10 @@ void serpUILiveLoadCatalog40()
    serpUILiveSpawnType[152] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[152] = 80.0;
    serpUILiveSpawnUnit[152] = "%";
+   serpUILiveSpawnTail[36] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_36");
    serpUILiveSpawnLineText[37] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_37");
    serpUILiveSpawnStart[37] = 153;
+   serpUILiveSpawnLineTileCount[37] = 5;
    serpUILiveSpawnPrefix[153] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_153");
    serpUILiveSpawnProto[153] = kbProtoUnitGetID("FimbulwinterWolf");
    serpUILiveSpawnGetter[153] = cSerpUISpawnDamage;
@@ -1390,6 +1479,7 @@ void serpUILiveLoadCatalog40()
    serpUILiveSpawnType[155] = -1;
    serpUILiveSpawnBase[155] = 0.5;
    serpUILiveSpawnUnit[155] = " m";
+   serpUILiveSpawnTail[37] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_37");
    serpUILivePowerNames[42] = "Nidhogg";
    serpUILiveBaseCost[42] = 350.0;
    serpUILiveTextProto[42] = kbProtoUnitGetID("SerpUICarrier_Power_Nidhogg");
@@ -1400,6 +1490,7 @@ void serpUILiveLoadCatalog40()
    serpUILiveSpawnPortrait[25] = "/resources/norse/player_color/units/nidhogg_icon.png";
    serpUILiveSpawnLineText[38] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_38");
    serpUILiveSpawnStart[38] = 156;
+   serpUILiveSpawnLineTileCount[38] = 6;
    serpUILiveSpawnPrefix[156] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_156");
    serpUILiveSpawnProto[156] = kbProtoUnitGetID("Nidhogg");
    serpUILiveSpawnType[156] = cProtoStatMaxHP;
@@ -1431,8 +1522,10 @@ void serpUILiveLoadCatalog40()
    serpUILiveSpawnType[161] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[161] = 80.0;
    serpUILiveSpawnUnit[161] = "%";
+   serpUILiveSpawnTail[38] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_38");
    serpUILiveSpawnLineText[39] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_39");
    serpUILiveSpawnStart[39] = 162;
+   serpUILiveSpawnLineTileCount[39] = 7;
    serpUILiveSpawnPrefix[162] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_162");
    serpUILiveSpawnProto[162] = kbProtoUnitGetID("Nidhogg");
    serpUILiveSpawnGetter[162] = cSerpUISpawnDamage;
@@ -1466,6 +1559,7 @@ void serpUILiveLoadCatalog40()
    serpUILiveSpawnType[166] = cActionStatDamageArea;
    serpUILiveSpawnBase[166] = 8.0;
    serpUILiveSpawnUnit[166] = " m";
+   serpUILiveSpawnTail[39] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_39");
    serpUILivePowerNames[43] = "Inferno";
    serpUILiveHasPhases[43] = 1;
    serpUILiveBaseCost[43] = 350.0;
@@ -1476,6 +1570,7 @@ void serpUILiveLoadCatalog40()
    serpUILiveSpawnPortrait[26] = "/resources/norse_freyr/static_color/god_powers/inferno_icon.png";
    serpUILiveSpawnLineText[40] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_40");
    serpUILiveSpawnStart[40] = 167;
+   serpUILiveSpawnLineTileCount[40] = 2;
    serpUILiveSpawnPrefix[167] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_167");
    serpUILiveSpawnProto[167] = kbProtoUnitGetID("Fenrir");
    serpUILiveSpawnType[167] = cProtoStatLOS;
@@ -1485,6 +1580,7 @@ void serpUILiveLoadCatalog40()
    serpUILiveSpawnProto[168] = kbProtoUnitGetID("Fenrir");
    serpUILiveSpawnType[168] = cProtoStatMaxVelocity;
    serpUILiveSpawnBase[168] = 8.0;
+   serpUILiveSpawnTail[40] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_40");
    serpUILivePowerNames[44] = "Deconstruction";
    serpUILiveBaseCost[44] = 10.0;
    serpUILiveTextProto[44] = kbProtoUnitGetID("SerpUICarrier_Power_Deconstruction");
@@ -1505,10 +1601,12 @@ void serpUILiveLoadCatalog40()
    serpUILiveSpawnPortrait[27] = "/resources/nature/trees/tree_gaia_icon.png";
    serpUILiveSpawnLineText[41] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_41");
    serpUILiveSpawnStart[41] = 169;
+   serpUILiveSpawnLineTileCount[41] = 3;
    serpUILiveSpawnPrefix[169] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_169");
    serpUILiveSpawnProto[169] = kbProtoUnitGetID("TreeGaia");
    serpUILiveSpawnType[169] = cProtoStatMaxHP;
    serpUILiveSpawnBase[169] = 20.0;
+   serpUILiveSpawnTail[41] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_41");
    serpUILivePowerNames[47] = "Carnivora";
    serpUILiveBaseCost[47] = 20.0;
    serpUILiveTextProto[47] = kbProtoUnitGetID("SerpUICarrier_Power_Carnivora");
@@ -1519,6 +1617,7 @@ void serpUILiveLoadCatalog40()
    serpUILiveSpawnPortrait[28] = "/resources/atlantean/player_color/units/carnivora_icon.png";
    serpUILiveSpawnLineText[42] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_42");
    serpUILiveSpawnStart[42] = 170;
+   serpUILiveSpawnLineTileCount[42] = 5;
    serpUILiveSpawnPrefix[170] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_170");
    serpUILiveSpawnProto[170] = kbProtoUnitGetID("Carnivora");
    serpUILiveSpawnType[170] = cProtoStatMaxHP;
@@ -1546,8 +1645,10 @@ void serpUILiveLoadCatalog40()
    serpUILiveSpawnType[174] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[174] = 80.0;
    serpUILiveSpawnUnit[174] = "%";
+   serpUILiveSpawnTail[42] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_42");
    serpUILiveSpawnLineText[43] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_43");
    serpUILiveSpawnStart[43] = 175;
+   serpUILiveSpawnLineTileCount[43] = 6;
    serpUILiveSpawnPrefix[175] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_175");
    serpUILiveSpawnProto[175] = kbProtoUnitGetID("Carnivora");
    serpUILiveSpawnGetter[175] = cSerpUISpawnDamage;
@@ -1568,12 +1669,14 @@ void serpUILiveLoadCatalog40()
    serpUILiveSpawnType[177] = -1;
    serpUILiveSpawnBase[177] = 3.0;
    serpUILiveSpawnUnit[177] = " m";
+   serpUILiveSpawnTail[43] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_43");
    serpUILiveSpawnLineStart[29] = 44;
    serpUILiveSpawnDescription[29] = kbProtoUnitGetID("WaterCarnivora");
    serpUILiveSpawnSummary[29] = kbProtoUnitGetID("SerpUICarrier_SpawnSummary_29");
    serpUILiveSpawnPortrait[29] = "/resources/atlantean/player_color/units/water_carnivora_icon.png";
    serpUILiveSpawnLineText[44] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_44");
    serpUILiveSpawnStart[44] = 178;
+   serpUILiveSpawnLineTileCount[44] = 5;
    serpUILiveSpawnPrefix[178] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_178");
    serpUILiveSpawnProto[178] = kbProtoUnitGetID("WaterCarnivora");
    serpUILiveSpawnType[178] = cProtoStatMaxHP;
@@ -1601,8 +1704,10 @@ void serpUILiveLoadCatalog40()
    serpUILiveSpawnType[182] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[182] = 30.0;
    serpUILiveSpawnUnit[182] = "%";
+   serpUILiveSpawnTail[44] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_44");
    serpUILiveSpawnLineText[45] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_45");
    serpUILiveSpawnStart[45] = 183;
+   serpUILiveSpawnLineTileCount[45] = 6;
    serpUILiveSpawnPrefix[183] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_183");
    serpUILiveSpawnProto[183] = kbProtoUnitGetID("WaterCarnivora");
    serpUILiveSpawnGetter[183] = cSerpUISpawnDamage;
@@ -1623,6 +1728,7 @@ void serpUILiveLoadCatalog40()
    serpUILiveSpawnType[185] = -1;
    serpUILiveSpawnBase[185] = 3.0;
    serpUILiveSpawnUnit[185] = " m";
+   serpUILiveSpawnTail[45] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_45");
 }
 void serpUILiveLoadCatalog48()
 {
@@ -1640,6 +1746,7 @@ void serpUILiveLoadCatalog48()
    serpUILiveSpawnPortrait[30] = "/resources/atlantean/player_color/units/spider_egg_icon.png";
    serpUILiveSpawnLineText[46] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_46");
    serpUILiveSpawnStart[46] = 186;
+   serpUILiveSpawnLineTileCount[46] = 5;
    serpUILiveSpawnPrefix[186] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_186");
    serpUILiveSpawnProto[186] = kbProtoUnitGetID("SpiderEgg");
    serpUILiveSpawnType[186] = cProtoStatMaxHP;
@@ -1667,17 +1774,20 @@ void serpUILiveLoadCatalog48()
    serpUILiveSpawnType[190] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[190] = 80.0;
    serpUILiveSpawnUnit[190] = "%";
+   serpUILiveSpawnTail[46] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_46");
    serpUILiveSpawnLineStart[31] = 47;
    serpUILiveSpawnDescription[31] = kbProtoUnitGetID("Spider");
    serpUILiveSpawnSummary[31] = kbProtoUnitGetID("SerpUICarrier_SpawnSummary_31");
    serpUILiveSpawnPortrait[31] = "/resources/atlantean/static_color/god_powers/spider_lair_icon.png";
    serpUILiveSpawnLineText[47] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_47");
    serpUILiveSpawnStart[47] = 191;
+   serpUILiveSpawnLineTileCount[47] = 2;
    serpUILiveSpawnPrefix[191] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_191");
    serpUILiveSpawnProto[191] = kbProtoUnitGetID("Spider");
    serpUILiveSpawnType[191] = cProtoStatLOS;
    serpUILiveSpawnBase[191] = 10.0;
    serpUILiveSpawnUnit[191] = " m";
+   serpUILiveSpawnTail[47] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_47");
    serpUILivePowerNames[50] = "Traitor";
    serpUILiveBaseCost[50] = 15.0;
    serpUILiveTextProto[50] = kbProtoUnitGetID("SerpUICarrier_Power_Traitor");
@@ -1697,6 +1807,7 @@ void serpUILiveLoadCatalog48()
    serpUILiveSpawnPortrait[32] = "/resources/atlantean/static_color/buildings/hesperides_tree_icon.png";
    serpUILiveSpawnLineText[48] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_48");
    serpUILiveSpawnStart[48] = 192;
+   serpUILiveSpawnLineTileCount[48] = 2;
    serpUILiveSpawnPrefix[192] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_192");
    serpUILiveSpawnProto[192] = kbProtoUnitGetID("HesperidesTree");
    serpUILiveSpawnType[192] = cProtoStatMaxHP;
@@ -1706,12 +1817,14 @@ void serpUILiveLoadCatalog48()
    serpUILiveSpawnType[193] = cProtoStatLOS;
    serpUILiveSpawnBase[193] = 9.0;
    serpUILiveSpawnUnit[193] = " m";
+   serpUILiveSpawnTail[48] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_48");
    serpUILiveSpawnLineStart[33] = 49;
    serpUILiveSpawnDescription[33] = kbProtoUnitGetID("Dryad");
    serpUILiveSpawnSummary[33] = kbProtoUnitGetID("SerpUICarrier_SpawnSummary_33");
    serpUILiveSpawnPortrait[33] = "/resources/atlantean/player_color/units/dryad_icon.png";
    serpUILiveSpawnLineText[49] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_49");
    serpUILiveSpawnStart[49] = 194;
+   serpUILiveSpawnLineTileCount[49] = 6;
    serpUILiveSpawnPrefix[194] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_194");
    serpUILiveSpawnProto[194] = kbProtoUnitGetID("Dryad");
    serpUILiveSpawnType[194] = cProtoStatMaxHP;
@@ -1743,8 +1856,10 @@ void serpUILiveLoadCatalog48()
    serpUILiveSpawnType[199] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[199] = 80.0;
    serpUILiveSpawnUnit[199] = "%";
+   serpUILiveSpawnTail[49] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_49");
    serpUILiveSpawnLineText[50] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_50");
    serpUILiveSpawnStart[50] = 200;
+   serpUILiveSpawnLineTileCount[50] = 5;
    serpUILiveSpawnPrefix[200] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_200");
    serpUILiveSpawnProto[200] = kbProtoUnitGetID("Dryad");
    serpUILiveSpawnGetter[200] = cSerpUISpawnDamage;
@@ -1765,6 +1880,7 @@ void serpUILiveLoadCatalog48()
    serpUILiveSpawnType[202] = -1;
    serpUILiveSpawnBase[202] = 0.5;
    serpUILiveSpawnUnit[202] = " m";
+   serpUILiveSpawnTail[50] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_50");
    serpUILivePowerNames[53] = "Vortex";
    serpUILiveBaseRadius[53] = 20.0;
    serpUILiveBaseCost[53] = 0.0;
@@ -1781,6 +1897,7 @@ void serpUILiveLoadCatalog48()
    serpUILiveSpawnPortrait[34] = "/resources/atlantean/static_color/buildings/tartarian_gate_icon.png";
    serpUILiveSpawnLineText[51] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_51");
    serpUILiveSpawnStart[51] = 203;
+   serpUILiveSpawnLineTileCount[51] = 5;
    serpUILiveSpawnPrefix[203] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_203");
    serpUILiveSpawnProto[203] = kbProtoUnitGetID("TartarianGate");
    serpUILiveSpawnType[203] = cProtoStatMaxHP;
@@ -1808,12 +1925,14 @@ void serpUILiveLoadCatalog48()
    serpUILiveSpawnType[207] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[207] = 5.0;
    serpUILiveSpawnUnit[207] = "%";
+   serpUILiveSpawnTail[51] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_51");
    serpUILiveSpawnLineStart[35] = 52;
    serpUILiveSpawnDescription[35] = kbProtoUnitGetID("TartarianSpawn");
    serpUILiveSpawnSummary[35] = kbProtoUnitGetID("SerpUICarrier_SpawnSummary_35");
    serpUILiveSpawnPortrait[35] = "/resources/atlantean/player_color/units/tartarian_spawn_icon.png";
    serpUILiveSpawnLineText[52] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_52");
    serpUILiveSpawnStart[52] = 208;
+   serpUILiveSpawnLineTileCount[52] = 6;
    serpUILiveSpawnPrefix[208] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_208");
    serpUILiveSpawnProto[208] = kbProtoUnitGetID("TartarianSpawn");
    serpUILiveSpawnType[208] = cProtoStatMaxHP;
@@ -1845,8 +1964,10 @@ void serpUILiveLoadCatalog48()
    serpUILiveSpawnType[213] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[213] = 80.0;
    serpUILiveSpawnUnit[213] = "%";
+   serpUILiveSpawnTail[52] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_52");
    serpUILiveSpawnLineText[53] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_53");
    serpUILiveSpawnStart[53] = 214;
+   serpUILiveSpawnLineTileCount[53] = 7;
    serpUILiveSpawnPrefix[214] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_214");
    serpUILiveSpawnProto[214] = kbProtoUnitGetID("TartarianSpawn");
    serpUILiveSpawnGetter[214] = cSerpUISpawnDamage;
@@ -1873,6 +1994,7 @@ void serpUILiveLoadCatalog48()
    serpUILiveSpawnType[217] = -1;
    serpUILiveSpawnBase[217] = 0.5;
    serpUILiveSpawnUnit[217] = " m";
+   serpUILiveSpawnTail[53] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_53");
    serpUILivePowerNames[55] = "Implode";
    serpUILiveBaseCost[55] = 350.0;
    serpUILiveTextProto[55] = kbProtoUnitGetID("SerpUICarrier_Power_Implode");
@@ -1882,11 +2004,13 @@ void serpUILiveLoadCatalog48()
    serpUILiveSpawnPortrait[36] = "/resources/atlantean/static_color/god_powers/implode_icon.png";
    serpUILiveSpawnLineText[54] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_54");
    serpUILiveSpawnStart[54] = 218;
+   serpUILiveSpawnLineTileCount[54] = 1;
    serpUILiveSpawnPrefix[218] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_218");
    serpUILiveSpawnProto[218] = kbProtoUnitGetID("ImplodeSphere");
    serpUILiveSpawnType[218] = cProtoStatLOS;
    serpUILiveSpawnBase[218] = 30.0;
    serpUILiveSpawnUnit[218] = " m";
+   serpUILiveSpawnTail[54] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_54");
 }
 void serpUILiveLoadCatalog56()
 {
@@ -1899,6 +2023,7 @@ void serpUILiveLoadCatalog56()
    serpUILiveSpawnPortrait[37] = "/resources/shared/static_color/buildings/titan_gate_icon.png";
    serpUILiveSpawnLineText[55] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_55");
    serpUILiveSpawnStart[55] = 219;
+   serpUILiveSpawnLineTileCount[55] = 5;
    serpUILiveSpawnPrefix[219] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_219");
    serpUILiveSpawnProto[219] = kbProtoUnitGetID("TitanGate");
    serpUILiveSpawnType[219] = cProtoStatMaxHP;
@@ -1926,6 +2051,7 @@ void serpUILiveLoadCatalog56()
    serpUILiveSpawnType[223] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[223] = 15.0;
    serpUILiveSpawnUnit[223] = "%";
+   serpUILiveSpawnTail[55] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_55");
    serpUILivePowerNames[57] = "WalkingBerryBushes";
    serpUILiveBaseRadius[57] = 10.0;
    serpUILiveBaseCost[57] = 10.0;
@@ -1988,6 +2114,7 @@ void serpUILiveLoadCatalog64()
    serpUILiveSpawnPortrait[38] = "/resources/norse/player_color/units/fenris_wolf_brood_icon.png";
    serpUILiveSpawnLineText[56] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_56");
    serpUILiveSpawnStart[56] = 224;
+   serpUILiveSpawnLineTileCount[56] = 6;
    serpUILiveSpawnPrefix[224] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_224");
    serpUILiveSpawnProto[224] = kbProtoUnitGetID("FenrisWolfBrood");
    serpUILiveSpawnType[224] = cProtoStatMaxHP;
@@ -2019,8 +2146,10 @@ void serpUILiveLoadCatalog64()
    serpUILiveSpawnType[229] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[229] = 80.0;
    serpUILiveSpawnUnit[229] = "%";
+   serpUILiveSpawnTail[56] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_56");
    serpUILiveSpawnLineText[57] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_57");
    serpUILiveSpawnStart[57] = 230;
+   serpUILiveSpawnLineTileCount[57] = 6;
    serpUILiveSpawnPrefix[230] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_230");
    serpUILiveSpawnProto[230] = kbProtoUnitGetID("FenrisWolfBrood");
    serpUILiveSpawnGetter[230] = cSerpUISpawnDamage;
@@ -2041,12 +2170,14 @@ void serpUILiveLoadCatalog64()
    serpUILiveSpawnType[232] = -1;
    serpUILiveSpawnBase[232] = 1.0;
    serpUILiveSpawnUnit[232] = " m";
+   serpUILiveSpawnTail[57] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_57");
    serpUILiveSpawnLineStart[39] = 58;
    serpUILiveSpawnDescription[39] = kbProtoUnitGetID("FimbulwinterWolf");
    serpUILiveSpawnSummary[39] = kbProtoUnitGetID("SerpUICarrier_SpawnSummary_39");
    serpUILiveSpawnPortrait[39] = "/resources/norse/player_color/units/fimbulwinter_wolf_icon.png";
    serpUILiveSpawnLineText[58] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_58");
    serpUILiveSpawnStart[58] = 233;
+   serpUILiveSpawnLineTileCount[58] = 6;
    serpUILiveSpawnPrefix[233] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_233");
    serpUILiveSpawnProto[233] = kbProtoUnitGetID("FimbulwinterWolf");
    serpUILiveSpawnType[233] = cProtoStatMaxHP;
@@ -2078,8 +2209,10 @@ void serpUILiveLoadCatalog64()
    serpUILiveSpawnType[238] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[238] = 80.0;
    serpUILiveSpawnUnit[238] = "%";
+   serpUILiveSpawnTail[58] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_58");
    serpUILiveSpawnLineText[59] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_59");
    serpUILiveSpawnStart[59] = 239;
+   serpUILiveSpawnLineTileCount[59] = 5;
    serpUILiveSpawnPrefix[239] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_239");
    serpUILiveSpawnProto[239] = kbProtoUnitGetID("FimbulwinterWolf");
    serpUILiveSpawnGetter[239] = cSerpUISpawnDamage;
@@ -2100,6 +2233,7 @@ void serpUILiveLoadCatalog64()
    serpUILiveSpawnType[241] = -1;
    serpUILiveSpawnBase[241] = 0.5;
    serpUILiveSpawnUnit[241] = " m";
+   serpUILiveSpawnTail[59] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_59");
    serpUILivePowerNames[68] = "ShockwaveAbility";
    serpUILiveBaseRadius[68] = 5.0;
    serpUILiveBaseCost[68] = 15.0;
@@ -2125,6 +2259,7 @@ void serpUILiveLoadCatalog64()
    serpUILiveSpawnPortrait[40] = "/resources/aztec/static_color/god_powers/infested_den_icon.png";
    serpUILiveSpawnLineText[60] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_60");
    serpUILiveSpawnStart[60] = 242;
+   serpUILiveSpawnLineTileCount[60] = 5;
    serpUILiveSpawnPrefix[242] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_242");
    serpUILiveSpawnProto[242] = kbProtoUnitGetID("InfestedDenSPC");
    serpUILiveSpawnType[242] = cProtoStatMaxHP;
@@ -2152,12 +2287,14 @@ void serpUILiveLoadCatalog64()
    serpUILiveSpawnType[246] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[246] = 5.0;
    serpUILiveSpawnUnit[246] = "%";
+   serpUILiveSpawnTail[60] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_60");
    serpUILiveSpawnLineStart[41] = 61;
    serpUILiveSpawnDescription[41] = kbProtoUnitGetID("LargeScorpion");
    serpUILiveSpawnSummary[41] = kbProtoUnitGetID("SerpUICarrier_SpawnSummary_41");
    serpUILiveSpawnPortrait[41] = "/resources/aztec/player_color/units/large_scorpion_icon.png";
    serpUILiveSpawnLineText[61] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_61");
    serpUILiveSpawnStart[61] = 247;
+   serpUILiveSpawnLineTileCount[61] = 6;
    serpUILiveSpawnPrefix[247] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_247");
    serpUILiveSpawnProto[247] = kbProtoUnitGetID("LargeScorpion");
    serpUILiveSpawnType[247] = cProtoStatMaxHP;
@@ -2189,8 +2326,10 @@ void serpUILiveLoadCatalog64()
    serpUILiveSpawnType[252] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[252] = 80.0;
    serpUILiveSpawnUnit[252] = "%";
+   serpUILiveSpawnTail[61] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_61");
    serpUILiveSpawnLineText[62] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_62");
    serpUILiveSpawnStart[62] = 253;
+   serpUILiveSpawnLineTileCount[62] = 7;
    serpUILiveSpawnPrefix[253] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_253");
    serpUILiveSpawnProto[253] = kbProtoUnitGetID("LargeScorpion");
    serpUILiveSpawnGetter[253] = cSerpUISpawnDamage;
@@ -2211,6 +2350,7 @@ void serpUILiveLoadCatalog64()
    serpUILiveSpawnType[255] = -1;
    serpUILiveSpawnBase[255] = 0.5;
    serpUILiveSpawnUnit[255] = " m";
+   serpUILiveSpawnTail[62] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_62");
 }
 void serpUILiveLoadCatalog72()
 {
@@ -2248,6 +2388,7 @@ void serpUILiveLoadCatalog72()
    serpUILiveSpawnPortrait[42] = "/resources/egyptian/player_color/units/mummy_icon.png";
    serpUILiveSpawnLineText[63] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_63");
    serpUILiveSpawnStart[63] = 256;
+   serpUILiveSpawnLineTileCount[63] = 6;
    serpUILiveSpawnPrefix[256] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_256");
    serpUILiveSpawnProto[256] = kbProtoUnitGetID("MummyCurseOfRaCheat");
    serpUILiveSpawnType[256] = cProtoStatMaxHP;
@@ -2279,8 +2420,10 @@ void serpUILiveLoadCatalog72()
    serpUILiveSpawnType[261] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[261] = 80.0;
    serpUILiveSpawnUnit[261] = "%";
+   serpUILiveSpawnTail[63] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_63");
    serpUILiveSpawnLineText[64] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_64");
    serpUILiveSpawnStart[64] = 262;
+   serpUILiveSpawnLineTileCount[64] = 6;
    serpUILiveSpawnPrefix[262] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_262");
    serpUILiveSpawnProto[262] = kbProtoUnitGetID("MummyCurseOfRaCheat");
    serpUILiveSpawnGetter[262] = cSerpUISpawnDamage;
@@ -2301,12 +2444,14 @@ void serpUILiveLoadCatalog72()
    serpUILiveSpawnType[264] = -1;
    serpUILiveSpawnBase[264] = 12.0;
    serpUILiveSpawnUnit[264] = " m";
+   serpUILiveSpawnTail[64] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_64");
    serpUILiveSpawnLineStart[43] = 65;
    serpUILiveSpawnDescription[43] = kbProtoUnitGetID("MinionCurseOfRaCheat");
    serpUILiveSpawnSummary[43] = kbProtoUnitGetID("SerpUICarrier_SpawnSummary_43");
    serpUILiveSpawnPortrait[43] = "/resources/egyptian/player_color/units/minion_icon.png";
    serpUILiveSpawnLineText[65] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_65");
    serpUILiveSpawnStart[65] = 265;
+   serpUILiveSpawnLineTileCount[65] = 7;
    serpUILiveSpawnPrefix[265] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_265");
    serpUILiveSpawnProto[265] = kbProtoUnitGetID("MinionCurseOfRaCheat");
    serpUILiveSpawnType[265] = cProtoStatMaxHP;
@@ -2343,8 +2488,10 @@ void serpUILiveLoadCatalog72()
    serpUILiveSpawnType[271] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[271] = 80.0;
    serpUILiveSpawnUnit[271] = "%";
+   serpUILiveSpawnTail[65] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_65");
    serpUILiveSpawnLineText[66] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_66");
    serpUILiveSpawnStart[66] = 272;
+   serpUILiveSpawnLineTileCount[66] = 6;
    serpUILiveSpawnPrefix[272] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_272");
    serpUILiveSpawnProto[272] = kbProtoUnitGetID("MinionCurseOfRaCheat");
    serpUILiveSpawnGetter[272] = cSerpUISpawnDamage;
@@ -2365,6 +2512,7 @@ void serpUILiveLoadCatalog72()
    serpUILiveSpawnType[274] = -1;
    serpUILiveSpawnBase[274] = 0.5;
    serpUILiveSpawnUnit[274] = " m";
+   serpUILiveSpawnTail[66] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_66");
    serpUILivePowerNames[78] = "AOTGMeteor";
    serpUILiveBaseRadius[78] = 25.0;
    serpUILiveHasPhases[78] = 1;
@@ -2395,6 +2543,7 @@ void serpUILiveLoadCatalog80()
    serpUILiveSpawnPortrait[44] = "/resources/norse/player_color/units/fimbulwinter_wolf_icon.png";
    serpUILiveSpawnLineText[67] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_67");
    serpUILiveSpawnStart[67] = 275;
+   serpUILiveSpawnLineTileCount[67] = 6;
    serpUILiveSpawnPrefix[275] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_275");
    serpUILiveSpawnProto[275] = kbProtoUnitGetID("FimbulwinterWolf");
    serpUILiveSpawnType[275] = cProtoStatMaxHP;
@@ -2426,8 +2575,10 @@ void serpUILiveLoadCatalog80()
    serpUILiveSpawnType[280] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[280] = 80.0;
    serpUILiveSpawnUnit[280] = "%";
+   serpUILiveSpawnTail[67] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_67");
    serpUILiveSpawnLineText[68] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_68");
    serpUILiveSpawnStart[68] = 281;
+   serpUILiveSpawnLineTileCount[68] = 5;
    serpUILiveSpawnPrefix[281] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_281");
    serpUILiveSpawnProto[281] = kbProtoUnitGetID("FimbulwinterWolf");
    serpUILiveSpawnGetter[281] = cSerpUISpawnDamage;
@@ -2448,6 +2599,7 @@ void serpUILiveLoadCatalog80()
    serpUILiveSpawnType[283] = -1;
    serpUILiveSpawnBase[283] = 0.5;
    serpUILiveSpawnUnit[283] = " m";
+   serpUILiveSpawnTail[68] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_68");
    serpUILivePowerNames[82] = "AOTGForestFire";
    serpUILiveBaseDuration[82] = 15.0;
    serpUILiveDamageProto[82] = kbProtoUnitGetID("ForestFire");
@@ -2464,10 +2616,12 @@ void serpUILiveLoadCatalog80()
    serpUILiveSpawnPortrait[45] = "/resources/nature/trees/tree_gaia_icon.png";
    serpUILiveSpawnLineText[69] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_69");
    serpUILiveSpawnStart[69] = 284;
+   serpUILiveSpawnLineTileCount[69] = 3;
    serpUILiveSpawnPrefix[284] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_284");
    serpUILiveSpawnProto[284] = kbProtoUnitGetID("TreeGaia");
    serpUILiveSpawnType[284] = cProtoStatMaxHP;
    serpUILiveSpawnBase[284] = 20.0;
+   serpUILiveSpawnTail[69] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_69");
    serpUILivePowerNames[84] = "GauntletChaosMeteor";
    serpUILiveBaseRadius[84] = 25.0;
    serpUILiveHasPhases[84] = 1;
@@ -2485,6 +2639,7 @@ void serpUILiveLoadCatalog80()
    serpUILiveSpawnPortrait[46] = "/resources/egyptian/static_color/god_powers/tornado_icon.png";
    serpUILiveSpawnLineText[70] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_70");
    serpUILiveSpawnStart[70] = 285;
+   serpUILiveSpawnLineTileCount[70] = 2;
    serpUILiveSpawnPrefix[285] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_285");
    serpUILiveSpawnProto[285] = kbProtoUnitGetID("GauntletChaosTornado");
    serpUILiveSpawnType[285] = cProtoStatLOS;
@@ -2494,6 +2649,7 @@ void serpUILiveLoadCatalog80()
    serpUILiveSpawnProto[286] = kbProtoUnitGetID("GauntletChaosTornado");
    serpUILiveSpawnType[286] = cProtoStatMaxVelocity;
    serpUILiveSpawnBase[286] = 5.0;
+   serpUILiveSpawnTail[70] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_70");
    serpUILivePowerNames[86] = "GauntletChaosEarthquake";
    serpUILiveBaseRadius[86] = 35.0;
    serpUILiveBaseDuration[86] = 12.0;
@@ -2519,6 +2675,7 @@ void serpUILiveLoadCatalog88()
    serpUILiveSpawnPortrait[47] = "/resources/norse/player_color/units/nidhogg_icon.png";
    serpUILiveSpawnLineText[71] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_71");
    serpUILiveSpawnStart[71] = 287;
+   serpUILiveSpawnLineTileCount[71] = 6;
    serpUILiveSpawnPrefix[287] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_287");
    serpUILiveSpawnProto[287] = kbProtoUnitGetID("GauntletChaosNidhogg");
    serpUILiveSpawnType[287] = cProtoStatMaxHP;
@@ -2550,8 +2707,10 @@ void serpUILiveLoadCatalog88()
    serpUILiveSpawnType[292] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[292] = 80.0;
    serpUILiveSpawnUnit[292] = "%";
+   serpUILiveSpawnTail[71] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_71");
    serpUILiveSpawnLineText[72] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_72");
    serpUILiveSpawnStart[72] = 293;
+   serpUILiveSpawnLineTileCount[72] = 7;
    serpUILiveSpawnPrefix[293] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_293");
    serpUILiveSpawnProto[293] = kbProtoUnitGetID("GauntletChaosNidhogg");
    serpUILiveSpawnGetter[293] = cSerpUISpawnDamage;
@@ -2585,8 +2744,10 @@ void serpUILiveLoadCatalog88()
    serpUILiveSpawnType[297] = cActionStatDamageArea;
    serpUILiveSpawnBase[297] = 8.0;
    serpUILiveSpawnUnit[297] = " m";
+   serpUILiveSpawnTail[72] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_72");
    serpUILiveSpawnLineText[73] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_73");
    serpUILiveSpawnStart[73] = 298;
+   serpUILiveSpawnLineTileCount[73] = 8;
    serpUILiveSpawnPrefix[298] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_298");
    serpUILiveSpawnProto[298] = kbProtoUnitGetID("GauntletChaosNidhogg");
    serpUILiveSpawnGetter[298] = cSerpUISpawnDamage;
@@ -2620,6 +2781,7 @@ void serpUILiveLoadCatalog88()
    serpUILiveSpawnType[302] = cActionStatDamageArea;
    serpUILiveSpawnBase[302] = 8.0;
    serpUILiveSpawnUnit[302] = " m";
+   serpUILiveSpawnTail[73] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_73");
    serpUILivePowerNames[89] = "GauntletChaosLightningStorm";
    serpUILiveBaseRadius[89] = 40.0;
    serpUILiveHasPhases[89] = 1;
@@ -2649,6 +2811,7 @@ void serpUILiveLoadCatalog88()
    serpUILiveSpawnPortrait[48] = "/resources/greek/player_color/units/sentinel_icon.png";
    serpUILiveSpawnLineText[74] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_74");
    serpUILiveSpawnStart[74] = 303;
+   serpUILiveSpawnLineTileCount[74] = 5;
    serpUILiveSpawnPrefix[303] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_303");
    serpUILiveSpawnProto[303] = kbProtoUnitGetID("FavorStashSentinel");
    serpUILiveSpawnType[303] = cProtoStatMaxHP;
@@ -2676,8 +2839,10 @@ void serpUILiveLoadCatalog88()
    serpUILiveSpawnType[307] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[307] = 65.0;
    serpUILiveSpawnUnit[307] = "%";
+   serpUILiveSpawnTail[74] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_74");
    serpUILiveSpawnLineText[75] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_75");
    serpUILiveSpawnStart[75] = 308;
+   serpUILiveSpawnLineTileCount[75] = 4;
    serpUILiveSpawnPrefix[308] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_308");
    serpUILiveSpawnProto[308] = kbProtoUnitGetID("FavorStashSentinel");
    serpUILiveSpawnGetter[308] = cSerpUISpawnDamage;
@@ -2698,6 +2863,7 @@ void serpUILiveLoadCatalog88()
    serpUILiveSpawnType[310] = -1;
    serpUILiveSpawnBase[310] = 18.0;
    serpUILiveSpawnUnit[310] = " m";
+   serpUILiveSpawnTail[75] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_75");
    serpUILivePowerNames[93] = "GauntletChaosEclipse";
    serpUILiveHasPhases[93] = 1;
    serpUILiveBaseDuration[93] = 30.0;
@@ -2719,17 +2885,20 @@ void serpUILiveLoadCatalog88()
    serpUILiveSpawnPortrait[49] = "/resources/chinese/static_color/god_powers/the_peach_blossom_spring_power_icon.png";
    serpUILiveSpawnLineText[76] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_76");
    serpUILiveSpawnStart[76] = 311;
+   serpUILiveSpawnLineTileCount[76] = 3;
    serpUILiveSpawnPrefix[311] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_311");
    serpUILiveSpawnProto[311] = kbProtoUnitGetID("ThePeachBlossomSpring");
    serpUILiveSpawnType[311] = cProtoStatLOS;
    serpUILiveSpawnBase[311] = 15.0;
    serpUILiveSpawnUnit[311] = " m";
+   serpUILiveSpawnTail[76] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_76");
    serpUILiveSpawnLineStart[50] = 77;
    serpUILiveSpawnDescription[50] = kbProtoUnitGetID("Panda");
    serpUILiveSpawnSummary[50] = kbProtoUnitGetID("SerpUICarrier_SpawnSummary_50");
    serpUILiveSpawnPortrait[50] = "/resources/nature/animals/land/panda_icon.png";
    serpUILiveSpawnLineText[77] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_77");
    serpUILiveSpawnStart[77] = 312;
+   serpUILiveSpawnLineTileCount[77] = 6;
    serpUILiveSpawnPrefix[312] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_312");
    serpUILiveSpawnProto[312] = kbProtoUnitGetID("Panda");
    serpUILiveSpawnType[312] = cProtoStatMaxHP;
@@ -2761,6 +2930,7 @@ void serpUILiveLoadCatalog88()
    serpUILiveSpawnType[317] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[317] = 99.0;
    serpUILiveSpawnUnit[317] = "%";
+   serpUILiveSpawnTail[77] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_77");
 }
 void serpUILiveLoadCatalog96()
 {
@@ -2775,6 +2945,7 @@ void serpUILiveLoadCatalog96()
    serpUILiveSpawnPortrait[51] = "/resources/chinese/player_color/units/villager_chinese_clay_icon.png";
    serpUILiveSpawnLineText[78] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_78");
    serpUILiveSpawnStart[78] = 318;
+   serpUILiveSpawnLineTileCount[78] = 7;
    serpUILiveSpawnPrefix[318] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_318");
    serpUILiveSpawnProto[318] = kbProtoUnitGetID("VillagerChineseClay");
    serpUILiveSpawnType[318] = cProtoStatMaxHP;
@@ -2811,8 +2982,10 @@ void serpUILiveLoadCatalog96()
    serpUILiveSpawnType[324] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[324] = 99.0;
    serpUILiveSpawnUnit[324] = "%";
+   serpUILiveSpawnTail[78] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_78");
    serpUILiveSpawnLineText[79] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_79");
    serpUILiveSpawnStart[79] = 325;
+   serpUILiveSpawnLineTileCount[79] = 3;
    serpUILiveSpawnPrefix[325] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_325");
    serpUILiveSpawnProto[325] = kbProtoUnitGetID("VillagerChineseClay");
    serpUILiveSpawnGetter[325] = cSerpUISpawnDamage;
@@ -2826,8 +2999,10 @@ void serpUILiveLoadCatalog96()
    serpUILiveSpawnType[326] = -1;
    serpUILiveSpawnBase[326] = 1.0;
    serpUILiveSpawnUnit[326] = " m";
+   serpUILiveSpawnTail[79] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_79");
    serpUILiveSpawnLineText[80] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_80");
    serpUILiveSpawnStart[80] = 327;
+   serpUILiveSpawnLineTileCount[80] = 4;
    serpUILiveSpawnPrefix[327] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_327");
    serpUILiveSpawnProto[327] = kbProtoUnitGetID("VillagerChineseClay");
    serpUILiveSpawnGetter[327] = cSerpUISpawnDamage;
@@ -2848,8 +3023,10 @@ void serpUILiveLoadCatalog96()
    serpUILiveSpawnType[329] = -1;
    serpUILiveSpawnBase[329] = 12.0;
    serpUILiveSpawnUnit[329] = " m";
+   serpUILiveSpawnTail[80] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_80");
    serpUILiveSpawnLineText[81] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_81");
    serpUILiveSpawnStart[81] = 330;
+   serpUILiveSpawnLineTileCount[81] = 5;
    serpUILiveSpawnPrefix[330] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_330");
    serpUILiveSpawnProto[330] = kbProtoUnitGetID("VillagerChineseClay");
    serpUILiveSpawnGetter[330] = cSerpUISpawnDamage;
@@ -2870,6 +3047,7 @@ void serpUILiveLoadCatalog96()
    serpUILiveSpawnType[332] = -1;
    serpUILiveSpawnBase[332] = 0.5;
    serpUILiveSpawnUnit[332] = " m";
+   serpUILiveSpawnTail[81] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_81");
    serpUILivePowerNames[97] = "ProsperousSeeds";
    serpUILiveBaseRadius[97] = 15.0;
    serpUILiveBaseCost[97] = 5.0;
@@ -2881,6 +3059,7 @@ void serpUILiveLoadCatalog96()
    serpUILiveSpawnPortrait[52] = "/resources/chinese/static_color/buildings/farm_shennong_icon.png";
    serpUILiveSpawnLineText[82] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_82");
    serpUILiveSpawnStart[82] = 333;
+   serpUILiveSpawnLineTileCount[82] = 7;
    serpUILiveSpawnPrefix[333] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_333");
    serpUILiveSpawnProto[333] = kbProtoUnitGetID("FarmShennong");
    serpUILiveSpawnType[333] = cProtoStatMaxHP;
@@ -2908,6 +3087,7 @@ void serpUILiveLoadCatalog96()
    serpUILiveSpawnType[337] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[337] = 5.0;
    serpUILiveSpawnUnit[337] = "%";
+   serpUILiveSpawnTail[82] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_82");
    serpUILivePowerNames[98] = "LightningWeapons";
    serpUILiveBaseDuration[98] = 15.0;
    serpUILiveBaseCost[98] = 75.0;
@@ -2924,6 +3104,7 @@ void serpUILiveLoadCatalog96()
    serpUILiveSpawnPortrait[53] = "/resources/chinese/static_color/buildings/earth_wall_icon.png";
    serpUILiveSpawnLineText[83] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_83");
    serpUILiveSpawnStart[83] = 338;
+   serpUILiveSpawnLineTileCount[83] = 5;
    serpUILiveSpawnPrefix[338] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_338");
    serpUILiveSpawnProto[338] = kbProtoUnitGetID("EarthWall");
    serpUILiveSpawnType[338] = cProtoStatMaxHP;
@@ -2951,6 +3132,7 @@ void serpUILiveLoadCatalog96()
    serpUILiveSpawnType[342] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[342] = 5.0;
    serpUILiveSpawnUnit[342] = "%";
+   serpUILiveSpawnTail[83] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_83");
    serpUILivePowerNames[100] = "Vanish";
    serpUILiveBaseRadius[100] = 20.0;
    serpUILiveBaseDuration[100] = 30.0;
@@ -2979,6 +3161,7 @@ void serpUILiveLoadCatalog96()
    serpUILiveSpawnPortrait[54] = "/resources/chinese/player_color/units/fei_icon.png";
    serpUILiveSpawnLineText[84] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_84");
    serpUILiveSpawnStart[84] = 343;
+   serpUILiveSpawnLineTileCount[84] = 6;
    serpUILiveSpawnPrefix[343] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_343");
    serpUILiveSpawnProto[343] = kbProtoUnitGetID("Fei");
    serpUILiveSpawnType[343] = cProtoStatMaxHP;
@@ -3010,8 +3193,10 @@ void serpUILiveLoadCatalog96()
    serpUILiveSpawnType[348] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[348] = 99.0;
    serpUILiveSpawnUnit[348] = "%";
+   serpUILiveSpawnTail[84] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_84");
    serpUILiveSpawnLineText[85] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_85");
    serpUILiveSpawnStart[85] = 349;
+   serpUILiveSpawnLineTileCount[85] = 7;
    serpUILiveSpawnPrefix[349] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_349");
    serpUILiveSpawnProto[349] = kbProtoUnitGetID("Fei");
    serpUILiveSpawnGetter[349] = cSerpUISpawnDamage;
@@ -3032,6 +3217,7 @@ void serpUILiveLoadCatalog96()
    serpUILiveSpawnType[351] = -1;
    serpUILiveSpawnBase[351] = 0.75;
    serpUILiveSpawnUnit[351] = " m";
+   serpUILiveSpawnTail[85] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_85");
 }
 void serpUILiveLoadCatalog104()
 {
@@ -3060,6 +3246,7 @@ void serpUILiveLoadCatalog104()
    serpUILiveSpawnPortrait[55] = "/resources/chinese/player_color/units/yinglong_icon.png";
    serpUILiveSpawnLineText[86] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_86");
    serpUILiveSpawnStart[86] = 352;
+   serpUILiveSpawnLineTileCount[86] = 6;
    serpUILiveSpawnPrefix[352] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_352");
    serpUILiveSpawnProto[352] = kbProtoUnitGetID("YingLong");
    serpUILiveSpawnType[352] = cProtoStatMaxHP;
@@ -3091,6 +3278,7 @@ void serpUILiveLoadCatalog104()
    serpUILiveSpawnType[357] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[357] = 80.0;
    serpUILiveSpawnUnit[357] = "%";
+   serpUILiveSpawnTail[86] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_86");
    serpUILivePowerNames[107] = "GreatFloodSPC";
    serpUILiveHasPhases[107] = 1;
    serpUILiveBaseDuration[107] = 14.5;
@@ -3115,16 +3303,22 @@ void serpUILiveLoadCatalog104()
    serpUILiveSpawnPortrait[56] = "/resources/in_game/stat_shield.png";
    serpUILiveSpawnLineText[87] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_87");
    serpUILiveSpawnStart[87] = 358;
+   serpUILiveSpawnLineTileCount[87] = 2;
    serpUILiveSpawnLineText[88] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_88");
    serpUILiveSpawnStart[88] = 358;
+   serpUILiveSpawnLineTileCount[88] = 2;
    serpUILiveSpawnLineText[89] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_89");
    serpUILiveSpawnStart[89] = 358;
+   serpUILiveSpawnLineTileCount[89] = 2;
    serpUILiveSpawnLineText[90] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_90");
    serpUILiveSpawnStart[90] = 358;
+   serpUILiveSpawnLineTileCount[90] = 2;
    serpUILiveSpawnLineText[91] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_91");
    serpUILiveSpawnStart[91] = 358;
+   serpUILiveSpawnLineTileCount[91] = 2;
    serpUILiveSpawnLineText[92] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_92");
    serpUILiveSpawnStart[92] = 358;
+   serpUILiveSpawnLineTileCount[92] = 2;
    serpUILivePowerNames[111] = "Kusanagi";
    serpUILiveBaseDuration[111] = 10.0;
    serpUILiveBaseCost[111] = 25.0;
@@ -3135,11 +3329,13 @@ void serpUILiveLoadCatalog104()
    serpUILiveSpawnPortrait[57] = "/resources/japanese/static_color/god_powers/kusanagi_icon.png";
    serpUILiveSpawnLineText[93] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_93");
    serpUILiveSpawnStart[93] = 358;
+   serpUILiveSpawnLineTileCount[93] = 1;
    serpUILiveSpawnPrefix[358] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_358");
    serpUILiveSpawnProto[358] = kbProtoUnitGetID("KusanagiSword");
    serpUILiveSpawnType[358] = cProtoStatInitialLifespan;
    serpUILiveSpawnBase[358] = 10.0;
    serpUILiveSpawnUnit[358] = " s";
+   serpUILiveSpawnTail[93] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_93");
 }
 void serpUILiveLoadCatalog112()
 {
@@ -3163,11 +3359,13 @@ void serpUILiveLoadCatalog112()
    serpUILiveSpawnPortrait[58] = "/resources/japanese/static_color/buildings/goshinboku_icon.png";
    serpUILiveSpawnLineText[94] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_94");
    serpUILiveSpawnStart[94] = 359;
+   serpUILiveSpawnLineTileCount[94] = 1;
    serpUILiveSpawnPrefix[359] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_359");
    serpUILiveSpawnProto[359] = kbProtoUnitGetID("Goshinboku");
    serpUILiveSpawnType[359] = cProtoStatLOS;
    serpUILiveSpawnBase[359] = 9.0;
    serpUILiveSpawnUnit[359] = " m";
+   serpUILiveSpawnTail[94] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_94");
    serpUILivePowerNames[115] = "Swampland";
    serpUILiveBaseRadius[115] = 18.0;
    serpUILiveBaseDuration[115] = 25.0;
@@ -3179,11 +3377,13 @@ void serpUILiveLoadCatalog112()
    serpUILiveSpawnPortrait[59] = "/resources/japanese/static_color/god_powers/swampland_icon.png";
    serpUILiveSpawnLineText[95] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_95");
    serpUILiveSpawnStart[95] = 360;
+   serpUILiveSpawnLineTileCount[95] = 3;
    serpUILiveSpawnPrefix[360] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_360");
    serpUILiveSpawnProto[360] = kbProtoUnitGetID("KappaSwampland");
    serpUILiveSpawnType[360] = cProtoStatLOS;
    serpUILiveSpawnBase[360] = 10.0;
    serpUILiveSpawnUnit[360] = " m";
+   serpUILiveSpawnTail[95] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_95");
    serpUILivePowerNames[116] = "Shogun";
    serpUILiveBaseRadius[116] = 2.0;
    serpUILiveBaseCost[116] = 100.0;
@@ -3209,6 +3409,7 @@ void serpUILiveLoadCatalog112()
    serpUILiveSpawnPortrait[60] = "/resources/japanese/static_color/god_powers/sacred_gate_icon.png";
    serpUILiveSpawnLineText[96] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_96");
    serpUILiveSpawnStart[96] = 361;
+   serpUILiveSpawnLineTileCount[96] = 5;
    serpUILiveSpawnPrefix[361] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_361");
    serpUILiveSpawnProto[361] = kbProtoUnitGetID("SacredGate");
    serpUILiveSpawnType[361] = cProtoStatMaxHP;
@@ -3236,6 +3437,7 @@ void serpUILiveLoadCatalog112()
    serpUILiveSpawnType[365] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[365] = 5.0;
    serpUILiveSpawnUnit[365] = "%";
+   serpUILiveSpawnTail[96] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_96");
 }
 void serpUILiveLoadCatalog120()
 {
@@ -3251,11 +3453,13 @@ void serpUILiveLoadCatalog120()
    serpUILiveSpawnPortrait[61] = "/resources/japanese/static_color/god_powers/dragon_typhoon_icon.png";
    serpUILiveSpawnLineText[97] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_97");
    serpUILiveSpawnStart[97] = 366;
+   serpUILiveSpawnLineTileCount[97] = 1;
    serpUILiveSpawnLineStart[62] = 98;
    serpUILiveSpawnSummary[62] = kbProtoUnitGetID("SerpUICarrier_SpawnSummary_62");
    serpUILiveSpawnPortrait[62] = "/resources/japanese/static_color/god_powers/dragon_typhoon_icon.png";
    serpUILiveSpawnLineText[98] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_98");
    serpUILiveSpawnStart[98] = 366;
+   serpUILiveSpawnLineTileCount[98] = 3;
    serpUILiveSpawnPrefix[366] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_366");
    serpUILiveSpawnProto[366] = kbProtoUnitGetID("Typhoon");
    serpUILiveSpawnType[366] = cProtoStatLOS;
@@ -3265,6 +3469,7 @@ void serpUILiveLoadCatalog120()
    serpUILiveSpawnProto[367] = kbProtoUnitGetID("Typhoon");
    serpUILiveSpawnType[367] = cProtoStatMaxVelocity;
    serpUILiveSpawnBase[367] = 5.0;
+   serpUILiveSpawnTail[98] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_98");
    serpUILivePowerNames[121] = "DivineSlash";
    serpUILiveBaseDuration[121] = 10.0;
    serpUILiveBaseCost[121] = 350.0;
@@ -3291,16 +3496,22 @@ void serpUILiveLoadCatalog120()
    serpUILiveSpawnPortrait[63] = "/resources/in_game/stat_speed.png";
    serpUILiveSpawnLineText[99] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_99");
    serpUILiveSpawnStart[99] = 368;
+   serpUILiveSpawnLineTileCount[99] = 4;
    serpUILiveSpawnLineText[100] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_100");
    serpUILiveSpawnStart[100] = 368;
+   serpUILiveSpawnLineTileCount[100] = 4;
    serpUILiveSpawnLineText[101] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_101");
    serpUILiveSpawnStart[101] = 368;
+   serpUILiveSpawnLineTileCount[101] = 4;
    serpUILiveSpawnLineText[102] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_102");
    serpUILiveSpawnStart[102] = 368;
+   serpUILiveSpawnLineTileCount[102] = 4;
    serpUILiveSpawnLineText[103] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_103");
    serpUILiveSpawnStart[103] = 368;
+   serpUILiveSpawnLineTileCount[103] = 4;
    serpUILiveSpawnLineText[104] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_104");
    serpUILiveSpawnStart[104] = 368;
+   serpUILiveSpawnLineTileCount[104] = 4;
    serpUILivePowerNames[125] = "Tailwind";
    serpUILiveBaseRadius[125] = 20.0;
    serpUILiveBaseDuration[125] = 15.0;
@@ -3330,6 +3541,7 @@ void serpUILiveLoadCatalog128()
    serpUILiveSpawnPortrait[64] = "/resources/aztec/static_color/god_powers/infested_den_icon.png";
    serpUILiveSpawnLineText[105] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_105");
    serpUILiveSpawnStart[105] = 368;
+   serpUILiveSpawnLineTileCount[105] = 6;
    serpUILiveSpawnPrefix[368] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_368");
    serpUILiveSpawnProto[368] = kbProtoUnitGetID("InfestedDen");
    serpUILiveSpawnType[368] = cProtoStatMaxHP;
@@ -3362,12 +3574,14 @@ void serpUILiveLoadCatalog128()
    serpUILiveSpawnType[373] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[373] = 5.0;
    serpUILiveSpawnUnit[373] = "%";
+   serpUILiveSpawnTail[105] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_105");
    serpUILiveSpawnLineStart[65] = 106;
    serpUILiveSpawnDescription[65] = kbProtoUnitGetID("LargeScorpion");
    serpUILiveSpawnSummary[65] = kbProtoUnitGetID("SerpUICarrier_SpawnSummary_65");
    serpUILiveSpawnPortrait[65] = "/resources/aztec/player_color/units/large_scorpion_icon.png";
    serpUILiveSpawnLineText[106] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_106");
    serpUILiveSpawnStart[106] = 374;
+   serpUILiveSpawnLineTileCount[106] = 6;
    serpUILiveSpawnPrefix[374] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_374");
    serpUILiveSpawnProto[374] = kbProtoUnitGetID("LargeScorpion");
    serpUILiveSpawnType[374] = cProtoStatMaxHP;
@@ -3399,8 +3613,10 @@ void serpUILiveLoadCatalog128()
    serpUILiveSpawnType[379] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[379] = 80.0;
    serpUILiveSpawnUnit[379] = "%";
+   serpUILiveSpawnTail[106] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_106");
    serpUILiveSpawnLineText[107] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_107");
    serpUILiveSpawnStart[107] = 380;
+   serpUILiveSpawnLineTileCount[107] = 7;
    serpUILiveSpawnPrefix[380] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_380");
    serpUILiveSpawnProto[380] = kbProtoUnitGetID("LargeScorpion");
    serpUILiveSpawnGetter[380] = cSerpUISpawnDamage;
@@ -3421,6 +3637,7 @@ void serpUILiveLoadCatalog128()
    serpUILiveSpawnType[382] = -1;
    serpUILiveSpawnBase[382] = 0.5;
    serpUILiveSpawnUnit[382] = " m";
+   serpUILiveSpawnTail[107] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_107");
    serpUILivePowerNames[129] = "AgaveBloom";
    serpUILiveBaseCost[129] = 150.0;
    serpUILiveTextProto[129] = kbProtoUnitGetID("SerpUICarrier_Power_AgaveBloom");
@@ -3431,6 +3648,7 @@ void serpUILiveLoadCatalog128()
    serpUILiveSpawnPortrait[66] = "/resources/aztec/static_color/god_powers/agave_bloom_icon.png";
    serpUILiveSpawnLineText[108] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_108");
    serpUILiveSpawnStart[108] = 383;
+   serpUILiveSpawnLineTileCount[108] = 7;
    serpUILiveSpawnPrefix[383] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_383");
    serpUILiveSpawnProto[383] = kbProtoUnitGetID("AgaveBloom");
    serpUILiveSpawnType[383] = cProtoStatMaxHP;
@@ -3458,6 +3676,7 @@ void serpUILiveLoadCatalog128()
    serpUILiveSpawnType[387] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[387] = 5.0;
    serpUILiveSpawnUnit[387] = "%";
+   serpUILiveSpawnTail[108] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_108");
    serpUILivePowerNames[130] = "EarthMonster";
    serpUILiveBaseRadius[130] = 25.0;
    serpUILiveHasPhases[130] = 1;
@@ -3470,6 +3689,7 @@ void serpUILiveLoadCatalog128()
    serpUILiveSpawnPortrait[67] = "/resources/aztec/static_color/god_powers/earth_monster_icon.png";
    serpUILiveSpawnLineText[109] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_109");
    serpUILiveSpawnStart[109] = 388;
+   serpUILiveSpawnLineTileCount[109] = 2;
    serpUILiveSpawnPrefix[388] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_388");
    serpUILiveSpawnProto[388] = kbProtoUnitGetID("EarthMonster");
    serpUILiveSpawnType[388] = cProtoStatLOS;
@@ -3480,6 +3700,7 @@ void serpUILiveLoadCatalog128()
    serpUILiveSpawnType[389] = cProtoStatInitialLifespan;
    serpUILiveSpawnBase[389] = 35.0;
    serpUILiveSpawnUnit[389] = " s";
+   serpUILiveSpawnTail[109] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_109");
    serpUILivePowerNames[131] = "Starfall";
    serpUILiveBaseRadius[131] = 17.0;
    serpUILiveHasPhases[131] = 1;
@@ -3507,6 +3728,7 @@ void serpUILiveLoadCatalog128()
    serpUILiveSpawnPortrait[68] = "/resources/aztec/player_color/units/tlacanexquimilli_icon.png";
    serpUILiveSpawnLineText[110] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_110");
    serpUILiveSpawnStart[110] = 390;
+   serpUILiveSpawnLineTileCount[110] = 6;
    serpUILiveSpawnPrefix[390] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_390");
    serpUILiveSpawnProto[390] = kbProtoUnitGetID("TlacanexquimilliCG");
    serpUILiveSpawnType[390] = cProtoStatMaxHP;
@@ -3538,8 +3760,10 @@ void serpUILiveLoadCatalog128()
    serpUILiveSpawnType[395] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[395] = 80.0;
    serpUILiveSpawnUnit[395] = "%";
+   serpUILiveSpawnTail[110] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_110");
    serpUILiveSpawnLineText[111] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_111");
    serpUILiveSpawnStart[111] = 396;
+   serpUILiveSpawnLineTileCount[111] = 6;
    serpUILiveSpawnPrefix[396] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_396");
    serpUILiveSpawnProto[396] = kbProtoUnitGetID("TlacanexquimilliCG");
    serpUILiveSpawnGetter[396] = cSerpUISpawnDamage;
@@ -3560,6 +3784,7 @@ void serpUILiveLoadCatalog128()
    serpUILiveSpawnType[398] = -1;
    serpUILiveSpawnBase[398] = 0.75;
    serpUILiveSpawnUnit[398] = " m";
+   serpUILiveSpawnTail[111] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_111");
    serpUILivePowerNames[134] = "MonolithOfTlaloc";
    serpUILiveBaseRadius[134] = 4.0;
    serpUILiveBaseCost[134] = 350.0;
@@ -3571,6 +3796,7 @@ void serpUILiveLoadCatalog128()
    serpUILiveSpawnPortrait[69] = "/resources/aztec/static_color/god_powers/pillar_of_tlalocan_icon.png";
    serpUILiveSpawnLineText[112] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_112");
    serpUILiveSpawnStart[112] = 399;
+   serpUILiveSpawnLineTileCount[112] = 5;
    serpUILiveSpawnPrefix[399] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_399");
    serpUILiveSpawnProto[399] = kbProtoUnitGetID("MonolithOfTlaloc");
    serpUILiveSpawnType[399] = cProtoStatMaxHP;
@@ -3598,6 +3824,7 @@ void serpUILiveLoadCatalog128()
    serpUILiveSpawnType[403] = cProtoStatArmorCrush;
    serpUILiveSpawnBase[403] = 20.0;
    serpUILiveSpawnUnit[403] = "%";
+   serpUILiveSpawnTail[112] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_112");
    serpUILivePowerNames[135] = "Volcano";
    serpUILiveBaseRadius[135] = 6.0;
    serpUILiveBaseDuration[135] = 20.0;
@@ -3610,6 +3837,7 @@ void serpUILiveLoadCatalog128()
    serpUILiveSpawnPortrait[70] = "/resources/aztec/static_color/god_powers/volcano_icon.png";
    serpUILiveSpawnLineText[113] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_113");
    serpUILiveSpawnStart[113] = 404;
+   serpUILiveSpawnLineTileCount[113] = 2;
    serpUILiveSpawnPrefix[404] = kbProtoUnitGetID("SerpUICarrier_SpawnPrefix_404");
    serpUILiveSpawnProto[404] = kbProtoUnitGetID("Volcano");
    serpUILiveSpawnType[404] = cProtoStatLOS;
@@ -3620,6 +3848,7 @@ void serpUILiveLoadCatalog128()
    serpUILiveSpawnType[405] = cProtoStatInitialLifespan;
    serpUILiveSpawnBase[405] = 20.0;
    serpUILiveSpawnUnit[405] = " s";
+   serpUILiveSpawnTail[113] = kbProtoUnitGetID("SerpUICarrier_SpawnTail_113");
 }
 void serpUILiveLoadCatalog136()
 {
@@ -3637,11 +3866,106 @@ void serpUILiveLoadCatalog136()
    serpUILiveSpawnPortrait[71] = "/resources/in_game/stat_hp.png";
    serpUILiveSpawnLineText[114] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_114");
    serpUILiveSpawnStart[114] = 406;
+   serpUILiveSpawnLineTileCount[114] = 4;
    serpUILiveSpawnLineText[115] = kbProtoUnitGetID("SerpUICarrier_SpawnLine_115");
    serpUILiveSpawnStart[115] = 406;
+   serpUILiveSpawnLineTileCount[115] = 2;
    serpUILiveSpawnStart[116] = 406;
    serpUILiveSpawnLineStart[72] = 116;
    serpUILivePowerCardStart[138] = 72;
+}
+const int cSerpUIStatPresentationCount = 90;
+void serpUILiveLoadStatIcons()
+{
+   serpUILiveStatIcons[1] = "<icon=\"(16)(resources/in_game/stat_area.png)\"> ";
+   serpUILiveStatIcons[2] = "<icon=\"(16)(resources/in_game/stat_time.png)\"> ";
+   serpUILiveStatIcons[3] = "<icon=\"(16)(resources/in_game/stat_time.png)\"> ";
+   serpUILiveStatIcons[4] = "<icon=\"(16)(resources/in_game/res_favor.png)\"> ";
+   serpUILiveStatIcons[5] = "<icon=\"(16)(resources/in_game/stat_hack_dmg.png)\"> ";
+   serpUILiveStatIcons[6] = "<icon=\"(16)(resources/in_game/stat_pierce_dmg.png)\"> ";
+   serpUILiveStatIcons[7] = "<icon=\"(16)(resources/in_game/stat_crush_dmg.png)\"> ";
+   serpUILiveStatIcons[8] = "<icon=\"(16)(resources/in_game/stat_divine_dmg.png)\"> ";
+   serpUILiveStatIcons[9] = "<icon=\"(16)(resources/in_game/res_favor.png)\"> ";
+   serpUILiveStatIcons[10] = "<icon=\"(16)(resources/shared/hud/unit_types/unit_type_titan.png)\"> ";
+   serpUILiveStatIcons[11] = "<icon=\"(16)(resources/in_game/stat_hp.png)\"> ";
+   serpUILiveStatIcons[12] = "<icon=\"(16)(resources/in_game/serpui_stat_sight.png)\"> ";
+   serpUILiveStatIcons[13] = "<icon=\"(16)(resources/in_game/stat_hack_armor.png)\"> ";
+   serpUILiveStatIcons[14] = "<icon=\"(16)(resources/in_game/stat_pierce_armor.png)\"> ";
+   serpUILiveStatIcons[15] = "<icon=\"(16)(resources/in_game/stat_crush_armor.png)\"> ";
+   serpUILiveStatIcons[16] = "<icon=\"(16)(resources/in_game/stat_pierce_dmg.png)\"> ";
+   serpUILiveStatIcons[17] = "<icon=\"(16)(resources/in_game/stat_rof.png)\"> ";
+   serpUILiveStatIcons[18] = "<icon=\"(16)(resources/in_game/stat_range.png)\"> ";
+   serpUILiveStatIcons[19] = "<icon=\"(16)(resources/in_game/res_food.png)\"> ";
+   serpUILiveStatIcons[20] = "<icon=\"(16)(resources/in_game/stat_speed.png)\"> ";
+   serpUILiveStatIcons[21] = "<icon=\"(16)(resources/in_game/score_age_1.png)\"> ";
+   serpUILiveStatIcons[22] = "<icon=\"(16)(resources/in_game/score_age_2.png)\"> ";
+   serpUILiveStatIcons[23] = "<icon=\"(16)(resources/in_game/score_age_3.png)\"> ";
+   serpUILiveStatIcons[24] = "<icon=\"(16)(resources/in_game/score_age_4.png)\"> ";
+   serpUILiveStatIcons[25] = "<icon=\"(16)(resources/in_game/score_age_5.png)\"> ";
+   serpUILiveStatIcons[26] = "<icon=\"(16)(resources/in_game/stat_hp.png)\"> ";
+   serpUILiveStatIcons[27] = "<icon=\"(16)(resources/in_game/stat_hp.png)\"> ";
+   serpUILiveStatIcons[28] = "<icon=\"(16)(resources/in_game/stat_hack_armor.png)\"> ";
+   serpUILiveStatIcons[29] = "<icon=\"(16)(resources/in_game/stat_pierce_armor.png)\"> ";
+   serpUILiveStatIcons[30] = "<icon=\"(16)(resources/in_game/stat_hack_armor.png)\"> ";
+   serpUILiveStatIcons[31] = "<icon=\"(16)(resources/in_game/stat_pierce_armor.png)\"> ";
+   serpUILiveStatIcons[32] = "<icon=\"(16)(resources/in_game/stat_crush_armor.png)\"> ";
+   serpUILiveStatIcons[33] = "<icon=\"(16)(resources/in_game/stat_hack_armor.png)\"> ";
+   serpUILiveStatIcons[34] = "<icon=\"(16)(resources/in_game/stat_pierce_armor.png)\"> ";
+   serpUILiveStatIcons[35] = "<icon=\"(16)(resources/in_game/res_gold.png)\"> ";
+   serpUILiveStatIcons[36] = "<icon=\"(16)(resources/in_game/stat_range.png)\"> ";
+   serpUILiveStatIcons[37] = "<icon=\"(16)(resources/in_game/res_food.png)\"> ";
+   serpUILiveStatIcons[38] = "<icon=\"(16)(resources/in_game/res_wood.png)\"> ";
+   serpUILiveStatIcons[39] = "<icon=\"(16)(resources/in_game/res_gold.png)\"> ";
+   serpUILiveStatIcons[40] = "<icon=\"(16)(resources/in_game/stat_time.png)\"> ";
+   serpUILiveStatIcons[41] = "<icon=\"(16)(resources/shared/hud/unit_types/unit_type_building.png)\"> ";
+   serpUILiveStatIcons[42] = "<icon=\"(16)(resources/in_game/stat_time.png)\"> ";
+   serpUILiveStatIcons[43] = "<icon=\"(16)(resources/in_game/stat_hp.png)\"> ";
+   serpUILiveStatIcons[44] = "<icon=\"(16)(resources/in_game/stat_speed.png)\"> ";
+   serpUILiveStatIcons[45] = "<icon=\"(16)(resources/in_game/stat_area.png)\"> ";
+   serpUILiveStatIcons[46] = "<icon=\"(16)(resources/in_game/res_food.png)\"> ";
+   serpUILiveStatIcons[47] = "<icon=\"(16)(resources/in_game/res_food.png)\"> ";
+   serpUILiveStatIcons[48] = "<icon=\"(16)(resources/in_game/res_gold.png)\"> ";
+   serpUILiveStatIcons[49] = "<icon=\"(16)(resources/in_game/res_gold.png)\"> ";
+   serpUILiveStatIcons[50] = "<icon=\"(16)(resources/in_game/serpui_stat_sight.png)\"> ";
+   serpUILiveStatIcons[51] = "<icon=\"(16)(resources/in_game/serpui_stat_sight.png)\"> ";
+   serpUILiveStatIcons[52] = "<icon=\"(16)(resources/in_game/stat_hack_dmg.png)\"> ";
+   serpUILiveStatIcons[53] = "<icon=\"(16)(resources/shared/hud/unit_types/unit_type_villager.png)\"> ";
+   serpUILiveStatIcons[54] = "<icon=\"(16)(resources/in_game/serpui_stat_multiplier.png)\"> ";
+   serpUILiveStatIcons[55] = "<icon=\"(16)(resources/in_game/stat_time.png)\"> ";
+   serpUILiveStatIcons[56] = "<icon=\"(16)(resources/shared/hud/unit_types/unit_type_hero.png)\"> ";
+   serpUILiveStatIcons[57] = "<icon=\"(16)(resources/in_game/stat_projectile.png)\"> ";
+   serpUILiveStatIcons[58] = "<icon=\"(16)(resources/in_game/res_gold.png)\"> ";
+   serpUILiveStatIcons[59] = "<icon=\"(16)(resources/in_game/stat_crush_dmg.png)\"> ";
+   serpUILiveStatIcons[60] = "<icon=\"(16)(resources/shared/hud/unit_types/unit_type_myth_unit.png)\"> ";
+   serpUILiveStatIcons[61] = "<icon=\"(16)(resources/in_game/stat_area.png)\"> ";
+   serpUILiveStatIcons[62] = "<icon=\"(16)(resources/in_game/stat_area.png)\"> ";
+   serpUILiveStatIcons[63] = "<icon=\"(16)(resources/shared/hud/unit_types/unit_type_ship.png)\"> ";
+   serpUILiveStatIcons[64] = "<icon=\"(16)(resources/in_game/stat_range.png)\"> ";
+   serpUILiveStatIcons[65] = "<icon=\"(16)(resources/in_game/stat_time.png)\"> ";
+   serpUILiveStatIcons[66] = "<icon=\"(16)(resources/in_game/stat_time.png)\"> ";
+   serpUILiveStatIcons[67] = "<icon=\"(16)(resources/front_end/Arena_of_the_Gods/blessings/gather_boost_icon.png)\"> ";
+   serpUILiveStatIcons[68] = "<icon=\"(16)(resources/in_game/res_wood.png)\"> ";
+   serpUILiveStatIcons[69] = "<icon=\"(16)(resources/shared/hud/damage_bonuses/damage_bonus_herdable.png)\"> ";
+   serpUILiveStatIcons[70] = "<icon=\"(16)(resources/in_game/stat_shield.png)\"> ";
+   serpUILiveStatIcons[71] = "<icon=\"(16)(resources/in_game/stat_hp_regen.png)\"> ";
+   serpUILiveStatIcons[72] = "<icon=\"(16)(resources/in_game/score_age_1.png)\"> ";
+   serpUILiveStatIcons[73] = "<icon=\"(16)(resources/in_game/stat_shield.png)\"> ";
+   serpUILiveStatIcons[74] = "<icon=\"(16)(resources/in_game/score_age_2.png)\"> ";
+   serpUILiveStatIcons[75] = "<icon=\"(16)(resources/in_game/score_age_3.png)\"> ";
+   serpUILiveStatIcons[76] = "<icon=\"(16)(resources/in_game/score_age_4.png)\"> ";
+   serpUILiveStatIcons[77] = "<icon=\"(16)(resources/in_game/score_age_5.png)\"> ";
+   serpUILiveStatIcons[78] = "<icon=\"(16)(resources/in_game/cmd_auto_train.png)\"> ";
+   serpUILiveStatIcons[79] = "<icon=\"(16)(resources/in_game/stat_time.png)\"> ";
+   serpUILiveStatIcons[80] = "<icon=\"(16)(resources/in_game/stat_divine_dmg.png)\"> ";
+   serpUILiveStatIcons[81] = "<icon=\"(16)(resources/in_game/stat_area.png)\"> ";
+   serpUILiveStatIcons[82] = "<icon=\"(16)(resources/in_game/stat_area.png)\"> ";
+   serpUILiveStatIcons[83] = "<icon=\"(16)(resources/in_game/gamepad_quick_select/Icon_HammerNavy.png)\"> ";
+   serpUILiveStatIcons[84] = "<icon=\"(16)(resources/in_game/serpui_stat_model_scale.png)\"> ";
+   serpUILiveStatIcons[85] = "<icon=\"(16)(resources/in_game/res_favor.png)\"> ";
+   serpUILiveStatIcons[86] = "<icon=\"(16)(resources/in_game/res_military.png)\"> ";
+   serpUILiveStatIcons[87] = "<icon=\"(16)(resources/in_game/stat_hp.png)\"> ";
+   serpUILiveStatIcons[88] = "<icon=\"(16)(resources/in_game/stat_time.png)\"> ";
+   serpUILiveStatIcons[89] = "<icon=\"(16)(resources/in_game/stat_attack_range_bonus.png)\"> ";
 }
 void serpUILiveInit()
 {
@@ -3661,6 +3985,7 @@ void serpUILiveInit()
    serpUILiveSpawnAge = new int(cSerpUILiveSpawnCardCount, -1);
    serpUILiveSpawnLineStart = new int(spawnLineStartCount, 0);
    serpUILiveSpawnLineText = new int(cSerpUILiveSpawnLineCount, -1);
+   serpUILiveSpawnLineTileCount = new int(cSerpUILiveSpawnLineCount, 0);
    serpUILiveSpawnDescription = new int(cSerpUILiveSpawnCardCount, -1);
    serpUILiveSpawnPrefix = new int(cSerpUILiveSpawnStatCount, -1);
    serpUILiveSpawnTail = new int(cSerpUILiveSpawnLineCount, -1);
@@ -3673,6 +3998,10 @@ void serpUILiveInit()
    int promptCells = tooltipSlots * cSerpUILiveMaxSpawnCards * promptCount;
    serpUILiveSlotPromptText = new string(cSerpUILiveSlotCount, "");
    serpUILiveCardPromptText = new string(promptCells, "");
+   serpUILiveMainTileCount = new int(tooltipSlots, 0);
+   serpUILiveCardTileCount = new int(tooltipSlots * cSerpUILiveMaxSpawnCards, 0);
+   serpUILiveStatIcons = new string(cSerpUIStatPresentationCount, "");
+   serpUILiveLoadStatIcons();
    serpUILiveSpawnStart = new int(spawnStartCount, 0);
    serpUILiveSpawnProto = new int(cSerpUILiveSpawnStatCount, -1);
    serpUILiveSpawnType = new int(cSerpUILiveSpawnStatCount, -1);
@@ -3695,6 +4024,11 @@ void serpUILiveInit()
    serpUILiveDamageLabels[1] = serpUITextDamagePierce;
    serpUILiveDamageLabels[2] = serpUITextDamageCrush;
    serpUILiveDamageLabels[3] = serpUITextDamageDivine;
+   serpUILiveDamageStyles = new int(cSerpUILiveDamageCount, 0);
+   serpUILiveDamageStyles[0] = cSerpUIStatDamageHack;
+   serpUILiveDamageStyles[1] = cSerpUIStatDamagePierce;
+   serpUILiveDamageStyles[2] = cSerpUIStatDamageCrush;
+   serpUILiveDamageStyles[3] = cSerpUIStatDamageDivine;
 
    serpUILiveLoadCatalog0();
    serpUILiveLoadCatalog8();
@@ -3810,15 +4144,6 @@ string serpUILiveNumber(float value = 0.0)
    }
    int end = length - 1;
    return(xsStringSubstring(formatted, 0, end));
-}
-
-string serpUILiveAppend(string tooltip = "", string line = "")
-{
-   if (tooltip == "")
-   {
-      return(line);
-   }
-   return(tooltip + "\n" + line);
 }
 
 void serpUILiveSampleDuration(int player = -1, int powerID = -1, int cell = -1, int now = 0)
@@ -3965,22 +4290,114 @@ void serpUILivePublishPrompt(string id = "", float x = 0.0, float y = 0.0, float
    trWorldSpacePromptArea(id, vector(x, y, z), text, vector(0, 0, 0), false);
 }
 
-void serpUILiveWriteCardPrompt(string id = "", float x = 0.0, float z = 0.0, int slot = -1, int row = 0, int kind = 1, string text = "", bool force = false, int line = 0)
+string serpUILivePackStat(int style = 0, string text = "")
+{
+   return("" + style + cSerpUIStatSeparator + "\n- " + cSerpUIStatSeparator + text + cSerpUIStatSeparator);
+}
+
+// Keep the legacy text prompt for the native fallback and publish individually
+// positioned tiles for the custom popup. X identifies the slot, Y separates
+// the main notes from the detail lines, and the tile's Z selects its icon.
+string serpUILiveUnpackStats(string packed = "", string key = "", float x = 0.0, int y = 0, int mainSlot = -1, int firstTile = 0)
+{
+   string fallback = "";
+   int tile = 0;
+   int cursor = 0;
+   int length = xsStringLength(packed);
+   while (cursor < length)
+   {
+      int styleEnd = xsStringFindFirst(packed, cSerpUIStatSeparator, cursor, true);
+      if (styleEnd <= cursor) { break; }
+      int separatorStart = styleEnd + 3;
+      int separatorEnd = xsStringFindFirst(packed, cSerpUIStatSeparator, separatorStart, true);
+      if (separatorEnd < separatorStart) { break; }
+      int valueStart = separatorEnd + 3;
+      int valueEnd = xsStringFindFirst(packed, cSerpUIStatSeparator, valueStart, true);
+      if (valueEnd <= valueStart) { break; }
+      int style = xsStringToInt(xsStringSubstring(packed, cursor, styleEnd - 1));
+      string separator = "";
+      if (separatorEnd > separatorStart)
+      {
+         separator = xsStringSubstring(packed, separatorStart, separatorEnd - 1);
+      }
+      if (fallback == "" && separator == "\n- ") { separator = "- "; }
+      string value = xsStringSubstring(packed, valueStart, valueEnd - 1);
+      fallback = fallback + separator + serpUILiveStatIcons[style] + value;
+      if (key != "")
+      {
+         serpUILivePublishPrompt(key + ".Tile." + (firstTile + tile), x, y, cSerpUIStatMarkerZ + style, value);
+      }
+      tile++;
+      cursor = valueEnd + 3;
+   }
+   if (mainSlot >= 0)
+   {
+      for (int stale = tile; stale < serpUILiveMainTileCount[mainSlot]; stale++)
+      {
+         serpUILivePublishPrompt(key + ".Tile." + stale, x, y, cSerpUIStatMarkerZ);
+      }
+      serpUILiveMainTileCount[mainSlot] = tile;
+   }
+   return(fallback);
+}
+
+int serpUILiveCardPromptCell(int slot = -1, int row = 0, int kind = 1, int line = 0)
 {
    int promptCount = cSerpUILiveSpawnSinglePrompts + cSerpUILiveMaxSpawnLines;
    int field = 0;
    if (kind == 2) { field = cSerpUILiveSpawnSinglePrompts + line; }
    else if (kind >= 3) { field = kind - 2; }
-   int cell = (slot * cSerpUILiveMaxSpawnCards + row) * promptCount + field;
+   return((slot * cSerpUILiveMaxSpawnCards + row) * promptCount + field);
+}
+
+void serpUILiveWriteCardPrompt(string id = "", float x = 0.0, float z = 0.0, int slot = -1, int row = 0, int kind = 1, string text = "", bool force = false, int line = 0)
+{
+   int cell = serpUILiveCardPromptCell(slot, row, kind, line);
    string oldText = serpUILiveCardPromptText[cell];
    if (oldText == text && (text == "" || force == false))
    {
       return;
    }
    string key = id + ".Card." + row + "." + kind;
-   if (kind == 2) { key = key + "." + line; }
-   serpUILivePublishPrompt(key, x, row * 10 + kind, z, text);
+   int y = row * 10 + kind;
+   if (kind == 2)
+   {
+      key = key + "." + line;
+      y = cSerpUIStatDetailY + y + line * cSerpUIStatDetailLineStride;
+      serpUILivePublishPrompt(key, x, y, z, serpUILiveUnpackStats(text));
+   }
+   else
+   {
+      serpUILivePublishPrompt(key, x, y, z, text);
+   }
    serpUILiveCardPromptText[cell] = text;
+}
+
+// Keep a single ordered ID sequence per detail card. Shorter content retires
+// the unused tail when a page or age changes, without creating placeholder rows.
+void serpUILiveWriteCardTiles(string id = "", float x = 0.0, int slot = -1, int row = 0, int firstLine = 0, int lineCount = 0)
+{
+   string key = id + ".Card." + row;
+   int cell = slot * cSerpUILiveMaxSpawnCards + row;
+   int tile = 0;
+   int firstY = cSerpUIStatDetailY + cSerpUIStatDetailTileOffset + row * 10 + 2;
+   for (int line = 0; line < lineCount; line++)
+   {
+      int y = firstY + line * cSerpUIStatDetailLineStride;
+      if (line > 0)
+      {
+         serpUILivePublishPrompt(key + ".Tile." + tile, x, y, cSerpUIStatMarkerZ, "SerpUI.StatBreak");
+         tile++;
+      }
+      string packed = serpUILiveCardPromptText[serpUILiveCardPromptCell(slot, row, 2, line)];
+      serpUILiveUnpackStats(packed, key, x, y, -1, tile);
+      tile = tile + serpUILiveSpawnLineTileCount[firstLine + line];
+   }
+   for (int stale = tile; stale < serpUILiveCardTileCount[cell]; stale++)
+   {
+      serpUILivePublishPrompt(key + ".Tile." + stale, x, firstY, cSerpUIStatMarkerZ);
+   }
+   serpUILiveCardTileCount[cell] = tile;
 }
 
 void serpUILiveShowSpawnCards(string id = "", float x = 0.0, float z = 0.0, int player = -1, int power = -1, int slot = -1)
@@ -4031,16 +4448,22 @@ void serpUILiveShowSpawnCards(string id = "", float x = 0.0, float z = 0.0, int 
          // 2 = stats, 3 = direct portrait URI, 4 = stock description.
          serpUILiveWriteCardPrompt(id, x, z, slot, shown, 1, summary, force);
          int line = 0;
+         bool refreshTiles = force;
+         int firstLine = serpUILiveSpawnLineStart[card];
          int lineStop = serpUILiveSpawnLineStart[card + 1];
-         for (int detail = serpUILiveSpawnLineStart[card]; detail < lineStop; detail++)
+         for (int detail = firstLine; detail < lineStop; detail++)
          {
-            serpUILiveWriteCardPrompt(id, x, z, slot, shown, 2, serpUILiveResolveSpawnLine(player, detail), force, line);
+            string packed = serpUILiveResolveSpawnLine(player, detail);
+            if (packed != serpUILiveCardPromptText[serpUILiveCardPromptCell(slot, shown, 2, line)]) { refreshTiles = true; }
+            serpUILiveWriteCardPrompt(id, x, z, slot, shown, 2, packed, force, line);
             line++;
          }
          for (int staleLine = line; staleLine < cSerpUILiveMaxSpawnLines; staleLine++)
          {
+            if (serpUILiveCardPromptText[serpUILiveCardPromptCell(slot, shown, 2, staleLine)] != "") { refreshTiles = true; }
             serpUILiveWriteCardPrompt(id, x, z, slot, shown, 2, "", false, staleLine);
          }
+         if (refreshTiles) { serpUILiveWriteCardTiles(id, x, slot, shown, firstLine, line); }
          serpUILiveWriteCardPrompt(id, x, z, slot, shown, 3, serpUILiveSpawnPortrait[card], force);
          serpUILiveWriteCardPrompt(id, x, z, slot, shown, 4, description, force);
          shown++;
@@ -4048,6 +4471,7 @@ void serpUILiveShowSpawnCards(string id = "", float x = 0.0, float z = 0.0, int 
    }
    for (int old = shown; old < serpUILiveVisibleCardCount[slot]; old++)
    {
+      serpUILiveWriteCardTiles(id, x, slot, old);
       serpUILiveWriteCardPrompt(id, x, z, slot, old, 1);
       serpUILiveWriteCardPrompt(id, x, z, slot, old, 3);
       serpUILiveWriteCardPrompt(id, x, z, slot, old, 4);
@@ -4080,11 +4504,11 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
          float liveDamage = kbProtoUnitGetActionDamageForType(player, protoID, "HandAttack", damageType);
          if (liveDamage >= 0.0)
          {
-            tooltip = serpUILiveAppend(tooltip, "- " + serpUILiveDamageLabels[damage] + ": " + serpUILiveNumber(liveDamage));
+            tooltip = tooltip + serpUILivePackStat(serpUILiveDamageStyles[damage], serpUILiveDamageLabels[damage] + ": " + serpUILiveNumber(liveDamage));
             continue;
          }
       }
-      tooltip = serpUILiveAppend(tooltip, "- " + serpUILiveDamageLabels[damage] + ": " + serpUILiveNumber(amount) + serpUITextBaseSuffix);
+      tooltip = tooltip + serpUILivePackStat(serpUILiveDamageStyles[damage], serpUILiveDamageLabels[damage] + ": " + serpUILiveNumber(amount) + serpUITextBaseSuffix);
    }
 
    float baseRadius = serpUILiveBaseRadius[power];
@@ -4093,11 +4517,11 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
       float radius = kbGodPowerGetRadius(powerID, player);
       if (radius > 0.0)
       {
-         tooltip = serpUILiveAppend(tooltip, "- " + serpUITextRadius + ": " + serpUILiveNumber(radius) + " m");
+         tooltip = tooltip + serpUILivePackStat(cSerpUIStatRadius, serpUITextRadius + ": " + serpUILiveNumber(radius) + " m");
       }
       else
       {
-         tooltip = serpUILiveAppend(tooltip, "- " + serpUITextRadius + ": " + serpUILiveNumber(baseRadius) + " m" + serpUITextBaseSuffix);
+         tooltip = tooltip + serpUILivePackStat(cSerpUIStatRadius, serpUITextRadius + ": " + serpUILiveNumber(baseRadius) + " m" + serpUITextBaseSuffix);
       }
    }
 
@@ -4108,11 +4532,11 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
    }
    if (observed > 0)
    {
-      tooltip = serpUILiveAppend(tooltip, "- " + serpUITextObserved + ": " + observed + " ms");
+      tooltip = tooltip + serpUILivePackStat(cSerpUIStatObserved, serpUITextObserved + ": " + observed + " ms");
    }
    else if (serpUILiveBaseDuration[power] > 0.0 && serpUILiveHasPhases[power] == 0)
    {
-      tooltip = serpUILiveAppend(tooltip, "- " + serpUITextConfigured + ": " + serpUILiveNumber(serpUILiveBaseDuration[power]) + " s" + serpUITextBaseSuffix);
+      tooltip = tooltip + serpUILivePackStat(cSerpUIStatConfigured, serpUITextConfigured + ": " + serpUILiveNumber(serpUILiveBaseDuration[power]) + " s" + serpUITextBaseSuffix);
    }
 
    float recastCost = kbGodPowerGetDataCost(powerID, player);
@@ -4124,13 +4548,13 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
    }
    if (recastCost >= 0.0)
    {
-      tooltip = serpUILiveAppend(tooltip, "- " + serpUITextRecast + ": " + serpUILiveNumber(recastCost) + serpUITextFavor + recastSuffix);
+      tooltip = tooltip + serpUILivePackStat(cSerpUIStatRecast, serpUITextRecast + ": " + serpUILiveNumber(recastCost) + serpUITextFavor + recastSuffix);
    }
 
    // Keep the live readings separately for the save-based acceptance check.
    if (cell >= 0)
    {
-      serpUILivePublished[cell] = tooltip;
+      serpUILivePublished[cell] = serpUILiveUnpackStats(tooltip);
    }
    int textProto = serpUILiveTextProto[power];
    if (textProto >= 0)
@@ -4138,7 +4562,7 @@ string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, 
       string details = kbProtoUnitGetLongRollover(player, textProto);
       if (details != "")
       {
-         tooltip = serpUILiveAppend(tooltip, details);
+         tooltip = tooltip + details;
       }
    }
    return(tooltip);
@@ -4150,7 +4574,8 @@ void serpUILiveShowSlot(int slot = 0, string text = "", int player = -1, int pow
    float markerX = cSerpUILivePromptSlotX - slot;
    if (serpUILiveSlotPromptText[slot] != text || (force && text != ""))
    {
-      serpUILivePublishPrompt(id, markerX, 0, cSerpUILivePromptMarkerZ, text);
+      string fallback = serpUILiveUnpackStats(text, id, markerX, cSerpUIStatMainY + 1, slot);
+      serpUILivePublishPrompt(id, markerX, cSerpUIStatMainY, cSerpUILivePromptMarkerZ, fallback);
       serpUILiveSlotPromptText[slot] = text;
    }
    serpUILiveShowSpawnCards(id, markerX, cSerpUILivePromptMarkerZ, player, power, slot);
@@ -4441,7 +4866,7 @@ highFrequency
             text = serpUILiveReadDetails(player, powerID, power);
             if (otherValor)
             {
-               text = serpUILiveAppend("- " + serpUITextStatueOtherValor, text);
+               text = serpUILivePackStat(0, serpUITextStatueOtherValor) + text;
             }
          }
       }
@@ -4449,7 +4874,8 @@ highFrequency
       float x = cSerpUIStatueSlotX - slot;
       if (serpUIStatueVisibleText[slot] != text || (refreshPrompts && text != ""))
       {
-         serpUILivePublishPrompt(id, x, 0, cSerpUIStatueMarkerZ, text);
+         string fallback = serpUILiveUnpackStats(text, id, x, cSerpUIStatMainY + 1, slot + cSerpUILiveSlotCount);
+         serpUILivePublishPrompt(id, x, cSerpUIStatMainY, cSerpUIStatueMarkerZ, fallback);
          serpUIStatueVisibleText[slot] = text;
       }
       serpUILiveShowSpawnCards(id, x, cSerpUIStatueMarkerZ, player, power, slot + cSerpUILiveSlotCount);

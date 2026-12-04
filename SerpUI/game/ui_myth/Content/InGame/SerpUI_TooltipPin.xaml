@@ -43,15 +43,16 @@
                         </Button.Template>
                         <!-- Reserve room for the side card without moving the main card when it opens. -->
                         <Grid
-                            x:Name="TooltipLane" MaxWidth="1604"
+                            x:Name="TooltipLane" MaxWidth="1920"
                             Margin="8,112,8,290"
+                            Tag="{Binding ElementName=PinHeld}"
                             HorizontalAlignment="Stretch"
                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
                             <ContentPresenter
                                 ContentTemplate="{DynamicResource SerpUIPinnableTooltipContent}"
                                 Focusable="False"
                                 HorizontalAlignment="Stretch"
-                                Tag="{Binding VerticalAlignment, ElementName=TooltipLane}">
+                                Tag="{Binding ElementName=TooltipLane}">
                                 <ContentPresenter.Style>
                                     <Style TargetType="ContentPresenter">
                                         <Style.Triggers>
