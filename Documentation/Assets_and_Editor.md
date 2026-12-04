@@ -830,6 +830,45 @@ equipped Sentinel, and 21 for both statue Sentinel openings. The
 card contents, age-row breaks and localized icon hint rendered in
 this layout as well.
 
+A subsequent isolated Steppe comparison retested the open Sentinel card
+against the installed revision above. The full statue page held 347
+prompts in the world view and the research view. It sampled 20 and 21
+FPS at the two visible detail opens. A diagnostic retained the full
+command page and Sentinel's individual stats, portrait, description and
+icon hint while withholding other slots' detail records. It held 201
+prompts and sampled 24 FPS at both opens. After closing, it sampled
+58–60 FPS. This was an attribution fixture and omitted other cards'
+detail content.
+
+Binding a numerical index into the prompt collection returned the
+corresponding record. Binding by a known SerpUI string ID fell back.
+A hidden multi-selector could select a statue slot and expose its
+selected-item collection object, but binding its count or individual
+entries fell back. An untemplated ItemsControl given that object as
+a source showed zero items, while its full-prompt positive control
+showed 347. The CollectionViewSource probes could not resolve the
+test resource in this HUD. These results cover the tested AVUI paths
+on Steam 26901076.
+
+Two render-preserving comparisons narrowed the stat role work without
+removing the equipped or statue values. One selected a row-specific
+template at detail mount and used six literal line markers instead of
+the 24 checks in the shared template. A separate marker probe verified
+that the intended row template was active. It sampled 22 and 21 FPS
+at the two statue openings. A transport/layout candidate shared one
+distinct coordinate across a card's tiles and used four direct row
+checks. It rendered Sentinel's HP, icons, line break and hover hint and
+sampled 21 FPS on the first statue detail. Neither test justified
+replacing the installed layout or changing its prompt coordinates.
+A final control collapsed unmatched item containers before WrapPanel
+measurement while leaving the templates and prompt source intact.
+Both complete statue opens sampled 22 FPS, with 1,234 then 2,345 HP
+and a localized icon hint. Both closes returned to 56–57 FPS, with
+347 prompts retained. The other-slot records still had containers
+and bindings in the source view. No comparison variant was installed.
+The test session ended normally and the runner verified restoration
+of the profile and both guarded replay slots.
+
 In an isolated Watering Hole match (seed `29259`), a programmatically
 opened instance of the shared tooltip template used the actual HUD
 buttons as placement targets and read their `ToolTip` objects. It showed
