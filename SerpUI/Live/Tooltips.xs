@@ -20,6 +20,8 @@ const int cSerpUIStatMainY = 1024;
 const int cSerpUIStatDetailY = 2048;
 const int cSerpUIStatDetailTileOffset = 4096;
 const int cSerpUIStatDetailLineStride = 128;
+const int cSerpUIMainTileCacheSize = 24;
+const int cSerpUIPromptRefreshInterval = 10000;
 const string cSerpUIStatSeparator = "~|~";
 
 string[] serpUILivePowerNames = default;
@@ -39,7 +41,6 @@ int[] serpUILiveSpawnTail = default;
 int[] serpUILiveSpawnGetter = default;
 string[] serpUILiveSpawnAction = default;
 int[] serpUILiveVisibleCardCount = default;
-int[] serpUILiveCardRefreshEpoch = default;
 string[] serpUILiveSlotPromptText = default;
 string[] serpUILiveCardPromptText = default;
 int[] serpUILiveSpawnStart = default;
@@ -59,6 +60,11 @@ string[] serpUILiveStatIcons = default;
 int[] serpUILiveDamageStyles = default;
 int[] serpUILiveMainTileCount = default;
 int[] serpUILiveCardTileCount = default;
+int serpUILiveDetailTileCacheSize = 0;
+int serpUILiveMainTileCacheCells = 0;
+string[] serpUILiveTileText = default;
+int[] serpUILiveTileY = default;
+int[] serpUILiveTileStyle = default;
 
 int[] serpUILiveSlotPowers = default;
 int[] serpUILiveStarted = default;
@@ -91,7 +97,6 @@ void serpUILiveInit()
    serpUILiveSpawnAction = new string(cSerpUILiveSpawnStatCount, "");
    int tooltipSlots = cSerpUILiveSlotCount + cSerpUIStatueSlots;
    serpUILiveVisibleCardCount = new int(tooltipSlots, 0);
-   serpUILiveCardRefreshEpoch = new int(tooltipSlots, -1);
    int promptCount = cSerpUILiveSpawnSinglePrompts + cSerpUILiveMaxSpawnLines;
    int promptCells = tooltipSlots * cSerpUILiveMaxSpawnCards * promptCount;
    serpUILiveSlotPromptText = new string(cSerpUILiveSlotCount, "");
@@ -129,6 +134,24 @@ void serpUILiveInit()
    serpUILiveDamageStyles[3] = cSerpUIStatDamageDivine;
 
    // Catalog initialization is inserted by the builder.
+
+   // A card's cache covers its contiguous sequence of stat and line-break tiles.
+   for (int card = 0; card < cSerpUILiveSpawnCardCount; card++)
+   {
+      int firstLine = serpUILiveSpawnLineStart[card];
+      int lineEnd = serpUILiveSpawnLineStart[card + 1];
+      int tiles = lineEnd - firstLine - 1;
+      for (int line = firstLine; line < lineEnd; line++)
+      {
+         tiles = tiles + serpUILiveSpawnLineTileCount[line];
+      }
+      if (tiles > serpUILiveDetailTileCacheSize) { serpUILiveDetailTileCacheSize = tiles; }
+   }
+   serpUILiveMainTileCacheCells = tooltipSlots * cSerpUIMainTileCacheSize;
+   int tileCells = serpUILiveMainTileCacheCells + tooltipSlots * cSerpUILiveMaxSpawnCards * serpUILiveDetailTileCacheSize;
+   serpUILiveTileText = new string(tileCells, "");
+   serpUILiveTileY = new int(tileCells, 0);
+   serpUILiveTileStyle = new int(tileCells, 0);
 
    for (int power = 0; power < cSerpUILivePowerCount; power++)
    {
@@ -376,10 +399,26 @@ string serpUILivePackStat(int style = 0, string text = "")
    return("" + style + cSerpUIStatSeparator + "\n- " + cSerpUIStatSeparator + text + cSerpUIStatSeparator);
 }
 
+void serpUILiveWriteTile(string key = "", int tile = 0, float x = 0.0, int y = 0, int style = 0, string text = "", int cacheStart = 0, int cacheSize = 0, bool force = false)
+{
+   if (tile < cacheSize)
+   {
+      int cell = cacheStart + tile;
+      if (force == false && serpUILiveTileText[cell] == text && serpUILiveTileY[cell] == y && serpUILiveTileStyle[cell] == style)
+      {
+         return;
+      }
+      serpUILiveTileText[cell] = text;
+      serpUILiveTileY[cell] = y;
+      serpUILiveTileStyle[cell] = style;
+   }
+   serpUILivePublishPrompt(key + ".Tile." + tile, x, y, cSerpUIStatMarkerZ + style, text);
+}
+
 // Keep the legacy text prompt for the native fallback and publish individually
 // positioned tiles for the custom popup. X identifies the slot, Y separates
 // the main notes from the detail lines, and the tile's Z selects its icon.
-string serpUILiveUnpackStats(string packed = "", string key = "", float x = 0.0, int y = 0, int mainSlot = -1, int firstTile = 0)
+string serpUILiveUnpackStats(string packed = "", string key = "", float x = 0.0, int y = 0, int firstTile = 0, int cacheStart = 0, int cacheSize = 0, bool force = false, int mainSlot = -1)
 {
    string fallback = "";
    int tile = 0;
@@ -406,7 +445,7 @@ string serpUILiveUnpackStats(string packed = "", string key = "", float x = 0.0,
       fallback = fallback + separator + serpUILiveStatIcons[style] + value;
       if (key != "")
       {
-         serpUILivePublishPrompt(key + ".Tile." + (firstTile + tile), x, y, cSerpUIStatMarkerZ + style, value);
+         serpUILiveWriteTile(key, firstTile + tile, x, y, style, value, cacheStart, cacheSize, force);
       }
       tile++;
       cursor = valueEnd + 3;
@@ -415,7 +454,7 @@ string serpUILiveUnpackStats(string packed = "", string key = "", float x = 0.0,
    {
       for (int stale = tile; stale < serpUILiveMainTileCount[mainSlot]; stale++)
       {
-         serpUILivePublishPrompt(key + ".Tile." + stale, x, y, cSerpUIStatMarkerZ);
+         serpUILiveWriteTile(key, stale, x, y, 0, "", cacheStart, cacheSize);
       }
       serpUILiveMainTileCount[mainSlot] = tile;
    }
@@ -456,10 +495,11 @@ void serpUILiveWriteCardPrompt(string id = "", float x = 0.0, float z = 0.0, int
 
 // Keep a single ordered ID sequence per detail card. Shorter content retires
 // the unused tail when a page or age changes, without creating placeholder rows.
-void serpUILiveWriteCardTiles(string id = "", float x = 0.0, int slot = -1, int row = 0, int firstLine = 0, int lineCount = 0)
+void serpUILiveWriteCardTiles(string id = "", float x = 0.0, int slot = -1, int row = 0, int firstLine = 0, int lineCount = 0, bool force = false)
 {
    string key = id + ".Card." + row;
    int cell = slot * cSerpUILiveMaxSpawnCards + row;
+   int cacheStart = serpUILiveMainTileCacheCells + cell * serpUILiveDetailTileCacheSize;
    int tile = 0;
    int firstY = cSerpUIStatDetailY + cSerpUIStatDetailTileOffset + row * 10 + 2;
    for (int line = 0; line < lineCount; line++)
@@ -467,25 +507,23 @@ void serpUILiveWriteCardTiles(string id = "", float x = 0.0, int slot = -1, int 
       int y = firstY + line * cSerpUIStatDetailLineStride;
       if (line > 0)
       {
-         serpUILivePublishPrompt(key + ".Tile." + tile, x, y, cSerpUIStatMarkerZ, "SerpUI.StatBreak");
+         serpUILiveWriteTile(key, tile, x, y, 0, "SerpUI.StatBreak", cacheStart, serpUILiveDetailTileCacheSize, force);
          tile++;
       }
       string packed = serpUILiveCardPromptText[serpUILiveCardPromptCell(slot, row, 2, line)];
-      serpUILiveUnpackStats(packed, key, x, y, -1, tile);
+      serpUILiveUnpackStats(packed, key, x, y, tile, cacheStart, serpUILiveDetailTileCacheSize, force);
       tile = tile + serpUILiveSpawnLineTileCount[firstLine + line];
    }
    for (int stale = tile; stale < serpUILiveCardTileCount[cell]; stale++)
    {
-      serpUILivePublishPrompt(key + ".Tile." + stale, x, firstY, cSerpUIStatMarkerZ);
+      serpUILiveWriteTile(key, stale, x, firstY, 0, "", cacheStart, serpUILiveDetailTileCacheSize);
    }
    serpUILiveCardTileCount[cell] = tile;
 }
 
-void serpUILiveShowSpawnCards(string id = "", float x = 0.0, float z = 0.0, int player = -1, int power = -1, int slot = -1)
+void serpUILiveShowSpawnCards(string id = "", float x = 0.0, float z = 0.0, int player = -1, int power = -1, int slot = -1, bool force = false)
 {
    int shown = 0;
-   int refreshEpoch = xsGetTimeMS() / 10000;
-   bool force = serpUILiveCardRefreshEpoch[slot] != refreshEpoch;
    if (power >= 0)
    {
       int start = serpUILivePowerCardStart[power];
@@ -544,7 +582,7 @@ void serpUILiveShowSpawnCards(string id = "", float x = 0.0, float z = 0.0, int 
             if (serpUILiveCardPromptText[serpUILiveCardPromptCell(slot, shown, 2, staleLine)] != "") { refreshTiles = true; }
             serpUILiveWriteCardPrompt(id, x, z, slot, shown, 2, "", false, staleLine);
          }
-         if (refreshTiles) { serpUILiveWriteCardTiles(id, x, slot, shown, firstLine, line); }
+         if (refreshTiles) { serpUILiveWriteCardTiles(id, x, slot, shown, firstLine, line, force); }
          serpUILiveWriteCardPrompt(id, x, z, slot, shown, 3, serpUILiveSpawnPortrait[card], force);
          serpUILiveWriteCardPrompt(id, x, z, slot, shown, 4, description, force);
          shown++;
@@ -562,8 +600,6 @@ void serpUILiveShowSpawnCards(string id = "", float x = 0.0, float z = 0.0, int 
       }
    }
    serpUILiveVisibleCardCount[slot] = shown;
-   // Refresh unchanged markers periodically so saved games can restore them.
-   serpUILiveCardRefreshEpoch[slot] = refreshEpoch;
 }
 
 string serpUILiveReadDetails(int player = -1, int powerID = -1, int power = -1, int cell = -1)
@@ -655,11 +691,11 @@ void serpUILiveShowSlot(int slot = 0, string text = "", int player = -1, int pow
    float markerX = cSerpUILivePromptSlotX - slot;
    if (serpUILiveSlotPromptText[slot] != text || (force && text != ""))
    {
-      string fallback = serpUILiveUnpackStats(text, id, markerX, cSerpUIStatMainY + 1, slot);
+      string fallback = serpUILiveUnpackStats(text, id, markerX, cSerpUIStatMainY + 1, 0, slot * cSerpUIMainTileCacheSize, cSerpUIMainTileCacheSize, force, slot);
       serpUILivePublishPrompt(id, markerX, cSerpUIStatMainY, cSerpUILivePromptMarkerZ, fallback);
       serpUILiveSlotPromptText[slot] = text;
    }
-   serpUILiveShowSpawnCards(id, markerX, cSerpUILivePromptMarkerZ, player, power, slot);
+   serpUILiveShowSpawnCards(id, markerX, cSerpUILivePromptMarkerZ, player, power, slot, force);
 }
 
 rule serpUILiveRefresh
@@ -683,7 +719,7 @@ highFrequency
       serpUILiveNextPublish = now + 1000;
    }
    // Periodically rebuild active prompts that may be missing after loading a save.
-   int promptEpoch = now / 10000;
+   int promptEpoch = now / cSerpUIPromptRefreshInterval;
    bool refreshPrompts = (publish && promptEpoch != serpUILivePromptEpoch);
    if (refreshPrompts)
    {

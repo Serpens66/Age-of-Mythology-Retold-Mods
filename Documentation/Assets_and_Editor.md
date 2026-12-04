@@ -678,6 +678,158 @@ HUD path. The standalone statue test showed 250 HP and the localized
 Physical pointer routing and repeated mixed cycles with both detail
 paths remain open.
 
+**Idle performance control, Steam 26901076.** In separate Steppe
+matches with seed `4645`, the installed revision `cac938b`, the earlier
+revision `b7f3058`, and the same setup without SerpUI each showed 60 FPS
+at three Steam-overlay samples, 8, 25 and 42 seconds after resume. The
+simulation advanced 41.454, 41.490 and 41.535 seconds, respectively.
+Each run used a 1440 × 900 renderer, XSBridge, Fast Mythic Age and
+Choose Any GodPower. The camera faced mostly unexplored terrain. These
+controls cover idle HUD work before opening any tooltip.
+
+A second Steppe test on the same build granted Blood Pact, Communal
+Hearth and Sentinel in equipped slots and exercised the cards with
+scripted hover. Revision `cac938b` showed 60 FPS before hover, 57 on
+the Blood Pact main card, 34 with its detail card open, and 57 after it
+closed. Communal Hearth showed 33 FPS with its detail open and 44
+after closing. Sentinel showed 25 FPS with its detail open, 24 after a
+live HP update, and 32 after closing. These are rendered Steam-overlay
+samples, and the post-close samples belong to the same match.
+Revision `b7f3058` sampled 60 FPS across the same three equipped-card
+cycles, with one 58 FPS sample at the Blood Pact main preview.
+
+An extended run of revision `cac938b` opened Sentinel's main and detail
+cards from the actual statue selection. The detail showed 1,234 HP and
+the localized `Hitpoints` hint. The held card later showed 2,345 HP.
+The Steam overlay showed 11 FPS at the first visible statue detail
+(57 seconds of game time, 78 seconds elapsed) and 12, 11, 12 and 12
+FPS at elapsed seconds 83, 94, 110 and 120. The final image still
+showed the statue selected and its detail pinned after a directed
+Escape event. These samples cover the open state. The previous revision
+showed 60 FPS with the same Sentinel statue detail open and 1,234 HP
+visible (55 seconds of game time, 59 seconds elapsed). A second opening
+with 2,345 HP also showed 60 FPS, as did the final image at 116 seconds
+of game time with a villager selected and both cards closed.
+
+The matched rerun used a scripted selection of a real villager to
+close the statue UI. Revision `cac938b` showed 60 FPS before hover,
+35, 34 and 25 FPS with the equipped Blood Pact, Communal Hearth and
+Sentinel details open, and 55, 41 and 35 after their respective
+closures. The statue Sentinel detail showed 12 FPS. Rendered frames
+verified a villager selected and no card visible at elapsed seconds
+110 and 120, when the overlay read 12 and 13 FPS (90 and 99 seconds
+of game time). The same final state in `b7f3058` showed 60 FPS. Both
+runs exited normally and the runner verified restoration of the
+modified profile files and guarded replay slots.
+
+Blood Pact's side card rendered the icons for the general effect and
+age rows, but omitted their labels and values. The earlier revision's
+card displayed the values. The Communal Hearth card displayed its
+description and stats. At HUD scale 1.0, the rendered red heart and
+its adjacent `900` both occupied screen rows 224–232 in that sample.
+Sentinel's live HP prompt updated to 1,234 and activated the scripted
+`Hitpoints` hint. The equipped detail card omitted the numeric value.
+The equipped Blood Pact main card showed its bright two-pixel pin
+frame. The side card retained its thin outline in the scripted run.
+The script does not verify physical hover routing, detail pin timing
+or release-click behavior.
+
+A static count for the first statue page in the Archaic Age, using
+the current English catalog and the available slots on that page,
+gives 273 prompt IDs in `cac938b` and 87 in `b7f3058`. The current
+implementation retires entries by marking them inactive. The resident
+HUD still binds to the prompt collection, and an initialized detail
+body includes three views of that collection. This identifies work
+that can persist after closing a card. The count does not measure how
+much each view or refresh contributes to the frame rate.
+
+A renderer diagnostic bound to both ``WorldSpacePrompts.Prompts.Count``
+and the resident research ``ItemsControl.Items.Count``. Both showed 74
+with three equipped powers before hover, throughout the equipped-card
+cycles and after a live stat change. Both rose to 347 on opening the
+first statue page and stayed there on its repeated refreshes. The
+displayed collection did not grow on repeated hovers or on the
+same-page refreshes exercised here. The tooltip work still rose as
+more views were realized over those same records. Suppressing detail
+tiles in an isolated control improved the closed-state result from
+about 12–13 FPS to 20 FPS, with the expected loss of individual detail
+icons. Other matched runs kept the icons and reduced hidden row work.
+
+The installed fix shares one equipped popup and its prompt view across
+all four buttons in each mouse HUD. Outcome visuals are instantiated
+for the matching slot. XS caches individual tiles and staggers the
+existing save-recovery refresh across statue slots. The controllers,
+prompt IDs, native fallbacks and card roles are retained. The detail
+stat panel can use the side lane. A separate cap keeps short cards'
+descriptions beside their portraits.
+
+On Steam 26901076, the matched 1440 × 900 run of the fix showed 60 FPS
+before hover, 35 with Blood Pact's detail open, 57 after it closed,
+20/47 for Communal Hearth open/closed, and 21/60 for equipped Sentinel
+open/closed. The statue Sentinel cycles sampled 20 and 19 FPS while
+open. After the final switch to a villager, the rendered HUD showed
+55 and 53 FPS with both cards closed and 347 prompts retained, versus
+12 and 13 FPS in revision 35. This verifies recovery after closing in
+the matched fixture. Rendering a populated detail card remains costly.
+
+Blood Pact's general effect and five age rows each fit on one line
+within the pinned viewport. Communal Hearth retained its portrait,
+compact two-line description and aligned heart and HP glyphs. The
+equipped Sentinel showed the HP mutation from 250 to 1,234. The statue
+also showed live Sentinel HP and the localized icon hint in the repeat
+cycle. The Blood Pact preview and main pin retained pixel-identical
+portrait coordinates. Scripted hover and directed input did not
+verify physical icon transfer, release-click or the visible secondary
+pin latch. A separate 125% run with the alternative mouse HUD verified
+the same six Blood Pact rows, compact Hearth card, and Sentinel stat
+values and icon hints in the equipped and statue paths. The tall
+Sentinel side card covered part of the enlarged minimap while open
+and remained inside the viewport.
+
+A matched Steppe renderer control on Steam 26901076 kept the three
+detail ``ItemsControl`` views, the prompts, the card mount and the popup
+controllers. It substituted empty item visuals in those views. The
+open Blood Pact, Communal Hearth, equipped Sentinel and statue
+Sentinel samples were 60, 60, 60 and 52 FPS, respectively. Their
+visible-detail baseline was 35, 20, 21 and 20 FPS. The test removes
+item rendering only and is diagnostic. In the baseline, a detail
+stat's row number can match prompts from many other slots. The stat
+presentation template has 89 icon/label cases. This accounts for
+work even when an enclosing slot grid hides the generated visuals.
+
+A world-prompt diagnostic verified an XS rule running during popup
+preview, pin and close. On that run ``trInInputContext`` reported no
+matching custom context with the handler inside or outside the
+popup. The ``world`` control query also returned false on the private
+desktop. The retail references expose a world-unit hover condition
+and a registered dialog condition. No supported query for arbitrary
+SerpUI popup openings was verified. An isolated ``Binding Mode=OneTime``
+test also displayed Sentinel's mutation from 250 to 1,234 while the
+same detail remained open. A loaded-event object keyframe also failed
+the rendering check. The cached XS transport was retained.
+
+The slot filter for detail items now also sets ``IsEnabled``. The
+existing stat tile template requires that inherited state as well
+as the original selected-row flag. Prompts belonging to other
+slots still occupy their existing collection view and no longer
+instantiate stat images or icon hints for a row-number match.
+The stat line separators keep their existing layout path. The stat
+icon's hint border and text are instantiated only during hover.
+
+In the matched 1440 × 900 fixture, the installed change sampled 40,
+52 and 49–52 FPS with Blood Pact, Communal Hearth and Sentinel details
+open from the equipped bar (previously 35, 20 and 21). Both statue
+Sentinel openings sampled 20 FPS. All six Blood Pact rows and the
+Hearth description rendered. Equipped Sentinel changed from 250 to
+1,234 HP while still open. Statue Sentinel displayed 1,234 HP and its
+icon hint, then 2,345 HP on reopening. These runs used scripted
+hover and restored the profile and guarded replay files on normal
+exit. With the alternative mouse HUD at 125%, the same change
+sampled 39 FPS for Blood Pact's pinned detail, 53 for Hearth, 56–57 for
+equipped Sentinel, and 21 for both statue Sentinel openings. The
+card contents, age-row breaks and localized icon hint rendered in
+this layout as well.
+
 In an isolated Watering Hole match (seed `29259`), a programmatically
 opened instance of the shared tooltip template used the actual HUD
 buttons as placement targets and read their `ToolTip` objects. It showed

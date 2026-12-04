@@ -8,7 +8,9 @@
     </ResourceDictionary.MergedDictionaries>
 
     <!-- The HUD and statue reserve distinct coordinate ranges in the shared prompt collection. -->
-    <Style x:Key="SerpUIPinnableSlot" TargetType="Grid">
+    <Style x:Key="SerpUIPinnableSlot" TargetType="ContentControl">
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template" Value="{x:Null}" />
         <Setter Property="Visibility" Value="Collapsed" />
         <Style.Triggers>
             <MultiDataTrigger>
@@ -16,6 +18,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="GodPower1" />
                     <Condition Binding="{Binding PositionX}" Value="-19421" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -23,6 +26,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="GodPower2" />
                     <Condition Binding="{Binding PositionX}" Value="-19422" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -30,6 +34,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="GodPower3" />
                     <Condition Binding="{Binding PositionX}" Value="-19423" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -37,6 +42,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="GodPower4" />
                     <Condition Binding="{Binding PositionX}" Value="-19424" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -44,6 +50,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid11Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22000" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -51,6 +58,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid21Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22001" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -58,6 +66,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid31Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22002" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -65,6 +74,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid41Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22003" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -72,6 +82,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid51Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22004" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -79,6 +90,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid61Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22005" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -86,6 +98,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid12Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22006" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -93,6 +106,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid22Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22007" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -100,6 +114,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid32Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22008" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -107,6 +122,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid42Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22009" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -114,6 +130,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid52Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22010" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -121,6 +138,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid62Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22011" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -128,6 +146,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid13Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22012" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -135,6 +154,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid23Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22013" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -142,6 +162,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid33Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22014" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -149,6 +170,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid43Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22015" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -156,6 +178,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid53Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22016" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -163,6 +186,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid63Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22017" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -170,6 +194,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid14Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22018" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -177,6 +202,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid24Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22019" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -184,6 +210,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid34Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22020" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -191,6 +218,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid44Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22021" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -198,6 +226,7 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid54Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22022" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <MultiDataTrigger>
@@ -205,9 +234,11 @@
                     <Condition Binding="{Binding DataContext.Name, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="Grid64Button" />
                     <Condition Binding="{Binding PositionX}" Value="-22023" />
                 </MultiDataTrigger.Conditions>
+                <Setter Property="IsTabStop" Value="True" />
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
             <DataTrigger Binding="{Binding Text}" Value="SerpUI.Inactive">
+                <Setter Property="IsTabStop" Value="False" />
                 <Setter Property="Visibility" Value="Collapsed" />
             </DataTrigger>
         </Style.Triggers>
@@ -215,6 +246,7 @@
 
     <Style x:Key="SerpUIDetailPromptSlot" TargetType="Grid">
         <Setter Property="Visibility" Value="Collapsed" />
+        <Setter Property="IsEnabled" Value="False" />
         <Style.Triggers>
             <DataTrigger Value="True">
                 <DataTrigger.Binding>
@@ -224,8 +256,10 @@
                     </MultiBinding>
                 </DataTrigger.Binding>
                 <Setter Property="Visibility" Value="Visible" />
+                <Setter Property="IsEnabled" Value="True" />
             </DataTrigger>
             <DataTrigger Binding="{Binding Text}" Value="SerpUI.Inactive">
+                <Setter Property="IsEnabled" Value="False" />
                 <Setter Property="Visibility" Value="Collapsed" />
             </DataTrigger>
         </Style.Triggers>
@@ -246,6 +280,16 @@
             </DataTrigger>
         </Style.Triggers>
     </Style>
+
+    <ControlTemplate x:Key="SerpUIStatHintLayout" TargetType="ContentControl">
+        <Canvas Width="0" Height="0" HorizontalAlignment="Left" VerticalAlignment="Top"
+            IsHitTestVisible="False">
+            <Border Canvas.Bottom="3" Padding="6,3" BorderThickness="1" BorderBrush="#BB9258" Background="#FF171D20">
+                <TextBlock MaxWidth="310" Style="{StaticResource SerpUIPinnableTooltipText}"
+                    Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+            </Border>
+        </Canvas>
+    </ControlTemplate>
 
     <ControlTemplate x:Key="SerpUIStatTile" TargetType="ContentControl">
         <Grid Margin="0,0,10,1">
@@ -273,19 +317,16 @@
                         </Style>
                     </Image.Style>
                 </Image>
-                <Canvas x:Name="StatHint" Width="0" Height="0" HorizontalAlignment="Left" VerticalAlignment="Top"
-                    IsHitTestVisible="False" Visibility="Collapsed">
-                    <Border Canvas.Bottom="3" Padding="6,3" BorderThickness="1" BorderBrush="#BB9258" Background="#FF171D20">
-                        <TextBlock MaxWidth="310" Style="{StaticResource SerpUIPinnableTooltipText}"
-                            Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
-                    </Border>
-                </Canvas>
+                <ContentControl x:Name="StatHint" Width="0" Height="0" HorizontalAlignment="Left" VerticalAlignment="Top"
+                    Focusable="False" IsHitTestVisible="False" Visibility="Collapsed" Tag="{TemplateBinding Tag}" />
             </Grid>
-            <TextBlock Grid.Column="1" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}" />
+            <TextBlock Grid.Column="1" Style="{StaticResource SerpUIPinnableTooltipText}"
+                Text="{Binding DataContext.Text, RelativeSource={RelativeSource TemplatedParent}}" />
         </Grid>
         <ControlTemplate.Triggers>
             <DataTrigger Binding="{Binding IsMouseOver, ElementName=StatIcon}" Value="True">
                 <Setter TargetName="StatHint" Property="Visibility" Value="Visible" />
+                <Setter TargetName="StatHint" Property="Template" Value="{StaticResource SerpUIStatHintLayout}" />
             </DataTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
@@ -300,7 +341,7 @@
     </ControlTemplate>
 
     <ControlTemplate x:Key="SerpUIStatLineBreak" TargetType="ContentControl">
-        <Border Height="0" IsHitTestVisible="False"
+        <Border Height="1" IsHitTestVisible="False"
             Width="{Binding MaxWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=StackPanel}, FallbackValue=0}" />
     </ControlTemplate>
 
@@ -310,18 +351,12 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <Border x:Name="DetailWidened" Opacity="0" Visibility="Collapsed" Tag="{TemplateBinding Tag}" />
-            <Border x:Name="DetailMediumMeasured" Opacity="0" Visibility="Collapsed" />
             <ItemsControl ItemsSource="{Binding Tag}"
                 Tag="{Binding Tag, RelativeSource={RelativeSource FindAncestor, AncestorType=Border}}"
                 ItemTemplate="{DynamicResource SerpUIDetailPortrait}" />
-            <StackPanel x:Name="DetailCopy" Grid.Column="1">
-                <StackPanel.Style>
-                    <Style TargetType="StackPanel">
-                        <Setter Property="MaxWidth"
-                            Value="{Binding Tag.ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=Canvas}, Converter={StaticResource Multiply}, ConverterParameter=0.4}" />
-                    </Style>
-                </StackPanel.Style>
+            <!-- Stat lines can use the side lane. A short description keeps its compact width. -->
+            <StackPanel Grid.Column="1"
+                MaxWidth="{Binding Tag.ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=Canvas}}">
                 <ItemsControl x:Name="DetailStats" ItemsSource="{Binding Tag}"
                     Tag="{Binding Tag, RelativeSource={RelativeSource FindAncestor, AncestorType=Border}}"
                     ItemTemplate="{DynamicResource SerpUIDetailStats}">
@@ -333,61 +368,10 @@
                 </ItemsControl>
                 <ItemsControl ItemsSource="{Binding Tag}"
                     Tag="{Binding Tag, RelativeSource={RelativeSource FindAncestor, AncestorType=Border}}"
-                    ItemTemplate="{DynamicResource SerpUIDetailDescription}" />
+                    MaxWidth="{Binding Tag.ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=Canvas}, Converter={StaticResource Multiply}, ConverterParameter=0.4}"
+                    HorizontalAlignment="Left" ItemTemplate="{DynamicResource SerpUIDetailDescription}" />
             </StackPanel>
         </Grid>
-        <ControlTemplate.Triggers>
-            <DataTrigger Binding="{Binding Tag, ElementName=DetailWidened, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
-                <DataTrigger.EnterActions>
-                    <RemoveStoryboard BeginStoryboardName="DetailMediumWidth" />
-                    <RemoveStoryboard BeginStoryboardName="DetailFullWidth" />
-                </DataTrigger.EnterActions>
-            </DataTrigger>
-            <!-- Step through widths so a long line does not stretch an otherwise short card. -->
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding Tag, ElementName=DetailWidened, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="True" />
-                    <Condition Binding="{Binding Opacity, ElementName=DetailWidened, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="True" />
-                    <Condition Binding="{Binding ActualHeight, ElementName=DetailCopy, Converter={StaticResource NumberThreshold}, ConverterParameter=112}" Value="True" />
-                </MultiDataTrigger.Conditions>
-                <MultiDataTrigger.EnterActions>
-                    <BeginStoryboard x:Name="DetailMediumWidth">
-                        <Storyboard>
-                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="DetailWidened" Storyboard.TargetProperty="Opacity">
-                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0.5" />
-                            </DoubleAnimationUsingKeyFrames>
-                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="DetailMediumMeasured" Storyboard.TargetProperty="Opacity">
-                                <DiscreteDoubleKeyFrame KeyTime="0:0:0.20" Value="1" />
-                            </DoubleAnimationUsingKeyFrames>
-                        </Storyboard>
-                    </BeginStoryboard>
-                </MultiDataTrigger.EnterActions>
-            </MultiDataTrigger>
-            <DataTrigger Binding="{Binding Opacity, ElementName=DetailWidened, Converter={StaticResource NumberEquality}, ConverterParameter=0.5}" Value="True">
-                <Setter TargetName="DetailCopy" Property="MaxWidth"
-                    Value="{Binding Tag.ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=Canvas}, Converter={StaticResource Multiply}, ConverterParameter=0.62}" />
-            </DataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding Tag, ElementName=DetailWidened, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="True" />
-                    <Condition Binding="{Binding Opacity, ElementName=DetailMediumMeasured, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
-                    <Condition Binding="{Binding ActualHeight, ElementName=DetailStats, Converter={StaticResource NumberThreshold}, ConverterParameter=96}" Value="True" />
-                </MultiDataTrigger.Conditions>
-                <MultiDataTrigger.EnterActions>
-                    <BeginStoryboard x:Name="DetailFullWidth">
-                        <Storyboard>
-                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="DetailWidened" Storyboard.TargetProperty="Opacity">
-                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="1" />
-                            </DoubleAnimationUsingKeyFrames>
-                        </Storyboard>
-                    </BeginStoryboard>
-                </MultiDataTrigger.EnterActions>
-            </MultiDataTrigger>
-            <DataTrigger Binding="{Binding Opacity, ElementName=DetailWidened, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
-                <Setter TargetName="DetailCopy" Property="MaxWidth"
-                    Value="{Binding Tag.ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=Canvas}}" />
-            </DataTrigger>
-        </ControlTemplate.Triggers>
     </ControlTemplate>
 
     <Style x:Key="SerpUIPinFrame" TargetType="Border">
@@ -485,133 +469,58 @@
                 </MultiDataTrigger.Conditions>
                 <Setter Property="IsSelected" Value="True" />
             </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="41" />
-                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="IsSelected" Value="True" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="51" />
-                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="IsSelected" Value="True" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="61" />
-                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="IsSelected" Value="True" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="71" />
-                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="IsSelected" Value="True" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="81" />
-                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="IsSelected" Value="True" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="91" />
-                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="IsSelected" Value="True" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="101" />
-                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="IsSelected" Value="True" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="111" />
-                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="IsSelected" Value="True" />
-            </MultiDataTrigger>
         </Style.Triggers>
     </Style>
 
+    <!-- Keep the prompt views subscribed. Instantiate row visuals only for the matching active slot. -->
+    <ControlTemplate x:Key="SerpUIPinnablePromptRowContent" TargetType="ContentControl">
+        <ContentControl Focusable="False">
+            <ContentControl.Style>
+                <Style TargetType="ContentControl">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding PositionY}" Value="0">
+                            <Setter Property="Template" Value="{StaticResource SerpUILegacyPinnableNote}" />
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding PositionY}" Value="1">
+                            <Setter Property="Template" Value="{StaticResource SerpUIPinnableOutcome}" />
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding PositionY}" Value="11">
+                            <Setter Property="Template" Value="{StaticResource SerpUIPinnableOutcome}" />
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding PositionY}" Value="21">
+                            <Setter Property="Template" Value="{StaticResource SerpUIPinnableOutcome}" />
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding PositionY}" Value="31">
+                            <Setter Property="Template" Value="{StaticResource SerpUIPinnableOutcome}" />
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding PositionY}" Value="1025">
+                            <Setter Property="Visibility" Value="Visible" />
+                            <Setter Property="Template" Value="{StaticResource SerpUIStatMatched}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ContentControl.Style>
+        </ContentControl>
+    </ControlTemplate>
+
     <DataTemplate x:Key="SerpUIPinnablePromptRow">
-        <Grid Style="{StaticResource SerpUIPinnableSlot}">
-            <ContentControl Focusable="False">
-                <ContentControl.Style>
-                    <Style TargetType="ContentControl">
-                        <Setter Property="Visibility" Value="Collapsed" />
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding PositionY}" Value="0">
-                                <Setter Property="Template" Value="{StaticResource SerpUILegacyPinnableNote}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="1">
-                                <Setter Property="Template" Value="{StaticResource SerpUIPinnableOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="11">
-                                <Setter Property="Template" Value="{StaticResource SerpUIPinnableOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="21">
-                                <Setter Property="Template" Value="{StaticResource SerpUIPinnableOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="31">
-                                <Setter Property="Template" Value="{StaticResource SerpUIPinnableOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="41">
-                                <Setter Property="Template" Value="{StaticResource SerpUIPinnableOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="51">
-                                <Setter Property="Template" Value="{StaticResource SerpUIPinnableOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="61">
-                                <Setter Property="Template" Value="{StaticResource SerpUIPinnableOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="71">
-                                <Setter Property="Template" Value="{StaticResource SerpUIPinnableOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="81">
-                                <Setter Property="Template" Value="{StaticResource SerpUIPinnableOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="91">
-                                <Setter Property="Template" Value="{StaticResource SerpUIPinnableOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="101">
-                                <Setter Property="Template" Value="{StaticResource SerpUIPinnableOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="111">
-                                <Setter Property="Template" Value="{StaticResource SerpUIPinnableOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="1025">
-                                <Setter Property="Visibility" Value="Visible" />
-                                <Setter Property="Template" Value="{StaticResource SerpUIStatMatched}" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </ContentControl.Style>
-            </ContentControl>
-        </Grid>
+        <ContentControl Focusable="False">
+            <ContentControl.Style>
+                <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIPinnableSlot}">
+                    <Style.Triggers>
+                        <Trigger Property="IsTabStop" Value="True">
+                            <Setter Property="Template" Value="{StaticResource SerpUIPinnablePromptRowContent}" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </ContentControl.Style>
+        </ContentControl>
     </DataTemplate>
 
     <!-- The tens digit selects the outcome; the units digit selects its record type. -->
@@ -643,62 +552,6 @@
                 <MultiDataTrigger.Conditions>
                     <Condition Binding="{Binding PositionY}" Value="33" />
                     <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="31" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="43" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="41" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="53" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="51" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="63" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="61" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="73" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="71" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="83" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="81" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="93" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="91" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="103" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="101" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="113" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="111" />
                 </MultiDataTrigger.Conditions>
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
@@ -757,62 +610,6 @@
                 </MultiDataTrigger.Conditions>
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="42" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="41" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="52" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="51" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="62" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="61" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="72" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="71" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="82" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="81" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="92" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="91" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="102" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="101" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="112" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="111" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
         </Style.Triggers>
     </Style>
 
@@ -827,9 +624,14 @@
                     <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIStatDetailTiles}">
                         <Setter Property="Template" Value="{x:Null}" />
                         <Style.Triggers>
-                            <Trigger Property="IsTabStop" Value="True">
+                            <!-- A detail row number also occurs in other slots. Only render the selected slot. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsEnabled" Value="True" />
+                                    <Condition Property="IsTabStop" Value="True" />
+                                </MultiTrigger.Conditions>
                                 <Setter Property="Template" Value="{StaticResource SerpUIStatMatched}" />
-                            </Trigger>
+                            </MultiTrigger>
                             <DataTrigger Binding="{Binding Text}" Value="SerpUI.StatBreak">
                                 <Setter Property="Template" Value="{StaticResource SerpUIStatLineBreak}" />
                             </DataTrigger>
@@ -868,62 +670,6 @@
                 <MultiDataTrigger.Conditions>
                     <Condition Binding="{Binding PositionY}" Value="34" />
                     <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="31" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="44" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="41" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="54" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="51" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="64" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="61" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="74" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="71" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="84" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="81" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="94" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="91" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="104" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="101" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Visibility" Value="Visible" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding PositionY}" Value="114" />
-                    <Condition Binding="{Binding Tag.PositionY, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}" Value="111" />
                 </MultiDataTrigger.Conditions>
                 <Setter Property="Visibility" Value="Visible" />
             </MultiDataTrigger>
@@ -976,7 +722,6 @@
                 IsEnabled="{Binding IsHitTestVisible, ElementName=SharedOutcomeCard}"
                 Focusable="{TemplateBinding IsTabStop}" Tag="{TemplateBinding Tag}" />
             <Border x:Name="DetailMounted" Opacity="0" Visibility="Collapsed" />
-            <Border x:Name="DetailReset" Opacity="0" Visibility="Collapsed" />
             <Border x:Name="DetailPinReady" IsEnabled="False" Visibility="Collapsed" />
             <Canvas x:Name="DetailAnchoredSide" Grid.Column="1" Width="0" Height="0"
                 HorizontalAlignment="Left" Tag="{Binding ElementName=SerpUIDetailSpace}">
@@ -1001,7 +746,7 @@
                             </Style>
                         </Border.Style>
                         <Grid>
-                            <ContentControl Focusable="False" Tag="{Binding Opacity, ElementName=DetailReset}">
+                            <ContentControl Focusable="False">
                                 <ContentControl.Style>
                                     <Style TargetType="ContentControl">
                                         <Setter Property="Template" Value="{x:Null}" />
@@ -1043,10 +788,6 @@
             <EventTrigger RoutedEvent="Selector.SelectionChanged" SourceName="TooltipRows">
                 <BeginStoryboard>
                     <Storyboard>
-                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="DetailReset" Storyboard.TargetProperty="Opacity">
-                            <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="1" />
-                            <DiscreteDoubleKeyFrame KeyTime="0:0:0.03" Value="0" />
-                        </DoubleAnimationUsingKeyFrames>
                         <BooleanAnimationUsingKeyFrames Storyboard.TargetName="DetailPinReady" Storyboard.TargetProperty="IsEnabled">
                             <DiscreteBooleanKeyFrame KeyTime="0:0:0" Value="False" />
                             <DiscreteBooleanKeyFrame KeyTime="0:0:3" Value="True" />
@@ -1208,74 +949,54 @@
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
+    <ControlTemplate x:Key="SerpUIStatuePromptRowContent" TargetType="ContentControl">
+        <ContentControl Focusable="False">
+            <ContentControl.Style>
+                <Style TargetType="ContentControl">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding PositionY}" Value="0">
+                            <Setter Property="Template" Value="{StaticResource SerpUILegacyPinnableNote}" />
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding PositionY}" Value="1">
+                            <Setter Property="Template" Value="{StaticResource SerpUIStatueOutcome}" />
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding PositionY}" Value="11">
+                            <Setter Property="Template" Value="{StaticResource SerpUIStatueOutcome}" />
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding PositionY}" Value="21">
+                            <Setter Property="Template" Value="{StaticResource SerpUIStatueOutcome}" />
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding PositionY}" Value="31">
+                            <Setter Property="Template" Value="{StaticResource SerpUIStatueOutcome}" />
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding PositionY}" Value="1025">
+                            <Setter Property="Visibility" Value="Visible" />
+                            <Setter Property="Template" Value="{StaticResource SerpUIStatMatched}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ContentControl.Style>
+        </ContentControl>
+    </ControlTemplate>
+
     <DataTemplate x:Key="SerpUIStatuePromptRow">
-        <Grid Style="{StaticResource SerpUIPinnableSlot}">
-            <ContentControl Focusable="False">
-                <ContentControl.Style>
-                    <Style TargetType="ContentControl">
-                        <Setter Property="Visibility" Value="Collapsed" />
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding PositionY}" Value="0">
-                                <Setter Property="Template" Value="{StaticResource SerpUILegacyPinnableNote}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="1">
-                                <Setter Property="Template" Value="{StaticResource SerpUIStatueOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="11">
-                                <Setter Property="Template" Value="{StaticResource SerpUIStatueOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="21">
-                                <Setter Property="Template" Value="{StaticResource SerpUIStatueOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="31">
-                                <Setter Property="Template" Value="{StaticResource SerpUIStatueOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="41">
-                                <Setter Property="Template" Value="{StaticResource SerpUIStatueOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="51">
-                                <Setter Property="Template" Value="{StaticResource SerpUIStatueOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="61">
-                                <Setter Property="Template" Value="{StaticResource SerpUIStatueOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="71">
-                                <Setter Property="Template" Value="{StaticResource SerpUIStatueOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="81">
-                                <Setter Property="Template" Value="{StaticResource SerpUIStatueOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="91">
-                                <Setter Property="Template" Value="{StaticResource SerpUIStatueOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="101">
-                                <Setter Property="Template" Value="{StaticResource SerpUIStatueOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="111">
-                                <Setter Property="Template" Value="{StaticResource SerpUIStatueOutcome}" />
-                                <Setter Property="Visibility" Value="Visible" />
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding PositionY}" Value="1025">
-                                <Setter Property="Visibility" Value="Visible" />
-                                <Setter Property="Template" Value="{StaticResource SerpUIStatMatched}" />
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </ContentControl.Style>
-            </ContentControl>
-        </Grid>
+        <ContentControl Focusable="False">
+            <ContentControl.Style>
+                <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIPinnableSlot}">
+                    <Style.Triggers>
+                        <Trigger Property="IsTabStop" Value="True">
+                            <Setter Property="Template" Value="{StaticResource SerpUIStatuePromptRowContent}" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </ContentControl.Style>
+        </ContentControl>
     </DataTemplate>
 
     <ControlTemplate x:Key="SerpUIStatueTooltipLayout" TargetType="ContentControl">

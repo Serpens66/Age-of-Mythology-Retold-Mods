@@ -545,22 +545,79 @@
                         ToolTipService.PlacementTarget="{Binding RelativeSource={RelativeSource Self}}"
                         Tag="{Binding ElementName=SerpUIGodPowerPromptSource, Path=Tag}"
                         ToolTip="{Binding ToolTip}" />
-                    <Control
-                        DataContext="{Binding ElementName=GodPower1}"
-                        Style="{DynamicResource SerpUITooltipPinHost}"
-                        Tag="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
-                    <Control
-                        DataContext="{Binding ElementName=GodPower2}"
-                        Style="{DynamicResource SerpUITooltipPinHost}"
-                        Tag="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
-                    <Control
-                        DataContext="{Binding ElementName=GodPower3}"
-                        Style="{DynamicResource SerpUITooltipPinHost}"
-                        Tag="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
-                    <Control
-                        DataContext="{Binding ElementName=GodPower4}"
-                        Style="{DynamicResource SerpUITooltipPinHost}"
-                        Tag="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <!-- Hold the last hovered button so one popup and one prompt view serve all four slots. -->
+                    <Border x:Name="SerpUIEquippedSlot" Opacity="0" Visibility="Collapsed">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsMouseOver, ElementName=GodPower1}" Value="True">
+                                        <DataTrigger.EnterActions>
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="Opacity">
+                                                        <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0.25" />
+                                                    </DoubleAnimationUsingKeyFrames>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </DataTrigger.EnterActions>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsMouseOver, ElementName=GodPower2}" Value="True">
+                                        <DataTrigger.EnterActions>
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="Opacity">
+                                                        <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0.5" />
+                                                    </DoubleAnimationUsingKeyFrames>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </DataTrigger.EnterActions>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsMouseOver, ElementName=GodPower3}" Value="True">
+                                        <DataTrigger.EnterActions>
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="Opacity">
+                                                        <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0.75" />
+                                                    </DoubleAnimationUsingKeyFrames>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </DataTrigger.EnterActions>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsMouseOver, ElementName=GodPower4}" Value="True">
+                                        <DataTrigger.EnterActions>
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="Opacity">
+                                                        <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="1" />
+                                                    </DoubleAnimationUsingKeyFrames>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </DataTrigger.EnterActions>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                    </Border>
+                    <Control Tag="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}">
+                        <Control.Style>
+                            <Style TargetType="Control" BasedOn="{StaticResource SerpUITooltipPinHost}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Opacity, ElementName=SerpUIEquippedSlot, Converter={StaticResource NumberEquality}, ConverterParameter=0.25}" Value="True">
+                                        <Setter Property="DataContext" Value="{Binding ElementName=GodPower1}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Opacity, ElementName=SerpUIEquippedSlot, Converter={StaticResource NumberEquality}, ConverterParameter=0.5}" Value="True">
+                                        <Setter Property="DataContext" Value="{Binding ElementName=GodPower2}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Opacity, ElementName=SerpUIEquippedSlot, Converter={StaticResource NumberEquality}, ConverterParameter=0.75}" Value="True">
+                                        <Setter Property="DataContext" Value="{Binding ElementName=GodPower3}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Opacity, ElementName=SerpUIEquippedSlot, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                        <Setter Property="DataContext" Value="{Binding ElementName=GodPower4}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Control.Style>
+                    </Control>
                 </StackPanel>
             </Grid>
 

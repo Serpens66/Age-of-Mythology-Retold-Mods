@@ -4,6 +4,7 @@ const string cSerpUIStatueProto = "StatueAnyPower_Archaic_Serp";
 int[] serpUIStatuePageIDs = default;
 int[] serpUIStatuePowerIDs = default;
 string[] serpUIStatueVisibleText = default;
+int[] serpUIStatueSlotPromptEpoch = default;
 int serpUIStatueLastPage = -1;
 int serpUIStatuePromptEpoch = -1;
 int serpUIStatueNextSample = 0;
@@ -52,6 +53,7 @@ highFrequency
       serpUIStatuePageIDs = new int(cSerpUIStatuePageCount, -1);
       serpUIStatuePowerIDs = new int(cSerpUIStatuePageCount * cSerpUIStatueSlots, -1);
       serpUIStatueVisibleText = new string(cSerpUIStatueSlots, "");
+      serpUIStatueSlotPromptEpoch = new int(cSerpUIStatueSlots, -1);
       serpUIStatueLoadCatalog();
       serpUIStatueInitialized = true;
    }
@@ -69,7 +71,7 @@ highFrequency
       return;
    }
    bool selectionChanged = ((page >= 0) != (serpUIStatueLastPage >= 0));
-   int promptEpoch = now / 10000;
+   int promptEpoch = now / cSerpUIPromptRefreshInterval;
    bool refreshPrompts = (promptEpoch != serpUIStatuePromptEpoch);
    serpUIStatuePromptEpoch = promptEpoch;
    serpUIStatueLastPage = page;
@@ -86,8 +88,13 @@ highFrequency
    {
       string text = "";
       int power = -1;
+      bool refreshSlot = false;
       if (page >= 0)
       {
+         // Spread the save-recovery refresh across the regular update cycle.
+         int slotEpoch = (now + slot * cSerpUIPromptRefreshInterval / cSerpUIStatueSlots) / cSerpUIPromptRefreshInterval;
+         refreshSlot = slotEpoch != serpUIStatueSlotPromptEpoch[slot];
+         serpUIStatueSlotPromptEpoch[slot] = slotEpoch;
          int powerID = serpUIStatuePowerIDs[page * cSerpUIStatueSlots + slot];
          bool otherValor = powerID >= 0 && powerID == valor && kbCultureGetName(kbPlayerGetCulture(player)) != "Atlantean";
          if (otherValor)
@@ -106,12 +113,13 @@ highFrequency
       }
       string id = "SerpUI.StatuePower." + slot;
       float x = cSerpUIStatueSlotX - slot;
-      if (serpUIStatueVisibleText[slot] != text || (refreshPrompts && text != ""))
+      int tooltipSlot = slot + cSerpUILiveSlotCount;
+      if (serpUIStatueVisibleText[slot] != text || (refreshSlot && text != ""))
       {
-         string fallback = serpUILiveUnpackStats(text, id, x, cSerpUIStatMainY + 1, slot + cSerpUILiveSlotCount);
+         string fallback = serpUILiveUnpackStats(text, id, x, cSerpUIStatMainY + 1, 0, tooltipSlot * cSerpUIMainTileCacheSize, cSerpUIMainTileCacheSize, refreshSlot, tooltipSlot);
          serpUILivePublishPrompt(id, x, cSerpUIStatMainY, cSerpUIStatueMarkerZ, fallback);
          serpUIStatueVisibleText[slot] = text;
       }
-      serpUILiveShowSpawnCards(id, x, cSerpUIStatueMarkerZ, player, power, slot + cSerpUILiveSlotCount);
+      serpUILiveShowSpawnCards(id, x, cSerpUIStatueMarkerZ, player, power, tooltipSlot, refreshSlot);
    }
 }
