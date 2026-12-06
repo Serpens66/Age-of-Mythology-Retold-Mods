@@ -1083,6 +1083,60 @@ no-popup and main-only samples were already higher than the cold
 control. This comparison did not establish a distinct detail-body
 gain from the two lookups, so they were left out of the installation.
 
+### Statue selection and main-popup attribution
+
+A separate 36.4 Steppe comparison on Steam 26901076 observed the
+same real statue selection at 1440 × 900 with a 240 FPS cap. With
+347 prompts, the native command panel and no tooltip sampled
+102–107 FPS. When only SerpUI's statue transport rule was disabled,
+the real command panel still appeared, the shared source stayed
+at 74 prompts, and the same selected phase sampled 239–240 FPS.
+
+Another control kept the full prompt source and detached only the
+native world-prompt projector. With 347 prompts and the real statue
+panel, the same phase sampled 238–240 FPS. The complete Sentinel
+main card sampled 101–108 FPS against 66–74 in the installed
+comparison. This control also suppressed ordinary world-space
+markers and served only to attribute the cost.
+
+A main-card control retained the stock title, description, cost and
+pin frame with 347 prompts. Removing the supplemental main list
+raised this phase to 104–119 FPS, from 66–74 FPS with the list
+present. Its absent outcome row prevented a detail open, so the
+later samples in this control are not detail measurements.
+
+An attempted numeric projection filter via NumberThreshold rejected
+both the wrapped SerpUI position and ordinary on-map X values in
+the game. Its performance was measured with native output missing
+and was excluded. The exact-position activation variant instead
+uses the reserved SerpUI X values to detect whether an ordinary
+prompt exists. The mounted world projector has the same subtree,
+geometry setters and templates as the original. It stays detached
+for SerpUI-only data and releases after a 300 ms delay once the
+last ordinary prompt goes away.
+
+In that exact-position comparison, the real statue panel with 347
+prompts sampled 216–219 FPS before the main card opened. The complete
+main card sampled 83–98 FPS. The full
+detail sampled 78–83 FPS on its first opening and 74 FPS on all
+three reopen samples. After the first close it sampled 215–219 FPS.
+Adding 66 ordinary prompts raised the detector height to one and
+activated the old projector. The camera test did not show legible
+world labels with either the variant or the original projector.
+The initialized projector itself reported 413 items, matching its
+source. After retiring those 66 records in place, the source still
+held 413 while the inner projector unloaded. The samples in that
+unchanged camera view were 91 FPS with the projector loaded and
+186 FPS after it was released.
+
+The independent early-container main list drew the full content
+but sampled 63–72 FPS. A compact direct main variant using literal
+slot keys restored both recast notes, outcome links and the full
+detail. It retained 369 prompts because it added directory
+markers. Its first main samples were 69–81 FPS. The higher baseline
+in that variant's no-popup phase prevented attribution of a clear
+main gain from the new list.
+
 In an isolated Watering Hole match (seed `29259`), a programmatically
 opened instance of the shared tooltip template used the actual HUD
 buttons as placement targets and read their `ToolTip` objects. It showed
