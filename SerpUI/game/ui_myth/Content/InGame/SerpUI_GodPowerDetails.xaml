@@ -2491,6 +2491,7 @@
             <Grid VerticalAlignment="Top">
                 <Rectangle Margin="-1" Fill="{DynamicResource TooltipBackground}"
                     Opacity="{Binding DataContext.OptionTooltipBackgroundAlpha, RelativeSource={RelativeSource FindAncestor, AncestorType=ContentControl}, FallbackValue=0.95}" />
+                <Border x:Name="PowerPinFrame" Margin="3" Style="{StaticResource SerpUIPinFrame}" />
                 <StackPanel Margin="12,10">
                     <ContentPresenter Content="{TemplateBinding Content}">
                         <ContentPresenter.Resources>
@@ -2512,7 +2513,6 @@
                         </ListBox.ItemsPanel>
                     </ListBox>
                 </StackPanel>
-                <Border x:Name="PowerPinFrame" Margin="3" Style="{StaticResource SerpUIPinFrame}" />
             </Grid>
             <!-- Measure available width without letting the hover card resize the main tooltip. -->
             <Border x:Name="SerpUIDetailSpace" Grid.Column="1" Margin="10,0,0,0" IsHitTestVisible="False"
@@ -2543,6 +2543,7 @@
                             </Style>
                         </Border.Style>
                         <Grid>
+                            <Border x:Name="DetailPinFrame" Margin="-8,-6" Style="{StaticResource SerpUIPinFrame}" />
                             <ContentControl Focusable="False">
                                 <ContentControl.Style>
                                     <Style TargetType="ContentControl">
@@ -2555,7 +2556,6 @@
                                     </Style>
                                 </ContentControl.Style>
                             </ContentControl>
-                            <Border x:Name="DetailPinFrame" Margin="-8,-6" Style="{StaticResource SerpUIPinFrame}" />
                         </Grid>
                     </Border>
                 </Border>
@@ -2643,6 +2643,7 @@
                             </Style>
                         </Border.Style>
                         <Grid>
+                            <Border x:Name="DetailPinFrame" Margin="-8,-6" Style="{StaticResource SerpUIPinFrame}" />
                             <ContentControl Focusable="False">
                                 <ContentControl.Style>
                                     <Style TargetType="ContentControl">
@@ -2655,7 +2656,6 @@
                                     </Style>
                                 </ContentControl.Style>
                             </ContentControl>
-                            <Border x:Name="DetailPinFrame" Margin="-8,-6" Style="{StaticResource SerpUIPinFrame}" />
                         </Grid>
                     </Border>
                 </Border>
@@ -2805,6 +2805,7 @@
             <Grid VerticalAlignment="Top">
                 <Rectangle Margin="-1" Fill="{DynamicResource TooltipBackground}"
                     Opacity="{Binding DataContext.OptionTooltipBackgroundAlpha, RelativeSource={RelativeSource FindAncestor, AncestorType=ContentControl}, FallbackValue=0.95}" />
+                <Border x:Name="PowerPinFrame" Margin="3" Style="{StaticResource SerpUIPinFrame}" />
                 <StackPanel Margin="12,10">
                     <ContentPresenter Content="{TemplateBinding Content}">
                         <ContentPresenter.Resources>
@@ -2814,7 +2815,6 @@
                     <ItemsControl ItemsSource="{Binding Tag}" Tag="{Binding ElementName=SerpUIDetailSpace}"
                         ItemTemplate="{StaticResource SerpUIStatuePromptRow}" />
                 </StackPanel>
-                <Border x:Name="PowerPinFrame" Margin="3" Style="{StaticResource SerpUIPinFrame}" />
             </Grid>
             <!-- Measure available width without letting the hover card resize the main tooltip. -->
             <Border x:Name="SerpUIDetailSpace" Grid.Column="1" Margin="10,0,0,0" IsHitTestVisible="False"

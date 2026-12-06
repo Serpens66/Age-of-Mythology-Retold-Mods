@@ -958,6 +958,71 @@ conditions for the same gate sampled 33–35 FPS across both openings.
 Both retained Sentinel's rendered content, but neither improved on the
 lazy detail body alone.
 
+### Existing-prompt keys and cold-open measurements
+
+A matched 1440 × 900 Steppe test on Steam 26901076 / Retold 19.18883
+preserved the profile's 240 FPS cap and disabled VSync setting. The
+installed 36.2 build sampled 239 FPS before the first hover. The
+complete Sentinel detail at the statue sampled 34–36 FPS at the
+first settled open and 36 FPS at the second.
+
+A shared direct-access prototype reused the existing outcome, portrait,
+description and stat prompts. The outcome carried a native coordinate
+key for the portrait, which supplied the description and first-stat
+keys. Every stat supplied the next key. The current catalog has a
+maximum of 29 stat positions per card including separators. One panel
+handled all statue slots with their existing icon and label styles,
+and the observed statue prompt count stayed at 347. Both Sentinel
+opens retained the portrait, description, stat rows, icons and
+localized Hitpoints hint, with HP changing from 1,234 to 2,345 on
+reopening. The first open sampled 31 FPS and the second settled at
+30–32 FPS.
+A second direct variant attached a selector to the prompt collection
+only after the preceding record became available. It kept the same
+content and record count and again sampled 31 FPS with the detail
+open. Neither direct variant was installed.
+
+The private-desktop PrintWindow response probe recorded a 1,681 ms
+first-selection/open sample on the installed build and 1,691 ms on
+the complete direct-access variant. A trial whose detail was not
+mounted also produced 1,682 ms. These timings overlap first statue
+selection and prompt population and measure window response rather
+than individual render frames. The complete direct variant recorded
+a 39 ms reopen peak compared with 84 ms in the installed run. This
+one-pass peak comparison does not isolate a repeatable latency gain.
+
+A batching diagnostic limited each pass to four statue slots and
+published the research-mode marker after the page was populated. It
+kept all 347 prompts and the complete Sentinel card through two
+opens, sampled 36–38 and 37 FPS, and reduced the longest first-selection
+window-response sample from 1,681 ms to 450 ms. The frame-only change
+was present in both that diagnostic and the later release candidate.
+Between populated pages, the bulk pass remains important. The native
+button can already show a different page's description while a
+delayed write is still changing supplements at the original slot
+coordinates. The release candidate batches only the initial fill and
+updates later pages in one pass so they do not pass through that
+split-publish state.
+The exact cold-only variant repeated the standard Sentinel test at
+36–41 FPS on the first settled open, while retaining 347 prompts and
+the complete card. The longest first-selection and early-open
+window-response sample was 210 ms in the same standard fixture
+(1,681 ms on the installed 36.2 comparison).
+
+The exact cold-only variant also passed at 125% with the alternate
+HUD. It showed both Dwarven Mine opens at 38–41 FPS with 6,000 base
+gold, 18 m line of sight, the portrait and description, and the
+scripted Line of Sight hint. Its first window-response peak was
+224 ms. The real Archaic More navigation tech changed the command
+grid to three powers and a back arrow. The return tech restored the
+main grid and correct Dwarven Mine details. The retained prompt
+count was 366 and the window-response peaks were 32 ms and 38 ms
+around the switch and return.
+
+The pin-frame change draws the frame before the card contents in
+both popup hosts. A scripted Hitpoints hover on the pinned Sentinel
+detail showed the label box covering the frame where they overlap.
+
 In an isolated Watering Hole match (seed `29259`), a programmatically
 opened instance of the shared tooltip template used the actual HUD
 buttons as placement targets and read their `ToolTip` objects. It showed

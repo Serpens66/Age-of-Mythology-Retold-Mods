@@ -9,6 +9,10 @@ int serpUIStatueLastPage = -1;
 int serpUIStatuePromptEpoch = -1;
 int serpUIStatueNextSample = 0;
 int serpUIStatueNextRefresh = 0;
+int serpUIStatueNextSlot = cSerpUIStatueSlots;
+bool serpUIStatueModePending = false;
+bool serpUIStatueColdPageAvailable = true;
+bool serpUIStatueFillingColdPage = false;
 bool serpUIStatueInitialized = false;
 
 // Generated statue catalog.
@@ -66,25 +70,45 @@ highFrequency
    serpUIStatueNextSample = now + 100;
    int player = trCurrentPlayer();
    int page = serpUIStatueVisiblePage(player);
-   if (page == serpUIStatueLastPage && (page < 0 || now < serpUIStatueNextRefresh))
+   bool pageChanged = page != serpUIStatueLastPage;
+   if (pageChanged || (page >= 0 && now >= serpUIStatueNextRefresh && serpUIStatueNextSlot >= cSerpUIStatueSlots))
+   {
+      int promptEpoch = now / cSerpUIPromptRefreshInterval;
+      if (pageChanged)
+      {
+         // Only the first page can safely expose partial native notes.
+         // Once a slot has data, replace a page in the same pass.
+         bool wasFillingColdPage = serpUIStatueFillingColdPage;
+         serpUIStatueFillingColdPage = page >= 0 && serpUIStatueColdPageAvailable;
+         if (page >= 0) { serpUIStatueColdPageAvailable = false; }
+         if (page < 0 && serpUIStatueLastPage >= 0)
+         {
+            serpUILivePublishPrompt("SerpUI.ResearchMode", -22150.0, 0, cSerpUIStatueMarkerZ, "");
+         }
+         serpUIStatueModePending = page >= 0 && (serpUIStatueLastPage < 0 || wasFillingColdPage || promptEpoch != serpUIStatuePromptEpoch);
+      }
+      else if (promptEpoch != serpUIStatuePromptEpoch)
+      {
+         serpUIStatueModePending = true;
+      }
+      serpUIStatuePromptEpoch = promptEpoch;
+      serpUIStatueLastPage = page;
+      serpUIStatueNextRefresh = now + 1000;
+      serpUIStatueNextSlot = 0;
+   }
+   if (serpUIStatueNextSlot >= cSerpUIStatueSlots)
    {
       return;
    }
-   bool selectionChanged = ((page >= 0) != (serpUIStatueLastPage >= 0));
-   int promptEpoch = now / cSerpUIPromptRefreshInterval;
-   bool refreshPrompts = (promptEpoch != serpUIStatuePromptEpoch);
-   serpUIStatuePromptEpoch = promptEpoch;
-   serpUIStatueLastPage = page;
-   serpUIStatueNextRefresh = now + 1000;
-
-   if (selectionChanged || (page >= 0 && refreshPrompts))
+   int slotStop = cSerpUIStatueSlots;
+   if (serpUIStatueFillingColdPage)
    {
-      string mode = "";
-      if (page >= 0) { mode = "SerpUI.ResearchMode"; }
-      serpUILivePublishPrompt("SerpUI.ResearchMode", -22150.0, 0, cSerpUIStatueMarkerZ, mode);
+      serpUIStatueNextSample = now + 8;
+      slotStop = serpUIStatueNextSlot + 4;
+      if (slotStop > cSerpUIStatueSlots) { slotStop = cSerpUIStatueSlots; }
    }
    int valor = kbGodPowerGetID("Valor");
-   for (int slot = 0; slot < cSerpUIStatueSlots; slot++)
+   for (int slot = serpUIStatueNextSlot; slot < slotStop; slot++)
    {
       string text = "";
       int power = -1;
@@ -121,5 +145,12 @@ highFrequency
          serpUIStatueVisibleText[slot] = text;
       }
       serpUILiveShowSpawnCards(id, x, cSerpUIStatueMarkerZ, player, power, tooltipSlot, refreshSlot);
+   }
+   serpUIStatueNextSlot = slotStop;
+   if (slotStop == cSerpUIStatueSlots) { serpUIStatueFillingColdPage = false; }
+   if (slotStop == cSerpUIStatueSlots && page >= 0 && serpUIStatueModePending)
+   {
+      serpUILivePublishPrompt("SerpUI.ResearchMode", -22150.0, 0, cSerpUIStatueMarkerZ, "SerpUI.ResearchMode");
+      serpUIStatueModePending = false;
    }
 }
