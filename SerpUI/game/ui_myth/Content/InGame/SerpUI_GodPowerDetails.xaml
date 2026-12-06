@@ -642,6 +642,1803 @@
         </Grid>
     </DataTemplate>
 
+    <Style x:Key="SerpUIStatueDetailGate" TargetType="ContentControl">
+        <Setter Property="Visibility" Value="Collapsed" />
+        <Setter Property="Template" Value="{x:Null}" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Style.Triggers>
+            <DataTrigger Value="True">
+                <DataTrigger.Binding>
+                    <MultiBinding Converter="{StaticResource IsEqualValueConverter}">
+                        <Binding Path="PositionX" />
+                        <Binding Path="Tag.PositionX" RelativeSource="{RelativeSource FindAncestor, AncestorType=ItemsControl}" />
+                    </MultiBinding>
+                </DataTrigger.Binding>
+                <Setter Property="IsTabStop" Value="True" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Text}" Value="SerpUI.Inactive">
+                <Setter Property="IsTabStop" Value="False" />
+            </DataTrigger>
+            <Trigger Property="IsTabStop" Value="True">
+                <Setter Property="Visibility" Value="Visible" />
+                <Setter Property="Template" Value="{Binding Content, RelativeSource={RelativeSource Self}}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- BEGIN generated statue presentations -->
+    <Style x:Key="SerpUIStatPresentationSlot0" TargetType="ContentControl">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40011">
+                <Setter Property="Content" Value="/resources/in_game/stat_hp.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_11}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40012">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_sight.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_12}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40013">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_13}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40014">
+                <Setter Property="Content" Value="/resources/in_game/stat_pierce_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_14}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40015">
+                <Setter Property="Content" Value="/resources/in_game/stat_crush_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_15}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40017">
+                <Setter Property="Content" Value="/resources/in_game/stat_rof.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_17}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40018">
+                <Setter Property="Content" Value="/resources/in_game/stat_range.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_18}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40020">
+                <Setter Property="Content" Value="/resources/in_game/stat_speed.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_20}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40052">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_dmg.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_52}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40055">
+                <Setter Property="Content" Value="/resources/in_game/stat_time.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_55}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40056">
+                <Setter Property="Content" Value="/resources/shared/hud/unit_types/unit_type_hero.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_56}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40059">
+                <Setter Property="Content" Value="/resources/in_game/stat_crush_dmg.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_59}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40060">
+                <Setter Property="Content" Value="/resources/shared/hud/unit_types/unit_type_myth_unit.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_60}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40067">
+                <Setter Property="Content" Value="/resources/front_end/Arena_of_the_Gods/blessings/gather_boost_icon.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_67}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40072">
+                <Setter Property="Content" Value="/resources/in_game/score_age_1.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_72}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40074">
+                <Setter Property="Content" Value="/resources/in_game/score_age_2.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_74}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40075">
+                <Setter Property="Content" Value="/resources/in_game/score_age_3.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_75}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40076">
+                <Setter Property="Content" Value="/resources/in_game/score_age_4.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_76}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40077">
+                <Setter Property="Content" Value="/resources/in_game/score_age_5.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_77}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40083">
+                <Setter Property="Content" Value="/resources/in_game/gamepad_quick_select/Icon_HammerNavy.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_83}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40084">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_model_scale.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_84}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40085">
+                <Setter Property="Content" Value="/resources/in_game/res_favor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_85}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40086">
+                <Setter Property="Content" Value="/resources/in_game/res_military.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_86}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40087">
+                <Setter Property="Content" Value="/resources/in_game/stat_hp.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_87}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40089">
+                <Setter Property="Content" Value="/resources/in_game/stat_attack_range_bonus.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_89}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <ControlTemplate x:Key="SerpUIStatMatchedSlot0" TargetType="ContentControl">
+        <ContentControl Focusable="False" Style="{StaticResource SerpUIStatPresentationSlot0}"
+            Template="{StaticResource SerpUIStatTile}" />
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailsSlot0Content" TargetType="ContentControl">
+        <Grid>
+            <Grid Style="{StaticResource SerpUIDetailStatsGroup}">
+                <TextBlock Margin="0,0,0,1" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}"
+                    Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=StackPanel}, FallbackValue=0}" />
+            </Grid>
+            <ContentControl Focusable="False">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIStatDetailTiles}">
+                        <Setter Property="Template" Value="{x:Null}" />
+                        <Style.Triggers>
+                            <!-- A detail row number also occurs in other slots. Only render the selected slot. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsEnabled" Value="True" />
+                                    <Condition Property="IsTabStop" Value="True" />
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatMatchedSlot0}" />
+                            </MultiTrigger>
+                            <DataTrigger Binding="{Binding Text}" Value="SerpUI.StatBreak">
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatLineBreak}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </Grid>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIStatueDetailsSlot0">
+        <ContentControl Focusable="False" Content="{StaticResource SerpUIStatueDetailsSlot0Content}" Style="{StaticResource SerpUIStatueDetailGate}" />
+    </DataTemplate>
+
+    <Style x:Key="SerpUIStatPresentationSlot1" TargetType="ContentControl">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40011">
+                <Setter Property="Content" Value="/resources/in_game/stat_hp.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_11}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40012">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_sight.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_12}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40013">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_13}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40014">
+                <Setter Property="Content" Value="/resources/in_game/stat_pierce_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_14}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40015">
+                <Setter Property="Content" Value="/resources/in_game/stat_crush_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_15}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40017">
+                <Setter Property="Content" Value="/resources/in_game/stat_rof.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_17}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40018">
+                <Setter Property="Content" Value="/resources/in_game/stat_range.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_18}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40020">
+                <Setter Property="Content" Value="/resources/in_game/stat_speed.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_20}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40052">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_dmg.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_52}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40053">
+                <Setter Property="Content" Value="/resources/shared/hud/unit_types/unit_type_villager.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_53}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40054">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_multiplier.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_54}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <ControlTemplate x:Key="SerpUIStatMatchedSlot1" TargetType="ContentControl">
+        <ContentControl Focusable="False" Style="{StaticResource SerpUIStatPresentationSlot1}"
+            Template="{StaticResource SerpUIStatTile}" />
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailsSlot1Content" TargetType="ContentControl">
+        <Grid>
+            <Grid Style="{StaticResource SerpUIDetailStatsGroup}">
+                <TextBlock Margin="0,0,0,1" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}"
+                    Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=StackPanel}, FallbackValue=0}" />
+            </Grid>
+            <ContentControl Focusable="False">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIStatDetailTiles}">
+                        <Setter Property="Template" Value="{x:Null}" />
+                        <Style.Triggers>
+                            <!-- A detail row number also occurs in other slots. Only render the selected slot. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsEnabled" Value="True" />
+                                    <Condition Property="IsTabStop" Value="True" />
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatMatchedSlot1}" />
+                            </MultiTrigger>
+                            <DataTrigger Binding="{Binding Text}" Value="SerpUI.StatBreak">
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatLineBreak}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </Grid>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIStatueDetailsSlot1">
+        <ContentControl Focusable="False" Content="{StaticResource SerpUIStatueDetailsSlot1Content}" Style="{StaticResource SerpUIStatueDetailGate}" />
+    </DataTemplate>
+
+    <Style x:Key="SerpUIStatPresentationSlot2" TargetType="ContentControl">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40011">
+                <Setter Property="Content" Value="/resources/in_game/stat_hp.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_11}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40012">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_sight.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_12}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40013">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_13}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40014">
+                <Setter Property="Content" Value="/resources/in_game/stat_pierce_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_14}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40015">
+                <Setter Property="Content" Value="/resources/in_game/stat_crush_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_15}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40017">
+                <Setter Property="Content" Value="/resources/in_game/stat_rof.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_17}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40018">
+                <Setter Property="Content" Value="/resources/in_game/stat_range.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_18}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40020">
+                <Setter Property="Content" Value="/resources/in_game/stat_speed.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_20}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40052">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_dmg.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_52}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40056">
+                <Setter Property="Content" Value="/resources/shared/hud/unit_types/unit_type_hero.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_56}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40058">
+                <Setter Property="Content" Value="/resources/in_game/res_gold.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_58}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40059">
+                <Setter Property="Content" Value="/resources/in_game/stat_crush_dmg.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_59}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40061">
+                <Setter Property="Content" Value="/resources/in_game/stat_area.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_61}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <ControlTemplate x:Key="SerpUIStatMatchedSlot2" TargetType="ContentControl">
+        <ContentControl Focusable="False" Style="{StaticResource SerpUIStatPresentationSlot2}"
+            Template="{StaticResource SerpUIStatTile}" />
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailsSlot2Content" TargetType="ContentControl">
+        <Grid>
+            <Grid Style="{StaticResource SerpUIDetailStatsGroup}">
+                <TextBlock Margin="0,0,0,1" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}"
+                    Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=StackPanel}, FallbackValue=0}" />
+            </Grid>
+            <ContentControl Focusable="False">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIStatDetailTiles}">
+                        <Setter Property="Template" Value="{x:Null}" />
+                        <Style.Triggers>
+                            <!-- A detail row number also occurs in other slots. Only render the selected slot. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsEnabled" Value="True" />
+                                    <Condition Property="IsTabStop" Value="True" />
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatMatchedSlot2}" />
+                            </MultiTrigger>
+                            <DataTrigger Binding="{Binding Text}" Value="SerpUI.StatBreak">
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatLineBreak}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </Grid>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIStatueDetailsSlot2">
+        <ContentControl Focusable="False" Content="{StaticResource SerpUIStatueDetailsSlot2Content}" Style="{StaticResource SerpUIStatueDetailGate}" />
+    </DataTemplate>
+
+    <Style x:Key="SerpUIStatPresentationSlot3" TargetType="ContentControl">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40011">
+                <Setter Property="Content" Value="/resources/in_game/stat_hp.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_11}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40012">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_sight.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_12}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40013">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_13}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40014">
+                <Setter Property="Content" Value="/resources/in_game/stat_pierce_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_14}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40015">
+                <Setter Property="Content" Value="/resources/in_game/stat_crush_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_15}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40019">
+                <Setter Property="Content" Value="/resources/in_game/res_food.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_19}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40020">
+                <Setter Property="Content" Value="/resources/in_game/stat_speed.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_20}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <ControlTemplate x:Key="SerpUIStatMatchedSlot3" TargetType="ContentControl">
+        <ContentControl Focusable="False" Style="{StaticResource SerpUIStatPresentationSlot3}"
+            Template="{StaticResource SerpUIStatTile}" />
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailsSlot3Content" TargetType="ContentControl">
+        <Grid>
+            <Grid Style="{StaticResource SerpUIDetailStatsGroup}">
+                <TextBlock Margin="0,0,0,1" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}"
+                    Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=StackPanel}, FallbackValue=0}" />
+            </Grid>
+            <ContentControl Focusable="False">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIStatDetailTiles}">
+                        <Setter Property="Template" Value="{x:Null}" />
+                        <Style.Triggers>
+                            <!-- A detail row number also occurs in other slots. Only render the selected slot. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsEnabled" Value="True" />
+                                    <Condition Property="IsTabStop" Value="True" />
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatMatchedSlot3}" />
+                            </MultiTrigger>
+                            <DataTrigger Binding="{Binding Text}" Value="SerpUI.StatBreak">
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatLineBreak}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </Grid>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIStatueDetailsSlot3">
+        <ContentControl Focusable="False" Content="{StaticResource SerpUIStatueDetailsSlot3Content}" Style="{StaticResource SerpUIStatueDetailGate}" />
+    </DataTemplate>
+
+    <Style x:Key="SerpUIStatPresentationSlot4" TargetType="ContentControl">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40011">
+                <Setter Property="Content" Value="/resources/in_game/stat_hp.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_11}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40012">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_sight.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_12}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40013">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_13}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40014">
+                <Setter Property="Content" Value="/resources/in_game/stat_pierce_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_14}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40015">
+                <Setter Property="Content" Value="/resources/in_game/stat_crush_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_15}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40019">
+                <Setter Property="Content" Value="/resources/in_game/res_food.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_19}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40020">
+                <Setter Property="Content" Value="/resources/in_game/stat_speed.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_20}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40067">
+                <Setter Property="Content" Value="/resources/front_end/Arena_of_the_Gods/blessings/gather_boost_icon.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_67}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <ControlTemplate x:Key="SerpUIStatMatchedSlot4" TargetType="ContentControl">
+        <ContentControl Focusable="False" Style="{StaticResource SerpUIStatPresentationSlot4}"
+            Template="{StaticResource SerpUIStatTile}" />
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailsSlot4Content" TargetType="ContentControl">
+        <Grid>
+            <Grid Style="{StaticResource SerpUIDetailStatsGroup}">
+                <TextBlock Margin="0,0,0,1" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}"
+                    Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=StackPanel}, FallbackValue=0}" />
+            </Grid>
+            <ContentControl Focusable="False">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIStatDetailTiles}">
+                        <Setter Property="Template" Value="{x:Null}" />
+                        <Style.Triggers>
+                            <!-- A detail row number also occurs in other slots. Only render the selected slot. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsEnabled" Value="True" />
+                                    <Condition Property="IsTabStop" Value="True" />
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatMatchedSlot4}" />
+                            </MultiTrigger>
+                            <DataTrigger Binding="{Binding Text}" Value="SerpUI.StatBreak">
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatLineBreak}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </Grid>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIStatueDetailsSlot4">
+        <ContentControl Focusable="False" Content="{StaticResource SerpUIStatueDetailsSlot4Content}" Style="{StaticResource SerpUIStatueDetailGate}" />
+    </DataTemplate>
+
+    <Style x:Key="SerpUIStatPresentationSlot5" TargetType="ContentControl">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40011">
+                <Setter Property="Content" Value="/resources/in_game/stat_hp.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_11}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40012">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_sight.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_12}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40013">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_13}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40014">
+                <Setter Property="Content" Value="/resources/in_game/stat_pierce_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_14}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40015">
+                <Setter Property="Content" Value="/resources/in_game/stat_crush_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_15}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40070">
+                <Setter Property="Content" Value="/resources/in_game/stat_shield.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_70}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40071">
+                <Setter Property="Content" Value="/resources/in_game/stat_hp_regen.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_71}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40072">
+                <Setter Property="Content" Value="/resources/in_game/score_age_1.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_72}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40073">
+                <Setter Property="Content" Value="/resources/in_game/stat_shield.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_73}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40074">
+                <Setter Property="Content" Value="/resources/in_game/score_age_2.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_74}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40075">
+                <Setter Property="Content" Value="/resources/in_game/score_age_3.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_75}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40076">
+                <Setter Property="Content" Value="/resources/in_game/score_age_4.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_76}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40077">
+                <Setter Property="Content" Value="/resources/in_game/score_age_5.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_77}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <ControlTemplate x:Key="SerpUIStatMatchedSlot5" TargetType="ContentControl">
+        <ContentControl Focusable="False" Style="{StaticResource SerpUIStatPresentationSlot5}"
+            Template="{StaticResource SerpUIStatTile}" />
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailsSlot5Content" TargetType="ContentControl">
+        <Grid>
+            <Grid Style="{StaticResource SerpUIDetailStatsGroup}">
+                <TextBlock Margin="0,0,0,1" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}"
+                    Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=StackPanel}, FallbackValue=0}" />
+            </Grid>
+            <ContentControl Focusable="False">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIStatDetailTiles}">
+                        <Setter Property="Template" Value="{x:Null}" />
+                        <Style.Triggers>
+                            <!-- A detail row number also occurs in other slots. Only render the selected slot. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsEnabled" Value="True" />
+                                    <Condition Property="IsTabStop" Value="True" />
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatMatchedSlot5}" />
+                            </MultiTrigger>
+                            <DataTrigger Binding="{Binding Text}" Value="SerpUI.StatBreak">
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatLineBreak}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </Grid>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIStatueDetailsSlot5">
+        <ContentControl Focusable="False" Content="{StaticResource SerpUIStatueDetailsSlot5Content}" Style="{StaticResource SerpUIStatueDetailGate}" />
+    </DataTemplate>
+
+    <Style x:Key="SerpUIStatPresentationSlot6" TargetType="ContentControl">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40011">
+                <Setter Property="Content" Value="/resources/in_game/stat_hp.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_11}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40012">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_sight.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_12}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40013">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_13}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40014">
+                <Setter Property="Content" Value="/resources/in_game/stat_pierce_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_14}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40015">
+                <Setter Property="Content" Value="/resources/in_game/stat_crush_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_15}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40017">
+                <Setter Property="Content" Value="/resources/in_game/stat_rof.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_17}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40018">
+                <Setter Property="Content" Value="/resources/in_game/stat_range.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_18}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40019">
+                <Setter Property="Content" Value="/resources/in_game/res_food.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_19}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40020">
+                <Setter Property="Content" Value="/resources/in_game/stat_speed.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_20}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40052">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_dmg.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_52}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40053">
+                <Setter Property="Content" Value="/resources/shared/hud/unit_types/unit_type_villager.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_53}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40055">
+                <Setter Property="Content" Value="/resources/in_game/stat_time.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_55}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40056">
+                <Setter Property="Content" Value="/resources/shared/hud/unit_types/unit_type_hero.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_56}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40067">
+                <Setter Property="Content" Value="/resources/front_end/Arena_of_the_Gods/blessings/gather_boost_icon.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_67}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <ControlTemplate x:Key="SerpUIStatMatchedSlot6" TargetType="ContentControl">
+        <ContentControl Focusable="False" Style="{StaticResource SerpUIStatPresentationSlot6}"
+            Template="{StaticResource SerpUIStatTile}" />
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailsSlot6Content" TargetType="ContentControl">
+        <Grid>
+            <Grid Style="{StaticResource SerpUIDetailStatsGroup}">
+                <TextBlock Margin="0,0,0,1" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}"
+                    Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=StackPanel}, FallbackValue=0}" />
+            </Grid>
+            <ContentControl Focusable="False">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIStatDetailTiles}">
+                        <Setter Property="Template" Value="{x:Null}" />
+                        <Style.Triggers>
+                            <!-- A detail row number also occurs in other slots. Only render the selected slot. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsEnabled" Value="True" />
+                                    <Condition Property="IsTabStop" Value="True" />
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatMatchedSlot6}" />
+                            </MultiTrigger>
+                            <DataTrigger Binding="{Binding Text}" Value="SerpUI.StatBreak">
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatLineBreak}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </Grid>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIStatueDetailsSlot6">
+        <ContentControl Focusable="False" Content="{StaticResource SerpUIStatueDetailsSlot6Content}" Style="{StaticResource SerpUIStatueDetailGate}" />
+    </DataTemplate>
+
+    <Style x:Key="SerpUIStatPresentationSlot7" TargetType="ContentControl">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40012">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_sight.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_12}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40020">
+                <Setter Property="Content" Value="/resources/in_game/stat_speed.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_20}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <ControlTemplate x:Key="SerpUIStatMatchedSlot7" TargetType="ContentControl">
+        <ContentControl Focusable="False" Style="{StaticResource SerpUIStatPresentationSlot7}"
+            Template="{StaticResource SerpUIStatTile}" />
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailsSlot7Content" TargetType="ContentControl">
+        <Grid>
+            <Grid Style="{StaticResource SerpUIDetailStatsGroup}">
+                <TextBlock Margin="0,0,0,1" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}"
+                    Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=StackPanel}, FallbackValue=0}" />
+            </Grid>
+            <ContentControl Focusable="False">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIStatDetailTiles}">
+                        <Setter Property="Template" Value="{x:Null}" />
+                        <Style.Triggers>
+                            <!-- A detail row number also occurs in other slots. Only render the selected slot. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsEnabled" Value="True" />
+                                    <Condition Property="IsTabStop" Value="True" />
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatMatchedSlot7}" />
+                            </MultiTrigger>
+                            <DataTrigger Binding="{Binding Text}" Value="SerpUI.StatBreak">
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatLineBreak}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </Grid>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIStatueDetailsSlot7">
+        <ContentControl Focusable="False" Content="{StaticResource SerpUIStatueDetailsSlot7Content}" Style="{StaticResource SerpUIStatueDetailGate}" />
+    </DataTemplate>
+
+    <Style x:Key="SerpUIStatPresentationSlot8" TargetType="ContentControl">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40011">
+                <Setter Property="Content" Value="/resources/in_game/stat_hp.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_11}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40012">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_sight.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_12}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40013">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_13}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40014">
+                <Setter Property="Content" Value="/resources/in_game/stat_pierce_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_14}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40015">
+                <Setter Property="Content" Value="/resources/in_game/stat_crush_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_15}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40019">
+                <Setter Property="Content" Value="/resources/in_game/res_food.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_19}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40020">
+                <Setter Property="Content" Value="/resources/in_game/stat_speed.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_20}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <ControlTemplate x:Key="SerpUIStatMatchedSlot8" TargetType="ContentControl">
+        <ContentControl Focusable="False" Style="{StaticResource SerpUIStatPresentationSlot8}"
+            Template="{StaticResource SerpUIStatTile}" />
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailsSlot8Content" TargetType="ContentControl">
+        <Grid>
+            <Grid Style="{StaticResource SerpUIDetailStatsGroup}">
+                <TextBlock Margin="0,0,0,1" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}"
+                    Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=StackPanel}, FallbackValue=0}" />
+            </Grid>
+            <ContentControl Focusable="False">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIStatDetailTiles}">
+                        <Setter Property="Template" Value="{x:Null}" />
+                        <Style.Triggers>
+                            <!-- A detail row number also occurs in other slots. Only render the selected slot. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsEnabled" Value="True" />
+                                    <Condition Property="IsTabStop" Value="True" />
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatMatchedSlot8}" />
+                            </MultiTrigger>
+                            <DataTrigger Binding="{Binding Text}" Value="SerpUI.StatBreak">
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatLineBreak}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </Grid>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIStatueDetailsSlot8">
+        <ContentControl Focusable="False" Content="{StaticResource SerpUIStatueDetailsSlot8Content}" Style="{StaticResource SerpUIStatueDetailGate}" />
+    </DataTemplate>
+
+    <Style x:Key="SerpUIStatPresentationSlot9" TargetType="ContentControl">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40011">
+                <Setter Property="Content" Value="/resources/in_game/stat_hp.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_11}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40012">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_sight.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_12}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40013">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_13}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40014">
+                <Setter Property="Content" Value="/resources/in_game/stat_pierce_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_14}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40015">
+                <Setter Property="Content" Value="/resources/in_game/stat_crush_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_15}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40016">
+                <Setter Property="Content" Value="/resources/in_game/stat_pierce_dmg.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_16}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40017">
+                <Setter Property="Content" Value="/resources/in_game/stat_rof.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_17}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40018">
+                <Setter Property="Content" Value="/resources/in_game/stat_range.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_18}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <ControlTemplate x:Key="SerpUIStatMatchedSlot9" TargetType="ContentControl">
+        <ContentControl Focusable="False" Style="{StaticResource SerpUIStatPresentationSlot9}"
+            Template="{StaticResource SerpUIStatTile}" />
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailsSlot9Content" TargetType="ContentControl">
+        <Grid>
+            <Grid Style="{StaticResource SerpUIDetailStatsGroup}">
+                <TextBlock Margin="0,0,0,1" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}"
+                    Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=StackPanel}, FallbackValue=0}" />
+            </Grid>
+            <ContentControl Focusable="False">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIStatDetailTiles}">
+                        <Setter Property="Template" Value="{x:Null}" />
+                        <Style.Triggers>
+                            <!-- A detail row number also occurs in other slots. Only render the selected slot. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsEnabled" Value="True" />
+                                    <Condition Property="IsTabStop" Value="True" />
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatMatchedSlot9}" />
+                            </MultiTrigger>
+                            <DataTrigger Binding="{Binding Text}" Value="SerpUI.StatBreak">
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatLineBreak}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </Grid>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIStatueDetailsSlot9">
+        <ContentControl Focusable="False" Content="{StaticResource SerpUIStatueDetailsSlot9Content}" Style="{StaticResource SerpUIStatueDetailGate}" />
+    </DataTemplate>
+
+    <Style x:Key="SerpUIStatPresentationSlot10" TargetType="ContentControl">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40011">
+                <Setter Property="Content" Value="/resources/in_game/stat_hp.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_11}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40012">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_sight.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_12}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40013">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_13}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40014">
+                <Setter Property="Content" Value="/resources/in_game/stat_pierce_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_14}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40015">
+                <Setter Property="Content" Value="/resources/in_game/stat_crush_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_15}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40016">
+                <Setter Property="Content" Value="/resources/in_game/stat_pierce_dmg.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_16}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40017">
+                <Setter Property="Content" Value="/resources/in_game/stat_rof.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_17}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40018">
+                <Setter Property="Content" Value="/resources/in_game/stat_range.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_18}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40020">
+                <Setter Property="Content" Value="/resources/in_game/stat_speed.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_20}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40052">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_dmg.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_52}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40054">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_multiplier.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_54}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40055">
+                <Setter Property="Content" Value="/resources/in_game/stat_time.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_55}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <ControlTemplate x:Key="SerpUIStatMatchedSlot10" TargetType="ContentControl">
+        <ContentControl Focusable="False" Style="{StaticResource SerpUIStatPresentationSlot10}"
+            Template="{StaticResource SerpUIStatTile}" />
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailsSlot10Content" TargetType="ContentControl">
+        <Grid>
+            <Grid Style="{StaticResource SerpUIDetailStatsGroup}">
+                <TextBlock Margin="0,0,0,1" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}"
+                    Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=StackPanel}, FallbackValue=0}" />
+            </Grid>
+            <ContentControl Focusable="False">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIStatDetailTiles}">
+                        <Setter Property="Template" Value="{x:Null}" />
+                        <Style.Triggers>
+                            <!-- A detail row number also occurs in other slots. Only render the selected slot. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsEnabled" Value="True" />
+                                    <Condition Property="IsTabStop" Value="True" />
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatMatchedSlot10}" />
+                            </MultiTrigger>
+                            <DataTrigger Binding="{Binding Text}" Value="SerpUI.StatBreak">
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatLineBreak}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </Grid>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIStatueDetailsSlot10">
+        <ContentControl Focusable="False" Content="{StaticResource SerpUIStatueDetailsSlot10Content}" Style="{StaticResource SerpUIStatueDetailGate}" />
+    </DataTemplate>
+
+    <Style x:Key="SerpUIStatPresentationSlot11" TargetType="ContentControl">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40012">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_sight.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_12}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40020">
+                <Setter Property="Content" Value="/resources/in_game/stat_speed.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_20}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40055">
+                <Setter Property="Content" Value="/resources/in_game/stat_time.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_55}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40080">
+                <Setter Property="Content" Value="/resources/in_game/stat_divine_dmg.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_80}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <ControlTemplate x:Key="SerpUIStatMatchedSlot11" TargetType="ContentControl">
+        <ContentControl Focusable="False" Style="{StaticResource SerpUIStatPresentationSlot11}"
+            Template="{StaticResource SerpUIStatTile}" />
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailsSlot11Content" TargetType="ContentControl">
+        <Grid>
+            <Grid Style="{StaticResource SerpUIDetailStatsGroup}">
+                <TextBlock Margin="0,0,0,1" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}"
+                    Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=StackPanel}, FallbackValue=0}" />
+            </Grid>
+            <ContentControl Focusable="False">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIStatDetailTiles}">
+                        <Setter Property="Template" Value="{x:Null}" />
+                        <Style.Triggers>
+                            <!-- A detail row number also occurs in other slots. Only render the selected slot. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsEnabled" Value="True" />
+                                    <Condition Property="IsTabStop" Value="True" />
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatMatchedSlot11}" />
+                            </MultiTrigger>
+                            <DataTrigger Binding="{Binding Text}" Value="SerpUI.StatBreak">
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatLineBreak}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </Grid>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIStatueDetailsSlot11">
+        <ContentControl Focusable="False" Content="{StaticResource SerpUIStatueDetailsSlot11Content}" Style="{StaticResource SerpUIStatueDetailGate}" />
+    </DataTemplate>
+
+    <Style x:Key="SerpUIStatPresentationSlot12" TargetType="ContentControl">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40011">
+                <Setter Property="Content" Value="/resources/in_game/stat_hp.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_11}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40012">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_sight.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_12}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40013">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_13}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40014">
+                <Setter Property="Content" Value="/resources/in_game/stat_pierce_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_14}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40015">
+                <Setter Property="Content" Value="/resources/in_game/stat_crush_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_15}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40017">
+                <Setter Property="Content" Value="/resources/in_game/stat_rof.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_17}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40018">
+                <Setter Property="Content" Value="/resources/in_game/stat_range.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_18}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40020">
+                <Setter Property="Content" Value="/resources/in_game/stat_speed.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_20}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40052">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_dmg.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_52}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40053">
+                <Setter Property="Content" Value="/resources/shared/hud/unit_types/unit_type_villager.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_53}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40055">
+                <Setter Property="Content" Value="/resources/in_game/stat_time.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_55}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40056">
+                <Setter Property="Content" Value="/resources/shared/hud/unit_types/unit_type_hero.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_56}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40060">
+                <Setter Property="Content" Value="/resources/shared/hud/unit_types/unit_type_myth_unit.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_60}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40067">
+                <Setter Property="Content" Value="/resources/front_end/Arena_of_the_Gods/blessings/gather_boost_icon.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_67}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40068">
+                <Setter Property="Content" Value="/resources/in_game/res_wood.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_68}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <ControlTemplate x:Key="SerpUIStatMatchedSlot12" TargetType="ContentControl">
+        <ContentControl Focusable="False" Style="{StaticResource SerpUIStatPresentationSlot12}"
+            Template="{StaticResource SerpUIStatTile}" />
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailsSlot12Content" TargetType="ContentControl">
+        <Grid>
+            <Grid Style="{StaticResource SerpUIDetailStatsGroup}">
+                <TextBlock Margin="0,0,0,1" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}"
+                    Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=StackPanel}, FallbackValue=0}" />
+            </Grid>
+            <ContentControl Focusable="False">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIStatDetailTiles}">
+                        <Setter Property="Template" Value="{x:Null}" />
+                        <Style.Triggers>
+                            <!-- A detail row number also occurs in other slots. Only render the selected slot. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsEnabled" Value="True" />
+                                    <Condition Property="IsTabStop" Value="True" />
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatMatchedSlot12}" />
+                            </MultiTrigger>
+                            <DataTrigger Binding="{Binding Text}" Value="SerpUI.StatBreak">
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatLineBreak}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </Grid>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIStatueDetailsSlot12">
+        <ContentControl Focusable="False" Content="{StaticResource SerpUIStatueDetailsSlot12Content}" Style="{StaticResource SerpUIStatueDetailGate}" />
+    </DataTemplate>
+
+    <Style x:Key="SerpUIStatPresentationSlot13" TargetType="ContentControl">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40011">
+                <Setter Property="Content" Value="/resources/in_game/stat_hp.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_11}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40012">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_sight.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_12}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40013">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_13}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40014">
+                <Setter Property="Content" Value="/resources/in_game/stat_pierce_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_14}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40015">
+                <Setter Property="Content" Value="/resources/in_game/stat_crush_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_15}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40016">
+                <Setter Property="Content" Value="/resources/in_game/stat_pierce_dmg.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_16}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40017">
+                <Setter Property="Content" Value="/resources/in_game/stat_rof.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_17}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40018">
+                <Setter Property="Content" Value="/resources/in_game/stat_range.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_18}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40020">
+                <Setter Property="Content" Value="/resources/in_game/stat_speed.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_20}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40050">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_sight.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_50}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40051">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_sight.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_51}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40052">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_dmg.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_52}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40053">
+                <Setter Property="Content" Value="/resources/shared/hud/unit_types/unit_type_villager.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_53}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40055">
+                <Setter Property="Content" Value="/resources/in_game/stat_time.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_55}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40056">
+                <Setter Property="Content" Value="/resources/shared/hud/unit_types/unit_type_hero.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_56}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40057">
+                <Setter Property="Content" Value="/resources/in_game/stat_projectile.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_57}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <ControlTemplate x:Key="SerpUIStatMatchedSlot13" TargetType="ContentControl">
+        <ContentControl Focusable="False" Style="{StaticResource SerpUIStatPresentationSlot13}"
+            Template="{StaticResource SerpUIStatTile}" />
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailsSlot13Content" TargetType="ContentControl">
+        <Grid>
+            <Grid Style="{StaticResource SerpUIDetailStatsGroup}">
+                <TextBlock Margin="0,0,0,1" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}"
+                    Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=StackPanel}, FallbackValue=0}" />
+            </Grid>
+            <ContentControl Focusable="False">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIStatDetailTiles}">
+                        <Setter Property="Template" Value="{x:Null}" />
+                        <Style.Triggers>
+                            <!-- A detail row number also occurs in other slots. Only render the selected slot. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsEnabled" Value="True" />
+                                    <Condition Property="IsTabStop" Value="True" />
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatMatchedSlot13}" />
+                            </MultiTrigger>
+                            <DataTrigger Binding="{Binding Text}" Value="SerpUI.StatBreak">
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatLineBreak}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </Grid>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIStatueDetailsSlot13">
+        <ContentControl Focusable="False" Content="{StaticResource SerpUIStatueDetailsSlot13Content}" Style="{StaticResource SerpUIStatueDetailGate}" />
+    </DataTemplate>
+
+    <Style x:Key="SerpUIStatPresentationSlot14" TargetType="ContentControl">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40011">
+                <Setter Property="Content" Value="/resources/in_game/stat_hp.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_11}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40012">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_sight.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_12}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40013">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_13}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40014">
+                <Setter Property="Content" Value="/resources/in_game/stat_pierce_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_14}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40015">
+                <Setter Property="Content" Value="/resources/in_game/stat_crush_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_15}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40017">
+                <Setter Property="Content" Value="/resources/in_game/stat_rof.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_17}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40018">
+                <Setter Property="Content" Value="/resources/in_game/stat_range.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_18}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40020">
+                <Setter Property="Content" Value="/resources/in_game/stat_speed.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_20}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40041">
+                <Setter Property="Content" Value="/resources/shared/hud/unit_types/unit_type_building.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_41}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40052">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_dmg.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_52}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40054">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_multiplier.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_54}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40056">
+                <Setter Property="Content" Value="/resources/shared/hud/unit_types/unit_type_hero.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_56}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <ControlTemplate x:Key="SerpUIStatMatchedSlot14" TargetType="ContentControl">
+        <ContentControl Focusable="False" Style="{StaticResource SerpUIStatPresentationSlot14}"
+            Template="{StaticResource SerpUIStatTile}" />
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailsSlot14Content" TargetType="ContentControl">
+        <Grid>
+            <Grid Style="{StaticResource SerpUIDetailStatsGroup}">
+                <TextBlock Margin="0,0,0,1" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}"
+                    Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=StackPanel}, FallbackValue=0}" />
+            </Grid>
+            <ContentControl Focusable="False">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIStatDetailTiles}">
+                        <Setter Property="Template" Value="{x:Null}" />
+                        <Style.Triggers>
+                            <!-- A detail row number also occurs in other slots. Only render the selected slot. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsEnabled" Value="True" />
+                                    <Condition Property="IsTabStop" Value="True" />
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatMatchedSlot14}" />
+                            </MultiTrigger>
+                            <DataTrigger Binding="{Binding Text}" Value="SerpUI.StatBreak">
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatLineBreak}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </Grid>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIStatueDetailsSlot14">
+        <ContentControl Focusable="False" Content="{StaticResource SerpUIStatueDetailsSlot14Content}" Style="{StaticResource SerpUIStatueDetailGate}" />
+    </DataTemplate>
+
+    <Style x:Key="SerpUIStatPresentationSlot16" TargetType="ContentControl">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40011">
+                <Setter Property="Content" Value="/resources/in_game/stat_hp.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_11}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40012">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_sight.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_12}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40013">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_13}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40014">
+                <Setter Property="Content" Value="/resources/in_game/stat_pierce_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_14}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40015">
+                <Setter Property="Content" Value="/resources/in_game/stat_crush_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_15}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40017">
+                <Setter Property="Content" Value="/resources/in_game/stat_rof.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_17}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40018">
+                <Setter Property="Content" Value="/resources/in_game/stat_range.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_18}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40020">
+                <Setter Property="Content" Value="/resources/in_game/stat_speed.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_20}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40052">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_dmg.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_52}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40053">
+                <Setter Property="Content" Value="/resources/shared/hud/unit_types/unit_type_villager.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_53}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40056">
+                <Setter Property="Content" Value="/resources/shared/hud/unit_types/unit_type_hero.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_56}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40060">
+                <Setter Property="Content" Value="/resources/shared/hud/unit_types/unit_type_myth_unit.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_60}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40067">
+                <Setter Property="Content" Value="/resources/front_end/Arena_of_the_Gods/blessings/gather_boost_icon.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_67}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <ControlTemplate x:Key="SerpUIStatMatchedSlot16" TargetType="ContentControl">
+        <ContentControl Focusable="False" Style="{StaticResource SerpUIStatPresentationSlot16}"
+            Template="{StaticResource SerpUIStatTile}" />
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailsSlot16Content" TargetType="ContentControl">
+        <Grid>
+            <Grid Style="{StaticResource SerpUIDetailStatsGroup}">
+                <TextBlock Margin="0,0,0,1" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}"
+                    Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=StackPanel}, FallbackValue=0}" />
+            </Grid>
+            <ContentControl Focusable="False">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIStatDetailTiles}">
+                        <Setter Property="Template" Value="{x:Null}" />
+                        <Style.Triggers>
+                            <!-- A detail row number also occurs in other slots. Only render the selected slot. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsEnabled" Value="True" />
+                                    <Condition Property="IsTabStop" Value="True" />
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatMatchedSlot16}" />
+                            </MultiTrigger>
+                            <DataTrigger Binding="{Binding Text}" Value="SerpUI.StatBreak">
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatLineBreak}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </Grid>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIStatueDetailsSlot16">
+        <ContentControl Focusable="False" Content="{StaticResource SerpUIStatueDetailsSlot16Content}" Style="{StaticResource SerpUIStatueDetailGate}" />
+    </DataTemplate>
+
+    <Style x:Key="SerpUIStatPresentationSlot17" TargetType="ContentControl">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40012">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_sight.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_12}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40018">
+                <Setter Property="Content" Value="/resources/in_game/stat_range.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_18}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40079">
+                <Setter Property="Content" Value="/resources/in_game/stat_time.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_79}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <ControlTemplate x:Key="SerpUIStatMatchedSlot17" TargetType="ContentControl">
+        <ContentControl Focusable="False" Style="{StaticResource SerpUIStatPresentationSlot17}"
+            Template="{StaticResource SerpUIStatTile}" />
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailsSlot17Content" TargetType="ContentControl">
+        <Grid>
+            <Grid Style="{StaticResource SerpUIDetailStatsGroup}">
+                <TextBlock Margin="0,0,0,1" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}"
+                    Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=StackPanel}, FallbackValue=0}" />
+            </Grid>
+            <ContentControl Focusable="False">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIStatDetailTiles}">
+                        <Setter Property="Template" Value="{x:Null}" />
+                        <Style.Triggers>
+                            <!-- A detail row number also occurs in other slots. Only render the selected slot. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsEnabled" Value="True" />
+                                    <Condition Property="IsTabStop" Value="True" />
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatMatchedSlot17}" />
+                            </MultiTrigger>
+                            <DataTrigger Binding="{Binding Text}" Value="SerpUI.StatBreak">
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatLineBreak}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </Grid>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIStatueDetailsSlot17">
+        <ContentControl Focusable="False" Content="{StaticResource SerpUIStatueDetailsSlot17Content}" Style="{StaticResource SerpUIStatueDetailGate}" />
+    </DataTemplate>
+
+    <Style x:Key="SerpUIStatPresentationSlot20" TargetType="ContentControl">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40011">
+                <Setter Property="Content" Value="/resources/in_game/stat_hp.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_11}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40012">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_sight.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_12}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40013">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_13}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40014">
+                <Setter Property="Content" Value="/resources/in_game/stat_pierce_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_14}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40015">
+                <Setter Property="Content" Value="/resources/in_game/stat_crush_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_15}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40016">
+                <Setter Property="Content" Value="/resources/in_game/stat_pierce_dmg.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_16}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40017">
+                <Setter Property="Content" Value="/resources/in_game/stat_rof.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_17}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40018">
+                <Setter Property="Content" Value="/resources/in_game/stat_range.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_18}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40020">
+                <Setter Property="Content" Value="/resources/in_game/stat_speed.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_20}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40052">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_dmg.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_52}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40055">
+                <Setter Property="Content" Value="/resources/in_game/stat_time.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_55}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40056">
+                <Setter Property="Content" Value="/resources/shared/hud/unit_types/unit_type_hero.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_56}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40057">
+                <Setter Property="Content" Value="/resources/in_game/stat_projectile.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_57}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40059">
+                <Setter Property="Content" Value="/resources/in_game/stat_crush_dmg.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_59}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40060">
+                <Setter Property="Content" Value="/resources/shared/hud/unit_types/unit_type_myth_unit.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_60}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40061">
+                <Setter Property="Content" Value="/resources/in_game/stat_area.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_61}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40063">
+                <Setter Property="Content" Value="/resources/shared/hud/unit_types/unit_type_ship.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_63}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40064">
+                <Setter Property="Content" Value="/resources/in_game/stat_range.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_64}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <ControlTemplate x:Key="SerpUIStatMatchedSlot20" TargetType="ContentControl">
+        <ContentControl Focusable="False" Style="{StaticResource SerpUIStatPresentationSlot20}"
+            Template="{StaticResource SerpUIStatTile}" />
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailsSlot20Content" TargetType="ContentControl">
+        <Grid>
+            <Grid Style="{StaticResource SerpUIDetailStatsGroup}">
+                <TextBlock Margin="0,0,0,1" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}"
+                    Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=StackPanel}, FallbackValue=0}" />
+            </Grid>
+            <ContentControl Focusable="False">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIStatDetailTiles}">
+                        <Setter Property="Template" Value="{x:Null}" />
+                        <Style.Triggers>
+                            <!-- A detail row number also occurs in other slots. Only render the selected slot. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsEnabled" Value="True" />
+                                    <Condition Property="IsTabStop" Value="True" />
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatMatchedSlot20}" />
+                            </MultiTrigger>
+                            <DataTrigger Binding="{Binding Text}" Value="SerpUI.StatBreak">
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatLineBreak}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </Grid>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIStatueDetailsSlot20">
+        <ContentControl Focusable="False" Content="{StaticResource SerpUIStatueDetailsSlot20Content}" Style="{StaticResource SerpUIStatueDetailGate}" />
+    </DataTemplate>
+
+    <Style x:Key="SerpUIStatPresentationSlot21" TargetType="ContentControl">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40011">
+                <Setter Property="Content" Value="/resources/in_game/stat_hp.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_11}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40012">
+                <Setter Property="Content" Value="/resources/in_game/serpui_stat_sight.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_12}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40013">
+                <Setter Property="Content" Value="/resources/in_game/stat_hack_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_13}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40014">
+                <Setter Property="Content" Value="/resources/in_game/stat_pierce_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_14}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PositionZ}" Value="40015">
+                <Setter Property="Content" Value="/resources/in_game/stat_crush_armor.png" />
+                <Setter Property="Tag" Value="{core:LocString LocStringID=STR_SERPUI_RUNTIME_STAT_15}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <ControlTemplate x:Key="SerpUIStatMatchedSlot21" TargetType="ContentControl">
+        <ContentControl Focusable="False" Style="{StaticResource SerpUIStatPresentationSlot21}"
+            Template="{StaticResource SerpUIStatTile}" />
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailsSlot21Content" TargetType="ContentControl">
+        <Grid>
+            <Grid Style="{StaticResource SerpUIDetailStatsGroup}">
+                <TextBlock Margin="0,0,0,1" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}"
+                    Width="{Binding ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=StackPanel}, FallbackValue=0}" />
+            </Grid>
+            <ContentControl Focusable="False">
+                <ContentControl.Style>
+                    <Style TargetType="ContentControl" BasedOn="{StaticResource SerpUIStatDetailTiles}">
+                        <Setter Property="Template" Value="{x:Null}" />
+                        <Style.Triggers>
+                            <!-- A detail row number also occurs in other slots. Only render the selected slot. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsEnabled" Value="True" />
+                                    <Condition Property="IsTabStop" Value="True" />
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatMatchedSlot21}" />
+                            </MultiTrigger>
+                            <DataTrigger Binding="{Binding Text}" Value="SerpUI.StatBreak">
+                                <Setter Property="Template" Value="{StaticResource SerpUIStatLineBreak}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ContentControl.Style>
+            </ContentControl>
+        </Grid>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIStatueDetailsSlot21">
+        <ContentControl Focusable="False" Content="{StaticResource SerpUIStatueDetailsSlot21Content}" Style="{StaticResource SerpUIStatueDetailGate}" />
+    </DataTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailPortraitGatedContent" TargetType="ContentControl">
+        <Grid>
+            <Grid Style="{StaticResource SerpUIDetailPortraitGroup}">
+                <Image MaxWidth="92" MaxHeight="92" Margin="0,0,10,0" HorizontalAlignment="Left"
+                    VerticalAlignment="Top" Stretch="Uniform"
+                    Width="{Binding Tag.ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=Canvas}, Converter={StaticResource Multiply}, ConverterParameter=0.22}"
+                    Height="{Binding Width, RelativeSource={RelativeSource Self}}">
+                    <Image.Style>
+                        <Style TargetType="Image">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsVisible, RelativeSource={RelativeSource FindAncestor, AncestorType=Grid}}" Value="True">
+                                    <Setter Property="Source" Value="{Binding Text}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Image.Style>
+                </Image>
+            </Grid>
+        </Grid>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIStatueDetailPortraitGated">
+        <ContentControl Focusable="False" Content="{StaticResource SerpUIStatueDetailPortraitGatedContent}" Style="{StaticResource SerpUIStatueDetailGate}" />
+    </DataTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailDescriptionGatedContent" TargetType="ContentControl">
+        <Grid>
+            <Grid Style="{StaticResource SerpUIDetailDescriptionGroup}">
+                <TextBlock Margin="0,7,0,0" Style="{StaticResource SerpUIPinnableTooltipText}" Text="{Binding Text}" />
+            </Grid>
+        </Grid>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="SerpUIStatueDetailDescriptionGated">
+        <ContentControl Focusable="False" Content="{StaticResource SerpUIStatueDetailDescriptionGatedContent}" Style="{StaticResource SerpUIStatueDetailGate}" />
+    </DataTemplate>
+
+    <ControlTemplate x:Key="SerpUIStatueDetailBySlot" TargetType="ContentControl">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ItemsControl ItemsSource="{Binding Tag}"
+                Tag="{Binding Tag, RelativeSource={RelativeSource FindAncestor, AncestorType=Border}}"
+                ItemTemplate="{DynamicResource SerpUIStatueDetailPortraitGated}" />
+            <!-- Stat lines can use the side lane. A short description keeps its compact width. -->
+            <StackPanel Grid.Column="1"
+                MaxWidth="{Binding Tag.ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=Canvas}}">
+                <ItemsControl x:Name="DetailStats" ItemsSource="{Binding Tag}"
+                    Tag="{Binding Tag, RelativeSource={RelativeSource FindAncestor, AncestorType=Border}}">
+                    <ItemsControl.Style>
+                        <Style TargetType="ItemsControl">
+                            <Setter Property="ItemTemplate" Value="{StaticResource SerpUIDetailStats}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Name}" Value="Grid11Button">
+                                    <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueDetailsSlot0}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Name}" Value="Grid21Button">
+                                    <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueDetailsSlot1}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Name}" Value="Grid31Button">
+                                    <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueDetailsSlot2}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Name}" Value="Grid41Button">
+                                    <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueDetailsSlot3}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Name}" Value="Grid51Button">
+                                    <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueDetailsSlot4}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Name}" Value="Grid61Button">
+                                    <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueDetailsSlot5}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Name}" Value="Grid12Button">
+                                    <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueDetailsSlot6}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Name}" Value="Grid22Button">
+                                    <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueDetailsSlot7}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Name}" Value="Grid32Button">
+                                    <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueDetailsSlot8}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Name}" Value="Grid42Button">
+                                    <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueDetailsSlot9}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Name}" Value="Grid52Button">
+                                    <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueDetailsSlot10}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Name}" Value="Grid62Button">
+                                    <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueDetailsSlot11}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Name}" Value="Grid13Button">
+                                    <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueDetailsSlot12}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Name}" Value="Grid23Button">
+                                    <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueDetailsSlot13}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Name}" Value="Grid33Button">
+                                    <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueDetailsSlot14}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Name}" Value="Grid53Button">
+                                    <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueDetailsSlot16}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Name}" Value="Grid63Button">
+                                    <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueDetailsSlot17}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Name}" Value="Grid34Button">
+                                    <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueDetailsSlot20}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Name}" Value="Grid44Button">
+                                    <Setter Property="ItemTemplate" Value="{StaticResource SerpUIStatueDetailsSlot21}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ItemsControl.Style>
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+                <ItemsControl ItemsSource="{Binding Tag}"
+                    Tag="{Binding Tag, RelativeSource={RelativeSource FindAncestor, AncestorType=Border}}"
+                    MaxWidth="{Binding Tag.ActualWidth, RelativeSource={RelativeSource FindAncestor, AncestorType=Canvas}, Converter={StaticResource Multiply}, ConverterParameter=0.4}"
+                    HorizontalAlignment="Left" ItemTemplate="{DynamicResource SerpUIStatueDetailDescriptionGated}" />
+            </StackPanel>
+        </Grid>
+    </ControlTemplate>
+
+    <!-- END generated statue presentations -->
+
     <Style x:Key="SerpUIDetailDescriptionGroup" TargetType="Grid">
         <Setter Property="Visibility" Value="Collapsed" />
         <Style.Triggers>
@@ -852,7 +2649,7 @@
                                         <Setter Property="Template" Value="{x:Null}" />
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding Opacity, ElementName=OutcomeDetailsMounted, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
-                                                <Setter Property="Template" Value="{StaticResource SerpUIDetailCardBody}" />
+                                                <Setter Property="Template" Value="{StaticResource SerpUIStatueDetailBySlot}" />
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>

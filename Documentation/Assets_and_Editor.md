@@ -869,6 +869,95 @@ and bindings in the source view. No comparison variant was installed.
 The test session ended normally and the runner verified restoration
 of the profile and both guarded replay slots.
 
+A separate Steppe test on Steam 26901076 read the known Sentinel prompt
+indexes directly. The observed values were consecutive. The health
+record was followed by line of sight, armor, the line break and attack
+records, then by the portrait and description. Same-ID updates kept
+their indexes in this match. The page-data exercise grew the underlying
+collection, so a reusable implementation would need a validated
+starting record and a fallback for unexpected order rather than fixed
+indexes. A headless selector found the starting index and read the first
+record. Binding a measured floating-point offset to SelectedIndex did
+not produce the following selected records. SelectedValue accepted a
+literal text key and an existing prompt's native PositionY value. It did
+not accept the same printed coordinate from a border's Width.
+
+The direct-index detail card rendered all the Sentinel content and the
+localized icon hint. The exclusive version avoided mounting the normal
+detail body and stayed at 23–24 FPS across two openings. With the same
+direct indexes and no competing template, assigning each visible tile
+its known icon and localized label in markup raised the two samples to
+39 and 38 FPS. Two separate compact row panels preserved both rows and
+reduced the open width from about 942 to 466 pixels. They sampled 39 FPS
+on both openings. In this fixture, the compact data lookup by itself
+did not remove most of the cost. The per-icon presentation dispatch had
+a larger measured effect than either the collection lookup or side-card
+width. These fixed-index fixtures target the tested Sentinel slot and
+are not production data paths.
+
+The production optimization keeps the current prompt source and generates
+one smaller presentation style per statue button from the union of roles
+on all of its catalog pages, including both Valor variants. Build-SerpUILive
+regenerates these styles alongside the live data and localized strings.
+The equipped tooltip and unmatched statue buttons use the shared
+presentation. Sentinel's Grid42Button uses eight role checks per tile
+instead of 89. In the 1440 × 900 Steppe test on Steam 26901076, both
+Sentinel details sampled 34 FPS with 347 prompts and all the icons,
+portrait and description. The synthetic icon hover displayed Hitpoints,
+and reopening took the updated 2,345 HP after showing 1,234 HP at the
+first opening. The open baseline sampled 20 and 21 FPS. The test
+sampled 57–58 FPS after closing and settling. These are samples from the
+in-game FPS counter. The alternate HUD at 125% showed the complete
+Dwarven Mine card in Grid31Button at 34 and 35 FPS across two openings,
+with 6,000 base gold, 18 m line of sight and its localized icon hint.
+The equipped Blood Pact, Communal Hearth and Sentinel checks also
+rendered their detail layouts. Physical mouse interaction was outside
+these runs.
+
+A fresh matched Steppe test on Steam 26901076 sampled 36 FPS at both
+Sentinel openings with the per-button presentation optimization alone.
+A variant kept all three collection views but used a single slot and
+active-record gate in each item. It mounts the inner stat, portrait and
+description templates only for prompts from the matching active slot.
+It sampled 40–41 FPS at the first Sentinel opening and 40 at the second.
+The active card retained the original sizing, localized Hitpoints hint,
+portrait, description and 1,234 then 2,345 HP with 347 prompts. Both
+cases used the same private-desktop controls and in-game counter.
+At 125% with the alternate HUD, the same variant sampled 40–41 FPS
+at both settled Dwarven Mine openings in Grid31Button. The card showed
+6,000 base gold, 18 m line of sight, the scripted localized hint, the
+portrait and description, and its gold frame. The equipped Blood Pact,
+Communal Hearth and Sentinel checks also kept their visible content.
+These synthetic hover tests did not cover physical pointer transfers.
+
+Selecting a main-row template once per statue slot and testing each
+prompt against one literal X coordinate left the complete card at
+35–36 FPS in the same fixture. A separate direct-address test used
+literal text keys to find field markers. A headless selector read each
+marker's native PositionX and selected the value with that PositionY.
+This addressed all of Sentinel's stat values, portrait and description
+independently of list position. The compact card sampled 43–44 FPS with
+the complete content and localized Hitpoints hint at both openings.
+That fixture added 24 prompts, for a total of 371, and used a fixed
+Sentinel layout with literal icon and label assignments.
+
+A world-projection control detached the native WorldSpacePrompts
+renderer from the mouse HUD for a test match. It kept the prompt
+collection and the full SerpUI card. Sentinel sampled 43–45 FPS at
+the settled opens. The control also removed ordinary world-space
+markers and served only to measure that renderer's cost.
+A transport trial passed a nonzero screen offset into the XS prompt
+call. The source count stayed at 347 while the custom statue popup
+and equipped supplemental content failed to appear. That trial's
+displayed FPS did not measure complete tooltips.
+Two variants kept the original XS coordinates and gated projection
+setters on normally hidden entries. A literal list of SerpUI transport
+X coordinates sampled 37 FPS at the first Sentinel open with the lazy
+detail body enabled. Reusing the renderer's existing visibility
+conditions for the same gate sampled 33–35 FPS across both openings.
+Both retained Sentinel's rendered content, but neither improved on the
+lazy detail body alone.
+
 In an isolated Watering Hole match (seed `29259`), a programmatically
 opened instance of the shared tooltip template used the actual HUD
 buttons as placement targets and read their `ToolTip` objects. It showed

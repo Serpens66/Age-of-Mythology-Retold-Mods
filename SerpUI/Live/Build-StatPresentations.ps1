@@ -1,4 +1,4 @@
-﻿$statPresentations = [Collections.Generic.List[object]]::new()
+$statPresentations = [Collections.Generic.List[object]]::new()
 $statPresentationIds = @{}
 $statDelimiter = '~|~'
 
@@ -33,6 +33,14 @@ function Format-SerpUIStatTile([int]$Id, [string]$Separator, [string]$Text) {
     return "$Id$statDelimiter$Separator$statDelimiter$Text$statDelimiter"
 }
 
+function Add-SerpUIStatPresentationTrigger($Markup, $Presentation, [string]$LabelId) {
+    $id = $Presentation.Id
+    $Markup.Add("            <DataTrigger Binding=`"{Binding PositionZ}`" Value=`"$($id + 40000)`">")
+    $Markup.Add("                <Setter Property=`"Content`" Value=`"/$($presentation.Path)`" />")
+    $Markup.Add("                <Setter Property=`"Tag`" Value=`"{core:LocString LocStringID=$labelId}`" />")
+    $Markup.Add('            </DataTrigger>')
+}
+
 function Write-SerpUIStatPresentations([string]$Path) {
     $xaml = [Collections.Generic.List[string]]::new()
     $xaml.Add('<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"')
@@ -52,10 +60,7 @@ function Write-SerpUIStatPresentations([string]$Path) {
                 $stringFiles[$language][$labelId] = $label
             }
         }
-        $xaml.Add("            <DataTrigger Binding=`"{Binding PositionZ}`" Value=`"$($id + 40000)`">")
-        $xaml.Add("                <Setter Property=`"Content`" Value=`"/$($presentation.Path)`" />")
-        $xaml.Add("                <Setter Property=`"Tag`" Value=`"{core:LocString LocStringID=$labelId}`" />")
-        $xaml.Add('            </DataTrigger>')
+        Add-SerpUIStatPresentationTrigger $xaml $presentation $labelId
     }
     $xaml.Add('        </Style.Triggers>')
     $xaml.Add('    </Style>')
@@ -84,4 +89,94 @@ function Write-SerpUIStatPresentations([string]$Path) {
     $xaml.Add('    </Style>')
     $xaml.Add('</ResourceDictionary>')
     [IO.File]::WriteAllLines($Path, $xaml, $encoding)
+}
+
+function ConvertTo-SerpUILazyStatueTemplate([string]$Template, [string]$Key) {
+    $body = [regex]::Match($Template, '(?s)<DataTemplate [^>]+>\r\n(.*?)\r\n    </DataTemplate>').Groups[1].Value
+    $slotGrid = '<Grid Style="{StaticResource SerpUIDetailPromptSlot}">'
+    if (!$body.StartsWith('        ' + $slotGrid)) {
+        throw "Missing slot grid in the source for $Key."
+    }
+    $body = $body.Replace($slotGrid, '<Grid>')
+    @(
+        "    <ControlTemplate x:Key=""${Key}Content"" TargetType=""ContentControl"">"
+        $body
+        '    </ControlTemplate>'
+        ''
+        "    <DataTemplate x:Key=""$Key"">"
+        "        <ContentControl Focusable=""False"" Content=""{StaticResource ${Key}Content}"" Style=""{StaticResource SerpUIStatueDetailGate}"" />"
+        '    </DataTemplate>'
+    ) -join "`r`n"
+}
+
+# A physical button is reused across statue pages. Generate one small icon and
+# label style from the union of roles that can reach that button on any page.
+function Write-SerpUIStatuePresentations([string]$Path, [hashtable]$PresentationsBySlot) {
+    $source = [IO.File]::ReadAllText($Path)
+    $stat = [regex]::Match($source, '(?s)    <DataTemplate x:Key="SerpUIDetailStats">.*?\r?\n    </DataTemplate>').Value
+    $portrait = [regex]::Match($source, '(?s)    <DataTemplate x:Key="SerpUIDetailPortrait">.*?\r?\n    </DataTemplate>').Value
+    $description = [regex]::Match($source, '(?s)    <DataTemplate x:Key="SerpUIDetailDescription">.*?\r?\n    </DataTemplate>').Value
+    $body = [regex]::Match($source, '(?s)    <ControlTemplate x:Key="SerpUIDetailCardBody".*?\r?\n    </ControlTemplate>').Value
+    $statsTemplate = '                    ItemTemplate="{DynamicResource SerpUIDetailStats}">'
+    $generated = [regex]::new('(?s)(?<=    <!-- BEGIN generated statue presentations -->\r\n).*?(?=    <!-- END generated statue presentations -->)')
+    if (!$stat -or !$portrait -or !$description -or !$body.Contains($statsTemplate) -or $generated.Matches($source).Count -ne 1) {
+        throw 'Missing or duplicate SerpUI statue generation anchors.'
+    }
+
+    $markup = [Collections.Generic.List[string]]::new()
+    $choices = [Collections.Generic.List[string]]::new()
+    foreach ($slot in ($PresentationsBySlot.Keys | Sort-Object)) {
+        $roles = $PresentationsBySlot[$slot]
+        if (!$roles.Count) { continue }
+
+        $markup.Add("    <Style x:Key=""SerpUIStatPresentationSlot$slot"" TargetType=""ContentControl"">")
+        $markup.Add('        <Style.Triggers>')
+        foreach ($id in ($roles | Sort-Object)) {
+            $presentation = $statPresentations[$id - 1]
+            $labelId = if ($presentation.Labels.Count) { "STR_SERPUI_RUNTIME_STAT_$id" } else { $presentation.LabelId }
+            Add-SerpUIStatPresentationTrigger $markup $presentation $labelId
+        }
+        $markup.Add('        </Style.Triggers>')
+        $markup.Add('    </Style>')
+        $markup.Add('')
+        $markup.Add("    <ControlTemplate x:Key=""SerpUIStatMatchedSlot$slot"" TargetType=""ContentControl"">")
+        $markup.Add("        <ContentControl Focusable=""False"" Style=""{StaticResource SerpUIStatPresentationSlot$slot}""")
+        $markup.Add('            Template="{StaticResource SerpUIStatTile}" />')
+        $markup.Add('    </ControlTemplate>')
+        $markup.Add('')
+        $slotTemplate = "SerpUIStatueDetailsSlot$slot"
+        $slotMarkup = $stat.Replace('StaticResource SerpUIStatMatched}', "StaticResource SerpUIStatMatchedSlot$slot}")
+        $markup.Add((ConvertTo-SerpUILazyStatueTemplate $slotMarkup $slotTemplate))
+        $markup.Add('')
+
+        $row = [int][Math]::Floor($slot / 6) + 1
+        $column = $slot % 6 + 1
+        $choices.Add("                                <DataTrigger Binding=""{Binding Name}"" Value=""Grid$column${row}Button"">")
+        $choices.Add("                                    <Setter Property=""ItemTemplate"" Value=""{StaticResource $slotTemplate}"" />")
+        $choices.Add('                                </DataTrigger>')
+    }
+    $body = $body.Replace('x:Key="SerpUIDetailCardBody"', 'x:Key="SerpUIStatueDetailBySlot"')
+    if ($choices.Count) {
+        $choicesMarkup = @(
+            '                    <ItemsControl.Style>'
+            '                        <Style TargetType="ItemsControl">'
+            '                            <Setter Property="ItemTemplate" Value="{StaticResource SerpUIDetailStats}" />'
+            '                            <Style.Triggers>'
+            $choices.ToArray()
+            '                            </Style.Triggers>'
+            '                        </Style>'
+            '                    </ItemsControl.Style>'
+        ) -join "`r`n"
+        $body = $body.Replace("`r`n$statsTemplate", ">`r`n$choicesMarkup")
+    }
+    $markup.Add((ConvertTo-SerpUILazyStatueTemplate $portrait 'SerpUIStatueDetailPortraitGated'))
+    $markup.Add('')
+    $markup.Add((ConvertTo-SerpUILazyStatueTemplate $description 'SerpUIStatueDetailDescriptionGated'))
+    $markup.Add('')
+    $body = $body.Replace('SerpUIDetailPortrait}', 'SerpUIStatueDetailPortraitGated}')
+    $markup.Add($body.Replace('SerpUIDetailDescription}', 'SerpUIStatueDetailDescriptionGated}'))
+    $markup.Add('')
+    $markup.Add('')
+    $replacement = $markup -join "`r`n"
+    [IO.File]::WriteAllText($Path, $generated.Replace($source, [Text.RegularExpressions.MatchEvaluator]{ param($match) $replacement }), $encoding)
 }

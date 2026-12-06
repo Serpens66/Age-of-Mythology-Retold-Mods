@@ -174,9 +174,10 @@ $spawnCardCount = 0
 $maxSpawnCardCount = 0
 $spawnLineCount = 0
 $maxSpawnLineCount = 0
+$detailPresentationsByPower = @{}
 
 function Format-StatRow($Stat, $EnglishStat, [string]$Language, [string]$BaseSuffix, [switch]$Live, [switch]$Card,
-    [switch]$IndividualBaseValues) {
+    [switch]$IndividualBaseValues, [Collections.Generic.HashSet[int]]$DetailPresentations) {
     $result = [Text.StringBuilder]::new()
     $numbered = @($Stat.Segments | Where-Object HasBaseNumber)
     $groupBaseValues = $Card -and !$IndividualBaseValues -and $numbered.Count -gt 1 -and
@@ -187,6 +188,7 @@ function Format-StatRow($Stat, $EnglishStat, [string]$Language, [string]$BaseSuf
         $text = $part.Text
         $role = $EnglishStat.Segments[$index].HoverLabel
         $id = Register-SerpUIStatPresentation -Icon $part.Icon -HoverLabel $part.HoverLabel -Language $Language -Role $role
+        if ($id -and $null -ne $DetailPresentations) { $null = $DetailPresentations.Add($id) }
         if ($part.Icon -and !$id) { $text = $part.AltText }
         if ($Card) {
             if ($Live -and ($part.LiveStat -or $part.LiveKind)) {
@@ -298,6 +300,8 @@ foreach ($powerName in $catalog.Keys) {
     $carriers[$carrierName] = @{ RolloverId = $stringId }
     $catalogLines.Add("   serpUILiveTextProto[$index] = kbProtoUnitGetID($(Quote-Xs $carrierName));")
     $catalogLines.Add("   serpUILivePowerCardStart[$index] = $spawnCardCount;")
+    $detailPresentations = [Collections.Generic.HashSet[int]]::new()
+    $detailPresentationsByPower[$powerName] = $detailPresentations
     $englishCards = $source.Translations['English'][$powerName].SpawnCards
     $maxSpawnCardCount = [Math]::Max($maxSpawnCardCount, $englishCards.Count)
     for ($card = 0; $card -lt $englishCards.Count; $card++) {
@@ -376,7 +380,7 @@ foreach ($powerName in $catalog.Keys) {
             foreach ($language in $stringFiles.Keys) {
                 $localizedLine = @{ Segments = $localizedCards[$language].Segments[$line.First..$line.Last] }
                 $baseSuffix = $labels.BaseSuffix[[int]($language -eq 'German')]
-                $stringFiles[$language][$lineId] = Format-StatRow $localizedLine $englishLine $language $baseSuffix -Card
+                $stringFiles[$language][$lineId] = Format-StatRow $localizedLine $englishLine $language $baseSuffix -Card -DetailPresentations $detailPresentations
                 if (!$hasLiveStats) { continue }
                 $liveText = Format-StatRow $localizedLine $englishLine $language $baseSuffix -Card -Live
                 $parts = [regex]::Split($liveText, [regex]::Escape($spawnMarker))
@@ -454,6 +458,7 @@ $runtime.Insert($catalogStart, $spawnConstants + $templateParts[0])
 $runtime.Add($templateParts[1])
 $pages = @('ArchaicMain','ArchaicMore','ClassicMain','ClassicMore','HeroicMain','HeroicMore','MythicMain','MythicMore')
 $statueCatalog = [Collections.Generic.List[string]]::new()
+$statuePresentations = @{}
 $statueCatalog.Add("const int cSerpUIStatuePageCount = $([int][bool]$choiceTree * $pages.Count);")
 $statueCatalog.Add('void serpUIStatueLoadCatalog()')
 $statueCatalog.Add('{')
@@ -480,6 +485,14 @@ if ($choiceTree) {
             $grant = $tech.SelectSingleNode('effects/effect[@subtype="GodPower"]')
             $powerName = if ($grant) { $grant.GetAttribute('power') } elseif ($techName -eq 'GrantValor_Serp') { 'Valor' }
             if (!$powerName -or !$catalog.Contains($powerName)) { throw "No Godpower mapping for $techName." }
+            if (!$statuePresentations.ContainsKey($slot)) {
+                $statuePresentations[$slot] = [Collections.Generic.HashSet[int]]::new()
+            }
+            $statuePresentations[$slot].UnionWith($detailPresentationsByPower[$powerName])
+            # The runtime uses the alternate Valor for the same statue button.
+            if ($powerName -eq 'Valor' -and $detailPresentationsByPower.ContainsKey('Valor_Other_Serp')) {
+                $statuePresentations[$slot].UnionWith($detailPresentationsByPower['Valor_Other_Serp'])
+            }
             $cell = $page * 24 + $slot
             $statueCatalog.Add("   serpUIStatuePowerIDs[$cell] = kbGodPowerGetID($(Quote-Xs $powerName));")
         }
@@ -544,6 +557,8 @@ try {
     $generatedStrings = @()
     $statPresentationRelative = 'game/ui_myth/Content/InGame/SerpUI_StatPresentations.xaml'
     Write-SerpUIStatPresentations (Join-Path $stage $statPresentationRelative)
+    $detailRelative = 'game/ui_myth/Content/InGame/SerpUI_GodPowerDetails.xaml'
+    Write-SerpUIStatuePresentations (Join-Path $stage $detailRelative) $statuePresentations
     foreach ($language in $stringFiles.Keys) {
         $relative = "game/data/strings/$language/stringmods.txt"
         $stringPath = Join-Path $stage $relative
@@ -597,6 +612,7 @@ try {
             'game/data/gameplay/techtree_mods.xml'
             "game/data/trigger/xsbridge/$moduleID.xs"
             $statPresentationRelative
+            $detailRelative
         )
         foreach ($relative in $generatedStrings + $generated) {
             $source = Join-Path $stage $relative
