@@ -13,6 +13,7 @@
     <ControlTemplate x:Key="SerpUITooltipPinController" TargetType="Control">
         <Grid x:Name="PinRoot" Tag="{TemplateBinding Tag}">
             <Border x:Name="PinMounted" Opacity="0" Visibility="Collapsed" />
+            <Border x:Name="PinParked" Opacity="0" Visibility="Collapsed" />
             <Border x:Name="PinReady" IsEnabled="False" Visibility="Collapsed" />
             <Border x:Name="PreviewReady" IsEnabled="False" Visibility="Collapsed" />
             <Border x:Name="PinHeld" IsEnabled="False" Visibility="Collapsed" />
@@ -56,9 +57,13 @@
                                 <ContentPresenter.Style>
                                     <Style TargetType="ContentPresenter">
                                         <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Opacity, ElementName=PinMounted, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding Opacity, ElementName=PinMounted, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True" />
+                                                    <Condition Binding="{Binding Opacity, ElementName=PinParked, Converter={StaticResource NumberEquality}, ConverterParameter=0}" Value="True" />
+                                                </MultiDataTrigger.Conditions>
                                                 <Setter Property="Content" Value="{Binding DataContext, ElementName=PinRoot}" />
-                                            </DataTrigger>
+                                            </MultiDataTrigger>
                                         </Style.Triggers>
                                     </Style>
                                 </ContentPresenter.Style>
@@ -138,6 +143,22 @@
                 <DataTrigger.EnterActions>
                     <RemoveStoryboard BeginStoryboardName="TooltipPinHold" />
                 </DataTrigger.EnterActions>
+            </DataTrigger>
+            <!-- Keep the data layout until the popup has finished closing. -->
+            <DataTrigger Binding="{Binding IsOpen, ElementName=TooltipPopup}" Value="False">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard x:Name="PinParkClock">
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="PinParked" Storyboard.TargetProperty="Opacity">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0" />
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0.3" Value="1" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+                <DataTrigger.ExitActions>
+                    <RemoveStoryboard BeginStoryboardName="PinParkClock" />
+                </DataTrigger.ExitActions>
             </DataTrigger>
             <EventTrigger RoutedEvent="ButtonBase.Click" SourceName="TooltipDismiss">
                 <BeginStoryboard Storyboard="{StaticResource SerpUIEquippedDismissPulse}" />

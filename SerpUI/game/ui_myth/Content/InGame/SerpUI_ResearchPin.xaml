@@ -19,6 +19,7 @@
             <Border x:Name="ResearchDelay" Opacity="0" Visibility="Collapsed" />
             <Border x:Name="ResearchHeld" Opacity="0" Visibility="Collapsed" />
             <Border x:Name="ResearchVisible" Opacity="0" Visibility="Collapsed" />
+            <Border x:Name="ResearchParked" Opacity="0" Visibility="Collapsed" />
             <Border x:Name="ResearchDismissPending" Opacity="0" Visibility="Collapsed" />
             <Popup x:Name="ResearchPopup" AllowsTransparency="True" Focusable="False"
                 core:AthensNavigation.PopupFocusOnOpen="True"
@@ -43,9 +44,19 @@
                             HorizontalAlignment="Stretch" VerticalAlignment="Bottom">
                             <ContentControl Focusable="False" VerticalAlignment="Top" Tag="Bottom"
                                 IsTabStop="{Binding Opacity, ElementName=ResearchHeld, Converter={StaticResource NumberEquality}, ConverterParameter=1, FallbackValue=False}"
-                                Template="{DynamicResource SerpUIStatueTooltipLayout}"
                                 DataContext="{Binding DataContext, ElementName=ResearchPinRoot}"
-                                Content="{Binding DataContext.ToolTipText}" />
+                                Content="{Binding DataContext.ToolTipText}">
+                                <ContentControl.Style>
+                                    <Style TargetType="ContentControl">
+                                        <Setter Property="Template" Value="{DynamicResource SerpUIStatueTooltipLayout}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Opacity, ElementName=ResearchParked, Converter={StaticResource NumberEquality}, ConverterParameter=1}" Value="True">
+                                                <Setter Property="Template" Value="{x:Null}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ContentControl.Style>
+                            </ContentControl>
                         </Grid>
                     </Button>
                 </Grid>
@@ -105,6 +116,22 @@
                 <DataTrigger.EnterActions>
                     <RemoveStoryboard BeginStoryboardName="ResearchHoldClock" />
                 </DataTrigger.EnterActions>
+            </DataTrigger>
+            <!-- Keep the data layout until the popup has finished closing. -->
+            <DataTrigger Binding="{Binding IsOpen, ElementName=ResearchPopup}" Value="False">
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard x:Name="ResearchParkClock">
+                        <Storyboard>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="ResearchParked" Storyboard.TargetProperty="Opacity">
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0" />
+                                <DiscreteDoubleKeyFrame KeyTime="0:0:0.3" Value="1" />
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+                <DataTrigger.ExitActions>
+                    <RemoveStoryboard BeginStoryboardName="ResearchParkClock" />
+                </DataTrigger.ExitActions>
             </DataTrigger>
             <EventTrigger RoutedEvent="ButtonBase.Click" SourceName="ResearchDismiss">
                 <BeginStoryboard Storyboard="{StaticResource SerpUIResearchDismissPulse}" />

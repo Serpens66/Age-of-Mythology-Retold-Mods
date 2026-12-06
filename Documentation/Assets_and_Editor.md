@@ -1023,6 +1023,66 @@ The pin-frame change draws the frame before the card contents in
 both popup hosts. A scripted Hitpoints hover on the pinned Sentinel
 detail showed the label box covering the frame where they overlap.
 
+### Steady tooltip cost after earlier openings
+
+A fresh 1440 × 900 Steppe test on Steam 26901076 with a 240 FPS cap
+sampled each verified render state in the same match. It measured
+238–239 FPS before selecting the statue, 100–114 FPS with the statue
+selected and no popup, 62–72 FPS with Sentinel's main card alone, and
+54–60 FPS with its complete first detail card. Reopening the complete
+detail sampled 55–61 FPS. A body-shell control kept the popup and
+detail frame, including the side lane width, but omitted detail
+content and its three views. It measured 63–68 FPS and 67–70 FPS on
+the respective opens. The shell's height was smaller. These comparisons
+use in-game FPS samples and do not isolate CPU time from GPU time.
+
+A matched warmed workload opened and closed the equipped Blood Pact,
+Communal Hearth and Sentinel details before visiting the statue. With
+36.3 its complete first statue detail sampled 38–39 FPS, with the
+original mouse HUD and the same cap and resolution. A warmed run
+should be compared against another warmed run.
+
+The equipped controller kept its content presenter populated after
+the first mount. The statue controller also kept the closed layout
+template. Both retained UI subscriptions even when their popups were
+closed. The delayed-release variant keeps each controller, existing
+close action and prompt collection alive. It releases just the
+card layout 300 ms after the popup has closed and cancels that
+release if the popup reopens. It does not remove any prompts.
+
+In the matched warmed variant, the first complete statue Sentinel
+card sampled 63–67 FPS versus 38–39 with 36.3. The second complete
+detail had settled samples of 66 and 67 FPS, versus 38 and 39 in the
+warmed comparison. After the equipped Sentinel closed and before
+selecting the statue, the corresponding sampled result was 215
+versus 102 FPS. The first actual statue deselection sampled 154
+versus 51 FPS. Both sets of observations used the same staged
+equipped sequence and native game screenshots, including Blood
+Pact's six lines and the localized Sentinel icon hint.
+
+The original HUD screenshot crops for the pinned Blood Pact cards,
+Hearth, and both complete Sentinel details matched the warmed
+comparison within one RGB level. With the alternate HUD at 125%,
+Dwarven Mine retained both values, the compact description, portrait
+and localized hint through two scripted deselect/reselect cycles
+with 170 ms and 150 ms between selection signals. Native
+screenshots confirmed the complete reopened card after both cycles.
+Physical
+pointer transfer and release were outside the scripted coverage.
+Two delayed-release runs had one PrintWindow call take 182–217 ms
+at the expected second close transition. The warmed control call
+took 10 ms at the same wall time with a differently settled popup
+state. Calls after the verified close took 7–17 ms during the new
+runs and 22 ms in the control. This records a possible transition
+cost and does not measure rendered frame duration.
+
+A separate cold fixture used two keyed lookups for the portrait and
+description while retaining the normal stat view. It rendered all
+Sentinel content and sampled 58–64 FPS at the first open. Its
+no-popup and main-only samples were already higher than the cold
+control. This comparison did not establish a distinct detail-body
+gain from the two lookups, so they were left out of the installation.
+
 In an isolated Watering Hole match (seed `29259`), a programmatically
 opened instance of the shared tooltip template used the actual HUD
 buttons as placement targets and read their `ToolTip` objects. It showed
