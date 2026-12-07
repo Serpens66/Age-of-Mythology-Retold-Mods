@@ -127,17 +127,7 @@ function Write-SerpUIStatuePresentations([string]$Path, [hashtable]$Presentation
     $choices = [Collections.Generic.List[string]]::new()
     foreach ($slot in ($PresentationsBySlot.Keys | Sort-Object)) {
         $roles = $PresentationsBySlot[$slot]
-        if (!$roles.Count) { continue }
-
-        $markup.Add("    <Style x:Key=""SerpUIStatPresentationSlot$slot"" TargetType=""ContentControl"">")
-        $markup.Add('        <Style.Triggers>')
-        foreach ($id in ($roles | Sort-Object)) {
-            $presentation = $statPresentations[$id - 1]
-            $labelId = if ($presentation.Labels.Count) { "STR_SERPUI_RUNTIME_STAT_$id" } else { $presentation.LabelId }
-            Add-SerpUIStatPresentationTrigger $markup $presentation $labelId
-        }
-        $markup.Add('        </Style.Triggers>')
-        $markup.Add('    </Style>')
+        Add-SerpUISlotPresentationStyle $markup "SerpUIStatPresentationSlot$slot" $roles
         $markup.Add('')
         $markup.Add("    <ControlTemplate x:Key=""SerpUIStatMatchedSlot$slot"" TargetType=""ContentControl"">")
         $markup.Add("        <ContentControl Focusable=""False"" Style=""{StaticResource SerpUIStatPresentationSlot$slot}""")
@@ -179,4 +169,143 @@ function Write-SerpUIStatuePresentations([string]$Path, [hashtable]$Presentation
     $markup.Add('')
     $replacement = $markup -join "`r`n"
     [IO.File]::WriteAllText($Path, $generated.Replace($source, [Text.RegularExpressions.MatchEvaluator]{ param($match) $replacement }), $encoding)
+}
+
+function Add-SerpUISlotPresentationStyle($Markup, [string]$Key, $Roles) {
+    if (!$Roles.Count) {
+        $Markup.Add("    <Style x:Key=""$Key"" TargetType=""ContentControl"" />")
+        return
+    }
+    $Markup.Add("    <Style x:Key=""$Key"" TargetType=""ContentControl"">")
+    $Markup.Add('        <Style.Triggers>')
+    foreach ($id in ($Roles | Sort-Object)) {
+        $presentation = $statPresentations[$id - 1]
+        $labelId = if ($presentation.Labels.Count) { "STR_SERPUI_RUNTIME_STAT_$id" } else { $presentation.LabelId }
+        Add-SerpUIStatPresentationTrigger $Markup $presentation $labelId
+    }
+    $Markup.Add('        </Style.Triggers>')
+    $Markup.Add('    </Style>')
+}
+
+# Select the physical slot once, so every prompt in the shared list has
+# a single coordinate check and the mounted notes use only that slot's roles.
+function Write-SerpUIStatueMainPresentations([string]$Path, [hashtable]$PresentationsBySlot) {
+    $source = [IO.File]::ReadAllText($Path)
+    $rowTemplate = [regex]::Match($source, '(?s)    <ControlTemplate x:Key="SerpUIStatuePromptRowContent"[^>]+>.*?\r\n    </ControlTemplate>').Value
+    if (!$rowTemplate -or !$rowTemplate.Contains('SerpUIStatMatched}')) {
+        throw 'Missing SerpUI statue main row template.'
+    }
+
+    $markup = [Collections.Generic.List[string]]::new()
+    $choices = [Collections.Generic.List[string]]::new()
+    foreach ($slot in ($PresentationsBySlot.Keys | Sort-Object)) {
+        $style = "SerpUIStatueMainRole$slot"
+        $tile = "SerpUIStatueMainTile$slot"
+        $row = "SerpUIStatueMainRow$slot"
+        $item = "SerpUIStatueMainSlot$slot"
+        Add-SerpUISlotPresentationStyle $markup $style $PresentationsBySlot[$slot]
+        $markup.Add('')
+        $markup.Add("    <ControlTemplate x:Key=""$tile"" TargetType=""ContentControl"">")
+        $markup.Add("        <ContentControl Focusable=""False"" Style=""{StaticResource $style}"" Template=""{StaticResource SerpUIStatTile}"" />")
+        $markup.Add('    </ControlTemplate>')
+        $markup.Add('')
+        $instance = $rowTemplate.Replace('SerpUIStatuePromptRowContent', $row)
+        $markup.Add($instance.Replace('SerpUIStatMatched}', "$tile}"))
+        $markup.Add('')
+        Add-SerpUIPromptSlotItemTemplate $markup $item $row (-22000 - $slot)
+        $markup.Add('')
+
+        $buttonRow = [int][Math]::Floor($slot / 6) + 1
+        $buttonColumn = $slot % 6 + 1
+        $choices.Add("                                    <DataTrigger Binding=""{Binding Name}"" Value=""Grid$buttonColumn${buttonRow}Button"">")
+        $choices.Add("                                        <Setter Property=""ItemTemplate"" Value=""{StaticResource $item}"" />")
+        $choices.Add('                                    </DataTrigger>')
+    }
+    $blocks = @{
+        'main presentation resources' = $markup
+        'main slot choices' = $choices
+    }
+    foreach ($key in $blocks.Keys) {
+        $rule = [regex]::new("(?s)(?<=<!-- BEGIN generated $key -->\r\n).*?(?= *<!-- END generated $key -->)")
+        if ($rule.Matches($source).Count -ne 1) { throw "Missing or duplicate generation anchor for $key." }
+        $replacement = ($blocks[$key] -join "`r`n") + "`r`n"
+        $source = $rule.Replace($source, [Text.RegularExpressions.MatchEvaluator]{ param($match) $replacement })
+    }
+    [IO.File]::WriteAllText($Path, $source, $encoding)
+}
+
+function Add-SerpUIPromptSlotItemTemplate($Markup, [string]$Item, [string]$Row, [int]$PositionX) {
+    $markup.Add("    <DataTemplate x:Key=""$item"">")
+    $markup.Add('        <ContentControl Focusable="False">')
+    $markup.Add('            <ContentControl.Style>')
+    $markup.Add('                <Style TargetType="ContentControl">')
+    $markup.Add('                    <Setter Property="Visibility" Value="Collapsed" />')
+    $markup.Add('                    <Setter Property="Template" Value="{x:Null}" />')
+    $markup.Add('                    <Style.Triggers>')
+    $markup.Add("                        <DataTrigger Binding=""{Binding PositionX}"" Value=""$PositionX"">")
+    $markup.Add('                            <Setter Property="Visibility" Value="Visible" />')
+    $markup.Add("                            <Setter Property=""Template"" Value=""{StaticResource $row}"" />")
+    $markup.Add('                        </DataTrigger>')
+    $markup.Add('                        <DataTrigger Binding="{Binding Text}" Value="SerpUI.Inactive">')
+    $markup.Add('                            <Setter Property="Visibility" Value="Collapsed" />')
+    $markup.Add('                            <Setter Property="Template" Value="{x:Null}" />')
+    $markup.Add('                        </DataTrigger>')
+    $markup.Add('                    </Style.Triggers>')
+    $markup.Add('                </Style>')
+    $markup.Add('            </ContentControl.Style>')
+    $markup.Add('        </ContentControl>')
+    $markup.Add('    </DataTemplate>')
+}
+
+# Equipped slots share the full power catalog, but main notes and detail
+# tiles use different parts of its presentation table.
+function Write-SerpUIEquippedPresentations([string]$Path, $MainRoles, $DetailRoles) {
+    $source = [IO.File]::ReadAllText($Path)
+    $row = [regex]::Match($source, '(?s)    <ControlTemplate x:Key="SerpUIPinnablePromptRowContent"[^>]+>.*?\r\n    </ControlTemplate>').Value
+    $stat = [regex]::Match($source, '(?s)    <DataTemplate x:Key="SerpUIDetailStats">.*?\r\n    </DataTemplate>').Value
+    $body = [regex]::Match($source, '(?s)    <ControlTemplate x:Key="SerpUIDetailCardBody"[^>]+>.*?\r\n    </ControlTemplate>').Value
+    if (!$row -or !$stat -or !$body) { throw 'Missing SerpUI equipped presentation templates.' }
+
+    $markup = [Collections.Generic.List[string]]::new()
+    foreach ($part in 'Main', 'Detail') {
+        $style = "SerpUIEquipped${part}Presentation"
+        $tile = "SerpUIEquipped${part}Tile"
+        $roles = if ($part -eq 'Main') { $MainRoles } else { $DetailRoles }
+        Add-SerpUISlotPresentationStyle $markup $style $roles
+        $markup.Add('')
+        $markup.Add("    <ControlTemplate x:Key=""$tile"" TargetType=""ContentControl"">")
+        $markup.Add("        <ContentControl Focusable=""False"" Style=""{StaticResource $style}"" Template=""{StaticResource SerpUIStatTile}"" />")
+        $markup.Add('    </ControlTemplate>')
+        $markup.Add('')
+    }
+    $row = $row.Replace('SerpUIPinnablePromptRowContent', 'SerpUIEquippedMainRow')
+    $markup.Add($row.Replace('SerpUIStatMatched}', 'SerpUIEquippedMainTile}'))
+    $markup.Add('')
+    $stat = $stat.Replace('SerpUIDetailStats"', 'SerpUIEquippedDetailStats"')
+    $markup.Add($stat.Replace('SerpUIStatMatched}', 'SerpUIEquippedDetailTile}'))
+    $markup.Add('')
+    $body = $body.Replace('SerpUIDetailCardBody', 'SerpUIEquippedDetailCardBody')
+    $markup.Add($body.Replace('SerpUIDetailStats}', 'SerpUIEquippedDetailStats}'))
+    $markup.Add('')
+
+    $choices = [Collections.Generic.List[string]]::new()
+    foreach ($slot in 1..4) {
+        $item = "SerpUIEquippedMainSlot$slot"
+        Add-SerpUIPromptSlotItemTemplate $markup $item 'SerpUIEquippedMainRow' (-19420 - $slot)
+        $markup.Add('')
+        $choices.Add("                                    <DataTrigger Binding=""{Binding Name}"" Value=""GodPower$slot"">")
+        $choices.Add("                                        <Setter Property=""ItemTemplate"" Value=""{StaticResource $item}"" />")
+        $choices.Add('                                    </DataTrigger>')
+    }
+    $blocks = @{
+        'equipped presentation resources' = $markup
+        'equipped slot choices' = $choices
+    }
+    foreach ($key in $blocks.Keys) {
+        $rule = [regex]::new("(?s)(?<=<!-- BEGIN generated $key -->\r\n).*?(?= *<!-- END generated $key -->)")
+        if ($rule.Matches($source).Count -ne 1) { throw "Missing or duplicate generation anchor for $key." }
+        $replacement = ($blocks[$key] -join "`r`n") + "`r`n"
+        $source = $rule.Replace($source, [Text.RegularExpressions.MatchEvaluator]{ param($match) $replacement })
+    }
+    [IO.File]::WriteAllText($Path, $source, $encoding)
 }

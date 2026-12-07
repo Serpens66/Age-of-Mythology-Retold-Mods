@@ -1,4 +1,5 @@
 Unreleased:
+- Reduce the cost of Godpower notes and detail cards in both mouse HUDs and at the Choose Any GodPower statue.
 - Preview spawned units with live combat stats, land and water variants, and their native descriptions in the HUD and statue tooltips.
 - Show target modifiers together by age, including all Blood Pact bonuses, and use stock icons for damage, armor and target classes.
 - Show spawned objects in the HUD and statue tooltips with live hit points, sight, speed, and lifespan where applicable. Mark authored values individually.

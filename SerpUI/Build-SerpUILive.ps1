@@ -127,6 +127,7 @@ foreach ($language in $source.Translations.Keys) {
     $stringFiles[$language] = [ordered]@{}
 }
 $labelAssignments = [Collections.Generic.List[string]]::new()
+$runtimePresentations = [Collections.Generic.HashSet[int]]::new()
 foreach ($label in $labels.Keys) {
     $carrierName = "SerpUICarrier_Label_$label"
     $stringId = "STR_SERPUI_RUNTIME_LABEL_$($label.ToUpperInvariant())"
@@ -141,7 +142,10 @@ foreach ($label in $labels.Keys) {
             $style = Register-SerpUIStatPresentation -Icon $runtimeIcons[$label] -HoverLabel $stringFiles[$language][$stringId] -Language $language -Role $label
         }
     }
-    if ($runtimeIcons.ContainsKey($label)) { $runtime.Add("const int cSerpUIStat$label = $style;") }
+    if ($runtimeIcons.ContainsKey($label)) {
+        $runtime.Add("const int cSerpUIStat$label = $style;")
+        $null = $runtimePresentations.Add($style)
+    }
     $runtime.Add("string serpUIText$label = $(Quote-Xs $labels[$label][0]);")
     $labelAssignments.Add("   serpUIText$label = kbProtoUnitGetLongRollover(1, kbProtoUnitGetID($(Quote-Xs $carrierName)));")
 }
@@ -175,9 +179,10 @@ $maxSpawnCardCount = 0
 $spawnLineCount = 0
 $maxSpawnLineCount = 0
 $detailPresentationsByPower = @{}
+$mainPresentationsByPower = @{}
 
 function Format-StatRow($Stat, $EnglishStat, [string]$Language, [string]$BaseSuffix, [switch]$Live, [switch]$Card,
-    [switch]$IndividualBaseValues, [Collections.Generic.HashSet[int]]$DetailPresentations) {
+    [switch]$IndividualBaseValues, [Collections.Generic.HashSet[int]]$Presentations) {
     $result = [Text.StringBuilder]::new()
     $numbered = @($Stat.Segments | Where-Object HasBaseNumber)
     $groupBaseValues = $Card -and !$IndividualBaseValues -and $numbered.Count -gt 1 -and
@@ -188,7 +193,7 @@ function Format-StatRow($Stat, $EnglishStat, [string]$Language, [string]$BaseSuf
         $text = $part.Text
         $role = $EnglishStat.Segments[$index].HoverLabel
         $id = Register-SerpUIStatPresentation -Icon $part.Icon -HoverLabel $part.HoverLabel -Language $Language -Role $role
-        if ($id -and $null -ne $DetailPresentations) { $null = $DetailPresentations.Add($id) }
+        if ($id -and $null -ne $Presentations) { $null = $Presentations.Add($id) }
         if ($part.Icon -and !$id) { $text = $part.AltText }
         if ($Card) {
             if ($Live -and ($part.LiveStat -or $part.LiveKind)) {
@@ -380,7 +385,7 @@ foreach ($powerName in $catalog.Keys) {
             foreach ($language in $stringFiles.Keys) {
                 $localizedLine = @{ Segments = $localizedCards[$language].Segments[$line.First..$line.Last] }
                 $baseSuffix = $labels.BaseSuffix[[int]($language -eq 'German')]
-                $stringFiles[$language][$lineId] = Format-StatRow $localizedLine $englishLine $language $baseSuffix -Card -DetailPresentations $detailPresentations
+                $stringFiles[$language][$lineId] = Format-StatRow $localizedLine $englishLine $language $baseSuffix -Card -Presentations $detailPresentations
                 if (!$hasLiveStats) { continue }
                 $liveText = Format-StatRow $localizedLine $englishLine $language $baseSuffix -Card -Live
                 $parts = [regex]::Split($liveText, [regex]::Escape($spawnMarker))
@@ -406,6 +411,8 @@ foreach ($powerName in $catalog.Keys) {
         $spawnCardCount++
     }
 
+    $mainPresentations = [Collections.Generic.HashSet[int]]::new()
+    $mainPresentationsByPower[$powerName] = $mainPresentations
     $englishStats = @($source.Translations['English'][$powerName].BaseStats | Where-Object Key -notin $rows)
     foreach ($language in $stringFiles.Keys) {
         $text = $source.Translations[$language][$powerName]
@@ -416,13 +423,14 @@ foreach ($powerName in $catalog.Keys) {
             $stat = $localizedStats[$statIndex]
             $suffix = if ($stat.Plural) { if ($isGerman) { ' (Basiswerte)' } else { ' (base values)' } } else { $baseSuffix }
             if ($stat.Segments) {
-                Format-StatRow $stat $englishStats[$statIndex] $language $baseSuffix -Card -IndividualBaseValues
+                Format-StatRow $stat $englishStats[$statIndex] $language $baseSuffix -Card -IndividualBaseValues -Presentations $mainPresentations
             } else {
                 $icon = if ($stat.AgeId) { Get-SerpUIAgeIcon $stat.AgeId } elseif ($stat.Key -like 'STR_SERPUI_GP_*') {
                     $baseIcons[$stat.Key.Substring('STR_SERPUI_GP_'.Length)]
                 }
                 $label = if (!$stat.AgeId) { $stat.LabelText }
                 $id = Register-SerpUIStatPresentation -Icon $icon -HoverLabel $label -Language $language -Role $stat.Key
+                if ($id) { $null = $mainPresentations.Add($id) }
                 Format-SerpUIStatTile $id "`n- " ($stat.Text + $suffix)
             }
         }
@@ -459,6 +467,10 @@ $runtime.Add($templateParts[1])
 $pages = @('ArchaicMain','ArchaicMore','ClassicMain','ClassicMore','HeroicMain','HeroicMore','MythicMain','MythicMore')
 $statueCatalog = [Collections.Generic.List[string]]::new()
 $statuePresentations = @{}
+$statueMainPresentations = @{}
+foreach ($slot in 0..23) {
+    $statueMainPresentations[$slot] = [Collections.Generic.HashSet[int]]::new($runtimePresentations)
+}
 $statueCatalog.Add("const int cSerpUIStatuePageCount = $([int][bool]$choiceTree * $pages.Count);")
 $statueCatalog.Add('void serpUIStatueLoadCatalog()')
 $statueCatalog.Add('{')
@@ -489,9 +501,11 @@ if ($choiceTree) {
                 $statuePresentations[$slot] = [Collections.Generic.HashSet[int]]::new()
             }
             $statuePresentations[$slot].UnionWith($detailPresentationsByPower[$powerName])
+            $statueMainPresentations[$slot].UnionWith($mainPresentationsByPower[$powerName])
             # The runtime uses the alternate Valor for the same statue button.
             if ($powerName -eq 'Valor' -and $detailPresentationsByPower.ContainsKey('Valor_Other_Serp')) {
                 $statuePresentations[$slot].UnionWith($detailPresentationsByPower['Valor_Other_Serp'])
+                $statueMainPresentations[$slot].UnionWith($mainPresentationsByPower['Valor_Other_Serp'])
             }
             $cell = $page * 24 + $slot
             $statueCatalog.Add("   serpUIStatuePowerIDs[$cell] = kbGodPowerGetID($(Quote-Xs $powerName));")
@@ -558,7 +572,14 @@ try {
     $statPresentationRelative = 'game/ui_myth/Content/InGame/SerpUI_StatPresentations.xaml'
     Write-SerpUIStatPresentations (Join-Path $stage $statPresentationRelative)
     $detailRelative = 'game/ui_myth/Content/InGame/SerpUI_GodPowerDetails.xaml'
-    Write-SerpUIStatuePresentations (Join-Path $stage $detailRelative) $statuePresentations
+    $detailsPath = Join-Path $stage $detailRelative
+    Write-SerpUIStatuePresentations $detailsPath $statuePresentations
+    Write-SerpUIStatueMainPresentations $detailsPath $statueMainPresentations
+    $equippedMainPresentations = [Collections.Generic.HashSet[int]]::new($runtimePresentations)
+    foreach ($roles in $mainPresentationsByPower.Values) { $equippedMainPresentations.UnionWith($roles) }
+    $equippedDetailPresentations = [Collections.Generic.HashSet[int]]::new()
+    foreach ($roles in $detailPresentationsByPower.Values) { $equippedDetailPresentations.UnionWith($roles) }
+    Write-SerpUIEquippedPresentations $detailsPath $equippedMainPresentations $equippedDetailPresentations
     foreach ($language in $stringFiles.Keys) {
         $relative = "game/data/strings/$language/stringmods.txt"
         $stringPath = Join-Path $stage $relative

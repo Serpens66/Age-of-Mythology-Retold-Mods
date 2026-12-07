@@ -1137,6 +1137,89 @@ markers. Its first main samples were 69–81 FPS. The higher baseline
 in that variant's no-popup phase prevented attribution of a clear
 main gain from the new list.
 
+### Slot-specific statue main notes
+
+On Steam 26901076, a matched Steppe comparison of 36.5 kept the
+same toolbar, statue, source size of 347 prompts and 240 FPS cap.
+Sentinel's complete main card sampled 90–97 FPS before the change.
+The slot-specific template sampled 172–215 FPS with the title,
+two recast notes, favor icons, localized First recast cost hint and
+5× Sentinel outcome visible. The selected no-popup phase sampled
+227–237 FPS before and 223–228 FPS with the new layout. This is
+a layout change with the same prompt transport.
+
+The main renderer selects the physical statue slot once. Each
+record tests one slot coordinate before creating its row body.
+The generated icon style includes the common live roles and all
+static roles that can reach that slot on any catalog page, including
+both Valor variants. The tested slot styles have 8–26 roles.
+Sentinel's Grid42Button uses 11 instead of the shared 89 roles.
+The normal tile and icon-hint templates render those roles.
+
+The complete first detail sampled 121–135 FPS instead of 81–84.
+It retained its portrait, description, stat rows, values and
+localized icon hint. The second complete detail read 2,345 HP
+after the first displayed 1,234. Final deselection returned to
+238–240 FPS. In-game FPS readings and synthetic hover events
+cover the visible output in these comparisons.
+
+With the alternate HUD at 125%, Dwarven Mine sampled 173–205
+FPS in its main card and 138–142 in its complete first detail.
+The real navigation tech switched to Archaic More. Returning to
+Archaic Main restored the full Dwarven Mine card. The 75/50 favor
+notes, 6,000 base gold, 18 m line of sight, description, localized
+hints and pin frames were visible after the return. The generator
+reproduced the tested presentation XML for 138 powers and 27
+languages, with only generation-anchor comments added. The other
+generated assets matched the previously installed package hashes.
+Physical hover tests were outside this private-desktop comparison.
+
+### Coverage in both mouse HUDs
+
+The equipped layout selects its slot-specific main item template
+once for each of the four buttons. Any catalog power can occupy
+any of these slots, so their two icon tables are shared across
+all powers. The built catalog has 50 main roles and 44 detail
+roles. The detail uses exactly the original layout and record
+gate with the detail-only icon and hint table. The other statue
+details also have slot-specific gates, including the occupied
+slot with text-only detail roles. The main and detail exceptions
+were checked against all 92 catalog placements on the 20 occupied
+statue positions across eight pages. The normal native fallback
+is covered by its existing four equipped and 24 statue templates.
+
+A variant also applied the statue's template-level lazy detail
+wrapper to the equipped bar. Blood Pact lost its deliberate age
+row separation in that game test, and the complete detail sampled
+16–17 FPS. The settled candidate keeps the original equipped
+detail grids and their width and wrapping bindings. In the matched
+Steppe fixture its Blood Pact main sample rose from 91 to 192
+FPS, with six complete rows in its detail and the scripted
+localized icon hint. Complete detail samples rose from 35–37
+to 40–47 FPS. Communal Hearth kept its compact portrait and
+complete description and sampled 75–80 instead of 44–49 FPS.
+Equipped Sentinel sampled 64–66 instead of 45–50 FPS with the
+live HP, armor and attack detail. The warmed statue Sentinel
+samples in that pair were 94–104 versus 103–108 FPS. The
+Sentinel statue templates and both of its role tables matched
+the prior generated XML. The equipped performance changes are
+the measured gain for this pass.
+
+The generator built 138 powers and 27 languages with the statue
+catalog and 137 powers with the optional catalog absent. The
+generated XAML resolved all local SerpUI resources. Runtime,
+localized strings and native fallback assets in the combined
+build matched the installed package hashes.
+
+At 125% with the alternate HUD, the actual fourth equipped
+slot showed Sentinel's main notes with the icon hint and complete
+live detail. Blood Pact retained six rows. The real Archaic More
+page showed Blood Pact on the statue with both favor notes and the
+main icon hint. The return action restored the complete Dwarven
+Mine detail and hints. The synthetic events covered view content,
+cancel, deselection and reopen. Physical mouse transfer, release
+click and the thicker detail frame were outside this fixture.
+
 In an isolated Watering Hole match (seed `29259`), a programmatically
 opened instance of the shared tooltip template used the actual HUD
 buttons as placement targets and read their `ToolTip` objects. It showed
