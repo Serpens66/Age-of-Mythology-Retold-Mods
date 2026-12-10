@@ -450,6 +450,41 @@ tooltip. Private multiplayer has no game test for this catalog.
    needed, open that replay with the same build and mod order. Record
    replay playback separately from multiplayer itself.
 
+### Overriding lobby World Twists
+
+**Official and statically checked on Retold 19.18883 / Steam 26901076.**
+The 19.16313 release notes document a fixed lobby list and support for changing
+the effects of existing Twists. In the installed `UI.bar`,
+`Content/Pregame/LobbyResources.xaml` binds the dropdown to
+`WorldTwistSelections` and `SelectedWorldTwist`. The menu offers no Twists,
+one specific Twist, or a random selection of one to three. A new effect record
+or XAML control has no verified route to register another selectable Twist or
+pass a custom value such as a slider's building HP multiplier into the match.
+The map XML attribute `disableRandomWorldTwistTypes` excludes existing Twists
+from random selection on that map. [Official 19.16313 notes](https://www.ageofempires.com/news/age-of-mythology-retold-update-19-16313/)
+
+| What to replace | Capabilities and shipped examples |
+| --- | --- |
+| **Effects of a technology the Twist already activates** | In `game/data/trigger/aotg/minor_wt.xs`, `aotgMinorHel` activates `AOTGHelMinorWT` for humans and AI, excluding Gaia. The tech in `game/data/gameplay/aotg_techtree.techtree` already modifies myth-unit HP, training time and Favor cost. A building HP preset could replace those effects with a `Hitpoints` effect targeting `Building` and reuse the stock XS rule. |
+| **XS behavior of an existing Twist** | In `game/data/gameplay/aotg_effects.xml`, `HelMinorWT` references `aotgMinorHel` through `<xsrule>`. A loaded rule can activate one or more technologies by ID, choose recipients, and set a World Twist HUD counter. Aphrodite's stock rule also starts a countdown and enables `doubleVillagers`, which creates units after 600 seconds. The stock `aotg/seasons.xs` enables a recurring phase loop. These are examples of one-shot, delayed and ongoing behavior. |
+
+**Custom XS entry point.** `<xsrule>` selects a rule by name from the compiled
+trigger script. A candidate for starting SerpUI's live tooltip rules without
+XSBridge is to override `game/data/trigger/aotg/minor_wt.xs` with a stock-based
+copy that includes SerpUI's separate script and enables its refresh rules
+when the chosen Twist fires. The current refresh rules are active on load and
+would need to start inactive for this use. This route would leave the random-map
+core intact and still require a whole-file override in the World Twist script
+tree. See the [Arena startup probe](#arena-of-the-gods-story-startup) for the
+observed trigger loading behavior.
+
+**Open on 19.18883.** The building HP and SerpUI examples are proposals.
+Verify which override the skirmish loader accepts with the same map and seed,
+first with World Twists off and then with the repurposed entry selected. Check
+the intended effect on host and guest in a private match. A shared definition
+or script can also affect Arena of the Gods or a match that rolls the replaced
+Twist randomly. Check those paths when the override is shared.
+
 ### Sharing a random-map trigger entry point between mods
 
 The original SerpUI Live builder replaced `game/random_maps/lib2/rm_core.xs`.

@@ -13,6 +13,7 @@ before relying on build-specific names or values.
 | Understand a merge edge case from Serp's CryBar contribution | [Merge evidence and open questions](Gameplay_Data.md#merge-matching-evidence) |
 | Write XS for triggers, maps or AI | [XS and scenarios](XS_and_Scenarios.md) |
 | Share a random-map trigger entry point between mods | [XSBridge](<../XSBridge/README.md>) |
+| Repurpose an existing lobby World Twist | [World Twist overrides](XS_and_Scenarios.md#overriding-lobby-world-twists) |
 | Look up differences in older XS or console documentation | [Doxygen comparison](XS_Reference_Differences.md) |
 | Find an asset, model, UI image, localization or audio bank | [Assets and editor](Assets_and_Editor.md), [BAR inventory](BAR_Inventory.md) |
 | Override a menu or HUD layout | [UI layout overrides](Assets_and_Editor.md#ui-layout-overrides) |
